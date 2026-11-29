@@ -1,0 +1,28 @@
+# Lean proofs for Gross lattice crossings
+
+This package verifies the exact first crossings in Proposition 6.1, the local classification of their quaternion algebra, and the amplification of ordinary representation counts in Lemma 5.2. The general $1369p$ bound in Theorem 5.3 still relies on the paper proof of the radial Fourier estimate and its application. [Paper, Sections 5–6](../paper/gross-lattice-crossings.pdf)
+
+## Build and check
+
+Run the following commands from the repository root with Git and elan installed.
+
+~~~sh
+cd lean
+lake exe cache get
+lake build
+lake env lean -DwarningAsError=true Audit.lean
+~~~
+
+The project pins Lean 4.33.1 and the mathlib revision. The cache command downloads precompiled mathlib files. The CI workflow shows how to fetch only the imports this package uses. The audit checks the transitive axiom dependencies of its listed theorems and allows only `propext`, `Classical.choice` and `Quot.sound`. [Toolchain](lean-toolchain) · [Dependency manifest](lake-manifest.json) · [CI workflow](../.github/workflows/lean.yml) · [Audit](Audit.lean)
+
+## Where to read the statements
+
+All names below start with the namespace `GrossCrossings`.
+
+| Lean declaration | Mathematical statement |
+| --- | --- |
+| `Family.first_crossings_at_residue14` and `Family.first_crossings_at_residue11` | Exact counts for the four ternary forms. The signed difference is the count for $A$ minus the count for $B$. Its first positive value is $+2$, and its first negative value is $-2$, at the respective indices in the paper. The flag selects ordinary counts (`false`) or primitive counts (`true`), with both signs of each vector counted. [Coordinate proofs](GrossCrossings/Family.lean) |
+| `Proposition61.proposition_6_1` | For each prime $p\ge59$ with $p\equiv14$ or $11\pmod {15}$, two nonconjugate maximal orders in $(-15,-p)_{\mathbb Q}$ have reduced discriminant $p$, common Gross minimum $15$, and those exact first crossings. `ExactOrderPair` collects these conclusions. [Order statement](GrossCrossings/Proposition61.lean) · [Intrinsic shell counts](GrossCrossings/GrossShells.lean) |
+| `LocalClassification.all_places` | The scalar extensions to $\mathbb R$ and $\mathbb Q_p$ are division algebras. At every other finite prime $q$ the scalar extension is isomorphic to $M_2(\mathbb Q_q)$. [Local classification](GrossCrossings/LocalClassification.lean) |
+| `Proposition61.arbitrarily_large_equal_range` | Each residue class supplies arbitrarily large primes with pairs having equal ordinary and primitive counts at every positive norm $n$ with $15n<4p$. [Linear lower bound](GrossCrossings/LinearLowerBound.lean) |
+| `OrderSubring.amplify_subrings` | Given trace bases of discriminant $p^2$, prime $p>100$, a common represented norm $0<d\le p^{1/4}$, and $r_L(n_0)>r_{L'}(n_0)$ for some $n_0\le6p$, **strictly more** than $\tfrac12\sqrt{p/d}$ integers $1\le n\le7p$ satisfy $r_L(n)>r_{L'}(n)$. These are ordinary counts of distinct Gross lattice vectors. [Intrinsic form of Lemma 5.2](GrossCrossings/OrderSubring.lean) · [Amplification argument](GrossCrossings/Amplification.lean) |

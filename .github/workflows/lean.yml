@@ -1,0 +1,38 @@
+name: Verify Gross lattice proofs
+
+on:
+  push:
+    paths: ['lean/**', 'examples/**', '.github/workflows/lean.yml']
+  pull_request:
+    paths: ['lean/**', 'examples/**', '.github/workflows/lean.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          lake-package-directory: lean
+          auto-config: "false"
+          build: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+      - name: Fetch the imported mathlib modules
+        working-directory: lean
+        run: |
+          mapfile -t modules < <(awk '$1 == "import" && $2 ~ /^Mathlib\./ {print $2}' GrossCrossings/*.lean | sort -u)
+          lake exe cache get "${modules[@]}"
+      - name: Build the proofs and check their axioms
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean -DwarningAsError=true Audit.lean
+      - name: Reproduce the exact examples
+        run: python3 examples/crossings.py --check

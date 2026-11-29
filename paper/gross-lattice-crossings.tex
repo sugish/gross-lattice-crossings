@@ -12,7 +12,7 @@
 \newtheorem{remark}[theorem]{Remark}
 \title{Primitive representation counts of Gross lattices\\cross at linear norm}
 \author{Research draft maintained by \texttt{sugish}}
-\date{November 29, 2026}
+\date{Version 1.1.0 \quad November 29, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -47,6 +47,33 @@ may occur at different integers.
 \input{family}
 \input{sharp}
 
+\section{Guide to the Lean proofs}
+Proposition~\ref{prop:exact-families} starts with four ternary forms.
+The \href{https://github.com/sugish/gross-lattice-crossings/blob/v1.1.0/lean/GrossCrossings/Family.lean#L174-L189}{coordinate proofs}
+establish both rows of the table by counting signed integer triples.
+The difference is the count for $A$ minus the count for $B$.
+Its first positive value is $2$ and its first negative value is $-2$,
+both for ordinary counts and for primitive counts.
+The \href{https://github.com/sugish/gross-lattice-crossings/blob/v1.1.0/lean/GrossCrossings/Proposition61.lean#L105-L112}{order-theoretic statement}
+identifies these counts with norm shells in the Gross lattices of two
+nonconjugate maximal orders of reduced discriminant $p$ in the rational
+quaternion algebra $(-15,-p)$. It also verifies the common minimum $15$.
+The \href{https://github.com/sugish/gross-lattice-crossings/blob/v1.1.0/lean/GrossCrossings/LocalClassification.lean#L29-L47}{local classification}
+shows that scalar extension gives a division algebra over $\mathbb R$ and
+$\mathbb Q_p$, and $M_2(\mathbb Q_q)$ over $\mathbb Q_q$ for every other prime $q$.
+
+For Lemma~\ref{lem:lin-lines},
+\href{https://github.com/sugish/gross-lattice-crossings/blob/v1.1.0/lean/GrossCrossings/OrderSubring.lean#L87-L108}{\texttt{amplify\_subrings}}
+counts all vectors on each Gross norm shell. Given $p>100$, a common
+represented norm $0<d\le p^{1/4}$, and one $n_0\le6p$ with
+$r_L(n_0)>r_{L'}(n_0)$, it proves the strict inequality
+\[
+  \#\{1\le n\le7p:r_L(n)>r_{L'}(n)\}>\tfrac12\sqrt{p/d}.
+\]
+The general $1369p$ bound of Theorem~\ref{thm:lin-crossings} still
+relies on the paper proof of the radial weight estimate in
+Lemma~\ref{lem:lin-kernel} and its application in Section~\ref{sec:linear}.
+
 \section{A finite example and reproducibility}
 In characteristic $59$, two distinct order types have Gross minimum $15$.
 Counting both signs of each vector, the two primitive multiplicities at
@@ -58,11 +85,12 @@ counts are respectively zero and two. The general upper bound concerns
 all positive integral norms, including those associated to nonfundamental
 discriminants.
 
-The accompanying \href{https://github.com/sugish/gross-lattice-crossings/tree/v1.0.0/examples}{examples and exact enumeration code}
+The accompanying \href{https://github.com/sugish/gross-lattice-crossings/tree/v1.1.0/examples}{examples and exact enumeration code}
 specify the forms, give verifiable coordinate bounds, and reproduce
 the first crossing in each direction for the sample. The estimates in
 the proof use no numerical input from these examples.
 
+\clearpage
 \paragraph{Provenance.}
 This is an AI-assisted research manuscript prepared with OpenAI Codex.
 The draft and computations were developed and cross-checked within that
