@@ -35,7 +35,11 @@ $$
 a_L(n_+)>a_{L'}(n_+),\qquad a_L(n_-)<a_{L'}(n_-).
 $$
 
-Chevyrev and Galbraith asked for a bound $Cp$ with an absolute constant. Fung and Kane proved that both inequalities must eventually occur. A finite determination result of Schiemann, as used by Chevyrev and Galbraith, guarantees one discrepancy by $6p$. The new step in this manuscript forces the other sign on a comparable scale. Two explicit families have both first crossings at $4p/15+O(1)$, proving that the linear order of growth is sharp. The constant $1369$ is an explicit upper bound. [Chevyrev–Galbraith, §5](https://arxiv.org/html/1301.6875#S5) · [Fung–Kane, §3](https://arxiv.org/html/1511.02082#S3)
+### Contribution and relation to earlier work
+
+Chevyrev and Galbraith asked how far their algorithm for constructing supersingular elliptic curves must search to rule out a competing maximal order. Using Schiemann's theorem they could detect one unequal count by $6p$, with either sign. They obtained a linear bound for a prescribed sign under a condition on the successive minima and conjectured such a bound for every pair. Fung and Kane proved that both signs eventually occur. Applying the general sign-change theorem of Chen, Lau and Wang to the difference of the theta series gives a search range of $O_\varepsilon(p^{2+\varepsilon})$ for both signs. [Chevyrev–Galbraith, §§2 and 5](https://arxiv.org/html/1301.6875#S5) · [Fung–Kane, §3](https://arxiv.org/html/1511.02082#S3) · [Chen–Lau–Wang, Theorem 1](https://doi.org/10.1353/ajm.2026.a986597) · [Derivation for primitive counts](paper/prior.tex)
+
+This preprint gives an explicit search range of $1369p$ for every pair. The proof combines a spherical average adapted to both dual lattices with a congruence that propagates a discrepancy when the lattices share a small minimum. The two families above show why the scale matters for computation. For arbitrarily large $p$ all counts agree below $4p/15$, so no uniform search cutoff of order $o(p)$ can work. The bounds leave a gap between $4/15$ and $1369$ for the asymptotic constant. [Upper bound](paper/linear.tex) · [Exact first crossings](paper/family.tex)
 
 The full $1369p$ upper bound (Theorem 5.3) is proved in the paper. Its analytic estimates, including the spherical averages and Poisson summation argument, remain outside the current Lean development.
 
