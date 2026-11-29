@@ -1,14 +1,18 @@
 # Primitive representation counts of Gross lattices cross at linear norm
 
-How far must one count before each of two lattices represents some integer more often than the other? For the ternary Gross lattices of distinct maximal order types in the quaternion algebra ramified at a prime $p$ and infinity, this preprint gives the cutoff **$1369p$**. The count at each integer uses primitive vectors only. Either lattice can win first.
+[日本語の概要](#日本語の概要)
 
-[Paper (PDF)](paper/gross-lattice-crossings.pdf) · [Lean proofs and build instructions](lean) · [Examples](examples) · [Version 1.1.0](https://github.com/sugish/gross-lattice-crossings/releases/tag/v1.1.0)
+How far must we search before each of two Gross lattices wins at least once? At norm $n$, a lattice wins if it has more primitive vectors of that norm than the other lattice.
+
+![Signed difference in primitive counts for type 5 minus type 6 at p = 59. The counts tie at norms 1–15, 17 and 18. The difference is +2 at 16 and −2 at 19.](figures/first-crossings-p59.png)
+
+At $p=59$, types 5 and 6 tie through norm 15, where each has two primitive vectors. At 16 only type 5 has primitive vectors, and at 19 only type 6 does, giving the first differences of $+2$ and $-2$. For **every** pair of distinct maximal-order types in the quaternion algebra ramified at $p$ and infinity, the general theorem guarantees both signs by norm **$1369p$**.
+
+[Paper (PDF)](paper/gross-lattice-crossings.pdf) · [Lean proofs and build instructions](lean) · [Prior work and contribution](#contribution-and-relation-to-earlier-work) · [Reproduce the example](examples) · [Version 1.1.0](https://github.com/sugish/gross-lattice-crossings/releases/tag/v1.1.0)
 
 ## The first crossings, verified in Lean
 
-At $p=59$, two maximal orders have Gross lattices of minimum 15. Their counts agree through 15. At 16 the first lattice has two more vectors, and at 19 the second lattice has two more. The same first crossings hold when counting only primitive vectors.
-
-Proposition 6.1 gives exact formulas for every prime $p\ge59$ in two residue classes. Write $\Delta(n)$ for the first lattice's count minus the second's. Both ordinary and primitive counts satisfy the table.
+The example is the $p=59$ case of Proposition 6.1. For every prime $p\ge59$ in either row below, the proposition constructs a pair of Gross lattices with common minimum 15. Write $\Delta(n)$ for the first lattice’s count minus the second’s. The same first crossings hold for both ordinary and primitive counts.
 
 | $p\bmod 15$ | First $n$ with $\Delta(n)>0$ | First $n$ with $\Delta(n)<0$ |
 |---|---|---|
@@ -58,7 +62,7 @@ With Python 3.9 or newer, from the repository root:
 python examples/crossings.py --check
 ```
 
-The table covers all 40 unordered pairs at $p=11,23,59,71$. For example, at $p=59$ types 5 and 6 both have minimum 15. The first left-hand win is at 16 and the first right-hand win is at 19. [Input forms](examples/orders.json) · [Crossing table](examples/crossings.csv)
+The table covers all 40 unordered pairs at $p=11,23,59,71$. To regenerate the figure with its pinned version of Matplotlib, run `uv run examples/plot_first_crossings.py` from the repository root. [Input forms](examples/orders.json) · [Crossing table](examples/crossings.csv) · [Figure source](examples/plot_first_crossings.py)
 
 To rebuild the PDF with Tectonic from the repository root:
 
@@ -72,3 +76,7 @@ tectonic gross-lattice-crossings.tex
 This is a public, AI-assisted research preprint maintained by the GitHub account `sugish`. Proof development, computational checks and automated review used OpenAI Codex. External expert review is open. For a correction, please give the section or equation, the specific inference at issue, and an example if applicable. [Open an issue](https://github.com/sugish/gross-lattice-crossings/issues)
 
 For citation, use *Primitive representation counts of Gross lattices cross at linear norm*, v1.1.0 (2026), and the versioned release. The paper describes the role of Rubinstein's guide and includes the references used in the argument.
+
+## 日本語の概要
+
+異なる極大整環から得られる二つのGross格子について、それぞれが相手より多くの原始ベクトルを持つノルムを、どこまで探せば両方とも見つけられるでしょうか。$p=59$ の例では一方が16で、もう一方が19で初めて上回り、一般にはどの組でも $1369p$ までに両方向の差が現れることを論文で示しました。さらに、$4p/15$ 未満で表現数が一致する組を無限に構成し、一般には $p$ に比例する探索範囲が必要になることと、その二つの族の初回のノルムをLeanで証明しました。[例の棒グラフ](figures/first-crossings-p59.png) · [論文](paper/gross-lattice-crossings.pdf) · [Leanで検証した定理](lean)
