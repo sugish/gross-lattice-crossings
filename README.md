@@ -8,7 +8,7 @@ How far must we search before each of two Gross lattices wins at least once? At 
 
 At $p=59$, types 5 and 6 tie through norm 15, where each has two primitive vectors. At 16 only type 5 has primitive vectors, and at 19 only type 6 does, giving the first differences of $+2$ and $-2$. For **every** pair of distinct maximal-order types in the quaternion algebra ramified at $p$ and infinity, the general theorem guarantees both signs by norm **$1369p$**.
 
-[Paper (PDF)](paper/gross-lattice-crossings.pdf) · [Lean proofs and build instructions](lean) · [Prior work and contribution](#contribution-and-relation-to-earlier-work) · [Reproduce the example](examples) · [Version 1.1.0](https://github.com/sugish/gross-lattice-crossings/releases/tag/v1.1.0)
+[Paper (PDF)](paper/gross-lattice-crossings.pdf) · [Question on Lemma 5.1](#review-and-citation) · [Lean proofs and build instructions](lean) · [Prior work and contribution](#contribution-and-relation-to-earlier-work) · [Reproduce the example](examples) · [Version 1.1.0](https://github.com/sugish/gross-lattice-crossings/releases/tag/v1.1.0)
 
 ## The first crossings, verified in Lean
 
@@ -49,7 +49,7 @@ The full $1369p$ upper bound (Theorem 5.3) is proved in the paper. Its analytic 
 
 A second derivation sums the dual error by integrating a lattice-point count, checks finite determination by a modular-form vanishing bound, and follows each possible pair of minima through the final argument. [Proof review of Lemma 5.1 and Theorem 5.3](paper/proof-review.md) · [Literature check on a prescribed sign](paper/prior-work-check.md)
 
-The complete type lists now cover seven primes. At $p=59,71$ the longest search occurs for the displayed family with common minimum 15. At $p=89,97$ the two maximizing lattices have different minima, 19 and 23. Each lattice has two primitive vectors of norm 23, so their counts still tie there. The opposite sign first appears at 31 and 39, respectively. [First four primes](examples/README.md#which-pairs-take-longest-to-show-both-signs) · [All pairs for the primes from 89 to 101](examples/extended_slow_pairs.md)
+The complete type lists now cover seven primes. At $p=59,71$ the longest search occurs for the displayed family with common minimum 15. At $p=89,97$ the two maximizing lattices have different minima, 19 and 23. Each lattice has two primitive vectors of norm 23, so their counts still tie there. The opposite sign first appears at 31 and 39, respectively. [First four primes](examples/README.md#which-pairs-take-longest-to-show-both-signs) · [All pairs for the primes from 89 to 101](examples/extended_slow_pairs.md) · [When the larger minimum gives a tie](examples/minimum_ties.md)
 
 ## How the proof works
 

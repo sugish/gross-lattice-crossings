@@ -14,6 +14,8 @@ At 101 the seven values of $d_i$ in label order are $3,7,8,11,12,15,15$. The Pro
 
 ## Why the larger minimum can give a tie
 
+The [test of all 59 pairs](minimum_ties.md) compares equality of primitive counts at the larger minimum with attainment of the squared-area bound. It includes a proof of both implications in the range covered here and a separate check using all shortest vectors.
+
 At 89 and 97 the maximizing lattices have minima 19 and 23. Both lattices represent 23 twice, so the right-hand lattice's shortest vectors produce a tie there. These are all the nonempty primitive shells of the pair up to its later witness, with counts given as (left, right).
 
 | $p$ | First positive | Tie at 23 | Next positive | First negative |

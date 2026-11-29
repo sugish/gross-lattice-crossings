@@ -39,4 +39,5 @@ jobs:
           python3 examples/crossings.py --check
           python3 examples/slow_pairs.py --check
           python3 examples/extended_slow_pairs.py --check
+          python3 examples/minimum_ties.py --check
           python3 examples/check_linear_bound.py
