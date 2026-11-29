@@ -1,0 +1,65 @@
+\section{A family with identical coefficients through a linear range}
+\label{sec:sharp}
+
+\begin{proposition}\label{prop:sharp}
+For every prime $p>23$ inert in $K=\mathbb Q(\sqrt{-23})$, there exist
+two distinct maximal order types in $B_{p,\infty}$ whose Gross lattices
+$L,L'$ satisfy
+\[
+ a_L(n)=a_{L'}(n)=
+ \begin{cases}2& n=23,\\0& n\ne23\end{cases}
+ \qquad(1\le n<4p/23).
+\]
+Their unrestricted representation counts also agree throughout this range.
+Consequently a uniform bound for finding a strict inequality in either
+direction must have at least linear order in $p$.
+\end{proposition}
+
+\begin{proof}
+The Hilbert class polynomial of the maximal order of $K$ is
+\[
+ H(X)=X^3+3491750X^2-5151296875X+12771880859375
+ \qquad\text{\cite[\S4]{bos}}.
+\]
+Its discriminant is $-23(5^9 7^6 11^2 17\cdot19)^2$.
+Hence the three roots remain distinct after reduction at a single prime
+above $p$ in a splitting field.
+Each CM curve with one of these invariants has a model with good reduction
+there. Indeed $H(0)=5^9 11^3 17^3$ and
+$H(1728)=7^6 11^4 19^2 23$, so for any root $j$ the elements
+$j$ and $1728-j$ are units at that prime. With $t=j/(1728-j)$ the curve
+$y^2=x^3+3tx+2t$ has invariant $j$ and unit discriminant
+$-1728t^2(t+1)$.
+
+By Deuring's reduction theorem these curves have supersingular reduction
+at the inert prime. Their geometric endomorphism rings are maximal orders
+in $B_{p,\infty}$, and two supersingular invariants give the same order
+type precisely when they belong to the same Frobenius orbit
+\cite[\S2 and Theorem~5.1]{cg}. Each such orbit has at most two elements.
+Choose two reduced invariants in different orbits.
+
+For each resulting order $\mathcal O$, reduction of endomorphisms embeds
+$\mathcal O_K$ in $\mathcal O$. Here endomorphisms may first be defined
+over a finite extension of the local field; injectivity follows from
+specialization on prime-to-$p$ torsion under good reduction. Write $K$
+also for the embedded field. Since all elements of $\mathcal O$ are
+integral, $\mathcal O\cap K=\mathcal O_K$, so the embedding is optimal.
+For $L=\mathcal O^T$ this gives
+\[
+ L\cap K=\{2a-\operatorname{trd}(a):a\in\mathcal O_K\}
+         =\mathbb Z v,\qquad v=\sqrt{-23}.
+\]
+Indeed $2a-\operatorname{trd}(a)\in K$ implies $a\in K$, and
+$\mathcal O_K=\mathbb Z[(1+\sqrt{-23})/2]$. In particular $v$ is
+primitive in $L$ and has squared length $23$.
+If $y\in L$ lies off this line, the area divisibility in
+Lemma~\ref{lem:geometry} gives
+\[
+  4p\le |v|^2|y|^2-\langle v,y\rangle^2\le23|y|^2 .
+\]
+Below the stated threshold the only vectors in either lattice are
+therefore integral multiples of $v$ in its own embedding, of squared
+length $23k^2$. Only $k=\pm1$ give primitive vectors. Finally there are
+infinitely many such primes, for example those greater than $23$ with
+$p\equiv5\pmod{23}$, by quadratic reciprocity and Dirichlet's theorem.
+\end{proof}

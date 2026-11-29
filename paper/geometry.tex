@@ -1,0 +1,76 @@
+\section{Geometry of the Gross lattice}
+Let $\mathcal O$ be a maximal order in the rational quaternion algebra ramified
+at $p$ and $\infty$.  Identify its real completion with Hamilton's quaternions,
+with Euclidean inner product
+$\langle u,v\rangle=\tfrac12\operatorname{trd}(u\bar v)$ and squared length
+$|u|^2=\operatorname{nrd}(u)$.  In the three-dimensional subspace of pure
+quaternions put
+\[
+ L=\mathcal O^T=\{2a-\operatorname{trd}(a):a\in\mathcal O\},
+ \qquad L^*=\{v:\langle v,L\rangle\subseteq\mathbb Z\},\qquad
+ M=\sqrt p\,L^*.
+\]
+Write $D_1\le D_2\le D_3$ for the successive minima of $L$ measured in
+\emph{squared} lengths, and put $d=D_1$.
+
+\begin{lemma}\label{lem:geometry}
+The covolume of $L$ is $2p$. For independent $x,y\in L$ the squared
+parallelogram area $|x\times y|^2$ is a positive multiple of $4p$.
+Every nonzero vector of $M$ has positive integral squared length. For
+independent $u,v\in M$ one has $|u\times v|\ge\sqrt d/2$. Consequently the
+first and second successive minima of $M$, measured in \emph{lengths}, are at
+least $1$ and $d^{1/4}/\sqrt2$, respectively. Moreover $d\le 2p^{2/3}$ and
+$D_3\le 2p$.
+\end{lemma}
+
+\begin{proof}
+A maximal order here has reduced discriminant $p$. The Gram determinant of
+the reduced trace pairing on $\mathcal O$ has absolute value $p^2$. Conjugation
+preserves $\mathcal O$, and the Euclidean pairing includes a factor $1/2$ in
+each of four coordinates. Thus the Euclidean covolume of $\mathcal O$ is
+$p/4$. The element $1$ is primitive and has unit length. Complete it to a
+basis of $\mathcal O$ and project the other three elements orthogonally
+to the pure subspace. The resulting vectors have covolume $p/4$ and, when
+doubled, form a basis of $L$. This proves the covolume assertion. See also
+\cite[Lemma~3.1]{cg}.
+
+Write $x=2\operatorname{Im}(a)$ and $y=2\operatorname{Im}(b)$ with
+$a,b\in\mathcal O$. The four elements $1,a,b,ab$ generate a full-rank
+sublattice of $\mathcal O$. In its volume determinant the first three
+columns can be replaced by $1,\operatorname{Im}(a),\operatorname{Im}(b)$.
+The component of $ab$ perpendicular to their span is
+$\operatorname{Im}(a)\times\operatorname{Im}(b)$. Its covolume is therefore
+$|\operatorname{Im}(a)\times\operatorname{Im}(b)|^2=|x\times y|^2/16$.
+Division by $p/4$ gives its positive integer index $|x\times y|^2/(4p)$.
+
+For an oriented lattice of rank three and covolume $V$, cross products of
+pairs of basis vectors give $V$ times the complementary dual basis vectors,
+up to sign. Moreover each primitive dual vector occurs in this way: take
+a basis of its kernel on the lattice and adjoin a vector on which it takes
+value one. An arbitrary nonzero dual vector is an integer multiple of a
+primitive one, with the integer absorbed into a factor of the cross product.
+It follows that each nonzero $u\in M$ has the form
+$u=\sqrt p\,(x\times y)/(2p)$ with $x,y\in L$, and hence
+$|u|^2=|x\times y|^2/(4p)\in\mathbb Z_{>0}$. Applying the complementary
+basis identity to $L^*$ gives $u\times v\in pL/(2p)=L/2$ when $u,v\in M$.
+For an independent pair of lengths at most $R$ this gives
+$R^2\ge |u\times v|\ge \sqrt d/2$, as claimed.
+
+Finally, the Hermite bound in dimension three gives
+\[
+ d^3\le D_1D_2D_3\le 2(2p)^2
+\]
+by \cite[(2.1)]{cg}. Vectors attaining the first two minima span a
+parallelogram of squared area at least $4p$. Thus $D_1D_2\ge4p$ and
+$D_3\le2p$.
+\end{proof}
+
+For two nonconjugate maximal orders of discriminant $p$, let $n_0$ be the
+least positive integer where the numbers of vectors of squared norm $n_0$ in
+their Gross lattices differ. Chevyrev and Galbraith apply Schiemann's
+finite determination theorem for positive ternary forms
+\cite[Theorems~4.4--4.5]{sch} to these lattices: equality of representation
+multiplicities for every integer through $3D_3$ forces the orders to be of
+the same type \cite[discussion preceding Algorithm~2 and (A.2)]{cg}.
+Here type means conjugacy under the rational quaternion algebra's
+multiplicative group. Thus $n_0$ exists and $n_0\le 3D_3\le6p$.

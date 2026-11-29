@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Primitive representation counts of Gross lattices cross at linear norm},pdfauthor={sugish (repository maintainer)}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Primitive representation counts of Gross lattices\\cross at linear norm}
+\author{Research draft maintained by \texttt{sugish}}
+\date{November 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $L,L'$ be the ternary Gross lattices of two nonconjugate maximal
+orders in the rational quaternion algebra ramified at $p$ and infinity.
+Write $a_L(n)$ for the number of primitive vectors of reduced norm $n$.
+We give a proof that the difference $a_L(n)-a_{L'}(n)$ takes both signs
+for $1\le n\le1369p$. This supplies the uniform bound in the quantitative
+non-domination conjecture of Chevyrev and Galbraith. The proof uses a compactly
+supported radial weight whose Fourier transform vanishes on a shortest
+line of each dual lattice. When the lattices share a small minimum, a
+congruence modulo $p$ propagates one coefficient discrepancy to many indices.
+Two explicit infinite families have their first strict inequalities in
+both directions at $4p/15+O(1)$. Thus the linear order of the upper
+bound is sharp.
+\end{abstract}
+
+\section{The question}
+Fix a prime $p$. Two nonisomorphic supersingular elliptic curves in characteristic
+$p$ can have nonconjugate endomorphism rings. The corresponding maximal
+orders carry positive ternary lattices obtained by removing the reduced
+trace. A primitive vector is one that is not a proper integral multiple of
+another lattice vector. Given two different order types, we ask how far one
+must go in the norm before each lattice represents some integer more often
+than the other, counting primitive vectors. The two strict inequalities
+may occur at different integers.
+
+\input{prior}
+\input{geometry}
+\input{baseline}
+\input{linear}
+\input{family}
+\input{sharp}
+
+\section{A finite example and reproducibility}
+In characteristic $59$, two distinct order types have Gross minimum $15$.
+Counting both signs of each vector, the two primitive multiplicities at
+norm $15$ are both $2$. At $16$ they are $2$ and $0$, and at $19$ they
+are $0$ and $2$. These are the first indices of the two strict inequalities
+for this ordered pair. The ordinary counts can conceal information:
+at $144$ the two lattices each have two vectors, while their primitive
+counts are respectively zero and two. The general upper bound concerns
+all positive integral norms, including those associated to nonfundamental
+discriminants.
+
+The accompanying \href{https://github.com/sugish/gross-lattice-crossings/tree/v1.0.0/examples}{examples and exact enumeration code}
+specify the forms, give verifiable coordinate bounds, and reproduce
+the first crossing in each direction for the sample. The estimates in
+the proof use no numerical input from these examples.
+
+\paragraph{Provenance.}
+This is an AI-assisted research manuscript prepared with OpenAI Codex.
+The draft and computations were developed and cross-checked within that
+process. The use of repeated averaging was motivated by
+Rubinstein's exposition of iterated theta lifts \cite{rubinstein}.
+The operator used here is convolution with rotation-invariant sphere
+measures in three-dimensional Euclidean space. The proof uses neither a
+Riemann hypothesis nor an automorphic lifting theorem. The versioned
+source and data are maintained at
+\url{https://github.com/sugish/gross-lattice-crossings}.
+\input{references}
+\end{document}

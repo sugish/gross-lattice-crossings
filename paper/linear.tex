@@ -1,0 +1,197 @@
+\section{A linear bound for two strict inequalities}
+\label{sec:linear}
+
+For a Gross lattice $L$, write $d_L$ for its least positive squared
+length, $r_L(n)$ for the number of vectors of squared length $n$, and
+$a_L(n)$ for the number of \emph{primitive} vectors of squared length
+$n$. We count both $x$ and $-x$. Dividing all positive-index counts by
+two gives the same strict inequalities. For $n\geq 1$, decomposition
+into a primitive vector and its positive integral multiple gives
+\begin{equation}
+ r_L(n)=\sum_{h^2\mid n}a_L(n/h^2).                 \label{eq:lin-primitive}
+\end{equation}
+We use the finite determination bound of Schiemann in the form recorded
+in \cite[\S5.2]{cg}. For Gross lattices $L,L'$ of distinct maximal
+order types there is an integer $n_0$ such that
+\begin{equation}
+  1\le n_0\le 6p,\qquad r_L(n_0)\ne r_{L'}(n_0).
+  \label{eq:lin-initial}
+\end{equation}
+This supplies the initial coefficient difference for the argument.
+
+\begin{lemma}\label{lem:lin-kernel}
+For any two Gross lattices $L,L'$ in characteristic $p$, there exists
+a nonnegative continuous radial function $f$ on $\mathbb R^3$, equal
+to $1$ on $|x|^2\le 7p$ and supported in $|x|^2<1369p$, such that
+\begin{equation}
+ \left|\sum_{x\in L}f(x)-\sum_{x\in L'}f(x)\right|
+ <10^{-3}\sqrt p\,\bigl(d_L^{-13/4}+d_{L'}^{-13/4}\bigr).
+ \label{eq:lin-error}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Identify the Euclidean spans of both lattices with $\mathbb R^3$
+using isometries. Let $M_L=\sqrt p\,L^*$, where $L^*$ is the
+Euclidean dual lattice, and define $M_{L'}$ in the same way.
+For $T=L,L'$ let $u_T$ be a shortest nonzero vector of $M_T$.
+By Lemma~\ref{lem:geometry}, $|u_T|\ge 1$ and the second successive
+minimum of $M_T$, measured as a length, is at least
+$d_T^{1/4}/\sqrt{2}$.
+
+Choose two radii $R_T=\sqrt p/(2|u_T|)$ for $T=L,L'$ and sixteen
+further radii all equal to $\sqrt p$. Call their sum $S$. Thus
+$S\le17\sqrt p$. Apply Lemma~\ref{lem:kernel} with these eighteen radii
+and plateau radius $\sqrt{7p}$. The ball $B$ whose indicator enters the
+convolution has radius $\sqrt{7p}+S$. The resulting function $f$
+is continuous, takes values in $[0,1]$, equals one for $|x|\le\sqrt{7p}$,
+and vanishes outside the ball of radius
+$\sqrt{7p}+2S\le(\sqrt 7+34)\sqrt p<37\sqrt p$.
+
+Fix $T\in\{L,L'\}$ and set $d=d_T$, $M=M_T$.
+For $\xi=z/\sqrt p$ with $z\in M\setminus\{0\}$ on the line
+$\mathbb R u_T$, we have $z=mu_T$ for a nonzero integer $m$.
+The factor $\sin(2\pi R_T|\xi|)/(2\pi R_T|\xi|)$ vanishes.
+All remaining $z$ are independent of $u_T$ and thus satisfy
+\[
+ |z|\ge b:=\max\{1,d^{1/4}/\sqrt{2}\}.
+\]
+Each of the sixteen equal-radius factors has absolute value at most
+$(2\pi|z|)^{-1}$. The other two factors have modulus at most $1$,
+and $|\widehat{\mathbf 1_B}|\le\operatorname{vol}(B)$.
+
+The minimum distance between points of $M$ is at least $1$.
+Disjoint open balls of radius $1/2$ centered at its points give
+$\#\{z\in M:|z|\le t\}\le(1+2t)^3$. On grouping the vectors
+with $|z|\ge b$ by $2^j b\le |z|<2^{j+1}b$, we obtain
+\[
+ \sum_{\substack{z\in M\\ |z|\ge b}} |z|^{-16}
+ \le\frac{125}{1-2^{-13}}b^{-13}
+ <126\,2^{13/2}d^{-13/4}
+ <16128\,d^{-13/4}.
+\]
+This also proves absolute summability of $\widehat f$ on $T^*$.
+Poisson summation now follows by periodizing the continuous
+compactly supported function $f$ and using absolute convergence of
+the Fourier series on the torus. The contribution of $\xi=0$ equals
+$\operatorname{vol}(B)/(2p)$ for both lattices, since
+$\operatorname{covol}(T)=2p$. The radius of $B$ is less than
+$20\sqrt p$, so $\operatorname{vol}(B)/(2p)<22000\sqrt p$.
+The total absolute contribution from the remaining dual points for $T$
+is less than
+\[
+ \frac{22000\cdot16128}{6^{16}}\sqrt p\,d^{-13/4}
+ <10^{-3}\sqrt p\,d^{-13/4}.
+\]
+Subtracting the two Poisson formulas proves \eqref{eq:lin-error}.
+\end{proof}
+
+\begin{lemma}\label{lem:lin-lines}
+Suppose $p>100$ and $d_L=d_{L'}=d\le p^{1/4}$. If
+$r_L(n_0)>r_{L'}(n_0)$ for some $1\le n_0\le 6p$, then
+more than $\tfrac12\sqrt{p/d}$ distinct integers $1\le n\le 7p$
+satisfy $r_L(n)>r_{L'}(n)$.
+\end{lemma}
+
+\begin{proof}
+Fix a vector $v$ of squared length $d$ in $L$, and make an independent
+choice of such a vector in $L'$. We first describe the construction
+for $L$. To each $w\in L$ assign the integers
+\[
+ a=\langle v,w\rangle,\qquad
+ q=\frac{d|w|^2-a^2}{4p}.
+\]
+The inner products are integral. In fact, on writing
+$v=2x-\operatorname{trd}(x)$ and $w=2y-\operatorname{trd}(y)$,
+their inner product equals
+$2\operatorname{trd}(x\overline y)
+-\operatorname{trd}(x)\operatorname{trd}(y)$.
+The Gram determinant in the numerator of $q$ is zero for dependent
+vectors and is a positive multiple of $4p$ for independent vectors
+by Lemma~\ref{lem:geometry}. Replacing $w$ by $w+kv$ fixes $q$ and
+replaces $a$ by $a+kd$. For $r\in\mathbb Z/d\mathbb Z$ denote by
+$N_L(q,r)$ the number of cosets in $L/\mathbb Z v$ with given $q$
+and residue $a\equiv r\pmod d$. This is finite since each coset
+has a unique representative with $0\le a<d$, and
+$d|w|^2=4pq+a^2$. Negation gives $N_L(q,r)=N_L(q,-r)$.
+Define $N_{L'}$ using the shortest vector chosen in $L'$.
+
+For any represented $n\le 7p$, the associated $a$ satisfies
+$|a|\le\sqrt{7pd}<p/2$, since $28d\le28p^{1/4}<p$.
+For every representation in either lattice, $a^2\equiv dn\pmod p$.
+Because $p$ is prime, any two possible $a$ for this $n$ are equal
+up to sign. Hence their absolute value $a_n$ and their $q$ are
+uniquely determined by $n$ even when both lattices are considered.
+Each coset counted by $N_L(q,a_n\bmod d)$ supplies exactly one
+representative with inner product $a_n$. Counting also the negative
+inner product when $a_n>0$ yields
+\[
+ r_T(n)=(2-\mathbf 1_{\{a_n=0\}})N_T(q,a_n\bmod d),
+ \qquad T=L,L'.
+\]
+This also holds if $T$ does not represent $n$, provided the other
+lattice does.
+
+At $n_0$ the hypothesis therefore supplies $q,r$ with
+$N_L(q,r)>N_{L'}(q,r)$. We have $4pq\le d n_0$.
+For every positive $a\le\sqrt{pd}$ congruent to $r$ modulo $d$,
+one of the cosets counted on the left has a representative with this
+inner product. Its squared length $n=(4pq+a^2)/d$ is a positive
+integer at most $7p$. By the same uniqueness, $a_n=a$ and
+$r_L(n)-r_{L'}(n)=2(N_L(q,r)-N_{L'}(q,r))>0$. Distinct positive
+values of $a$ give distinct indices. Their number is at least
+$\lfloor\sqrt{p/d}\rfloor>\tfrac12\sqrt{p/d}$ since
+$\sqrt{p/d}\ge p^{3/8}>2$.
+\end{proof}
+
+\begin{theorem}\label{thm:lin-crossings}
+Let $p$ be prime and $L,L'$ be the Gross lattices of two
+nonconjugate maximal orders in $B_{p,\infty}$. There are positive
+integers $n_+,n_-\le1369p$ with
+\[
+ a_L(n_+)>a_{L'}(n_+),\qquad a_L(n_-)<a_{L'}(n_-).
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $a_L(n)\ge a_{L'}(n)$ for every
+$1\le n\le1369p$. Then \eqref{eq:lin-primitive} gives the same
+inequality for $r_L,r_{L'}$ on this range and
+\eqref{eq:lin-initial} gives a strict difference of at least one
+at some $n_0\le6p$. For the radial $f$ of
+Lemma~\ref{lem:lin-kernel}, each norm occurring in its support
+contributes a nonnegative amount to the difference of the primal
+sums. The contribution at $0$ cancels, and $f=1$ at all vectors
+of squared length at most $7p$. The difference of the sums is
+therefore at least one.
+
+Write $d=d_L$, $d'=d_{L'}$. Both minima are positive integers.
+For $p\le100$, the right side of \eqref{eq:lin-error} is at most
+$2\cdot10^{-3}\sqrt p<1$, which is already a contradiction.
+For $p>100$ and $\min(d,d')\ge p^{1/4}$, the same bound is at most
+$2\cdot10^{-3}p^{1/2-13/16}<1$.
+
+It remains to consider $p>100$ and $\min(d,d')<p^{1/4}$.
+If $d\ne d'$, write $d_s=\min(d,d')$ and $d_t=\max(d,d')$.
+By Lemma~\ref{lem:geometry}, $d_t\le2p^{2/3}$, and hence
+$d_s d_t<4p$. In the lattice with shorter minimum, a shortest vector
+$v$ and any vector of squared length $d_t$ would span a plane of
+Gram determinant at most $d_s d_t<4p$ if they were independent.
+They must therefore be collinear. As $v$ is primitive, the only
+primitive vectors on this line are $\pm v$, of squared length $d_s$.
+The shorter lattice represents $d_s$ primitively and does not
+represent $d_t$ primitively. The other lattice represents $d_t$
+primitively and does not represent $d_s$. This gives both strict
+inequalities at indices within the asserted range.
+
+If $d=d'$, Lemma~\ref{lem:lin-lines} applies to $n_0$ and gives
+a lower bound $\tfrac12\sqrt{p/d}$ for the difference of the primal
+sums. But \eqref{eq:lin-error} bounds its absolute value by
+$2\cdot10^{-3}\sqrt p\,d^{-13/4}<\tfrac12\sqrt{p/d}$.
+This final contradiction excludes the assumed dominance. Exchanging
+$L,L'$ excludes the reverse dominance and proves the theorem.
+\end{proof}
+
+Theorem~\ref{thm:lin-crossings} gives the linear cutoff asked for
+in \cite[Conjecture~5.2]{cg}. The qualitative non-domination
+theorem was proved by Fung and Kane \cite{fk}.

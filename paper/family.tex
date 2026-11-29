@@ -1,0 +1,73 @@
+\section{Two families with exact first crossings}
+\label{sec:exact-families}
+
+\begin{proposition}\label{prop:exact-families}
+Let $p\ge59$ be a prime congruent to $14$ or $11$ modulo $15$.
+There are two maximal orders in $B_{p,\infty}$ of distinct types whose
+Gross lattices $L_A,L_B$ have common minimum $15$. The first positive
+and the first negative difference $a_{L_A}(n)-a_{L_B}(n)$ occur,
+respectively, at the following norms:
+\[
+\begin{array}{c|cc}
+ p\bmod 15 & n_+ & n_- \\ \hline
+ 14 &(4p+4)/15 &(4p+49)/15 \\
+ 11 &(4p+1)/15 &(4p+16)/15 .
+\end{array}
+\]
+The differences there are $2$ and $-2$. The same first indices and
+differences hold for the unrestricted representation counts.
+\end{proposition}
+
+\begin{proof}
+Write $(a,b,c,u,v,w)$ for the quadratic form
+$aX^2+bY^2+cZ^2+uYZ+vZX+wXY$, and let $M$ be its symmetric matrix
+with diagonal $(2a,2b,2c)$ and entries $M_{23}=u,M_{31}=v,M_{12}=w$.
+Choose forms $Q_A,Q_B$ as follows:
+\[
+\begin{array}{c|cc}
+ &Q_A&Q_B\\ \hline
+ p=15k-1 &(1,4,k,1,0,1)&(1,4,k+1,4,0,1)\\
+ p=15k-4 &(1,4,k,0,1,1)&(1,4,k,2,0,1).
+\end{array}
+\]
+Each $M$ has leading principal minors $2,15,2p$.
+The even Clifford order of the positive definite form has reduced
+discriminant $\det(M)/2=p$ by \cite[\S22.1]{voight}. Its quaternion
+algebra is ramified at infinity. Its finite discriminant divides $p$
+and has an odd number of prime factors by ramification parity.
+It is therefore $B_{p,\infty}$, and the order is maximal.
+In the Clifford basis $1,e_2e_3,e_3e_1,e_1e_2$ the last three
+elements project under $h\mapsto2h-\operatorname{trd}(h)$ to a basis
+of the Gross lattice. Their Gram matrix is $G=\operatorname{adj}(M)$:
+the images are $e_i e_j-e_j e_i$, and their inner products are four
+times the corresponding signed $2\times2$ minors of $M/2$.
+
+Let $N$ be the squared norm of the vector with coordinates $(x,y,z)$
+in this Gross basis. Since $(G^{-1})_{11}=1/p$, Cauchy--Schwarz gives
+$p x^2\le N$. Hence $x=0$ whenever $N<p$. In this range, completing
+the square with $s=vw-2au$ gives
+\[
+ 15N=(15z+sy)^2+4p y^2.
+\]
+Thus $|y|\le1$. The line $y=0$ contributes exactly the same vectors,
+with the same contents, to both counts. Every vector with $|y|=1$ is
+primitive, and such vectors have $N\ge4p/15>15$. This proves the
+claim about the common minimum.
+
+For $p=15k-1$ the two values of $s$ are $-2,-8$.
+For $p=15k-4$ they are $1,-4$. For each lattice the least possible
+$|15z+sy|$ with $|y|=1$ is the distance from $s$ to $15\mathbb Z$.
+The respective distances are $(2,7)$ and $(1,4)$. Their squares
+give the two norms displayed in the proposition, each below $p$.
+In each row the residues $\pm s_A$ and $\pm s_B$ modulo $15$ are
+disjoint, so the other lattice has no contribution from $|y|=1$ at
+either of these two norms. At the first norm arising in each lattice
+there is exactly one minimizing $z$ for each $y=\pm1$. This gives
+the stated differences for both counts and proves nonconjugacy,
+since conjugation preserves the Gross norm.
+\end{proof}
+
+The two progressions each contain infinitely many primes by Dirichlet's
+theorem. In particular, the first witnesses in both directions are
+$4p/15+O(1)$ along each family. The primes $59$ and $71$ give,
+respectively, $(n_+,n_-)=(16,19)$ and $(19,20)$.

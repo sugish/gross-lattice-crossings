@@ -1,0 +1,132 @@
+\section{A uniform logarithmic bound by spherical averaging}
+\label{sec:baseline}
+
+We give an independent bound for the first crossing. We normalize the
+Euclidean Fourier transform by
+\(\widehat f(\xi)=\int f(x)e^{-2\pi i\langle x,\xi\rangle}\,dx\).
+Write \(B_T\) for the closed ball of radius \(T\) about the origin. The
+following kernel will also give the compactly supported weight in the
+linear bound.
+
+\begin{lemma}\label{lem:kernel}
+Let \(s\in\{2,3\}\), \(T>0\), and let \(r_1,\ldots,r_J>0\), where
+\(J>s\). Put \(S=\sum_{j=1}^Jr_j\). There is a continuous radial
+function \(W\) on \(\mathbb R^s\) with \(0\le W\le 1\), equal to one
+on \(B_T\) and supported in \(B_{T+2S}\), such that
+\[
+ \widehat W(\xi)=\widehat{\mathbf 1_{B_{T+S}}}(\xi)
+       \prod_{j=1}^J\frac{\sin(2\pi r_j|\xi|)}{2\pi r_j|\xi|}.
+\]
+Each factor at zero is interpreted as one. For every full-rank Euclidean
+lattice \(\Lambda\) with dual \(\Lambda^*\),
+\[
+ \sum_{v\in\Lambda} W(v)=
+ \frac1{\operatorname{covol}(\Lambda)}
+     \sum_{w\in\Lambda^*}\widehat W(w),
+\]
+with absolute convergence on the right.
+\end{lemma}
+
+\begin{proof}
+Let \(\mu_r\) be the image of normalized area measure on the sphere of
+radius \(r\) in \(\mathbb R^3\) under projection onto the first \(s\)
+coordinates. This probability measure is radial and supported on \(B_r\).
+The coordinate of a uniform point on that sphere in any fixed unit
+direction is uniform on \([-r,r]\), by integration in spherical
+coordinates. Thus \(\widehat\mu_r(\xi)=
+\sin(2\pi r|\xi|)/(2\pi r|\xi|)\) in both dimensions.
+Convolve \(\mathbf 1_{B_{T+S}}\) with \(\mu_{r_1},\ldots,\mu_{r_J}\).
+The triangle inequality gives the stated plateau and support, and
+convolution with a probability measure preserves the bounds zero and one.
+The Fourier transform is the displayed product and is
+\(O((1+|\xi|)^{-J})\), with a constant allowed to depend on the radii.
+It is integrable, so Fourier inversion gives a continuous representative
+\(W\). The support, the bounds, and the equality on the open ball hold
+for this representative by continuity, and the equality extends to the
+boundary of \(B_T\). The periodization of \(W\) on
+\(\mathbb R^s/\Lambda\) is continuous, and its Fourier coefficients are
+\(\widehat W(w)/\operatorname{covol}(\Lambda)\). Their absolute
+summability and uniqueness of Fourier series give the identity at zero.
+\end{proof}
+
+\begin{lemma}\label{lem:shell}
+Suppose the distance between distinct points of a lattice \(\Gamma\) in
+\(\mathbb R^s\) is at least \(\delta>0\). For \(U\ge\delta\) and
+\(J\ge s+1\),
+\[
+ \sum_{\substack{w\in\Gamma\\ |w|>U}}
+       (U/|w|)^J \ll_s (U/\delta)^s .
+\]
+\end{lemma}
+
+\begin{proof}
+Disjoint open balls of radius \(\delta/2\) about the points of
+\(\Gamma\cap B_R\) give at most \((1+2R/\delta)^s\) points.
+The shell \(2^jU<|w|\le 2^{j+1}U\) therefore contributes
+\(\ll_s (U/\delta)^s2^{-j(J-s)}\). Sum over \(j\ge0\).
+\end{proof}
+
+\begin{proposition}\label{prop:baseline}
+Let \(L,L'\) be the Gross lattices of two different maximal order types
+in the rational quaternion algebra ramified at \(p\) and infinity.
+There are positive integers \(n_+,n_-\ll p\log(2p)\) such that their
+primitive representation numbers satisfy
+\[
+ a_L(n_+)>a_{L'}(n_+),\qquad a_L(n_-)<a_{L'}(n_-).
+\]
+The implied constant is absolute.
+\end{proposition}
+
+\begin{proof}
+The quadratic norm on each lattice is \(|v|^2\), and its covolume is
+\(2p\) by Lemma~\ref{lem:geometry}. That lemma gives
+\(p|w|^2\in\mathbb Z\) for every dual vector \(w\), so the separation
+in both dual lattices is at least \(\delta=p^{-1/2}\).
+
+Let \(r_L(n)\) count all vectors of norm \(n\). We use the bounded
+distinguishing result recalled in \cite[Section~5.2]{cg} from
+Schiemann's theorem. There is an \(n_0\le6p\) with
+\(r_L(n_0)\ne r_{L'}(n_0)\). This gives an initial integral discrepancy.
+Fung and Kane proved qualitative non-domination in \cite{fk}.
+
+Choose an absolute constant \(A\) sufficiently large and set
+\[
+ K=\lceil A\log(2p)\rceil,\qquad T=\sqrt{6p},\qquad
+ r_k=\frac12\sqrt{p/k}\quad(1\le k\le K),\qquad U=\sqrt{K/p}.
+\]
+We take \(A\) large enough that \(K\ge4\) throughout.
+Since \(\sum_{k\le K}r_k\le\sqrt{pK}\), the kernel of
+Lemma~\ref{lem:kernel} is supported on squared norms at most
+\(X=(\sqrt{6p}+2\sqrt{pK})^2\). For a nonzero dual point set
+\(m=p|w|^2\). If \(m\le K\), its factor with index \(k=m\) equals
+\(\sin(\pi)/\pi=0\). If \(m>K\), each factor is bounded in
+absolute value by \(\sqrt{k/m}/\pi\), so
+\[
+ |\widehat W(w)|\le \operatorname{vol}(B_{T+S})\,\pi^{-K}
+                         (U/|w|)^K,
+ \qquad S=\sum_{k\le K}r_k.
+\]
+Lemma~\ref{lem:shell} bounds the sum of the last powers on each dual
+lattice by \(O(K^{3/2})\). The terms at zero in Poisson summation
+cancel because the two covolumes agree. Using
+\(\operatorname{vol}(B_{T+S})\ll(pK)^{3/2}\), we obtain
+\[
+ \left|\sum_{v\in L}W(v)-\sum_{v\in L'}W(v)\right|
+          \ll p^{1/2} K^3\pi^{-K}<1.
+\]
+The last inequality holds uniformly for all primes after increasing
+\(A\), because \(K\ge A\log(2p)\) and exponential decay dominates the
+fixed power of \(K\).
+
+If all differences \(r_L(n)-r_{L'}(n)\) with \(n\le X\) had one
+weak sign, the weighted sum would have absolute value at least one.
+Indeed the weights are radial and nonnegative, and the weight at
+\(n_0\) is one. Thus ordinary representation numbers differ in both
+directions by \(X\). For \(n>0\),
+\[
+ r_L(n)=\sum_{h^2\mid n}a_L(n/h^2).
+\]
+An ordinary difference of either strict sign forces a primitive
+difference of that sign at an index no larger than \(n\). Finally,
+\(X\ll p\log(2p)\), which proves the claim.
+\end{proof}
