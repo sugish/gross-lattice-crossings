@@ -78,6 +78,10 @@ tectonic gross-lattice-crossings.tex
 
 ## Review and citation
 
+The [v1.1.0 release](https://github.com/sugish/gross-lattice-crossings/releases/tag/v1.1.0) contains the paper, and the [review snapshot at `a96d56f`](https://github.com/sugish/gross-lattice-crossings/tree/a96d56fded2f1bbb7b0202ab2dd95ebd38d40feb) contains the same proof of Lemma 5.1 together with the subsequent rederivation.
+
+**For the common radial weight in Lemma 5.1, do the second successive minimum bound and the lattice-point estimate give the stated error uniformly for both dual lattices?** The spherical factor chosen for each lattice depends only on the length of the dual vector, so it vanishes on every vector of that lattice's shortest length. The estimate to check is the sum over the remaining dual points in each lattice. [Lemma 5.1 and its proof](https://github.com/sugish/gross-lattice-crossings/blob/a96d56fded2f1bbb7b0202ab2dd95ebd38d40feb/paper/linear.tex#L22-L87) · [Rederivation using the cumulative lattice-point count](https://github.com/sugish/gross-lattice-crossings/blob/a96d56fded2f1bbb7b0202ab2dd95ebd38d40feb/paper/proof-review.md#one-test-function-for-the-two-lattices)
+
 This is a public, AI-assisted research preprint maintained by the GitHub account `sugish`. Proof development, computational checks and automated review used OpenAI Codex. External expert review is open. For a correction, please give the section or equation, the specific inference at issue, and an example if applicable. [Open an issue](https://github.com/sugish/gross-lattice-crossings/issues)
 
 For citation, use *Primitive representation counts of Gross lattices cross at linear norm*, v1.1.0 (2026), and the versioned release. The paper describes the role of Rubinstein's guide and includes the references used in the argument.
