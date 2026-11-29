@@ -1,6 +1,6 @@
 # Primitive representation counts of Gross lattices cross at linear norm
 
-[日本語の概要](#日本語の概要)
+[Japanese summary](#japanese-summary)
 
 How far must we search before each of two Gross lattices wins at least once? At norm $n$, a lattice wins if it has more primitive vectors of that norm than the other lattice.
 
@@ -82,6 +82,8 @@ This is a public, AI-assisted research preprint maintained by the GitHub account
 
 For citation, use *Primitive representation counts of Gross lattices cross at linear norm*, v1.1.0 (2026), and the versioned release. The paper describes the role of Rubinstein's guide and includes the references used in the argument.
 
-## 日本語の概要
+<a name="日本語の概要"></a>
+
+## Japanese summary
 
 素数 $p$ と無限素点だけで分岐する有理四元数環で、互いに共役でない二つの極大整環を取ります。その二つのGross格子がそれぞれ相手より多くの原始ベクトルを持つノルムを、どこまで探せば両方とも見つけられるでしょうか。$p=59$ の例では一方が16で、もう一方が19で初めて上回り、一般にはこのようなどの組でも $1369p$ までに両方向の差が現れることを論文で示しました。さらに、$4p/15$ 未満で表現数が一致する組を無限に構成し、一般には $p$ に比例する探索範囲が必要になることと、その二つの族の初回のノルムをLeanで証明しました。[例の棒グラフ](figures/first-crossings-p59.png) · [論文](paper/gross-lattice-crossings.pdf) · [Leanで検証した定理](lean)
