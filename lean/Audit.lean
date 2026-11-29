@@ -8,7 +8,8 @@ open Lean Elab Command
 
 run_cmd
   let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
-  for decl in #[``GrossCrossings.OrderSubring.amplify_subrings,
+  for decl in #[``GrossCrossings.AllPairsReduction.both_primitive_signs,
+                ``GrossCrossings.OrderSubring.amplify_subrings,
                 ``GrossCrossings.Lemma52.common_abs_on_shell,
                 ``GrossCrossings.Lines.unique_coset_representative,
                 ``GrossCrossings.Lines.shellCount_eq,

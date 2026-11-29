@@ -10,16 +10,33 @@ python examples/crossings.py --check
 
 The script uses the Python standard library. Omitting the flag prints the [CSV](crossings.csv). Its columns give the least positive and least negative index for each difference $r_{\rm left}(n)-r_{\rm right}(n)$, along with the signed count at that index. The second set of columns compares the primitive counts.
 
-| $p$ | Types | Pairs | Example (left, right) | Common minimum | First positive | First negative |
-|---:|---:|---:|---|---:|---:|---:|
-| 11 | 2 | 1 | | | | |
-| 23 | 3 | 3 | | | | |
-| 59 | 6 | 15 | (5, 6) | 15 | $n=16$, difference $+2$ | $n=19$, difference $-2$ |
-| 71 | 7 | 21 | (5, 6) | 15 | $n=19$, difference $+2$ | $n=20$, difference $-2$ |
-
-Both equal-minimum examples have the same first crossings for ordinary and primitive counts. The two notions can differ: at $p=71$ for types 1 and 4 the first negative difference occurs at 24 for all vectors and at 12 for primitive vectors. At norm 12 the first lattice has the doubles of its norm-3 vectors.
-
 The same command checks both signs and both counting conventions for the two explicit families in the paper. For $p=89,149,179$ it checks first indices $(4p+4)/15$ and $(4p+49)/15$. For $p=101,131,191$ it checks $(4p+1)/15$ and $(4p+16)/15$. In both families the signed differences at these indices are $+2$ and $-2$, respectively. These six checks use the full vector enumeration and do not assume the first-crossing formulas.
+
+## Which pairs take longest to show both signs?
+
+For types $i<j$, let $n_+$ and $n_-$ be the first positive and first negative differences in their **primitive** counts, taken in the order $i$ minus $j$. Define $B(p)$ as the maximum of $\max(n_+,n_-)$ over all unordered pairs of distinct types. This definition applies when there are at least two types. The four complete genera have 2, 3, 6 and 7 types and hence 1, 3, 15 and 21 pairs. The table includes every maximizer. In each row the signed differences at $n_+$ and $n_-$ are $+2$ and $-2$, respectively.
+
+| $p$ | $B(p)$ | $B(p)/p$ | Types $(i,j)$ | Minima $(d_i,d_j)$ | $n_+$ | $n_-$ |
+|---:|---:|---:|---|---|---:|---:|
+| 11 | 4 | 4/11 | (1, 2) | (3, 4) | 3 | 4 |
+| 23 | 8 | 8/23 | (1, 3) | (3, 8) | 3 | 8 |
+| 23 | 8 | 8/23 | (2, 3) | (4, 8) | 4 | 8 |
+| 59 | 19 | 19/59 | (5, 6) | (15, 15) | 16 | 19 |
+| 71 | 20 | 20/71 | (5, 6) | (15, 15) | 19 | 20 |
+
+For $p=11,23$, the two minima themselves witness the first differences. In fact, all 38 unequal-minimum pairs in the four genera satisfy $d_i d_j<4p$. Under this inequality any vector of the larger minimum in the shorter lattice would have to lie on the shortest line, by the lower bound $4p$ for the squared area of two independent vectors. Only the two shortest vectors on that line are primitive. The longer lattice has no positive count before its own minimum, and the shorter lattice has no primitive vector at that minimum. Thus the first two crossings occur exactly at the two minima for every unequal-minimum pair satisfying the product inequality. [Area bound](../paper/geometry.tex)
+
+This gives a restriction on delayed pairs for larger primes. If their later witness exceeds $2p^{2/3}$ and their minima $d_s<d_t$ are unequal, then $d_s d_t\ge4p$. Indeed $d_t\le2p^{2/3}$, so the preceding criterion would otherwise give a witness in each direction by $d_t$. Consequently $d_s\ge 2p^{1/3}$. In particular, a pair with a later witness above $2p^{2/3}$ and a minimum below $2p^{1/3}$ must have equal minima. [Successive-minimum bound](../paper/geometry.tex)
+
+At $p=59,71$ the unique maximizing pair is the pair from Proposition 6.1. Its lattices share minimum 15. Below $p$ the proof gives $15n=(15z+sy)^2+4py^2$, with $y=0,\pm1$. The shortest line $y=0$ contributes equally. For $|y|=1$, the distances of $s$ to $15\mathbb Z$ are $(2,7)$ at 59 and $(1,4)$ at 71, giving the two different first norms. The infinite families give $\limsup B(p)/p\ge4/15$. Determining whether this is the optimal constant requires information beyond these four complete genera. The six further primes above were checked only for their specified family pairs. [Exact-family proof](../paper/family.tex)
+
+To recompute all maxima, run the command below from the repository root. It enumerates each lattice from its form, compares every pair, and checks both the complete crossing table and the [CSV of maximizing pairs](slow-pairs.csv). Omit the flag to print the latter.
+
+```sh
+python examples/slow_pairs.py --check
+```
+
+The two equal-minimum examples have the same first crossings for ordinary and primitive counts. Other pairs illustrate the importance of using primitive counts here. At $p=71$ for types 1 and 4, the first negative difference is at 24 for all vectors and at 12 for primitive vectors. At norm 12 the first lattice has the doubles of its norm-3 vectors.
 
 ## Certificates for the orders
 

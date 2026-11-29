@@ -35,4 +35,7 @@ jobs:
           lake build
           lake env lean -DwarningAsError=true Audit.lean
       - name: Reproduce the exact examples
-        run: python3 examples/crossings.py --check
+        run: |
+          python3 examples/crossings.py --check
+          python3 examples/slow_pairs.py --check
+          python3 examples/check_linear_bound.py

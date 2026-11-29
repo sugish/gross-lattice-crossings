@@ -47,6 +47,8 @@ This preprint gives an explicit search range of $1369p$ for every pair. The proo
 
 The full $1369p$ upper bound (Theorem 5.3) is proved in the paper. Its analytic estimates, including the spherical averages and Poisson summation argument, remain outside the current Lean development.
 
+A second derivation sums the dual error by integrating a lattice-point count, checks finite determination by a modular-form vanishing bound, and follows each possible pair of minima through the final argument. The numerical supplement also records every pair attaining the longest search at the four primes with complete type lists. [Proof review of Lemma 5.1 and Theorem 5.3](paper/proof-review.md) · [Literature check on a prescribed sign](paper/prior-work-check.md) · [Pairs attaining the maximum](examples/README.md#which-pairs-take-longest-to-show-both-signs)
+
 ## How the proof works
 
 - An elementary lattice-index computation shows that each squared area spanned by two independent Gross vectors is a positive multiple of $4p$. This constrains both the primal and the dual lattice. [Geometry](paper/geometry.tex)
