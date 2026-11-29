@@ -47,7 +47,9 @@ This preprint gives an explicit search range of $1369p$ for every pair. The proo
 
 The full $1369p$ upper bound (Theorem 5.3) is proved in the paper. Its analytic estimates, including the spherical averages and Poisson summation argument, remain outside the current Lean development.
 
-A second derivation sums the dual error by integrating a lattice-point count, checks finite determination by a modular-form vanishing bound, and follows each possible pair of minima through the final argument. The numerical supplement also records every pair attaining the longest search at the four primes with complete type lists. [Proof review of Lemma 5.1 and Theorem 5.3](paper/proof-review.md) · [Literature check on a prescribed sign](paper/prior-work-check.md) · [Pairs attaining the maximum](examples/README.md#which-pairs-take-longest-to-show-both-signs)
+A second derivation sums the dual error by integrating a lattice-point count, checks finite determination by a modular-form vanishing bound, and follows each possible pair of minima through the final argument. [Proof review of Lemma 5.1 and Theorem 5.3](paper/proof-review.md) · [Literature check on a prescribed sign](paper/prior-work-check.md)
+
+The complete type lists now cover seven primes. At $p=59,71$ the longest search occurs for the displayed family with common minimum 15. At $p=89,97$ the two maximizing lattices have different minima, 19 and 23. Each lattice has two primitive vectors of norm 23, so their counts still tie there. The opposite sign first appears at 31 and 39, respectively. [First four primes](examples/README.md#which-pairs-take-longest-to-show-both-signs) · [All pairs for the primes from 89 to 101](examples/extended_slow_pairs.md)
 
 ## How the proof works
 
@@ -62,9 +64,10 @@ With Python 3.9 or newer, from the repository root:
 
 ```sh
 python examples/crossings.py --check
+python examples/extended_slow_pairs.py --check
 ```
 
-The table covers all 40 unordered pairs at $p=11,23,59,71$. To regenerate the figure with its pinned version of Matplotlib, run `uv run examples/plot_first_crossings.py` from the repository root. [Input forms](examples/orders.json) · [Crossing table](examples/crossings.csv) · [Figure source](examples/plot_first_crossings.py)
+The two tables cover all 40 unordered pairs at $p=11,23,59,71$ and all 59 at $p=89,97,101$. To regenerate the figure with its pinned version of Matplotlib, run `uv run examples/plot_first_crossings.py` from the repository root. [First crossing table](examples/crossings.csv) · [Additional 59 pairs](examples/extended_slow_pairs.csv) · [Figure source](examples/plot_first_crossings.py)
 
 To rebuild the PDF with Tectonic from the repository root:
 
