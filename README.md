@@ -1,7 +1,5 @@
 # Primitive representation counts of Gross lattices cross at linear norm
 
-[Japanese summary](#japanese-summary)
-
 How far must we search before each of two Gross lattices wins at least once? At norm $n$, a lattice wins if it has more primitive vectors of that norm than the other lattice.
 
 ![Signed difference in primitive counts for type 5 minus type 6 at p = 59. The counts tie at norms 1–15, 17 and 18. The difference is +2 at 16 and −2 at 19.](figures/first-crossings-p59.png)
