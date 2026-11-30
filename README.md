@@ -1,93 +1,89 @@
-# Primitive representation counts of Gross lattices cross at linear norm
+<a name="primitive-representation-counts-of-gross-lattices-cross-at-linear-norm"></a>
 
-The companion paper determines the sharp degree cutoff for recognizing a supersingular elliptic curve from counts of its endomorphisms. It includes an English manuscript, the finite certificates, and independent curve-side checks. [Sharp endomorphism-degree bound](paper/recognition/README.md)
+# Supersingular elliptic curves and Gross lattices
 
-How far must we search before each of two Gross lattices wins at least once? At norm $n$, a lattice wins if it has more primitive vectors of that norm than the other lattice.
+How many endomorphism counts identify a supersingular elliptic curve? For every prime $p$, the counts through degree $\lfloor(p+4)/15\rfloor$ determine the Frobenius orbit of its $j$-invariant. The last degree is necessary for every prime congruent to $11$ or $14$ modulo $15$.
 
-![Signed difference in primitive counts for type 5 minus type 6 at p = 59. The counts tie at norms 1–15, 17 and 18. The difference is +2 at 16 and −2 at 19.](figures/first-crossings-p59.png)
+How far must one search to see each of two Gross lattices have more primitive vectors than the other? For distinct maximal-order types in the quaternion algebra ramified at $p$ and infinity, each direction occurs by norm $400p$.
 
-At $p=59$, types 5 and 6 tie through norm 15, where each has two primitive vectors. At 16 only type 5 has primitive vectors, and at 19 only type 6 does, giving the first differences of $+2$ and $-2$. For **every** pair of distinct maximal-order types in the quaternion algebra ramified at $p$ and infinity, the general theorem guarantees both signs by norm **$400p$**.
+| Question | Paper and main theorem | Reproduce | Cite this version |
+|---|---|---|---|
+| Recognizing a curve from individual geometric endomorphisms | [Recognition paper (PDF)](paper/recognition/sharp-recognition.pdf) · [Theorem 1.1](https://github.com/sugish/gross-lattice-crossings/blob/2d04a608346e7e75f570191cb63ddd61a33fede1/paper/recognition/sharp-recognition.tex#L52-L68) | [Finite proof and independent checks](paper/recognition/README.md#reproduce-the-numerical-proof) | [Manuscript at 2d04a60](https://github.com/sugish/gross-lattice-crossings/blob/2d04a608346e7e75f570191cb63ddd61a33fede1/paper/recognition/sharp-recognition.pdf) |
+| Finding both signs of the primitive-count difference | [Crossing paper (PDF)](paper/gross-lattice-crossings.pdf) · [Theorem 5.3](https://github.com/sugish/gross-lattice-crossings/blob/f144e1d83e03f86ba32c806b60e789fe2c42932b/paper/linear.tex#L149-L157) | [Python examples](examples/README.md) · [Lean scope](lean/README.md) | [Revised $400p$ manuscript](https://github.com/sugish/gross-lattice-crossings/blob/6027545223c0c3a4541216e01910638a0517a0e0/paper/gross-lattice-crossings.pdf) · [Earlier $1369p$ release](https://github.com/sugish/gross-lattice-crossings/releases/tag/v1.1.0) |
 
-[Paper (PDF)](paper/gross-lattice-crossings.pdf) · [Question on Lemma 5.1](#review-and-citation) · [Lean proofs and build instructions](lean) · [Prior work and contribution](#contribution-and-relation-to-earlier-work) · [Reproduce the example](examples) · [Version 1.1.0](https://github.com/sugish/gross-lattice-crossings/releases/tag/v1.1.0)
+[日本語の概要](#japanese-summary)
 
-## The first crossings, verified in Lean
+**New research draft.** What is the smallest absolute discriminant of an imaginary quadratic maximal order that can occur in a CM lift of a given curve? Maximizing this minimum over the curves in characteristic $p$ gives $M(p)$. The draft proves that $M(p)/p$ has upper limit $3/8$ and lower limit zero over primes. It is open for independent external review. [Fixed draft and proof](https://github.com/sugish/gross-lattice-crossings/blob/93e095b7b92a118419b3dc65d5d17cb4dbef2dab/paper/fundamental-cm/draft.md) · [Two finite checks](paper/fundamental-cm/draft.md#finite-verification-and-review)
 
-The example is the $p=59$ case of Proposition 6.1. For every prime $p\ge59$ in either row below, the proposition constructs a pair of Gross lattices with common minimum 15. Write $\Delta(n)$ for the first lattice’s count minus the second’s. The same first crossings hold for both ordinary and primitive counts.
+## Recognition from endomorphism counts
 
-| $p\bmod 15$ | First $n$ with $\Delta(n)>0$ | First $n$ with $\Delta(n)<0$ |
+Goren and Love showed that the full sequence of endomorphism counts determines the Frobenius orbit. The recognition paper gives a finite cutoff, describes every prime at which it is attained, and proves that its asymptotic coefficient $1/15$ is optimal. Endomorphisms over $\overline{\mathbb F}_p$ are counted individually in each positive degree. The orbit consists of the values $j$ and $j^p$, which coincide when $j$ lies in $\mathbb F_p$. [Goren–Love, Theorem 1.3](https://doi.org/10.4153/S0008414X24000592) · [Recognition paper and verification guide](paper/recognition/README.md)
+
+**Degree 4 in characteristic 59.** The two curves below have the same counts in degrees 1 through 3. The two extra endomorphisms for $j=48$ in degree 4 have trace zero. [Calculation of the degree counts](https://github.com/sugish/gross-lattice-crossings/blob/2d04a608346e7e75f570191cb63ddd61a33fede1/paper/recognition/sharp-recognition.tex#L198-L219)
+
+| $j$ | Degree 1 | Degree 2 | Degree 3 | Degree 4 |
+|---|---:|---:|---:|---:|
+| 48 | 2 | 0 | 0 | 8 |
+| 28 | 2 | 0 | 0 | 6 |
+
+The proof links the two papers. If $h$ is the first norm where the primitive counts of two Gross lattices differ, the first differing endomorphism degree is exactly $\lceil h/4\rceil$. For the pair above, $h=16$. The large-prime proof uses a classification of common short vectors. At the primes below 4096 the finite certificate compares all 3,114,181 unordered pairs of types. [Proof of the degree bound](paper/recognition/sharp-recognition.tex) · [Per-prime data](paper/recognition/primes.csv)
+
+## The general upper bound
+
+### Contribution and relation to earlier work
+
+Chevyrev and Galbraith gave a linear bound for a prescribed direction under a successive-minima hypothesis. Fung and Kane proved eventual occurrence of both signs for every pair. The crossing paper gives an explicit uniform bound of $400p$ for all pairs. It also constructs infinitely many pairs with equal counts at every norm below $4p/15$, showing that a linear search range is necessary. [Chevyrev–Galbraith, §5](https://arxiv.org/html/1301.6875#S5) · [Fung–Kane, §3](https://arxiv.org/html/1511.02082#S3) · [Comparison with general sign-change bounds](paper/prior.tex)
+
+### The first crossings, verified in Lean
+
+**Norms 16 and 19 in characteristic 59.** Types 5 and 6 tie through norm 15. The difference in primitive vector counts (type 5 minus type 6) is $+2$ at norm 16 and first becomes negative at 19, where it is $-2$. Both vectors $v$ and $-v$ count. [Type labels and exact counts](examples/README.md)
+
+![First differences for the two Gross lattices at p = 59, positive at norm 16 and negative at norm 19.](figures/first-crossings-p59.png)
+
+For $p\ge59$, Proposition 6.1 constructs a pair with common minimum 15 in each progression below. Lean checks the first crossings of these explicit families, their realization by maximal orders and the linear lower bound. [Explicit orders and first crossings](lean/GrossCrossings/Proposition61.lean) · [Local classification](lean/GrossCrossings/LocalClassification.lean) · [Lower bound](lean/GrossCrossings/LinearLowerBound.lean)
+
+| $p\bmod 15$ | First norm with positive difference | First norm with negative difference |
 |---|---|---|
 | 14 | $(4p+4)/15$ | $(4p+49)/15$ |
 | 11 | $(4p+1)/15$ | $(4p+16)/15$ |
 
-The differences at these indices are $+2$ and $-2$. Before the first positive index every difference is nonpositive, and before the first negative index every difference is nonnegative. Lean proves this first for the explicit quadratic forms and then for the Gross lattices of nonconjugate maximal orders in the same rational quaternion algebra. Its completions are division algebras at $p$ and infinity and split at every other prime. Each progression gives arbitrarily large primes for which the counts agree at every $n<4p/15$. [Quadratic forms](lean/GrossCrossings/Family.lean) · [Maximal orders](lean/GrossCrossings/Proposition61.lean) · [Local classification](lean/GrossCrossings/LocalClassification.lean) · [Linear lower bound](lean/GrossCrossings/LinearLowerBound.lean)
+### How the proof works
 
-## The amplification step, verified in Lean
+The proof applies the same radial weight to both lattices. Its Fourier transform vanishes along a shortest line in each dual lattice. Lemma 5.1 bounds the contribution from the remaining dual points. The construction of the weight and the uniform Fourier estimate are proved on paper. [Linear bound](paper/linear.tex) · [Second derivation of the dual estimate](paper/proof-review.md)
 
-Lemma 5.2 explains how one ordinary representation-count difference produces many. Suppose $p>100$ is prime and the two Gross lattices represent the same positive $d$ with $d^4\le p$, with the order-basis and discriminant hypotheses in the formal statement. If $r_L(n_0)>r_{L'}(n_0)$ for some $n_0\le6p$, then
+### The amplification step, verified in Lean
 
-$$
-\#\{1\le n\le 7p : r_L(n)>r_{L'}(n)\}>\tfrac12\sqrt{p/d}.
-$$
-
-The proof identifies a common absolute inner product across the two lattices at the starting norm. Each contributing coset has a unique representative with the specified inner product. Opposite inner products contribute twice when nonzero and once at zero. Counting the distinct norms obtained from these representatives gives the strict inequality. [Intrinsic statement for subrings](lean/GrossCrossings/OrderSubring.lean) · [Common absolute inner product](lean/GrossCrossings/Lemma52.lean) · [Coset representatives and sign counts](lean/GrossCrossings/Lines.lean)
-
-## The general upper bound
-
-Let $a_L(n)$ count primitive vectors of squared length $n$ in a Gross lattice $L$, with both signs counted. For two different order types with lattices $L,L'$, there are $n_+, n_-\le 400p$ such that
-
-$$
-a_L(n_+)>a_{L'}(n_+),\qquad a_L(n_-)<a_{L'}(n_-).
-$$
-
-### Contribution and relation to earlier work
-
-Chevyrev and Galbraith asked how far their algorithm for constructing supersingular elliptic curves must search to rule out a competing maximal order. Using Schiemann's theorem they could detect one unequal count by $6p$, with either sign. They obtained a linear bound for a prescribed sign under a condition on the successive minima and conjectured such a bound for every pair. Fung and Kane proved that both signs eventually occur. Applying the general sign-change theorem of Chen, Lau and Wang to the difference of the theta series gives a search range of $O_\varepsilon(p^{2+\varepsilon})$ for both signs. [Chevyrev–Galbraith, §§2 and 5](https://arxiv.org/html/1301.6875#S5) · [Fung–Kane, §3](https://arxiv.org/html/1511.02082#S3) · [Chen–Lau–Wang, Theorem 1](https://doi.org/10.1353/ajm.2026.a986597) · [Derivation for primitive counts](paper/prior.tex)
-
-This preprint gives an explicit search range of $400p$ for every pair. The proof combines a spherical average adapted to both dual lattices with a congruence that propagates a discrepancy when the lattices share a small minimum. The two families above show why the scale matters for computation. For arbitrarily large $p$ all counts agree below $4p/15$, so no uniform search cutoff of order $o(p)$ can work. The bounds leave a gap between $4/15$ and $400$ for the asymptotic constant. [Upper bound](paper/linear.tex) · [Exact first crossings](paper/family.tex)
-
-The revised paper proves Theorem 5.3 with cutoff $400p$. The Lean development verifies the amplification step and the deduction of both primitive signs from the arithmetic inputs and the revised estimate for a common shell weight. The construction of that weight and the uniform Fourier bound for the two dual lattices are paper proofs. [Scope and hypotheses of the Lean theorems](lean/README.md)
-
-A second derivation sums the dual error by integrating a lattice-point count, checks finite determination by a modular-form vanishing bound, and follows each possible pair of minima through the final argument. [Proof review of Lemma 5.1 and Theorem 5.3](paper/proof-review.md) · [Literature check on a prescribed sign](paper/prior-work-check.md)
-
-The complete type lists now cover seven primes. At $p=59,71$ the longest search occurs for the displayed family with common minimum 15. At $p=89,97$ the two maximizing lattices have different minima, 19 and 23. Each lattice has two primitive vectors of norm 23, so their counts still tie there. The opposite sign first appears at 31 and 39, respectively. [First four primes](examples/README.md#which-pairs-take-longest-to-show-both-signs) · [All pairs for the primes from 89 to 101](examples/extended_slow_pairs.md) · [When the larger minimum gives a tie](examples/minimum_ties.md)
-
-## How the proof works
-
-- An elementary lattice-index computation shows that each squared area spanned by two independent Gross vectors is a positive multiple of $4p$. This constrains both the primal and the dual lattice. [Geometry](paper/geometry.tex)
-- A radial average has positive weights, finite support and a Fourier transform with prescribed zeros. A first construction gives $O(p\log(2p))$ for every pair. [Logarithmic bound](paper/baseline.tex)
-- For the linear bound, two spherical averages eliminate a shortest dual line in each lattice and eleven of radius $(2/3)\sqrt p$ bound the remaining terms. If the two lattices share a small minimum, a congruence modulo $p$ turns one coefficient discrepancy into many of the same sign. [Linear bound](paper/linear.tex)
-- For each prime $p\ge59$ congruent to 14 or 11 modulo 15, explicit orders give both first indices exactly. A separate construction from complex multiplication by the order of discriminant $-23$ gives equal counts for all $n<4p/23$ at every inert prime $p>23$. [Exact crossing formulas](paper/family.tex) · [CM construction](paper/sharp.tex)
+With a sufficiently short common represented norm, Lemma 5.2 turns one ordinary count difference into many differences of the same sign. Lean verifies the amplification lemma under its arithmetic hypotheses and the final deduction of the primitive signs from the stated inputs, including the common-weight estimate. [Precise hypotheses and Lean proofs](lean/README.md) · [Fixed Lean deduction](https://github.com/sugish/gross-lattice-crossings/blob/e725329e9330b719a372f23501d5ba1f95af68df/lean/GrossCrossings/AllPairsReduction.lean#L185-L196)
 
 ## Check the examples
 
-With Python 3.9 or newer, from the repository root:
+From the repository root, Python 3.9 or later reproduces the primitive crossing tables for seven primes.
 
-```sh
+~~~sh
 python examples/crossings.py --check
 python examples/extended_slow_pairs.py --check
-```
+~~~
 
-The two tables cover all 40 unordered pairs at $p=11,23,59,71$ and all 59 at $p=89,97,101$. To regenerate the figure with its pinned version of Matplotlib, run `uv run examples/plot_first_crossings.py` from the repository root. [First crossing table](examples/crossings.csv) · [Additional 59 pairs](examples/extended_slow_pairs.csv) · [Figure source](examples/plot_first_crossings.py)
+For the recognition theorem, run the numerical proof and the independent four-variable enumeration with Python 3.10 or later. The first command writes a fresh table in the current directory. [Recognition checks, independent CM data and PDF build](paper/recognition/README.md) · [Crossing examples and data](examples/README.md)
 
-To rebuild the PDF with Tectonic from the repository root:
-
-```sh
-cd paper
-tectonic gross-lattice-crossings.tex
-```
+~~~sh
+cd paper/recognition
+python verify.py --csv reproduced.csv
+python crosscheck.py --compare-csv reproduced.csv
+~~~
 
 ## Review and citation
 
-The [v1.1.0 release](https://github.com/sugish/gross-lattice-crossings/releases/tag/v1.1.0) contains the earlier $1369p$ paper. The [review snapshot at `a96d56f`](https://github.com/sugish/gross-lattice-crossings/tree/a96d56fded2f1bbb7b0202ab2dd95ebd38d40feb) checks that version. The November 30 revision proves $400p$ using eleven equal-radius factors and gives a new independent evaluation of the dual sum.
+For curve recognition, cite Hiroki Sugishita, *A sharp degree bound for recognizing supersingular elliptic curves from endomorphism counts*, November 30, 2026. For crossings, cite *Primitive representation counts of Gross lattices cross at linear norm*, revised November 30, 2026. Release v1.1.0 contains the earlier $1369p$ bound. [Fixed recognition paper](https://github.com/sugish/gross-lattice-crossings/blob/2d04a608346e7e75f570191cb63ddd61a33fede1/paper/recognition/sharp-recognition.pdf) · [Fixed $400p$ crossing paper](https://github.com/sugish/gross-lattice-crossings/blob/6027545223c0c3a4541216e01910638a0517a0e0/paper/gross-lattice-crossings.pdf)
 
-**For the common radial weight in Lemma 5.1, do the second successive minimum bound and the lattice-point estimate give the stated error uniformly for both dual lattices?** The spherical factor chosen for each lattice depends only on the length of the dual vector, so it vanishes on every vector of that lattice's shortest length. The estimate to check is the sum over the remaining dual points in each lattice. [Lemma 5.1 and its proof](https://github.com/sugish/gross-lattice-crossings/blob/3a03193a9886278cebdd6ae57e475ce8fe8bed55/paper/linear.tex#L22-L89) · [Rederivation using the cumulative lattice-point count](https://github.com/sugish/gross-lattice-crossings/blob/3a03193a9886278cebdd6ae57e475ce8fe8bed55/paper/proof-review.md#one-test-function-for-the-two-lattices)
-
-This is a public, AI-assisted research preprint maintained by the GitHub account `sugish`. Proof development, computational checks and automated review used OpenAI Codex. External expert review is open. For a correction, please give the section or equation, the specific inference at issue, and an example if applicable. [Open an issue](https://github.com/sugish/gross-lattice-crossings/issues)
-
-For the $400p$ bound, cite *Primitive representation counts of Gross lattices cross at linear norm*, revised November 30, 2026. Section 8 of the fixed manuscript links to the Lean deduction and identifies the analytic inputs. [Fixed manuscript](https://github.com/sugish/gross-lattice-crossings/blob/6027545223c0c3a4541216e01910638a0517a0e0/paper/gross-lattice-crossings.pdf) · [Audited Lean deduction](https://github.com/sugish/gross-lattice-crossings/blob/e725329e9330b719a372f23501d5ba1f95af68df/lean/GrossCrossings/AllPairsReduction.lean#L185-L196)
+The manuscripts and checks were developed with AI assistance. Independent expert review is open. For the crossing paper, one specific question is whether the second successive minimum and the lattice-point estimate in Lemma 5.1 give the claimed uniform error for both dual lattices. Reports of an earlier theorem with the same hypotheses and conclusion are welcome. [Lemma 5.1](https://github.com/sugish/gross-lattice-crossings/blob/3a03193a9886278cebdd6ae57e475ce8fe8bed55/paper/linear.tex#L22-L89) · [Crossing literature comparison](paper/prior-work-check.md) · [Report a correction or reference](https://github.com/sugish/gross-lattice-crossings/issues)
 
 <a name="日本語の概要"></a>
 
 ## Japanese summary
 
-素数 $p$ と無限素点だけで分岐する有理四元数環で、互いに共役でない二つの極大整環を取ります。その二つのGross格子がそれぞれ相手より多くの原始ベクトルを持つノルムを、どこまで探せば両方とも見つけられるでしょうか。$p=59$ の例では一方が16で、もう一方が19で初めて上回り、一般にはこのようなどの組でも $400p$ までに両方向の差が現れることを論文で示しました。さらに、$4p/15$ 未満で表現数が一致する組を無限に構成し、一般には $p$ に比例する探索範囲が必要になることと、その二つの族の初回のノルムをLeanで証明しました。[例の棒グラフ](figures/first-crossings-p59.png) · [論文](paper/gross-lattice-crossings.pdf) · [Leanで検証した定理](lean)
+**新しい研究草稿。** 各曲線について、虚二次体の整数環全体による CM 持ち上げのうち、判別式の絶対値が最小のものを考えます。その最小値を標数 $p$ の全曲線で最大化した $M(p)$ について、$M(p)/p$ の上極限が $3/8$、下極限が $0$ となる証明を公開しました。外部査読前です。[証明草稿・固定版](https://github.com/sugish/gross-lattice-crossings/blob/93e095b7b92a118419b3dc65d5d17cb4dbef2dab/paper/fundamental-cm/draft.md) · [検算手順](paper/fundamental-cm/draft.md#finite-verification-and-review)
+
+**曲線の識別。** 標数 $p$ の超特異楕円曲線について、代数閉包上の自己準同型を次数ごとに個別に数えます。Goren–Love の全次数での識別に対し、識別論文は次数 $\lfloor(p+4)/15\rfloor$ までで $j$ 不変量のフロベニウス軌道が決まることを示します。$p\equiv11,14\pmod{15}$ のすべての素数で最後の次数が必要です。$p=59$ では $j=48,28$ の個数が次数1〜3で一致し、次数4で8個と6個に分かれます。[主定理・固定版](https://github.com/sugish/gross-lattice-crossings/blob/2d04a608346e7e75f570191cb63ddd61a33fede1/paper/recognition/sharp-recognition.pdf) · [有限部分の証明と検算](paper/recognition/README.md)
+
+**格子の交差。** 異なる二つの極大整環型の Gross 格子を比べると、原始ベクトルの個数でそれぞれが相手を初めて上回るノルムは、いずれも $400p$ 以下です。$p=59$ の例では16と19です。Lean は明示的な族の初回ノルム、増幅補題、所定の入力からの最終還元を検証し、共通の重みを用いる解析評価は論文で証明しています。[現行の交差論文・固定版](https://github.com/sugish/gross-lattice-crossings/blob/6027545223c0c3a4541216e01910638a0517a0e0/paper/gross-lattice-crossings.pdf) · [旧 $1369p$ 版](https://github.com/sugish/gross-lattice-crossings/releases/tag/v1.1.0) · [Lean の検証範囲](lean/README.md)
