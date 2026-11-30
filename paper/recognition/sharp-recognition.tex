@@ -1,0 +1,808 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title[A sharp degree bound for supersingular curves]{A sharp degree bound for recognizing supersingular elliptic curves from endomorphism counts}
+\author{Hiroki Sugishita}
+\address{Forcus, Inc.}
+\email{sugishita@forcus.inc}
+\date{November 30, 2026}
+\subjclass[2020]{Primary 11G20; Secondary 11E45, 11R52}
+\keywords{supersingular elliptic curves, maximal quaternion orders, Gross lattices, theta series}
+\hypersetup{pdftitle={A sharp degree bound for recognizing supersingular elliptic curves from endomorphism counts},pdfauthor={Hiroki Sugishita}}
+\begin{document}
+\begin{abstract}
+Let \(E\) be a supersingular elliptic curve over an algebraic closure
+of \(\mathbb F_p\). The numbers of its endomorphisms of each degree
+through \(\lfloor(p+4)/15\rfloor\) determine its \(j\)-invariant up to
+Frobenius conjugacy. The bound is attained for every prime
+\(p\equiv 11,14\pmod {15}\); we determine all further primes of equality.
+The proof identifies the first differing coefficient of two maximal-order
+theta series with the first differing primitive norm of their Gross
+lattices, rounded up after division by four. A bound on common binary
+sublattices reduces the large-prime classification to sixteen binary
+forms. An exact finite computation completes the proof at small primes.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For a supersingular elliptic curve \(E/\overline{\mathbb F}_p\), let
+\[
+ a_E(n)=\#\{\alpha\in\operatorname{End}_{\overline{\mathbb F}_p}(E):
+                   \deg(\alpha)=n\},\qquad n\ge1.
+\]
+Every endomorphism is counted individually. Frobenius conjugation
+preserves the sequence. By Deuring's correspondence the Frobenius
+orbits of supersingular \(j\)-invariants are in bijection with the
+types of maximal orders in \(B_{p,\infty}\), the rational quaternion
+algebra ramified at \(p\) and \(\infty\). A type is a conjugacy class of
+orders, and degree corresponds to reduced norm \cite[\S30.9 and
+Chapter~42]{voight}. Goren and Love proved that the full sequence
+\((a_E(n))_{n\ge1}\) determines the orbit \cite[Theorem~1.3]{GL}.
+How many initial terms suffice?
+
+Let \(H(p)\) be the largest first index of disagreement between curves in
+distinct Frobenius orbits. Put \(H(p)=0\) when there is just one orbit.
+
+\begin{theorem}\label{thm:main}
+For every prime \(p\), one has
+\[
+ H(p)\le \left\lfloor\frac{p+4}{15}\right\rfloor .
+\]
+For \(p\equiv11\pmod {15}\) the value is \((p+4)/15\), and for
+\(p\equiv14\pmod {15}\) it is \((p+1)/15\).
+Among the other primes with at least two orbits, equality in the
+displayed bound occurs precisely at
+\[
+ 17,\ 19,\ 23,\ 31,\ 37,\ 43,\ 53,\ 67,\ 79,\ 127.
+\]
+Under the single-orbit convention there is also equality at \(2,3,5,7\).
+\end{theorem}
+
+Thus the counts up to and including the stated degree suffice. By the
+prime number theorem in arithmetic progressions the two residue classes
+have combined relative natural density \(1/4\). At each of these primes,
+two orbits still have identical counts one degree earlier. In particular
+\(\limsup_p H(p)/p=1/15\). Both the slope and, with this slope fixed,
+the numerator shift \(4\) are optimal. Already at \(p=59\) the curves
+with \(j\)-invariants \(48\) and \(28\) have the same numbers of
+endomorphisms in degrees one through three, and have eight and six,
+respectively, in degree four.
+
+The theta series of a maximal order is a modular form of weight two and
+level \(p\). The norm lattices of two maximal orders lie in the same
+genus: their local orders are conjugate at every finite place. Their
+theta difference is therefore a cusp form
+\cite[\S5.3]{survey}. At prime level the cusp at infinity of
+\(X_0(p)\) is not a Weierstrass point \cite{Ogg}. The first nonzero
+coefficient of a nonzero weight-two cusp form consequently occurs by
+\(g(X_0(p))=p/12+O(1)\), since \(f(q)\,dq/q\) vanishes there to order
+at most \(g-1\). The sharper constant in Theorem~\ref{thm:main}
+uses the geometry of the two orders.
+
+Other finite recognition results use different data. Cervi\~no uses
+traces together with norms \cite[Proposition~4.5]{Cervino}.
+Chevyrev and Galbraith give a \(6p\) bound for a discrepancy of
+ternary Gross representations using Schiemann's theorem
+\cite{Schiemann,CG}. A criterion of Goren and Love uses degrees that
+are powers of a fixed prime under a hypothesis on generation of
+the Hecke algebra \cite[Corollary~5.3.2]{survey}. In Brandt-matrix
+notation the degree counts here are
+\(\#\operatorname{Aut}(E)\,B_{ii}(n)\), for the ideal class \(i\)
+corresponding to \(E\) \cite[\S1]{Gross}.
+The discriminant \(-15\) examples giving the lower bound for the
+ternary problem already appear in \cite[Proposition~6.1]{project}.
+We prove that no other large-prime pair requires a longer initial
+segment, and determine the resulting cutoff for the ordinary
+endomorphism counts.
+
+For two orders let \(h\) be the first positive norm where the primitive
+representation numbers of their ternary Gross lattices differ. Two
+features of these lattices control \(H(p)\). First, at norm at most \(p\)
+each shell contains at most one pair of opposite vectors. Consequently
+the ordinary order theta coefficients encode the Gross coefficients two
+at a time, and the first differing degree is exactly \(\lceil h/4\rceil\).
+Second, if two types share their first two successive minima, their
+short vectors span isometric saturated planes. Such a plane in two
+different types has determinant at least \(24p\) for \(p>5\).
+This forces an early third independent vector unless the common shortest
+vector is small. Classifying the possible short axes yields
+\(h\le (4p+4)/15\), with the equality cases in the theorem obtained
+after rounding. The finite computation uses integer arithmetic and the
+classical type-number formula as an independent completeness criterion.
+
+\section{Recovering the first Gross coefficient from endomorphism counts}
+\label{sec:transfer}
+
+Let \(R\) be a maximal order in \(B_{p,\infty}\), with reduced norm
+\(N\) and reduced trace \(\operatorname{trd}\).  Put
+\(L_R=\{2x-\operatorname{trd}(x):x\in R\}\).
+Write \(a_R(n)=\#\{x\in R:N(x)=n\}\).  Let \(r_R(d)\) count all vectors of
+norm \(d\) in \(L_R\), with \(r_R(0)=1\). For \(d>0\) let \(b_R(d)=r_R(d)/2\)
+and let \(b_R^*(d)\) count the primitive vectors of norm \(d\) up to sign.
+For distinct order types \(R,S\), let \(J(R,S)\) be the first \(d>0\) with
+\(b_R^*(d)\ne b_S^*(d)\), and let \(j(R,S)\) be the first \(n>0\) with
+\(a_R(n)\ne a_S(n)\).
+
+\begin{proposition}\label{prop:transfer}
+For every prime \(p\) and every pair of distinct maximal-order types,
+\[
+                 j(R,S)=\left\lceil J(R,S)/4\right\rceil .
+\]
+\end{proposition}
+
+\begin{proof}
+The map \(x\mapsto v=2x-\operatorname{trd}(x)\) has kernel
+\(R\cap\mathbb Q=\mathbb Z\). With \(t=\operatorname{trd}(x)\), we have
+\(4N(x)=N(v)+t^2\). Consequently every Gross norm is \(0\) or \(3\)
+modulo \(4\). The preimages of a fixed \(v\) run through exactly one
+element of every trace of the permitted parity, since adding an integer
+changes the trace by twice that integer. Grouping by trace gives
+\begin{equation}\label{eq:tracefiber}
+ a_R(n)=\sum_{\substack{t\in\mathbb Z\\t^2\le4n}} r_R(4n-t^2).
+\end{equation}
+This is the coefficient form of \cite[Lemma~4.1]{GL}.
+
+For \(0<d\le p\) we have \(b_R(d)\in\{0,1\}\). Indeed, two vectors \(v,w\)
+of norm \(d\) that do not differ by sign are linearly independent.
+Their inner product \(h=\operatorname{trd}(v\overline w)/2\) is integral,
+and \(d^2-h^2\) is a positive multiple of \(4p\)
+by \cite[eq.~(3.5), Proposition~3.12]{GL}. Thus \((d+h)/2\) and
+\((d-h)/2\) are positive integers whose product is divisible by \(p\).
+Both are strictly less than \(d\), a contradiction. This argument
+applies to imprimitive vectors as well.
+
+For \(4n\le p\), suppose that the \(r_R(d)\) have been determined for
+\(d\le4n-4\). In \eqref{eq:tracefiber} these determine every term
+with \(\lvert t\rvert\ge2\), including the scalar contribution.
+Half of the remaining sum is
+\[
+                        b_R(4n)+2b_R(4n-1).
+\]
+Its two binary digits recover the two counts separately.
+All other new indices have residue \(1\) or \(2\) modulo \(4\) and count zero.
+Induction therefore shows that two lists \(a_R(1),\ldots,a_R(n)\) agree
+exactly when the two lists of Gross counts agree through \(4n\).
+The same equivalence holds with primitive counts: separating each vector
+according to its positive integral content gives
+\[
+              b_R(d)=\sum_{s^2\mid d}b_R^*(d/s^2).
+\]
+This transform has diagonal coefficient one, so the first disagreement
+is preserved in either direction.
+
+The ordinary order theta series are in \(M_2(\Gamma_0(p))\), and distinct
+types give distinct series \cite[Introduction and Theorem~1.3]{GL}.
+Their difference has constant term zero. By the valence bound its first
+nonzero index \(n\) is at most
+\(\lfloor 2[\mathrm{SL}_2(\mathbb Z):\Gamma_0(p)]/12\rfloor
+=\lfloor(p+1)/6\rfloor\).
+For every prime \(p\), four times this bound is at most \(p\).
+The preceding equivalence at \(n-1\) and \(n\) now puts \(J(R,S)\) in
+\(\{4n-1,4n\}\), proving the formula.
+\end{proof}
+
+\paragraph{The extremal pair in characteristic \(59\).}
+The two \(j\)-invariants \(48\) and \(28\) in \(\mathbb F_{59}\) illustrate
+the endpoint of the bound. The class polynomial of discriminant \(-15\) is
+\[
+ X^2+191025X-121287375\equiv(X-48)(X-28)\pmod {59}.
+\]
+Both roots are supersingular since \(59\) is inert in
+\(\mathbb Q(\sqrt{-15})\). For these two nonexceptional \(j\)-invariants a
+primitive Gross sign pair of norm \(d>4\), \(d\le16\), is present exactly
+when the corresponding class polynomial \(H_{-d}\) vanishes there
+\cite[\S5]{CG}. For \(d=3,4\) the possible \(j\)-invariants are \(0,1728\)
+respectively. The class-number-one polynomials for
+\(d=3,4,7,8,11,12,16\) have respective roots
+\(0,17,47,35,36,15,48\) modulo \(59\)
+\cite[Tables~1--2]{BLP}. Thus up to norm \(16\) the first lattice has
+one sign pair at each of \(15,16\), and the second has just the pair
+at \(15\). No imprimitive vector occurs in this range. Formula
+\eqref{eq:tracefiber} yields the following counts of individual geometric
+endomorphisms:
+\[
+\begin{array}{c|rrrr}
+ j & a(1) & a(2) & a(3) & a(4)\\ \hline
+48 & 2 & 0 & 0 & 8\\
+28 & 2 & 0 & 0 & 6 .
+\end{array}
+\]
+In degree four both curves have the scalars \(\pm2\) and four trace-\(\pm1\)
+lifts of the norm-\(15\) pair. The curve with \(j=48\) has two additional
+trace-zero endomorphisms.
+
+\section{Maximal orders containing a common plane}\label{sec:plane}
+
+We use the bilinear form $(x,y)=\operatorname{trd}(x\bar y)/2$,
+so $(x,x)$ is the reduced norm.  Kaneko's discriminant calculation
+for two elements gives a positive multiple of $4p$ for the Gram
+determinant of any Gross plane \cite[Proposition~3.12]{GL}. We need a
+larger lower bound for a saturated plane occurring in two types.
+
+\begin{lemma}\label{lem:plane-gap}
+Let $p>5$. Suppose that the Gross lattices of two distinct maximal-order
+types in $B_{p,\infty}$ contain isometric saturated rank-two
+sublattices. Their common Gram determinant is $4kp$ with $k\geq6$.
+\end{lemma}
+
+\begin{proof}
+Choose corresponding bases $v,w$ of the two planes $P$; write
+$d=(v,v)$, $e=(w,w)$ and $t=(v,w)$. If
+$\epsilon,\eta\in\{0,1\}$ are the parities of $d,e$, put
+$a=(\epsilon+v)/2$ and $b=(\eta+w)/2$. These lifts belong to the
+maximal order $R$: the traces of the lifts of a Gross vector differ
+by even integers and their parity equals the parity of its norm.
+In particular $t=\epsilon\eta-2\operatorname{trd}(ab)$ is integral.
+The monic quadratic equations of $a,b$, together with
+\[
+ ab+ba=\eta a+\epsilon b-(t+\epsilon\eta)/2,
+\]
+show that $S=\mathbb Z[a,b]$ has basis $1,a,b,ab$. In fact these
+relations reduce every word to the indicated span, and independence
+follows from the independence of $1,v,w,vw+t$. The first and last
+of these latter vectors are orthogonal to $v,w$ and to one another,
+and $vw+t$ has norm $\Delta=de-t^2>0$. Their Gram determinant is
+$\Delta^2$. The change to $1,a,b,ab$ has determinant $1/16$.
+The reduced discriminant of a quaternion order is four times the
+square root of its norm Gram determinant; hence
+\[
+       [R:S]=\frac{\operatorname{discrd}(S)}{p}
+            =\frac{\Delta}{4p}=k.
+\]
+The displayed relations and the two monic quadratics (with constant terms
+$(d+\epsilon^2)/4,(e+\eta^2)/4$) identify their marked orders $S$.
+By Skolem--Noether we may conjugate the realizations into the same
+rational algebra so that the elements $a,b$ coincide.
+
+If $k=1$, both orders are $S$. It remains to rule out
+$k\in\{2,3,4,5\}$. In each case $k=\ell^s$ is a power of a prime
+$\ell\ne p$, and all completions away from $\ell$ are those of $S$.
+We describe the possible completions at $\ell$. The following is the
+split local description of Eichler orders
+\cite[\S23.4]{voight}; we include the argument which detects the
+admissible endpoints.
+
+Write $A=\mathbb Z_\ell$ and $F=\mathbb Q_\ell$. In one maximal
+overorder identify $R_\ell$ with $M_2(A)$. The image $D$ of
+$S_\ell$ in $M_2(\mathbb F_\ell)$ has dimension at least three:
+$R/\mathbb Z\simeq L_R$ identifies the image of
+$\mathbb Z1+\mathbb Za+\mathbb Zb$ modulo $\mathbb Z$ with the
+saturated plane $P$. The dimension is exactly three by Nakayama's
+lemma and $\ell\mid k$. This subalgebra preserves a line.
+Indeed its orthogonal complement under the nondegenerate pairing
+$(X,Y)\mapsto\operatorname{trd}(XY)$ is a line $\mathbb F_\ell g$
+stable under left multiplication by $D$. The matrix $g$ has rank
+one, since invertibility would give $\dim Dg=3$. Its image is the
+required line. After a change of basis $D$ therefore equals the
+upper triangular algebra.
+
+Lift $\operatorname{diag}(0,1)$ to $X\in S_\ell$. Hensel's lemma
+applied to its characteristic polynomial gives roots
+$\lambda_0,\lambda_1\in A$ with unit difference, also for $\ell=2$.
+Thus $(X-\lambda_0)/(\lambda_1-\lambda_0)$ and its complement
+are rank-one idempotents in $S_\ell$. In a basis adapted to
+their integral eigenspaces the diagonal entries run independently
+over $A$, and the two off-diagonal entries run independently over
+ideals of $A$ (multiply on either side by the idempotents).
+Their exponents sum to $s$ by the index, and one exponent is zero
+by $\dim D=3$. Interchanging the two basis vectors if necessary,
+we obtain
+\[
+ S_\ell=\begin{pmatrix}A&A\\ \ell^s A&A\end{pmatrix}.
+\]
+Every maximal order of $M_2(F)$ is $\operatorname{End}_A(\Lambda)$
+for an $A$-lattice $\Lambda$ unique up to homothety. A lattice
+stable under $S_\ell$ splits along the two idempotents, so it is
+homothetic to $Ae_1+\ell^i Ae_2$ with $0\leq i\leq s$.
+In this basis the off-diagonal exponents of $S_\ell$ are $i,s-i$.
+Only $i=0,s$ give three-dimensional image, as required for
+every realization of the saturated plane.
+
+The rational element $c=ab-ba=(vw+t)/2$ has norm $kp$ and
+anticommutes with $v,w$. Its conjugation sends $a,b$ to
+$\epsilon-a,\eta-b$ and normalizes $S$. It permutes the two
+admissible local orders and interchanges them. To see the latter,
+the reductions of $a,b$ at either endpoint generate the
+noncommutative triangular algebra, so $c$ is nonzero modulo $\ell$
+at that endpoint. If $c$ fixed the endpoint by conjugation, the
+uniqueness of the lattice up to homothety would put it in
+$F^\times R_\ell^\times$ for that endpoint $R_\ell$. Integrality
+and nonzero reduction would then make $c$ a unit, contrary to
+$\ell\mid{N(c)}$. Conjugation by $c$ also fixes
+the prescribed completions $S_q$ for all $q\ne\ell$. A rational
+order is determined by its finite completions, so the two possible
+global orders have the same type. This contradiction proves $k\geq6$.
+\end{proof}
+
+\section{Reduction to a short common axis}\label{sec:geometry}
+
+Write \(N(x)\) for reduced norm, \((x,y)=\tfrac12\operatorname{trd}
+(x\overline y)\), and \(\det L\) for the determinant of the Gram matrix
+for this inner product. Throughout this section \(p\ge4096\) is prime.
+For a Gross lattice \(L\), let \(D_1,D_2,D_3\) be its successive minima
+in the \emph{squared} norm convention: \(D_i\) is the least bound on the
+norms of \(i\) independent lattice vectors. For distinct types let \(h\)
+be the first norm where their primitive representation counts up to sign
+differ.
+
+The Gross determinant and the Hermite bound in this normalization are
+\[
+ \det L=4p^2,\qquad D_1\le 2p^{2/3}.
+\]
+The determinant \(N(x)N(y)-(x,y)^2\) belongs to \(4p\mathbb Z_{>0}\)
+for every independent pair \(x,y\in L\).
+See \cite[Proposition~2.5.2, Proposition~2.5.5 and
+Lemma~2.5.7]{HKTV}. The inner product is integral on \(L\):
+if \(x=2\alpha-\operatorname{trd}(\alpha)\) and
+\(y=2\beta-\operatorname{trd}(\beta)\), it is
+\(2\operatorname{trd}(\alpha\overline\beta)-
+\operatorname{trd}(\alpha)\operatorname{trd}(\beta)\).
+The three successive minima together determine a maximal-order type
+by \cite[Theorem~1.4 and its following paragraph]{GL}
+(also \cite[Theorem~2.5.9]{HKTV}).
+
+\paragraph{The first and second minima.}
+If the first minima differ, \(h\) is the smaller one.
+Suppose next that the first minima agree and denote their value by \(d\).
+In either lattice \(d\le 2p^{2/3}<p\), and a shortest vector \(v\) is
+primitive. Its line is the unique shortest line. Indeed, if two independent
+vectors had norm \(d\) and inner product \(t\), then the positive integers
+\((d-t)/2,(d+t)/2\) would both be less than \(d\) and their product
+divisible by \(p\). Integrality follows from \(4\mid d^2-t^2\).
+The norm of \(2\alpha-\operatorname{trd}(\alpha)\) is
+\(4N(\alpha)-\operatorname{trd}(\alpha)^2\), so \(d\equiv0,3\bmod4\)
+and \(d\ge3\).
+
+On the rank-two quotient \(L/\mathbb Zv\) consider
+\[
+ Q_v(\bar x)=\frac{dN(x)-(v,x)^2}{4p}.
+\]
+This positive definite binary form takes integral values by the determinant
+divisibility above. The Gram determinant of the orthogonal projection of
+\(L\) to \(v^\perp\) is \(4p^2/d\), by extending \(v\) to a basis and
+taking the Schur complement. Since \(Q_v\) is \(d/(4p)\) times the
+squared projected length, its Gram determinant is \(d/4\) and its
+classical discriminant is \(-d\). For a reduced integral representative
+\([a,b,c]\) with \(|b|\le a\le c\), the minimum satisfies
+\(3a^2\le4ac-b^2=d\). Lift a vector of minimum \(a\) and translate
+the lift by a multiple of \(v\) until \(|(v,x)|\le d/2\).
+The second minimum \(e=D_2\) consequently satisfies
+\begin{equation}
+ e\le \frac{4pa}{d}+\frac d4
+   \le \frac{4p}{\sqrt{3d}}+\frac d4 .
+ \label{eq:geometry-second}
+\end{equation}
+If the second minima differ, \(h\) is the smaller one. Below that
+norm, each lattice has primitive representations only on its shortest
+axis, which contributes one sign pair at \(d\). At \(h\) one lattice acquires a primitive vector
+off the axis.
+
+\paragraph{Two equal minima.}
+Suppose that \(d,e\) coincide in both types. In each choose \(w\)
+independent of \(v\) of norm \(e\). The inequalities \(N(w\pm v)\ge e\)
+and a sign choice give \(0\le t=(v,w)\le d/2\).
+Since \(t^2\equiv de\bmod p\) and \(d<p\), at most one integer in
+\([0,d/2]\) can occur: two solutions would be congruent up to sign
+modulo \(p\). Thus the two planes \(P=\mathbb Zv+\mathbb Zw\) have
+identical Gram matrices.
+
+Each \(P\) is saturated in its ambient \(L\).
+A nonzero class in \((L\cap(P\otimes\mathbb R))/P\) has a representative
+\(sv+uw\) with \(|s|,|u|\le 1/2\). Since \(v\) is primitive, \(u\ne0\).
+The norm of this representative is at most
+\((d+e+2t)/4\le(2d+e)/4<e\), contradicting the definition of \(e\).
+By Lemma~\ref{lem:plane-gap}, the integer \(k=(de-t^2)/(4p)\)
+satisfies \(k\ge6\) for distinct types.
+
+In each lattice the least norm \(f\) of a vector outside \(P\) is \(D_3\):
+such a vector has norm at least \(e\), and together with \(v,w\) gives
+three independent vectors. Every independent triple contains a vector
+outside the plane. The type determination theorem implies that the two
+values of \(f\) differ. For norms below their minimum, all primitive
+representations come from the isometric saturated planes. At the smaller
+\(f\) one type gains a primitive outside vector, so \(h\) equals that
+smaller \(f\).
+
+As \(P\) is saturated, extend its basis by a third vector in \(L\).
+The squared normal height of this vector over \(P\) is
+\(\det L/\det P=p/k\). Adjust the vector by \(P\) so that the coefficients
+of its projection on the basis \(v,w\) lie in \([-1/2,1/2]\).
+This gives \(f\le p/k+(2d+e)/4\). Together with
+\eqref{eq:geometry-second}, the two cases for the second minimum give
+\begin{equation}
+ \frac hp\le
+ \max\left\{\frac4{\sqrt{3d}}+\frac d{4p},\
+        \frac16+\frac1{\sqrt{3d}}+\frac{9d}{16p}\right\}.
+ \label{eq:geometry-envelope}
+\end{equation}
+
+\paragraph{Uniform numerical separation.}
+For \(96\le d\le 2p^{2/3}\) both expressions in
+\eqref{eq:geometry-envelope} are convex as functions of \(d\).
+At \(d=96\) they are less than \(1/4+24/4096\) and
+\(1/6+1/16+54/4096\), respectively, using \(\sqrt{288}>16\).
+At \(d=2p^{2/3}\) they are less than \(13/96\) and \(101/384\),
+using \(1/\sqrt6<5/12\) and \(p^{-1/3}\le1/16\).
+The left endpoint bounds also lie below \(101/384\). When the first
+minima differ, \(h/p\le2p^{-1/3}\le1/8\). Since
+\(4096(4-15\cdot101/384)=224>59\), all of these pairs satisfy
+\begin{equation}
+                         15h\le4p-59.
+ \label{eq:geometry-gap}
+\end{equation}
+
+It remains to treat \(3\le d\le95\). If the first two minima
+were both shared, \eqref{eq:geometry-second} would give
+\[
+  6\le k\le\frac{de}{4p}
+   \le\sqrt{\frac{95}{3}}+\frac{95^2}{16\cdot4096}
+   <\frac{17}{3}+\frac{1}{6}<6 .
+\]
+The second minima therefore differ, and \(h\) equals their minimum.
+In particular the rest of the large-prime proof requires only the
+binary form at a shortest axis and the possible lifts of its shortest
+vectors.
+
+\section{A fixed short axis}\label{sec:axis}
+
+Put \(P=4096\), and suppose that \(p\ge P\) and that the two Gross
+lattices have common first minimum \(3\le d\le95\). We describe the
+types with this minimum, their second minima, and the residue calculation
+that singles out \(d=15\).
+
+\subsection{Integral parametrization}
+In any integral basis of a Gross lattice its Gram matrix \(G\) has the
+property that \(M=2pG^{-1}\) is even integral, positive definite, and
+has determinant \(2p\). Moreover \(G=\operatorname{adj}(M)\).
+Here an even integral matrix has integral entries and even diagonal.
+Indeed, the ternary quadratic form corresponding to the maximal order
+by the even Clifford correspondence can be chosen positive definite.
+Its polar matrix \(M\) has \(\det(M)/2=p\), and the Clifford norm and
+trace formulas give \(G=\operatorname{adj}(M)\) on the basis
+\(2i-\operatorname{trd}(i),2j-\operatorname{trd}(j),
+2k-\operatorname{trd}(k)\). These assertions follow from
+\cite[Main Theorem~22.1.1, (22.3.18), Lemma~22.3.19]{voight}.
+The formula \(M=2pG^{-1}\) transforms integrally under a unimodular
+change of Gross basis. Conversely, any positive definite even integral
+\(M\) with determinant \(2p\) gives an order of reduced discriminant
+\(p\). Its quaternion algebra is definite, so it ramifies at a finite
+prime. That prime must be \(p\), and the order must be maximal.
+
+Take a shortest vector as the last Gross basis vector. It is primitive
+and hence extends to a basis. The determinant of the leading
+\(2\times2\) block of \(M\) is then \(G_{33}=d\).
+Binary reduction, allowing determinant \(-1\) changes of basis, gives
+\[
+ A=\begin{pmatrix}2a&w\\ w&2b\end{pmatrix},\qquad
+ M=\begin{pmatrix}2a&w&v\\ w&2b&u\\v&u&2c\end{pmatrix},
+\]
+where \(0\le w\le a\le b\) and \(4ab-w^2=d\).
+Indeed, take a shortest primitive binary vector, extend it to a
+basis, center the second basis vector modulo the first, and choose
+its sign. In the resulting binary quadratic form
+\(aX^2+wXY+bY^2\), vectors with \(Y=\pm1\) have minimum \(b\),
+while those with \(|Y|\ge2\) have norm at least \(4b-a\ge b\).
+Thus \(a,b\) are its two successive minima, and \(w\ge0\) is fixed
+by the determinant. This proves uniqueness of the reduced triple,
+including on the boundary.
+The discriminant equation gives
+\[
+ c=\frac{p+au^2-wuv+bv^2}{d}.
+\]
+Any prime dividing \(a,b,w\) divides both \(d\) and \(p\), so
+\(\gcd(a,b,w)=1\). Conversely integral \(c\) suffices: the leading
+principal minors \(2a,d,2p\) are positive.
+
+For a column \(h=(v,u)^{\mathsf t}\), set
+\[
+ F(x,y)=bx^2-wxy+ay^2,\qquad
+ \lambda=-h^{\mathsf t}\operatorname{adj}(A)
+        =(wu-2bv,\;wv-2au).
+\]
+Multiplying the adjugate identity by \(d\) gives the Gross norm in
+these coordinates:
+\begin{equation}\label{eq:axisnorm}
+ d N(x,y,z)=4pF(x,y)+\bigl(dz+\lambda (x,y)^{\mathsf t}\bigr)^2 .
+\end{equation}
+Since \(4p>d^2\), every vector off the axis has norm \(>d\);
+the axis is the unique shortest line in each of these lattices.
+
+We record explicitly the finite equivalences in this description.
+Write \(r=p\bmod d\), so \(r\equiv-au^2+wuv-bv^2\bmod d\) is a unit.
+Replacing \(h\) by \(h+A m\) for \(m\in\mathbb Z^2\) leaves both \(r\)
+and \(\lambda\bmod d\) unchanged. Conversely equal residues for
+\(\lambda\) give \(h-h'\in A\mathbb Z^2\), by multiplying by \(A\).
+The remaining identifications are the action
+\(\lambda\mapsto\lambda U\) modulo \(d\), with \(U\) an integral
+automorphism of \(F\). In fact an isometry preserves the unique
+shortest line, acts by \(U\) on its quotient, and acts by a sign on
+the axis. Its integral change in the last coordinate changes the
+linear term by a multiple of \(d\). The quotient form and the linear
+term can also be read intrinsically from \(dN(v)-(v,e_3)^2\) and
+\((v,e_3)\bmod d\). The sign is absorbed by \(U=-I\).
+Conversely, equality of the linear terms modulo \(d\) after applying
+\(U\) lifts to an isometry by adding an integral linear form in \(x,y\)
+to \(z\) in \eqref{eq:axisnorm}. Gross-isometric lattices give the
+same order type by the Clifford correspondence and \(M=2pG^{-1}\).
+Thus the unit-residue orbits enumerate the types for each \(p\).
+
+The binary minimum of \(F\) is \(a\) by reduction. Let \(t\) be the
+least absolute residue of \(\lambda(x,y)^{\mathsf t}\bmod d\), minimized
+over all \(F(x,y)=a\). The shortest lift in this layer has norm
+\begin{equation}\label{eq:axissecond}
+                     e=\frac{4pa+t^2}{d},\qquad 0\le t\le\lfloor d/2\rfloor .
+\end{equation}
+All higher layers cost at least \(4p(a+1)/d>e\), so \(e\) is the
+second successive minimum. Distinct types with this \(d\) have
+distinct second minima: otherwise \eqref{eq:axissecond} and
+\(t^2\le d^2/4<4p\) give the same \(a,t\) for the two types.
+The lowest lift and the axis form a saturated plane, since
+its projection of norm \(a\) is primitive in the quotient. The
+two planes then have the same Gram matrix with diagonal \(d,e\)
+and off-diagonal entry \(t\) up to sign. The common-plane argument
+would give \(k\ge6\).
+Here \(k=(de-t^2)/(4p)=a\le\sqrt{95/3}<6\). Before the lesser
+second minimum the only primitive sign pair is the shortest axial
+pair in each lattice; at that minimum there is an additional pair
+in exactly one. Their first discrepancy is therefore the lesser \(e\).
+
+\subsection{Sixteen binary forms}
+Call a reduced block a candidate if
+\begin{equation}\label{eq:axiscert}
+    15a>d\quad\hbox{or}\quad
+    4P(15a-d)+15\lfloor d/2\rfloor^2>-59d .
+\end{equation}
+Every other block satisfies \(15e\le 4p-59\) for all \(p\ge P\),
+by \eqref{eq:axissecond}. Only pairs of candidate blocks in the same
+residue class \(r\) can escape this bound. Table~\ref{tab:axis} is the
+entire calculation. Each listed residue contributes one orbit, except
+that entries with superscript \(2\) contribute two orbits each.
+
+\begin{table}[htbp]\centering
+\caption{Candidate blocks and their unit characteristic residues modulo \(d\).}
+\label{tab:axis}
+\begin{tabular}{r|c|l}
+\(d\)&\((a,b,w)\)&\(r\)\\\hline
+3  &\((1,1,1)\)&2\\
+4  &\((1,1,0)\)&3\\
+7  &\((1,2,1)\)&3, 5, 6\\
+8  &\((1,2,0)\)&5, 7\\
+11 &\((1,3,1)\)&2, 6, 7, 8, 10\\
+12 &\((1,3,0)\)&5, 11\\
+15 &\((1,4,1)\)&\(11^{2},14^{2}\)\\
+15 &\((2,2,1)\)&7, 13\\
+20 &\((2,3,2)\)&13, 17\\
+23 &\((2,3,1)\)&5, 7, 10, 11, 14, 15, 17, 19, 20, 21, 22\\
+24 &\((2,3,0)\)&13, 19\\
+32 &\((3,3,2)\)&5, 13, 21, 29\\
+35 &\((3,3,1)\)&2, 8, 18, 22, 23, 32\\
+39 &\((3,4,3)\)&14, 17, 23, 29, 35, 38\\
+44 &\((3,4,2)\)&7, 13, 17, 19, 21, 29, 35, 39, 41, 43\\
+55 &\((4,4,3)\)&6, 19, 21, 24, 29, 39, 41, 46, 51, 54
+\end{tabular}
+\end{table}
+
+For reproducibility, the following bounds and loops suffice to obtain
+the table. Enumerate \(1\le a\le5,\ 0\le w\le a\), and
+\(a\le b\le\lfloor(95+w^2)/(4a)\rfloor\); retain primitive triples
+with \(3\le 4ab-w^2\le95\) satisfying \eqref{eq:axiscert}.
+For each, collect the pairs
+\((r,\lambda\bmod d)\) from \(0\le u,v<d\) with \(\gcd(r,d)=1\).
+Count one orbit for each distinct pair
+\((r,\min_{U}(\lambda U\bmod d))\), with residues chosen in
+\([0,d-1]\) and the minimum taken lexicographically.
+For \(U\), enumerate its two columns of respective \(F\)-norms \(b,a\);
+retain precisely those with determinant \(\pm1\) for which their sum
+has \(F\)-norm \(b+a-w\). The search for a column of \(F\)-norm \(n\)
+requires only \(dx^2\le4an,\ dy^2\le4bn\), by completing the square.
+This procedure uses only integer arithmetic.
+
+The double entries in the table also follow directly from integral
+representatives. For \(d=15\), \((a,b,w)=(1,4,1)\), take
+\((u,v)=(0,s)\). When \(r=11\) take \(s=1,4\), and when \(r=14\)
+take \(s=2,7\). In each case \(c=(p+4s^2)/15\) is integral,
+the only shortest projected vectors are \((0,\pm1)\), and \(t=s\).
+The different values of \(e\) prove that the two orders are distinct.
+This construction works already for \(p\ge59\) in the indicated
+classes, since \(4p>15^2\). The resulting first discrepancies are
+\((4p+1)/15\) and \((4p+4)/15\), respectively. Every other pair
+with \(p\ge P\) and \(d\le95\) satisfies \(15h\le4p-59\).
+
+\section{The finite primes}\label{sec:finite}
+
+We give a second finite calculation for the primes below \(4096\). The
+supplementary program \texttt{verify.py} performs this calculation and
+the short-axis check of Section~\ref{sec:axis} from their integer inputs.
+It requires Python 3.9 or later and its standard library. Running
+\texttt{python verify.py} checks the assertions below;
+\texttt{python verify.py --csv primes.csv} also writes the results for
+each prime.
+
+\paragraph{A completeness test.}
+Let \(t_p\) be the number of maximal-order types. For \(p=2,3\) we have
+\(t_p=1\). For \(p\ge5\), put
+\[
+ C_p=\lfloor p/12\rfloor+\epsilon_r,\qquad
+ (\epsilon_1,\epsilon_5,\epsilon_7,\epsilon_{11})=(0,1,1,2),\qquad
+ r=p\bmod12.
+\]
+Then the Eichler class number formula and Deuring's type number formula give
+\[
+ t_p=\frac{2C_p+h(-4p)+\mathbf 1_{p\equiv3\, (4)}h(-p)}{4}.
+\]
+Here \(h(D)\) counts primitive positive binary forms of discriminant \(D\)
+up to proper equivalence \cite[Theorem 30.1.5 and Proposition 30.9.2]{voight}.
+We compute it by counting reduced triples \((a,b,c)\) with
+\(1\le a\le\sqrt{|D|/3}\), \(|b|\le a\le c\),
+\(b^2-4ac=D\) and \(\gcd(a,b,c)=1\), taking \(b\ge0\) when
+\(|b|=a\) or \(a=c\).
+
+At each \(5\le p<4096\) we construct positive definite even matrices
+\[
+ M=\begin{pmatrix}2a&w&v\\ w&2b&u\\ v&u&2c\end{pmatrix},
+ \qquad c=\frac{p+au^2+bv^2-uvw}{4ab-w^2}.
+\]
+Our search takes \(a\ge1\) with \(2a^3\le p\),
+\(a\le b\le\lfloor\sqrt{p/(2a)}\rfloor\),
+\(0\le v,w\le a\), and \(-b\le u\le b\), keeping integral \(c\ge b\).
+The leading principal minors are \(2a,4ab-w^2,2p>0\). The Clifford
+correspondence of Section~\ref{sec:axis} therefore produces a genuine
+maximal order with Gross matrix \(G=\operatorname{adj}M\) for every
+matrix retained.
+
+Put \(B=\lfloor(4p+4)/15\rfloor\). For each \(G\) we enumerate the
+primitive vectors up to sign with \(n=\boldsymbol{x}^{\mathsf T}G\boldsymbol{x}\le B\).
+Since \(G^{-1}=M/(2p)\), Cauchy--Schwarz gives
+\[
+ x_1^2\le Ba/p,\qquad x_2^2\le Bb/p,\qquad x_3^2\le Bc/p.
+\]
+We keep the representative whose first nonzero coordinate is positive.
+The program checks that at each represented \(n\) there is exactly one
+such vector and sets bit \(n\) of a nonnegative integer. Thus the binary
+integer encodes the full primitive prefix up to \(B\), including its
+zero coefficients. Matrices giving different integers belong to different
+types. The program checks that it has obtained exactly \(t_p\) distinct
+integers. Since the actual type set has this cardinality, every type occurs
+and every type has a different prefix. In particular, the search ranges
+need not constitute a fundamental domain. The equality of cardinalities
+certifies both enumeration and separation through the trial cutoff \(B\).
+
+\paragraph{Pair comparisons.}
+For every unordered pair of distinct prefix integers \(s,t\), the first
+Gross difference is the index of the lowest set bit of the bitwise
+exclusive-or of \(s\) and \(t\), with bit \(0\) the units bit. Taking
+the maximum gives the largest first Gross difference. Keeping the number
+of ties and inspecting the lowest set bits of the two maximizing
+prefixes also gives the multiplicity and, when both first bits are
+\(15\), the common shortest norm. The transfer to order degrees uses
+\(h\mapsto\lceil h/4\rceil\).
+
+There are \(564\) primes, \(50\,682\) types, and \(3\,114\,181\)
+unordered pairs within the individual characteristics. In both sharp
+classes there is a unique maximizing Gross pair, and its first difference
+is \((4p+1)/15\) for \(p\equiv11\pmod{15}\) and \((4p+4)/15\) for
+\(p\equiv14\pmod{15}\). This pair has common minimum \(15\) except
+at \(11,29,41\). In every other characteristic with two or more types
+the Gross maximum is strictly less than \(4p/15\). Outside the two
+classes, equality with the rounded Gross bound occurs only at \(43\).
+Equality with the rounded order-degree bound occurs at precisely
+\[
+ 17,\ 19,\ 23,\ 31,\ 37,\ 43,\ 53,\ 67,\ 79,\ 127
+\]
+outside these classes among characteristics having at least two types.
+The five single-type primes in this calculation are \(2,3,5,7,13\);
+the order-degree bound is zero for the first four.
+
+The supplement also supplies \texttt{crosscheck.py}. It generates matrices
+from marked binary blocks by a different search and directly enumerates
+the four-variable order norm. It recovers the individual relation between
+the first Gross difference and the first order degree on all
+\(3\,114\,181\) pairs. A further check on published quaternion bases
+from He--Korpal--Tran--Vincent \cite{HKTV} covers the \(25\) primes
+through \(97\), comprising \(88\) types and \(159\) pairs.
+
+A third computation, \texttt{cm\_crosscheck.py}, works with curves
+instead of quaternion matrices. For each order discriminant \(-d\)
+with \(d<p\) and \(p\) inert in \(\mathbb Q(\sqrt{-d})\),
+the irreducible factors of the ring class polynomial \(H_{-d}\bmod p\)
+give the Frobenius orbits admitting a primitive sign pair of norm \(d\)
+\cite[Corollaries~2.6--2.7]{CX}. Here a primitive sign pair corresponds
+to an optimal image of the quadratic order in the endomorphism ring;
+the short-shell bound in Section~\ref{sec:transfer} makes presence
+equivalent to a count of one. The program checks that it recovers the
+full number of orbits, sums the contributions of the integral multiples
+of these vectors in \eqref{eq:tracefiber}, and independently
+recovers all six entries of every row of the finite table.
+
+\section{Proof of the degree bound}\label{sec:conclusion}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For \(p\ge4096\), Sections~\ref{sec:geometry} and~\ref{sec:axis} show
+that every pair apart from the two indicated congruence families has
+\(15h\le4p-59\). In each of the two congruence classes there is one
+exceptional pair, with \(15h=4p+1\) in class \(11\) and \(15h=4p+4\)
+in class \(14\). In particular \(15h\le4p+4\) always. For the primes
+below \(4096\) this last inequality and the values in the two classes
+are established in Section~\ref{sec:finite}.
+
+If \(n\) is the first endomorphism degree at which the pair differs,
+Proposition~\ref{prop:transfer} gives \(h\in\{4n-1,4n\}\). Thus
+\(60n\le15h+15\le4p+19\). Since \(15n-p\) is an integer, it is at
+most four. In the two sharp classes, taking the ceiling after dividing
+the displayed exact \(h\) by four gives the claimed values of \(H(p)\).
+For large primes outside those classes the stronger inequality gives
+\(60n\le4p-44\), so \(n\le\lfloor(p+4)/15\rfloor-1\).
+The remaining equalities, including the single-type cases, are
+precisely those recorded in Section~\ref{sec:finite}.
+\end{proof}
+
+\paragraph{Data and code.}
+The public supplement contains the primary certificate, both independent
+checks, and the prime-by-prime results. The \href{https://github.com/sugish/gross-lattice-crossings/tree/paper/sharp-endomorphism-degree/paper/recognition}{public repository}
+contains the source of the article and reproduction instructions.
+
+\paragraph{Use of generative AI.}
+OpenAI Codex contributed to the development and checking of the
+mathematical arguments, the literature search and citation checks,
+the writing and testing of the computational certificates, and the
+drafting and revision of the text of all sections.
+
+\begin{thebibliography}{99}
+\bibitem{BLP}
+Y.~Bilu, F.~Luca and A.~Pizarro-Madariaga,
+\href{https://doi.org/10.1016/j.jnt.2015.07.004}{Rational products of singular moduli},
+\emph{J. Number Theory} \textbf{158} (2016), 397--410.
+\bibitem{Cervino}
+J.~M.~Cervi\~no,
+\href{https://arxiv.org/abs/math/0404538}{On the correspondence between supersingular elliptic curves and maximal quaternionic orders},
+arXiv:math/0404538 (2004).
+\bibitem{CX}
+M.~Chen and J.~Xue,
+\href{https://sxzz.whu.edu.cn/html/2022/2/20220203.htm}{On \(\mathbb F_p\)-roots of the Hilbert class polynomial modulo \(p\)},
+\emph{J. Math. (Wuhan)} \textbf{42} (2022), 108--120.
+\bibitem{CG}
+I.~Chevyrev and S.~D.~Galbraith,
+\href{https://doi.org/10.1112/S1461157014000254}{Constructing supersingular elliptic curves with a given endomorphism ring},
+\emph{LMS J. Comput. Math.} \textbf{17} (2014), suppl.~A, 71--91.
+See also \href{https://arxiv.org/html/1301.6875v4#S5.SS2}{the extended version, \S5.2}.
+\bibitem{GL}
+E.~Z.~Goren and J.~R.~Love,
+\href{https://doi.org/10.4153/S0008414X24000592}{On elements of prescribed norm in maximal orders of a quaternion algebra},
+\emph{Canad. J. Math.} \textbf{77} (2025), 1938--1965.
+\bibitem{survey}
+E.~Z.~Goren and J.~R.~Love,
+\href{https://doi.org/10.3233/NICSP250005}{Supersingular elliptic curves, quaternion algebras and applications to cryptography},
+in \emph{Abelian Surfaces and Isogeny-Based Cryptography},
+NATO Sci. Peace Secur. Ser.~D \textbf{66} (2025), 123--200,
+\href{https://arxiv.org/abs/2410.06123}{arXiv:2410.06123}.
+\bibitem{Gross}
+B.~H.~Gross, Heights and the special values of \(L\)-series,
+in \emph{Number Theory} (Montreal, 1985), CMS Conf. Proc.~\textbf{7},
+Amer. Math. Soc., Providence, RI, 1987, 115--187.
+\bibitem{HKTV}
+C.~He, G.~Korpal, H.~T.~N.~Tran and C.~Vincent,
+\href{https://arxiv.org/abs/2503.03478v3}{Gross lattices of supersingular elliptic curves},
+arXiv:2503.03478v3 (2026).
+\bibitem{Ogg}
+A.~P.~Ogg,
+\href{https://doi.org/10.1215/ijm/1256048830}{On the Weierstrass points of \(X_0(N)\)},
+\emph{Illinois J. Math.} \textbf{22} (1978), 31--35.
+\bibitem{Schiemann}
+A.~Schiemann,
+\href{https://doi.org/10.1007/s002080050086}{Ternary positive definite quadratic forms are determined by their theta series},
+\emph{Math. Ann.} \textbf{308} (1997), 507--517.
+\bibitem{project}
+\texttt{sugish} (maintainer),
+\href{https://github.com/sugish/gross-lattice-crossings/blob/6027545223c0c3a4541216e01910638a0517a0e0/paper/gross-lattice-crossings.pdf}{Primitive representation counts of Gross lattices cross at linear norm},
+research manuscript (2026), Proposition~6.1.
+\bibitem{voight}
+J.~Voight, \emph{\href{https://doi.org/10.1007/978-3-030-56694-4}{Quaternion Algebras}},
+Graduate Texts in Mathematics \textbf{288}, Springer, Cham, 2021.
+\end{thebibliography}
+\end{document}
