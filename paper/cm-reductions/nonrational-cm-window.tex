@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage{microtype,booktabs,array,longtable}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=black,urlcolor=blue!55!black]{hyperref}
+\usepackage{bookmark}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\setlength{\emergencystretch}{2.2em}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\hypersetup{pdftitle={Common nonrational supersingular reductions in a square-root window},pdfauthor={Hiroki Sugishita}}
+\title{Common nonrational supersingular reductions in a square-root window}
+\author{Hiroki Sugishita\\[2pt]\small Forcus, Inc.\\[-1pt]\small\texttt{sugishita@forcus.inc}}
+\date{\small Internal research draft \(\cdot\) 1 December 2026}
+\begin{document}
+\maketitle
+\textbf{Abstract.} We determine how many short fundamental discriminants must be tested together to decide whether a finite family of Hilbert class polynomials has a common irreducible quadratic factor modulo \(p\). For discriminants bounded by \(C\sqrt p\), with \(C>0\) fixed, the number at all sufficiently large primes is an explicit step function of \(C\). Its first jump points are 10, 70 and 770, and in general they are twice the products of the consecutive primes beginning at five. The starting value is two. We also construct obstructions of every fixed size at the square-root scale using prime elements of \(\mathbb Q(\sqrt3)\), independently of the marked equidistribution argument.
+
+Let \(p>3\), and let each label \(d\) have \(-d\) a negative fundamental discriminant, \(d<p\), with \(p\) inert in its quadratic field. Let \(S_p(d)\) be the geometric roots of the Hilbert class polynomial modulo \(p\), and \(S_p^{\rm nr}(d)\) its roots lying outside \(\mathbb F_p\). A minimal obstruction is a family with empty intersection whose every proper subfamily has a nonempty intersection. The corresponding Helly number is the least positive integer \(h\) for which checking subfamilies of at most \(h\) elements always decides whether the whole intersection is nonempty. We use \(h_p(C)\) for the nonrational version with \(d\le C\sqrt p\). All logarithms are natural.
+
+\textbf{Theorem.} For any fixed \(C>0\), the following equality holds for every sufficiently large prime \(p\), where \(\ell_j\) is the \(j\)-th prime: \[
+  h_p(C)=\max\biggl(\{2\}\cup\biggl\{m\ge3:2\prod_{j=3}^{m}\ell_j<C\biggr\}\biggr).
+\] Thus its eventual value is asymptotic to \(\log C/\log\log C\) as \(C\) grows. The upper bound comes from the area of two primitive Gross vectors and the different primes forced by distinct omissions. The lower bound uses integral slopes and open parts of the real shape space chosen separately for each family size. A second proof of square-root obstructions on a positive lower density of primes uses a fixed real quadratic field and a squarefree sieve.
+
+The common geometric and rational intersection theorems used below are proved in the companion \emph{Common supersingular reductions of short CM discriminants}. The all-prime lower bound uses the finite-level equidistribution and squarefree tail in the companion \emph{The least fundamental CM discriminant at prime-field supersingular curves}, supplied in the same archive. The characteristic threshold can depend on \(C\).
+
+\section{A finite bound for nonrational roots in the square-root window}\label{a-finite-bound-for-nonrational-roots-in-the-square-root-window}
+
+Let \(S_p^{\mathrm{nr}}(d)=S_p(d)\setminus\mathbb F_p\). For a real cutoff \(X<p\), let \(h_{\mathrm{geom}}(p,X)\) and \(h_{\mathrm{nr}}(p,X)\) be the least positive integers \(h\) such that testing every subfamily of at most \(h\) admissible labels \(d\le X\) suffices for a common geometric or nonrational root, respectively. The labels are distinct negative fundamental discriminants in absolute value and the corresponding fields are inert at \(p>3\). Put \[
+ W(Y)=\max\bigl(\{\,\omega(k):1\le k\le Y,\ k\in\mathbb Z\,\}\cup\{0\}\bigr),
+\] where \(\omega(k)\) counts distinct prime divisors and \(\omega(1)=0\).
+
+\textbf{Proposition.} For every such \(p,X\), \[
+ h_{\mathrm{nr}}(p,X)\le
+ \max\left\{h_{\mathrm{geom}}(p,X),\ 2+W\!\left(\frac{X}{2\sqrt p}\right)\right\}.
+\] Consequently \(h_{\mathrm{nr}}(p,C\sqrt p)\le\max\{5,2+W(C/2)\}\) whenever \(C\sqrt p<p\). For fixed \(C>0\) and all sufficiently large \(p\), the bound improves to \(2+W(C/2)\). The same improved bound holds whenever \(X\le3^{1/3}p^{2/3}\), with \(C=X/\sqrt p\).
+
+\textbf{Proof.} Consider an inclusion-minimal family \(d_1,\ldots,d_n\) with no common nonrational root. If it has no common geometric root, every proper nonempty subfamily does have a geometric root by minimality. Hence \(n\le h_{\mathrm{geom}}(p,X)\). If the family has a common geometric root, all its common points are rational. Choose one and choose a supersingular \(\mathbb F_p\)-model with endomorphism ring \(R\) over \(\overline{\mathbb F}_p\) and Frobenius \(\pi\), so \(\operatorname{trd}(\pi)=0\) and \(\operatorname{nrd}(\pi)=p\). The result is immediate when \(n\le2\). Assume \(n\ge3\). Sign the Gross vectors \(x_i\in L_R\) as in Lemma 2. They lie in \(\pi^\perp\) by the rational-root argument, and any two are independent because the labels are distinct fundamental discriminants. Put \[
+           L=\sum_{i=1}^n\mathbb Z x_i,\qquad
+           L_0=\mathbb Z x_1+\mathbb Z x_2 .
+\]
+
+Every \(x_i\) is necessary to generate \(L\). Indeed, suppose \(x_i=\sum_{j\ne i} b_j x_j\) with \(b_j\in\mathbb Z\). The subfamily omitting \(i\) has a common nonrational root. Sign its Gross vectors \(y_j\) in the corresponding order \(R'\) by Lemma 2. Their Gram matrix agrees with that of the \(x_j\), so \(y_i=\sum_{j\ne i}b_jy_j\in L_{R'}\) has norm \(d_i\). Equivalently the lift of \(y_i\) differs from the corresponding sum of the integral lifts by an integer scalar, since \[
+ d_i=\left\|\sum_{j\ne i}b_jx_j\right\|^2
+         \equiv\sum_{j\ne i} b_j d_j \pmod2.
+\] Thus the same nonrational point would also support \(d_i\), contrary to minimality.
+
+The fundamental discriminant makes \(x_1\) primitive in \(L_R\), hence in \(L\). In fact, writing \(x_1=kz\) for \(z\in L_R\) and an integer \(k>1\) would give \(-d_1=k^2(-\|z\|^2)\), where \(-\|z\|^2\) is already the discriminant of a quadratic order. This contradicts fundamentality. Therefore the quotient \(L/\mathbb Z x_1\) is infinite cyclic, and its finite quotient \(L/L_0\) is cyclic of order \(I=[L:L_0]\).
+
+The area of \(L\) is a positive integral multiple of \(2\sqrt p\). To see this, lift a basis \(x,y\) of \(L\) to \(a,b\in R\) with \(x=2a-\operatorname{trd}(a)\) and \(y=2b-\operatorname{trd}(b)\). The commutator \([a,b]\) is perpendicular to \(x,y\) and belongs to \(R\cap\mathbb Q\pi=\mathbb Z\pi\). The last equality holds because \(\pi\) is primitive in \(R\), as its norm is prime. The parallelogram area equals \(\|[x,y]/2\|=2\|[a,b]\|\). Comparing areas now gives \[
+ I=\frac{\operatorname{area}(L_0)}{\operatorname{area}(L)}
+ \le\frac{\sqrt{d_1d_2}}{2\sqrt p}\le\frac X{2\sqrt p}.
+\]
+
+The images of \(x_3,\ldots,x_n\) form an irredundant generating set of \(L/L_0\). For each such generator the other images generate a proper subgroup, contained in a maximal subgroup of prime index \(q\mid I\). The omitted generator lies outside that maximal subgroup and all other generators lie inside. Two different omissions must therefore give distinct maximal subgroups. A cyclic group has exactly one maximal subgroup for every prime divisor of its order, whence \(n-2\le\omega(I)\le W(X/(2\sqrt p))\). This proves the proposition. The geometric estimates \(h_{\mathrm{geom}}\le5\) and \(h_{\mathrm{geom}}\le2\) for \(X\le3^{1/3}p^{2/3}\) give the stated consequences. \(\square\)
+
+The bound \(\omega(I)\) for an irredundant generating set of a cyclic group is classical. It is the cyclic case of the finite-abelian-group theorem used by Aliev et al.~in their sparse lattice generation bound. Their Proposition 1 also uses divisors obtained by deleting individual prime-power factors to show optimality in the unrestricted lattice setting. Here the omission of a CM label forces irredundancy, the Frobenius plane supplies the bound on \(I\), and the primitivity of every Gross vector gives the refinement below. \href{https://doi.org/10.1007/s10107-021-01657-8}{Aliev et al., \emph{Sparse representation of vectors in lattices and semigroups}, Theorems 1 and 7, Proposition 1}.
+
+\textbf{Primorial refinement.} Let \(\ell_j\) denote the \(j\)-th prime, beginning with \(\ell_1=2,\ell_2=3\). Any minimal nonrational obstruction of size \(n\ge3\) that has a common geometric point satisfies \[
+               \prod_{j=3}^{n}\ell_j < \frac{X}{2\sqrt p}.             \tag{3}
+\] In particular these obstructions of sizes three, four and five require respectively \(X>10\sqrt p,\ X>70\sqrt p,\ X>770\sqrt p\). In each of the corresponding closed windows only the geometric obstructions and nonrational obstructions of smaller size can remain. For all sufficiently large \(p\), the geometric Helly number in each window is at most two. It follows, for example, that pairwise testing suffices for common nonrational roots throughout \(d_i\le10\sqrt p\) for sufficiently large \(p\).
+
+\textbf{Proof.} For each omission form \(L_i=\sum_{j\ne i}\mathbb Z x_j\). It has rank two and has index greater than one in \(L\) by nonredundancy. Select a prime \(q_i\) dividing that index. In \(L/q_iL\) the images of all \(x_j\) with \(j\ne i\) then span a proper subspace. Every \(x_j\) is primitive in \(L\) by fundamentality, so this subspace is a line. The omitted \(x_i\) lies off that line because the complete family generates \(L\). If two distinct omissions \(i,j\) had the same prime, choose \(k\ne i,j\). The nonzero reduction of \(x_k\) would identify the two lines, whereas the reduction of \(x_i\) lies on only one of them. Hence the \(n\) primes \(q_i\) are distinct.
+
+Renumber so \(q_1<q_2<\cdots<q_n\) and use \(x_1,x_2\) as base pair. For every \(k\ge3\), both base vectors reduce to the same line modulo \(q_k\), so \(q_k\) divides \([L:L_0]\). Thus \(\prod_{j=3}^n\ell_j\le\prod_{j=3}^n q_j\le[L:L_0]\). Since the two base labels are distinct and both at most \(X\), the area comparison above gives \([L:L_0]\le\sqrt{d_1d_2}/(2\sqrt p)<X/(2\sqrt p)\). This proves (3). \(\square\)
+
+\section{The two-label lower bound in every fixed window}\label{the-two-label-lower-bound-in-every-fixed-window}
+
+\textbf{Lemma.} Fix \(C>0\). For every sufficiently large prime \(p\), there are two admissible labels \(d_1,d_2\le C\sqrt p\) for which each Hilbert class polynomial has a nonrational root and the two polynomials have no common geometric root. Consequently \(h_{\mathrm{nr}}(p,C\sqrt p)\ge2\). In particular \(h_{\mathrm{nr}}(p,C\sqrt p)=2\) for \(0<C\le10\) and all sufficiently large \(p\).
+
+\textbf{Proof.} Put \(c=\min(C,1)\), \(X=c\sqrt p\) and \(I=(X/2,X]\). We first show that the number of squarefree \(d\in I\) with \(d\equiv7\bmod8\) and \(({-d}/p)=-1\) is asymptotic to \(X/(4\pi^2)\). Möbius inversion, using \(a^2\equiv1\bmod8\) for odd \(a\), gives the unweighted count of squarefree integers in the indicated progression as \[
+ \frac X{16}\prod_{\ell\ {\rm odd\ prime}}(1-\ell^{-2})+O(\sqrt X)
+   =\frac X{2\pi^2}+O(\sqrt X).
+\] Here each term \(a\le\sqrt X\) has a counting error \(O(1)\), and extending the Euler sum costs \(O(\sqrt X)\). Write \(\chi_p=(\cdot/p)\). The corresponding character-weighted count is \[
+ \sum_{\substack{a\le\sqrt X\\a\ {\rm odd}}}\mu(a)
+       \sum_{\substack{b\in I/a^2\\b\equiv7\bmod8}}\chi_p(b),
+\] since \(a<p\). Writing \(b=8k+7\) turns the inner sum into \(\chi_p(8)\) times a shifted consecutive sum. The Burgess bound with \(r=2\), uniform in the starting point, bounds an interval of length \(N\) by \(O(N^{1/2}p^{3/16+o(1)})\). Here \(N\ll 1+X/a^2\). Summing over \(a\) gives \(O(\sqrt X p^{3/16+o(1)}\log(2X))=p^{7/16+o(1)}=o(X)\) for fixed \(c\). As \(0<d<p\), the inert indicator is \((1-\chi_p(-1)\chi_p(d))/2\), yielding the assertion. \href{https://doi.org/10.1112/plms/s3-13.1.524}{Burgess, \emph{On character sums and L-series II}}.
+
+For each such \(d>16\), the discriminant \(-d\) is fundamental and \(2\) splits as \(\mathfrak l\bar{\mathfrak l}\) in its quadratic field. The ideal \(\mathfrak l^2\) is nonprincipal. Indeed a nonrational integer has norm at least \(d/4>4\), and the only rational integers of norm 4 are \(\pm2\), which generate \(\mathfrak l\bar{\mathfrak l}\). The class of \(\mathfrak l\) therefore lies outside the class group's 2-torsion. All \(h(-d)\) roots remain distinct because \(d<p\), while at most \(|\operatorname{Cl}(-d)[2]|<h(-d)\) are rational. Thus each label has a nonrational root. \href{https://sxzz.whu.edu.cn/html/2022/2/20220203.htm}{Chen--Xue, Theorem 1.1 and Corollary 2.7}.
+
+Take any two distinct labels counted above. Their fields are distinct and \(d_1d_2\le X^2\le p\). A common geometric root would give two independent Gross vectors in one maximal order, with positive binary Gram determinant divisible by \(4p\). This contradicts the upper bound \(d_1d_2\) for that determinant. The two labels thus form a minimal obstruction. \href{https://www2.math.kyushu-u.ac.jp/~mkaneko/papers/06supersingular_j_invariants.pdf}{Kaneko, Theorem 2}. \(\square\)
+
+\section{Obstructions in every sufficiently large characteristic}\label{obstructions-in-every-sufficiently-large-characteristic}
+
+Fix \(m\ge3\). There are constants \(C_m,c_m>0\) such that, at \textbf{every sufficiently large prime} \(p\), at least a proportion \(c_m\) of the rational supersingular \(j\)-invariants support the following construction. There exist distinct negative fundamental discriminants \(-d_1,\ldots,-d_m\), inert at \(p\), with \(d_i\le C_m\sqrt p\). The entire family has this \(j\)-invariant as its unique common geometric root; after omitting any one label there is also a common nonrational root. The constants depend on \(m\); this argument provides no explicit lower bound on the first admissible prime. It uses the marked binary packet and ideal-class description of rational \(j\), with the uniform large-square estimate of the rational working paper. The elementary positive-density construction in the linear window is independent of these inputs.
+
+\subsection{An integral pattern}\label{an-integral-pattern}
+
+Choose distinct odd primes \(q_i>m+5\) and distinct integers \(k_i\) satisfying \[
+\begin{gathered}k_i\equiv\delta_{ij}\pmod{q_j},\qquad \gcd_i(k_i-k_1)=1,\\
+k_1\equiv1,\quad k_i\equiv0\ (i>1)\pmod{\ell^2}
+\quad(2<\ell\le m+5,\ \ell\text{ prime}).\end{gathered}
+\] For the last condition impose the same \(1,0,\ldots,0\) pattern modulo 2. After choosing CRT representatives, every prime of the combined modulus sees at least two residues among all \(k_i\). At every remaining prime dividing \(k_1-k_2\), adjust \(k_3\) by CRT to differ from \(k_1\). Thus all conditions hold simultaneously. Set \(v_i=(1,k_i)\) in an oriented basis of a rational Gross plane. Each vector is primitive and no two are proportional.
+
+\subsection{Compact real chart and the local tests}\label{compact-real-chart-and-the-local-tests}
+
+Consider the primitive Gross-plane branch, the nonprincipal genus of proper primitive forms of discriminant \(-16p\). The Gross form \(Q\) in this branch has Gram determinant \(4p\). Its odd values are \(3\bmod4\). This branch has at least half the mass of the combined proper-class packets, and those packets together count each rational geometric \(j\) twice. In particular, a positive proportion of its proper classes gives a uniformly positive proportion of rational \(j\)'s. Overlap of the two branches at an exceptional class does not affect the bound.
+
+Set \(K=\max(2,\max_i|k_i|)\), fixed for this \(m\), and use the oriented basis in which the area-one Gram matrix is near \(\operatorname{diag}(K,1/K)\). In an ordinary reduced-basis chart with the short vector first, the change \((e_{\rm short},e_{\rm long})\mapsto(e_{\rm long},-e_{\rm short})\) belongs to \(\mathrm{SL}_2(\mathbb Z)\). Applying this one fixed change to the real coordinates and the residue markings preserves the finite special-linear measures in every determinant component. At the displayed matrix the squared length of \(v_i=(1,k_i)\) is \(K+k_i^2/K\le2K\). By continuity a relatively compact open chart of positive Haar mass and Haar-null boundary can be chosen nearby, away from fundamental-domain boundaries, on which all these squared lengths are \(<3K\). The consistently ordered basis is unique on that chart up to simultaneous sign. Hence \(Q(v_i)<C_m\sqrt p\) for \(C_m=6K\). The chart and its mass may depend on \(m\); neither varies with \(p\).
+
+\begin{itemize}
+\tightlist
+\item
+  At 2 the mod-2 reduction of a primitive Gross form is the square of a nonzero linear form, with a unique even line. Use a determinant-one basis change to put the second basis vector on that line. The first vector is odd and all \(Q(1,k_i)\) are then \(3\bmod4\). The event has probability \(1/3\) under uniform special-linear marking, in each of the selected dyadic nonprincipal components.
+\item
+  At the omission prime \(q_i\), require \(Q(1,0)=-1\bmod q_i\) and \(Q(1,1)\ne0\bmod q_i\). These two requirements are attainable in \textbf{each} determinant component. In fact, any scalar twist of any nondegenerate binary form \(F/\mathbb F_q\) represents \(-1\): use the product of the two coordinates in the split case, and surjectivity of the quadratic-field norm in the other case. Pick \(a\) with \(F(a)=-1\) and \(b_0\) with \(\det(a,b_0)=1\). As \(t\) varies, \(F(a+b_0+ta)\) has degree two with nonzero leading coefficient. Some \(t\in\mathbb F_q\) works. The basis \((a,b_0+ta)\) has determinant one. Thus the probability is at least \(1/|\mathrm{SL}_2(\mathbb F_{q_i})|\), independent of the scalar twist, determinant class and \(p\ne q_i\). All \(d_j\) are units at \(q_i\). For \(j\ne i\), also \(-d_j\equiv1\bmod q_i\).
+\item
+  At each other odd \(\ell\le m+5\), the directions reduce to at most two vectors modulo \(\ell^2\). Under the uniform special-linear mark a single primitive vector has probability at most \(2/(\ell(\ell+1))\) of \(\ell^2\mid Q(v)\). Indeed the split form has two isotropic projective lines mod \(\ell^2\), out of \(\ell(\ell+1)\); the anisotropic form has none. Therefore the local joint success probability is at least \(1-4/(\ell(\ell+1))>0\).
+\item
+  At every remaining odd \(\ell\) different from \(p\), the same union bound gives \(1-2m/(\ell(\ell+1))>0\). The product over these primes is strictly positive. No lower bound on the splitting density is needed.
+\end{itemize}
+
+\subsection{Keeping the squarefree sieve uniform}\label{keeping-the-squarefree-sieve-uniform}
+
+For fixed \(Z\ge\max q_i\), put the finite tests through \(Z\) at level \(16\prod_{2<q\le Z}q^2\). Given an arbitrary sequence of primes tending to infinity, pass to a subsequence on which the reference norm at that level is fixed and the torus-packet measures converge. The full-packet adelic theorem gives invariance under the image of \(\mathrm{SL}_2(\mathbb A)\); selection of the nonprincipal genus is clopen through the dyadic determinant class, of full-packet mass \(1/2\). On each surviving determinant component the real Haar chart and uniform finite special-linear actions factor; the latter factor by CRT. The fixed-component local norm \(F\) may change, but every lower bound above holds for every such \(F\). Thus the liminf of the finite test is at least a constant \(b_m>0\) \textbf{independent of \(Z\) and of the original sequence}, using the convergent positive product in Section 2. The chart and residue tests have boundary of measure zero. This argument asks for no equidistribution rate or uniformity in growing level. the marked packet proof in the rational distribution companion and \href{https://annals.math.princeton.edu/wp-content/uploads/annals-v173-n2-p05-p.pdf}{Einsiedler--Lindenstrauss--Michel--Venkatesh, Theorem 4.6}.
+
+In the combined two-copy-per-\(j\) packet this success event has lower limiting measure at least \(b_m/2\). By the uniform rational large-square estimate, the upper limiting fraction of rational \(j\)'s with \emph{any} primitive vector of norm at most \(C_m\sqrt p\) divisible by an odd square \(q^2\), \(q>Z\), is \(O_{C_m}(\sum_{q>Z}q^{-2})\). Equivalently the same bound applies to the pullback of this bad set to the combined packet. Choose \(Z\) once so this bound is \(<b_m/4\), then let \(p\) grow. The surviving packet classes have all the desired \(Q(v_i)\) odd, squarefree, and \(3\bmod4\). Their image among rational \(j\)'s has at least their combined-packet mass. This proves a positive lower limiting proportion for every prime sequence, hence a uniform positive proportion for all sufficiently large primes. the large-square estimate in the rational distribution companion and \href{https://arxiv.org/abs/2608.13371}{the primitive-plane identification of Kazalicki--Slijep\v{c}evi\'{c}}.
+
+\subsection{Recovering the obstruction}\label{recovering-the-obstruction}
+
+Let \(x,y\) be the plane basis and \(z_i=x+k_i y\). The congruences at 2 allow lifts \(\gamma=(1+x)/2,\ \alpha=y/2\) to the maximal order \(R\), and \(\gamma_i=(1+z_i)/2=\gamma+k_i\alpha\). The pair of lifts \(\gamma,\alpha\) generates \(R\), since its order's reduced discriminant is \(\operatorname{nrd}[\gamma,\alpha]=\det\mathrm{Gram}(x,y)/4=p\). By the gcd condition the entire family of \(\gamma_i\)'s also generates \(R\). The commutator \(\pi=[\gamma,\alpha]\) is a pure element of norm \(p\) perpendicular to the plane. When \(p\) is large all \(d_i<p/2\). Distinct primitive axes in that range have distinct norms by the rank-one reduction of the Gross Gram matrix modulo \(p\); split \(p\) cannot embed and \(p\nmid d_i\). Any common geometric root yields the same signed Gram configuration by the short-range argument, hence a conjugate of \(R\). Its type is the Frobenius orbit of this rational \(j\), proving uniqueness.
+
+For fixed \(i\) all \(\gamma_j,\ j\ne i\), reduce to \(\gamma\bmod q_i\). The reduction of \(x\) has two distinct eigenvalues \(+1,-1\). The invertible normal element \(\pi\) anti-commutes with \(x\) and exchanges the two eigenlines. Passing at \(q_i\) to the neighboring maximal order preserving one such line keeps all \(\gamma_j,\ j\ne i\), and removes \(\pi\). At all other primes keep \(R\). The resulting maximal order \(R_i\) is nonrational: if a pure element of norm \(p\) belonged to it, its pairings with two of the independent \(z_j,\ j\ne i\), would be multiples of \(p\) of absolute value strictly less than \(p\). It would have to be normal to the same plane and equal to \(\pm\pi\). This proves the common quadratic factor after each omission, using no formula for its exact degree-two count. the neighbor argument in the finite-intersection companion.
+
+\section{Exact thresholds for the square-root window}\label{exact-thresholds-for-the-square-root-window}
+
+Let \(\ell_j\) denote the \(j\)-th prime, starting with \(2,3,5\), and put \[
+             D_m=\prod_{j=3}^m\ell_j\qquad(m\ge3).
+\] Recall that \(h_{\rm nr}(p,X)\) is the Helly number for nonrational supersingular roots with distinct admissible labels \(d\le X\).
+
+\textbf{Theorem.} For every fixed real \(C>0\), at all sufficiently large primes \(p\), \[
+ h_{\rm nr}(p,C\sqrt p)
+       =\max\bigl(\{2\}\cup\{m\ge3:2D_m<C\}\bigr).
+\] Thus the first values are \(2\) for \(0<C\le10\), \(3\) for \(10<C\le70\), and \(4\) for \(70<C\le770\). The strict inequality in the primorial bound determines which interval contains each endpoint.
+
+\textbf{Integral directions.} Fix \(m\ge3\) and write \(D=D_m\). Take \(v_i=(1,k_i)\) with \[
+ k_1=0,\qquad k_2=D,\qquad k_i=3D/\ell_i\quad(3\le i\le m).
+\] All slopes are distinct and lie in \([0,D]\). Their differences have gcd one, since \(D\) is squarefree, prime to \(3\), and its factor \(\ell_i\) does not divide \(k_i\). At each \(\ell_i\ge5\) only \(k_i\) is nonzero modulo \(\ell_i\). At \(3\) only \(k_2\) is nonzero. At \(2\) only \(k_1\) is even. These are exactly the \(m\) primes that will furnish the omission witnesses.
+
+\textbf{The real place.} In the chosen oriented basis consider the positive determinant-one Gram matrix \[
+                 G_D=\begin{pmatrix}D&-1\\-1&2/D\end{pmatrix}.
+\] The vectors \(v_1,v_2\) are orthogonal for \(G_D\) and both have squared length \(D\). For every other slope, \[
+              G_D[v_i]=D-2k_i+2k_i^2/D\le D .
+\] Fix \(C>2D\). Continuity gives a relatively compact open chart of positive Haar measure with every \(G[v_i]<C/2\). One may take the chart away from automorphism points, chart boundaries, and the finitely many loci of equal squared lengths. A fixed oriented change of integral basis puts the chart in the marked coordinates of the rational Gross-plane construction. The actual Gram form is \(2\sqrt p\,G\), so every resulting label is \(<C\sqrt p\).
+
+\textbf{The odd places.} Write \(F\) for a local binary Gram form in the primitive rational Gross-plane packet. For each odd marked prime \(q\in\{\ell_2,\ldots,\ell_m\}\), the common slope is zero and the exceptional slope is a nonzero \(r\bmod q\). In every determinant component \(F\) is nondegenerate for \(p\ne q\), and every nonsingular binary quadratic form over \(\mathbb F_q\) represents \(-1\), by the split product or the quadratic-field norm. Choose \(a\) with \(F(a)=-1\), complete to a determinant-one basis \((a,b)\), and replace \(b\) by \(b+ta\). The exceptional value \(F(a+r(b+ta))\) is a quadratic polynomial in \(t\) with nonzero leading coefficient. At most two choices fail, including at \(q=3\). The retained values are \(-1\bmod q\), so the common trace-one generator has two distinct eigenlines modulo \(q\). The exceptional value is a unit as well.
+
+At each remaining odd prime \(q>\ell_m\) with \(q\ne p\), the probability in the local special-linear marking that \(q^2\) divides some \(F(v_i)\) is at most \(2m/(q(q+1))\), by counting primitive isotropic lines modulo \(q^2\). This bound is less than one and summable over \(q\). The product of the corresponding success probabilities is positive.
+
+\textbf{The place above two.} In the primitive nonprincipal dyadic branch choose a determinant-one local basis with \[
+                F(X,Y)=uX^2+4p\,u^{-1}Y^2,\qquad u\equiv3\bmod4.
+\] Indeed an odd represented unit has this residue, and its invertibility permits orthogonalizing a complementary vector while retaining determinant one. Write \(a=e_1+t e_2,\ b=e_2\), choosing \(t=0\) or \(1\). For \(k\) odd, \[
+           F(a+kb)\equiv u+4(t+k)^2\pmod8 .
+\] Changing the parity of \(t\) exchanges \(3\) and \(7\). Choose \(t\) so that the common odd slopes give \(7\bmod8\). The omitted slope \(k_1=0\) still gives \(3\bmod4\), and the second basis vector has even norm. These conditions specify a nonempty open set of dyadic markings in each selected component.
+
+Let \(x,y\) be the resulting global vectors corresponding to the two basis vectors. Their integral quaternion lifts are \(\gamma=(1+x)/2\) and \(\alpha=y/2\). Modulo \(2\), all retained generators at this omission equal \(g=\gamma+\alpha\). Since \(N(x+ y)\equiv7\bmod8\), the polynomial of \(g\) is \(T^2-T+(1+N(x+y))/4\equiv T(T-1)\bmod2\). The normal element \(\pi\) of norm \(p\) anticommutes with \(x+y\); the integral identity \(\pi g=(1-g)\pi\) exchanges the two eigenlines even in characteristic two. Thus the neighboring order attached to either line contains the retained generators and excludes \(\pi\).
+
+\textbf{Realization and upper bound.} Apply the fixed-level equidistribution and large-square estimate for the primitive rational Gross-plane packet with the real and local conditions just established. Their finite-place probabilities have a positive lower product uniformly in the terminal sieve prime, and the large-square tail tends to zero with that prime. For each fixed \(m\ge3\) and \(C>2D_m\), every sufficiently large characteristic therefore realizes the indicated squarefree norms, all \(3\bmod4\). For such \(p\) the window is below \(p/2\). As in the rational-plane construction, the gcd of slope differences implies that the full family generates its rational maximal order, and short-norm Gram rigidity gives its unique common geometric root. At each of the \(m\) marked primes the neighboring order yields a nonrational common root of the corresponding omission. This proves \(h_{\rm nr}(p,C\sqrt p)\ge m\). The two-label lower bound supplies the baseline value for \(C\le10\).
+
+Conversely, for each fixed \(C\), geometric emptiness in this window is detected by a pair at all sufficiently large \(p\). Any larger minimal nonrational obstruction consequently has a common geometric root and satisfies \(2D_n<C\) by the primorial refinement. This proves the formula, including the case \(C=2D_m\).
+
+Finally, \(\log D_m\sim m\log m\) by the prime number theorem. The common eventual value in the formula is therefore asymptotic to \(\log C/\log\log C\) as \(C\to\infty\). The characteristic tends to infinity at each fixed window; the real chart and all marked levels may depend on that window.
+
+\section{A finite check near the first jump}\label{a-finite-check-near-the-first-jump}
+
+At \(p=1032086299\), take \(d=(321251,321271,167063)\), so that \(10<\max_i d_i/\sqrt p<10.000312\). The full monic gcd is \(L=X+463350330\). On omitting one label at a time in the displayed order the monic gcd is \(L(X^2+bX+c)\), where the pairs \((b,c)\) are \[
+ (274837072,519162584),\ (817612493,981391799),\ (513686239,73340933).
+\] Each quadratic is irreducible. The class polynomials have degrees 272, 348 and 380. These computations give an unconditional three-label obstruction just above 10.
+
+The next three jump points also admit finite near-threshold certificates. In the following table \(C_0=2D_m\), \(X=\max_i d_i\), and the final column is a strict upper bound for \(X/(C_0\sqrt p)-1\), which is positive in all three cases. The numbers can be checked by squaring integers.
+
+\[
+\begin{array}{rrrrr}
+m & C_0 & p & X &\text{upper bound}\\ \hline
+4&70&1217552351&2442611&2.867\cdot10^{-5}\\
+5&770&14831409428401&2965391579&2.597\cdot10^{-7}\\
+6&10010&2505503525540023&501050610059&1.998\cdot10^{-8}
+\end{array}
+\] For the four-label row the slopes are \(0,35,21,15\). The corresponding labels are 2442611, 2442471, 1270055 and 1246151. Direct class-polynomial gcds give the unique common rational invariant \(423388584\). Each omission adds one irreducible quadratic factor. For the five- and six-label rows the arithmetic certificates give the prime factorizations, the reduced discriminant of the base order and the split eigenlines at the indicated neighbors. At the smaller prime 7273237 the five-label construction was also checked from five integer class polynomials of degrees 814, 1223, 1007, 1196 and 1380. Their full gcd was \(X+5238336\), and each omission added exactly one irreducible quadratic factor.
+
+\section{A construction from prime elements of a real quadratic field}\label{a-construction-from-prime-elements-of-a-real-quadratic-field}
+
+\textbf{Theorem.} For every fixed integer \(m\ge3\) there is a constant \(C_m\) such that a set of primes of positive lower relative density admits distinct fundamental labels \(d_1,\ldots,d_m\le C_m\sqrt p\). Each intersection of \(m-1\) of the sets \(S_p^{\mathrm{nr}}(d_i)\) is nonempty. The full intersection of the \(S_p^{\mathrm{nr}}(d_i)\) is empty, and the full intersection of the \(S_p(d_i)\) consists of one rational point. In particular, for any fixed \(\epsilon>0\) the same conclusion holds with all \(d_i<\epsilon p\). The bound is on the scale of Kaneko's necessary inequality \(d_id_j\ge4p\) for a pair of distinct fundamental labels with a common supersingular root. \href{https://www2.math.kyushu-u.ac.jp/~mkaneko/papers/06supersingular_j_invariants.pdf}{Kaneko, Theorem 2\ensuremath{^{\prime}}}
+
+\subsection{Slopes and local conditions}\label{slopes-and-local-conditions}
+
+Choose distinct primes \(q_1,\ldots,q_m\equiv1\bmod12\) larger than \(2m+7\). We choose distinct positive integers \(k_1,\ldots,k_m\) with \[
+k_j\equiv\delta_{ij}\pmod{q_i},\qquad
+\gcd_{j>1}(k_j-k_1)=1 .
+\] For every prime \(\ell\le2m+7\) also require that \(k_1,\ldots,k_{m-1}\equiv0\bmod\ell^2\) and \(k_m\equiv1\bmod\ell^2\). Choose the first \(m-1\) slopes in their specified classes, using the Chinese remainder theorem. Their differences from \(k_1\) have a positive gcd \(g\) since \(m\ge3\) and the slopes differ. For each prime \(\ell\mid g\) outside the specified moduli, impose \(k_m\not\equiv k_1\bmod\ell\). The small primes and \(q_m\) already have this property; none of \(q_1,\ldots,q_{m-1}\) divides \(g\). The resulting simultaneous congruences give \(k_m\) as required.
+
+Write \(\mathcal O=\mathbb Z[\sqrt3]\), the integer ring of \(K=\mathbb Q(\sqrt3)\). We use prime elements \(\beta=2b+A\sqrt3\) in the open box \[
+ T<A<2T,\qquad T/10<b<T/5.
+\] Put \(p=3A^2-4b^2=-N_{K/\mathbb Q}\beta\) and \[
+ d_k=(3+4k^2)A+8kb .
+\] For a fixed integer modulus \(M\) divisible by \(8\), by every \(\ell^2\) with odd \(\ell\le2m+7\), and by the marked primes \(q_i\), impose \(\beta\equiv2+\sqrt3\bmod M\mathcal O\). Take \(M\) to have no further prime factors. This is a unit class of norm one. It gives integers \(A\equiv1\bmod4\), \(b\equiv1\bmod 3\), hence \(p\equiv3\bmod4\) and \(p\equiv2\bmod3\). A prime element in a quadratic field has absolute norm either a rational prime or the square of one. The last congruence excludes squares, so \(p\) is a rational prime. The ramified rational primes \(2,3\) and the marked primes cannot occur, since \(\beta\) is a unit at them. All \(d_k\) are \(3\bmod4\). At each small odd \(\ell\), the selected \(d_k\) are \(3\) or \(15\) modulo \(\ell^2\), both squarefree integers. At \(q_i\) the same reductions modulo \(q_i\) are nonzero. In particular \(-3A\) is a nonzero square modulo \(q_i\), since \(A\equiv1\) and \(q_i\equiv1\bmod3\).
+
+\subsection{Squarefree values among prime elements}\label{squarefree-values-among-prime-elements}
+
+We show that \(\gg_m T^2/\log T\) prime elements in the box and the specified class have squarefree \(d_{k_i}\) simultaneously. The test region in the two real embeddings is a convex parallelogram of area \(\asymp T^2\), with both absolute coordinates \(\asymp T\). In this region \(p\asymp T^2\). For each unit class modulo an integral ideal \(\mathfrak a\) with \(\mathrm N\mathfrak a<(\log(5T))^B\), Mitsui's theorem gives the logarithmically weighted count of prime elements as a positive constant depending on \(K\) times the area divided by \(\#(\mathcal O/\mathfrak a)^\times\), with error \[
+ O_{K,B}\bigl(T^2\exp(-c_{K,B}\sqrt{\log T})\bigr).
+\] The constant and error apply uniformly to the individual unit classes. In this Siegel--Walfisz range the error absorbs the contribution of a possible exceptional real zero. The argument uses only the existence of \(c_{K,B}>0\). \href{https://doi.org/10.4099/jjm1924.26.0_1}{Mitsui, \emph{Generalized Prime Number Theorem}, p.~35} · \href{https://arxiv.org/pdf/2209.11816\#page=2}{Kai, Theorem 1.2.1, equation (1.3), pp.~2--3}
+
+For each prime \(\ell\nmid M\), the change from coordinates \((A,b)\bmod\ell^2\) to \(\beta\bmod\ell^2\mathcal O\) is invertible. Each linear form \(d_k\) is primitive at \(\ell\), since a common prime divisor of \(3+4k^2\) and \(8k\) divides \(6\). Thus at most \(m\ell^2\) classes give some \(d_{k_i}=0\bmod\ell^2\), and there are at least \(\ell^4(1-1/\ell)^2\) unit classes. The excluded fraction \(\delta_\ell\) satisfies \[
+ 0\le\delta_\ell\le m/(\ell-1)^2<1.
+\] For each fixed \(Y\), the weighted main term after sieving \(\ell\le Y\) is the main term for the fixed class modulo \(M\) times \(\prod_{\ell\le Y,\ \ell\nmid M}(1-\delta_\ell)\), by the Chinese remainder theorem. The limiting product is positive.
+
+For \(Y<\ell\le(\log T)^2\) outside \(M\), apply the same estimate to each excluded unit class modulo \(M\ell^2\mathcal O\) in the fixed base class. The ideal norm is \(M^2\ell^4\), within the assertion for any fixed \(B>8\) and sufficiently large \(T\). At most \(O_m((\log T)^6)\) individual errors occur, by summing \(m\ell^2\) over this range. The total weighted count excluded is \(O_m(T^2/Y)+o_m(T^2)\). For \(\ell>(\log T)^2\) discard primality temporarily. Each \(d_{k_i}\) is a positive integer \(\ll_m T\), and for each fixed value of it there are \(O_m(T)\) lattice points in the box. There are at most \(O_m(T/\ell^2)\) positive multiples of \(\ell^2\) in its range. Summing over \(\ell\) and \(i\) bounds the unweighted loss by \(O_m(T^2/(\log T)^2)\), hence the weighted loss by \(o_m(T^2)\). Taking \(Y\) sufficiently large and then \(T\) large proves the assertion. In particular the \(d_i=d_{k_i}\) are distinct positive squarefree integers, since \(d_k\) increases strictly at positive \(k\). Their negatives are fundamental discriminants.
+
+Every rational prime counted has at most two prime ideals above it. Generators of each ideal differ by units. Their first real embeddings lie between positive absolute constant multiples of \(T\), and the first embeddings of the units form a discrete geometric progression in absolute value. Thus the multiplicity of the norms in the box is bounded independently of \(T\). Since \(p<12T^2\), taking \(T=\sqrt{X/12}\) proves a lower bound \(\gg_m X/\log X\) for the number of distinct such primes up to \(X\). Also \(d_i\ll_m T\ll_m\sqrt p\); discard finitely many \(p\) to ensure \(d_i<p\).
+
+\subsection{The common rational root}\label{the-common-rational-root}
+
+For these \(A,b,p\), realize pure vectors \(x,y\) with norm Gram matrix \[
+ \begin{pmatrix}4A&4b\\4b&3A\end{pmatrix},\qquad \det=4p.
+\] One realization uses \(I^2=-4A,\ J^2=-p,\ IJ=-JI\), with \(x=I\) and \(y=(4bI+2IJ)/(4A)\). The elements \(\alpha=x/2\) and \(\gamma=(1+y)/2\) have integral traces and norms, and \(\operatorname{trd}(\alpha\gamma)=-2b\). Their squares and the anticommutator identity show that \(R=\mathbb Z[\alpha,\gamma]\) has basis \(1,\alpha,\gamma,\alpha\gamma\). Its reduced discriminant, from the trace pairing on this basis, is \((N(x)N(y)-\langle x,y\rangle^2)/4=p\). The ambient quaternion algebra is definite and ramifies at some finite prime, whose product with the other finite ramified primes divides this discriminant. Thus the algebra is \(B_{p,\infty}\), and \(R\) is maximal. The commutator \(\pi=[\alpha,\gamma]\) is pure, perpendicular to both \(x,y\), and satisfies \(N(\pi)=p\).
+
+The element \(\gamma+k_i\alpha\) has trace one and discriminant \(-N(y+k_ix)=-d_i\). These maximal quadratic rings are optimally embedded in \(R\), so its type gives a common root. The embedded quadratic fields are inert at \(p\) because \(p>d_i\) and the local quaternion algebra is division. Since \(\pi^2=-p\), this root is rational. \href{https://sxzz.whu.edu.cn/html/2022/2/20220203.htm}{Chen--Xue, Corollary 2.6 and Lemmas 2.9--2.10}
+
+To check uniqueness among \emph{all} geometric roots, in any witness take the pure vectors of norms \(d_i\) coming from its trace-one generators. Their norm Gram matrix modulo \(p\) factors through the trace-zero line of the residue field \(\mathbb F_{p^2}\) of the local maximal order, and has rank one with nonzero diagonal. Signing the vectors to align a fixed pivot row aligns the entire matrix modulo \(p\). The parity of each mixed norm inner product is the product of the two trace parities, hence odd. The entries have absolute value strictly less than \(p\), so agreement modulo \(2p\) forces the original integer matrix of the \(y+k_ix\). The first two distinct axes give a quaternion algebra isomorphism between realizations, by their squares and anticommutator. The other axes have uniquely specified rational coordinates in their plane. Under this isomorphism the witness contains the trace-one generators \(\gamma+k_i\alpha\); reversing an axis replaces a generator by its integral conjugate. The differences of the slopes have gcd one, so these generators recover \(\alpha\), then \(\gamma\), and generate \(R\). By maximality the witness has this same order type. A type corresponds to one Frobenius orbit, here one rational point. \href{https://sxzz.whu.edu.cn/html/2022/2/20220203.htm}{Chen--Xue, §2}
+
+\subsection{The nonrational omission witnesses}\label{the-nonrational-omission-witnesses}
+
+Omit label \(i\). Modulo \(q=q_i\), the image of \(\gamma\) in \(R/qR\simeq M_2(\mathbb F_q)\) has discriminant \(-3A\), a nonzero square, and has two distinct eigenlines. Every retained \(\gamma+k_j\alpha\) reduces to \(\gamma\). Choose one eigenline. Replacing the local vertex lattice \(\mathbb Z_q^2\) by the inverse image of the line gives a \(q\)-neighboring maximal order (its endomorphism ring); keep \(R\) at every other prime. The resulting global maximal order \(R'\) contains every retained generator. The pure element \(\pi\) anticommutes with \(y=2\gamma-1\) and is invertible modulo \(q\), so it interchanges the two eigenlines. Thus \(\pi\) does not preserve the neighbor lattice and \(\pi\notin R'\).
+
+Suppose \(R'\) had a rational root of its type. There would be \(\pi'\in R'\) with \((\pi')^2=-p\). For any short Gross vector \(v=2a-\operatorname{trd}(a)\) in \(R'\), the pairing \(\langle\pi',v\rangle=-\operatorname{trd}(\pi'a)\) is divisible by \(p\), since \(\pi'\) lies in the maximal ideal at \(p\). Its absolute value is at most \(\sqrt{pN(v)}<p\), so it vanishes. Two retained independent vectors span the original pure plane, as \(m\ge3\). Its perpendicular line over \(\mathbb Q\) is \(\mathbb Q\pi\). Consequently \(\pi'=\pm\pi\), contradicting \(\pi\notin R'\). Deuring's correspondence therefore gives a nonrational common root of the retained labels. This proves the theorem. The determinant-\(4p\) criterion for the rational base plane also appears in \href{https://arxiv.org/html/2503.03478v3\#S3.SS2}{He--Korpal--Tran--Vincent, Proposition 3.2.1}.
+
+\end{document}

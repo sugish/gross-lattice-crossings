@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage{microtype,booktabs,array,longtable}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=black,urlcolor=blue!55!black]{hyperref}
+\usepackage{bookmark}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\setlength{\emergencystretch}{2.2em}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\hypersetup{pdftitle={The first positive excess of ordinary norms between two maximal orders},pdfauthor={Hiroki Sugishita}}
+\title{The first positive excess of ordinary norms between two maximal orders}
+\author{Hiroki Sugishita\\[2pt]\small Forcus, Inc.\\[-1pt]\small\texttt{sugishita@forcus.inc}}
+\date{\small Internal research draft \(\cdot\) 1 December 2026}
+\begin{document}
+\maketitle
+\textbf{Abstract.} Let \(R,S\) be distinct maximal-order types in the definite rational quaternion algebra of prime discriminant \(p\). We ask for the first degree at which \(R\) contains strictly more elements than \(S\) of that reduced norm. Maximizing over ordered pairs gives a function whose lower and upper limits after division by \(p\) are \(1/16\) and \(3/32\). The upper endpoint occurs in characteristic \(5\bmod 8\) and has a unique eventual maximizing pair. The lower bound holds separately in every characteristic admitting a comparison. We prove the local construction behind this pointwise result and describe how the accompanying proofs establish both limiting constants.
+
+\section{The first excess in a prescribed direction}\label{the-first-excess-in-a-prescribed-direction}
+
+Let \(B=B_{p,\infty}\) and let \(\mathcal T_p\) denote the conjugacy classes of maximal orders in \(B\). For \(R\in\mathcal T_p\), put \(r_R(n)=\#\{x\in R:\operatorname{nrd}(x)=n\}\). Each element is counted once, including its distinct negative. For the endomorphism ring of a supersingular elliptic curve, this is the number of geometric endomorphisms of degree \(n\). Define \[
+ D_p(R,S)=\min\{n\ge1:r_R(n)>r_S(n)\},\qquad
+ M(p)=\max_{R\ne S}D_p(R,S),
+\] with \(M(p)=0\) when there is only one type. The minimum is finite. Goren and Love identify a supersingular curve up to the relevant Galois action from its degrees with multiplicity. For distinct types, the difference of their ordinary norm theta series is therefore a nonzero cusp form of weight two and level \(p\). Chen, Lau and Wang's Theorem 1 gives coefficients of both signs by \(O_\epsilon(p^{2+\epsilon})\). Fung and Kane's related domination theorem concerns primitive representations by the ternary Gross lattices. The question here is the sharp dependence on \(p\) for ordinary norm counts when the direction is prescribed. \href{https://doi.org/10.4153/S0008414X24000592}{Goren--Love} · \href{https://doi.org/10.1353/ajm.2026.a986597}{Chen--Lau--Wang, Theorem 1} · \href{https://arxiv.org/abs/1511.02082}{Fung--Kane}
+
+Earlier work in this project gave a positive residue relation with cutoff \(p-2\) for real cusp forms of weight two, prime level and trivial character. It also constructed the explicit \(32\to8\) family below. The statements here identify that family's position among all ordered pairs and determine the opposite endpoint.
+
+\textbf{Theorem.} For each prime with \(\#\mathcal T_p\ge2\), \(M(p)\ge\lceil p/16\rceil\). There is an absolute constant \(C\) with \(M(p)\le3p/32+C\) for all primes, and \[
+ \liminf_{p\to\infty}\frac{M(p)}p=\frac1{16},
+ \qquad
+ \limsup_{p\to\infty}\frac{M(p)}p=\frac3{32}.
+\] Write \(d_R\) for the least nonzero norm in the ternary lattice \(R^T=\{2x-\operatorname{trd}(x):x\in R\}\). For every sufficiently large \(p\equiv5\bmod8\) the maximizing direction is unique. It has \(d_R=32,\ d_S=8\), and the binary form obtained by projecting away from the shortest source axis has minimum \(3\) in the normalization below. Every sequence of ordered pairs approaching \(3/32\) eventually lies in this family. Removing it leaves \(2/23\) as the largest subsequential limit.
+
+\section{Why the direction matters}\label{why-the-direction-matters}
+
+For a fixed shortest axis of discriminant \(-d\), completing the square gives the ordinary norm equation \[
+ 4dn=4pF(x,y)+X^2+dt^2.
+\] Here \(F\) is a reduced primitive binary form of discriminant \(-d\), \(t\) is the reduced trace, and \(X\bmod d\) is a linear function of the integral coordinates \(x,y\). The trace has the parity imposed by the order. In particular, reaching a positive projected level \(F(x,y)=k\) costs at least \(pk/d\) in degree.
+
+In the extremal pair the axial norm forms are \(u^2+8v^2\) at the source and \(u^2+2v^2\) at the target. The source axis is an index-two suborder of the target axis. Its counts can never produce a positive excess on their own. The first transverse source level of \(3x^2-2xy+3y^2\) costs \(3p/32\). Reversing the orders gives the first excess already at degree \(2\) for large \(p\). The four signed coordinate vectors at level 3 also control the upper error in the difficult direction. For the explicit pair and every \(p>121\) in this progression, \[
+ 0<32D_p(R,S)-3p\le97.
+\] Equality on the right occurs at \(p=12821,\ D_p(R,S)=1205\). The number 97 controls this family. The least possible absolute \(C\) in the theorem is open.
+
+\section{A local proof of the lower-bound mechanism}\label{a-local-proof-of-the-lower-bound-mechanism}
+
+Suppose \(p>3\) and a maximal order \(R\) optimally contains \(A=\mathbb Z[\pi]\) with \(\pi^2=-p\), and that its only elements of norm \(4\) are \(\pm2\). Optimality means \(R\cap\mathbb Q(\pi)=A\). We construct a distinct type \(S\) satisfying \(D_p(S,R)\ge\lceil p/16\rceil\).
+
+Identify \(R_2=M_2(\mathbb Z_2)\). Modulo 2 the element \(\pi\) is invertible and nonscalar. A scalar reduction would give \((1+\pi)/2\in R_2\), hence in \(R\), contradicting optimality. Choose a line that \(\pi\) moves and take it as the second coordinate line. The upper-right entry \(b\) of \(\pi=\left(\begin{smallmatrix}a&b\\c&-a\end{smallmatrix}\right)\) is odd. Take \(S\) equal to \(R\) locally at every odd prime and, at \(2\), put \[
+ S_2=\begin{pmatrix}\mathbb Z_2&2\mathbb Z_2\\
+                     \tfrac12\mathbb Z_2&\mathbb Z_2\end{pmatrix}.
+\] This local conjugate of \(M_2(\mathbb Z_2)\) gives a global maximal order with \(2S\subset R,\ \pi\notin S\). For \(x=\left(\begin{smallmatrix}u&2v\\w/2&t\end{smallmatrix}\right)\in S_2\), orthogonality to \(\pi\) gives \(a(u-t)+2cv+bw/2=0\). It forces \(w\) even, so \(S\cap\pi^\perp\subset R\).
+
+Let \(P_R\) be the two-sided prime above \(p\). Since \(\pi\in P_R\) and \(\operatorname{trd}(P_R)\subset p\mathbb Z\), the trace \(\operatorname{trd}(x\bar\pi)\) for \(x\in S\) is in \((p/2)\mathbb Z\). The trace containment follows in the local division algebra by writing its radical as \(p\mathcal O_L+\mathcal O_L\Pi\) for the unramified quadratic extension \(L/\mathbb Q_p\). Cauchy--Schwarz gives \[
+ N(x)\ge \operatorname{trd}(x\bar\pi)^2/(4p).
+\] Every \(x\in S\) below degree \(p/16\) consequently belongs to \(R\). If the types were equal, \(S\) would contain an image \(\pi'\) of \(\pi\). Locally at \(p\) it has norm \(p\) in the common maximal order, and away from \(p\) we have \(2S\subset R\). Thus \(2\pi'\in P_R\) and \((2\pi')\bar\pi/p\in R\) by \(P_R\bar P_R=pR\). It has norm 4, so it equals \(\pm2\). This gives \(\pi'=\pm\pi\notin S\), a contradiction.
+
+To obtain the pointwise theorem for \(p>6307\), a separate index-two axial pair gives \(M(p)\ge p/12\) when \(p\equiv2\bmod3\). For \(p\equiv1\bmod3\), Eichler's trace formula supplies at least \(h(\mathbb Z[\sqrt{-p}])\) optimal embeddings counted up to units over ideal classes. A type containing \(\pi\) occurs once because \(P_R=\pi R\) is principal. Short-vector reduction bounds the total contribution of types with a nonscalar norm-4 element by \(4+2+2=8\), from the three possible contributing discriminants \(4,7,16\). Watkins's table gives class number greater than eight above 6307. A good \(R\) therefore exists. The remaining characteristics admit a finite certificate, with the single-type primes \(2,3,5,7,13\) excluded. \href{https://link.springer.com/chapter/10.1007/978-3-030-56694-4_30}{Voight, Chapter 30} · \href{https://magma.maths.usyd.edu.au/~watkins/papers/smallcn.pdf}{Watkins, class-number tables}
+
+\section{How the proof covers every pair}\label{how-the-proof-covers-every-pair}
+
+Along any prime sequence one can arrange, after extraction, that each of \(d_R,d_S\) is fixed or grows. If exactly one grows, the directed ratio tends to zero. For two fixed axes, coefficientwise domination of the quadratic norm counts is equivalent to an embedding of the corresponding quadratic orders. Proper inclusion forces the source to leave its axis. Binary reduction and congruence conditions on the transverse layers single out the \(32\to8\) block above. For a common fixed axis, equal projected lengths can have different residues \(X\bmod d\). Comparing these residues as well as their multiplicities gives the gap \(2/23\), attained by the reductions of CM discriminant \(-23\).
+
+When both minima grow, the sharp upper limit over such sequences is \(1/16\). In this regime two lattices can share all the contributions of a short plane, so a first unsigned difference does not specify the desired sign. Poisson summation on the normalized dual lattices separates most limiting shapes. The remaining case has two slowly growing axes with matching shortest data. There the proof retains the trace and glue residue in each projected layer. A degree-one prime in a prescribed ray class multiplies a positive residual coefficient while excluding earlier competing layers. Uniform control of the modulus and of the number of layers is essential to the bound. \href{https://msp.org/ant/2017/11-5/ant-v11-n5-p04-p.pdf\#page=17}{Thorner--Zaman, Theorem 3.1}
+
+Finally choose increasing primes \(p_N\equiv1\bmod 8\operatorname{lcm}(1,\ldots,N)\). Every imaginary quadratic field of absolute discriminant at most \(N\) splits at \(p_N\), so none can embed in \(B_{p_N,\infty}\). All shortest Gross minima exceed \(N\). Applying the preceding bound to a maximizing pair gives \(M(p_N)/p_N\to1/16\) by the pointwise lower bound.
+
+\textbf{Proof appendices.} In the accompanying archive, the directory named \emph{signed} contains the detailed arguments. \emph{fixed-axes.md} treats quadratic domination and inclusions. \emph{growing-axes.md} and \emph{slow-axes.md} prove the bound for two growing axes. \emph{global-first-excess.md} treats fixed common axes, the finite binary-form enumeration, uniqueness and the strict gap. \emph{global-liminf.md} gives the embedding count and the finite proof of the pointwise lower bound. \emph{extremal-shift.md} proves the optimal error 97. The index \emph{README.ja.md} identifies the exact versions of earlier inputs and gives the verification commands. The independent census through \(p<10000\) covers 75,409,622 ordered pairs. The general statements rely on the proofs and the specified finite checks. External review is pending.
+
+\end{document}

@@ -1,0 +1,568 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage{microtype,booktabs,array,longtable}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=black,urlcolor=blue!55!black]{hyperref}
+\usepackage{bookmark}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\setlength{\emergencystretch}{2.2em}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\hypersetup{pdftitle={Common supersingular reductions of short CM discriminants},pdfauthor={Hiroki Sugishita}}
+\title{Common supersingular reductions of short CM discriminants}
+\author{Hiroki Sugishita\\[2pt]\small Forcus, Inc.\\[-1pt]\small\texttt{sugishita@forcus.inc}}
+\date{\small Internal research draft \(\cdot\) 1 December 2026}
+\begin{document}
+\maketitle
+\textbf{Abstract.} Let \(p>3\) be prime. For negative fundamental discriminants \(-d\) with \(d<p\) and \(p\) inert in \(\mathbb Q(\sqrt{-d})\), the geometric roots of the Hilbert class polynomials modulo \(p\) have uniform Helly number five. Thus an arbitrary finite family has a common root if each subfamily of at most five does. In characteristic \(379\) we give five discriminants for which each omission leaves a conjugate pair and the full intersection is empty. Five are still necessary under \(d<p/2\). For common roots in \(\mathbb F_p\) the optimal number is four. At shorter scales, testing pairs suffices up to \(3^{1/3}p^{2/3}\), triples up to \((256/27)^{1/4}p^{3/4}\), and quadruples up to \(3\cdot2^{-4/5}p^{4/5}\). For common nonrational roots there is no finite uniform number, even when all labels are bounded by any fixed positive fraction of the characteristic. Each of the three geometric transition constants is asymptotically attained under Schinzel's hypothesis H. The proof synchronizes signs in Gross lattices and glues rational configurations inside an integral quaternion order.
+
+\section{A finite intersection theorem}\label{a-finite-intersection-theorem}
+
+Write \(H_{-d}\in\mathbb Z[X]\) for the monic polynomial of the distinct complex \(j\)-invariants with endomorphism ring of discriminant \(-d\). Define \[
+ S_p(d)=\{j\in\overline{\mathbb F}_p:H_{-d}(j)=0\bmod p\}.
+\] Intersections in Theorems 1 and 3 refer to geometric points. Equivalently, a common point is a nonconstant common factor over \(\mathbb F_p\). A common irreducible quadratic factor counts as a witness.
+
+\textbf{Theorem 1.} Let \(p>3\) be prime and \(d_1,\ldots,d_n\) a nonempty finite list of distinct positive integers. Suppose that every \(-d_i\) is a negative fundamental discriminant, \(d_i<p\), \(p\nmid d_i\), and \(\bigl(\frac{-d_i}{p}\bigr)=-1\). Then \[
+ \bigcap_{i=1}^n S_p(d_i)\ne\varnothing
+ \quad\Longleftrightarrow\quad
+ \bigcap_{i\in J}S_p(d_i)\ne\varnothing
+ \quad\hbox{for every }J\subseteq\{1,\ldots,n\}
+             \hbox{ with }1\le |J|\le5.
+\] The least integer that works uniformly for all primes and lists satisfying these hypotheses is five.
+
+Deuring's correspondence translates this question into one about a definite quaternion algebra. Let \(B=B_{p,\infty}\) be the quaternion algebra over \(\mathbb Q\) ramified precisely at \(p\) and infinity. The supersingular elliptic curves over \(\overline{\mathbb F}_p\) have maximal endomorphism orders in \(B\), and every maximal order type occurs. The reduction and lifting theorems give \(j\in S_p(d)\) precisely when a curve of invariant \(j\) admits an embedding of the quadratic integer ring \(\mathcal O_{-d}\) into its endomorphism order. Since \(\mathcal O_{-d}\) is the full ring of integers, the embedding is optimal. Thus one maximal order containing all the indicated quadratic rings is equivalent to a common geometric root. This equivalence permits a different characteristic-zero lift for each discriminant. \href{https://sxzz.whu.edu.cn/html/2022/2/20220203.htm}{Chen--Xue, Corollary 2.6} and \href{https://jvoight.github.io/quat-book.pdf}{Voight, \emph{Quaternion algebras}, Chapter 42}.
+
+\section{A common choice of signed Gram matrix}\label{a-common-choice-of-signed-gram-matrix}
+
+Write \(B^0\) for the trace-zero space and \(\langle x,y\rangle=-\operatorname{trd}(xy)/2\) for its positive definite pairing. Its associated quadratic form is the reduced norm. The Gross lattice of a maximal order \(R\) is \[
+ L_R=(2R+\mathbb Z)\cap B^0
+     =\{2a-\operatorname{trd}(a): a\in R\}.
+\] Put \(\epsilon_i=d_i\bmod2\), with values in \(\{0,1\}\). The image of \(\sqrt{-d_i}\) under a quadratic embedding is a vector \(x_i\in L_R\) of norm \(d_i\). Conversely for such a vector the element \(\alpha_i=(x_i+\epsilon_i)/2\) belongs to \(R\), since writing \(x_i=2a-\operatorname{trd}(a)\) gives \(d_i=4\operatorname{nrd}(a)-\operatorname{trd}(a)^2\) and hence \(\epsilon_i\equiv\operatorname{trd}(a)\pmod2\). Its discriminant is \(-d_i\), so it generates the required quadratic integer ring. Either sign of \(x_i\) is available.
+
+Set \(c=d_1\), viewed in \(\mathbb F_p^\times\), and choose \(\lambda_i\in\mathbb F_p^\times\) with \(c\lambda_i^2=d_i\bmod p\). These choices exist because the \(d_i\) have the same Legendre symbol. Set \(t_{ii}=d_i\) and, for \(i\ne j\), define \(t_{ij}=t_{ji}\) by \[
+ -p<t_{ij}<p,\qquad
+ t_{ij}\equiv c\lambda_i\lambda_j\bmod p,\qquad
+ t_{ij}\equiv \epsilon_i\epsilon_j\bmod2.                 \tag{1}
+\] The Chinese remainder theorem gives precisely one representative in this interval, since the residue modulo \(p\) is nonzero. Other choices of the \(\lambda_i\) amount to simultaneous sign changes of rows and corresponding columns.
+
+\textbf{Lemma 2.} Whenever a subfamily \(J\) has a common root, its Gross vectors in a witnessing order can be signed so that their full Gram matrix is \((t_{ij})_{i,j\in J}\).
+
+\textbf{Proof.} At \(p\) the maximal order in the local division algebra has residue field \(\mathbb F_{p^2}\). Reduction of reduced trace and reduced norm gives field trace and field norm modulo \(p\). The images of the pure vectors lie on the trace-zero line. Since their norms are nonzero modulo \(p\), a generator \(u\) of that line may be chosen with norm \(c\) by dividing the image of any \(x_i\), \(i\in J\), by \(\lambda_i\). For each \(i\in J\), select the sign of \(x_i\) so that its image is \(\lambda_i u\). This gives the first congruence in (1), including when \(1\notin J\). Integrality at 2 follows from \[
+ \langle x_i,x_j\rangle
+     =\epsilon_i\epsilon_j-2\operatorname{trd}(\alpha_i\alpha_j).
+\] Finally \(|\langle x_i,x_j\rangle|\le\sqrt{d_i d_j}<p\). The two congruences therefore determine the actual integer inner product. \(\square\)
+
+The divisibility of binary Gram determinants and the rigidity of a single short axis are central features of the short-vector theory of supersingular orders. Formula (1) makes the off-diagonal entries compatible under every restriction of the index set. \href{https://www2.math.kyushu-u.ac.jp/~mkaneko/papers/06supersingular_j_invariants.pdf}{Kaneko, Theorem 2} and \href{https://doi.org/10.4153/S0008414X24000592}{Goren--Love, Proposition 3.12 and Corollaries 3.14--3.15}.
+
+\section{Gluing rational vectors and integral orders}\label{gluing-rational-vectors-and-integral-orders}
+
+Suppose that all the required small subfamilies have a common point. When \(n\le5\) this includes the full family. For \(n\ge6\), Lemma 2 gives configurations in \(B^0(\mathbb Q)\) for every submatrix on at most five indices. We construct a configuration for the full matrix. This is the dimension-three Gram argument in the arithmetic setting. Working in a rational basis keeps all reconstructed vectors rational. For general Euclidean Gram realization see \href{https://www.math.ucdavis.edu/~saito/data/high-dimensions/schoenberg-frechet.pdf}{Schoenberg, Theorem 1}.
+
+If a triple has nonsingular Gram matrix, choose its witnessed vectors as \(v_1,v_2,v_3\), relabeling indices for this argument. They form a rational basis of \(B^0\). For each remaining \(i\), solve the three equations \(\langle v_a,v_i\rangle=t_{ai}\). The base Gram matrix is invertible over \(\mathbb Q\), so \(v_i\) is unique and rational. A witness for the base and \(i\) gives \(\langle v_i,v_i\rangle=d_i\), because the rational isometry mapping its signed base to our base must send the additional vector to \(v_i\). For two additional indices \(i,j\), the identical argument with a witness for the base and both indices gives \(\langle v_i,v_j\rangle=t_{ij}\).
+
+If every triple is singular, take any witnessed pair \(v_1,v_2\). These vectors are linearly independent. Otherwise their squared lengths would have square ratio in \(\mathbb Q^\times\), giving the same quadratic field, which has a unique fundamental discriminant. In a witness for \(\{1,2,i\}\), the third vector belongs to the plane of the first two. The invertible binary Gram matrix now determines its rational coordinates in our plane. Each witness for \(\{1,2,i,j\}\) realizes both additional vectors in that plane and verifies their mixed entry. This gives the full configuration as well. The case of a single vector was already included, and distinct labels therefore produce no outstanding rank-one case.
+
+The vectors just constructed lie in one rational quaternion algebra. To place all the quadratic embeddings in one maximal order, put \(a_i=(v_i+\epsilon_i)/2\). Its trace \(\epsilon_i\) and norm \((d_i+\epsilon_i^2)/4\) are integers. By (1), \(\operatorname{trd}(a_i a_j)=(\epsilon_i\epsilon_j-t_{ij})/2\in\mathbb Z\). Cayley--Hamilton reduces \(a_i^2\) to a linear combination of \(1,a_i\) with integer coefficients. Polarizing that identity gives \[
+ uv+vu=\operatorname{trd}(u)v+\operatorname{trd}(v)u+
+       \bigl(\operatorname{trd}(uv)-
+             \operatorname{trd}(u)\operatorname{trd}(v)\bigr)1 .
+\] Applied to two generators this interchanges a pair at the cost of terms of smaller degree. Induction on word length and then on inversions expresses every word as an integral combination of increasing products with distinct indices. Thus \(A=\mathbb Z[a_1,\ldots,a_n]\) is finite as a \(\mathbb Z\)-module. Two independent pure vectors generate \(B\), since the centralizer of either is its quadratic field, and the second vector lies outside it. Consequently \(A\) is a full quaternion order, contained in a maximal order. Deuring's theorem gives the required common root. The other implication of Theorem 1 follows by restriction. \(\square\)
+
+\section{Shorter ranges and smaller tests}\label{shorter-ranges-and-smaller-tests}
+
+An \emph{obstruction of size \(m\)} is a family of \(m\) root sets with empty intersection for which every proper subfamily has a common root. Each admissible singleton has roots. Theorem 1 shows that an obstruction has size at most five. The minimum possible scale for an obstruction increases with its size.
+
+\textbf{Theorem 3.} Suppose \(m\in\{3,4,5\}\) and let \(X\) be the largest discriminant magnitude in an obstruction of size \(m\). Then \[
+ \begin{array}{c|ccc}
+ m&3&4&5\\ \hline
+ X\text{ is strictly greater than}
+ &3^{1/3}p^{2/3}&(256/27)^{1/4}p^{3/4}&3\cdot2^{-4/5}p^{4/5}.
+ \end{array}                                                     \tag{2}
+\] In particular, for labels bounded by the respective thresholds in (2), checking subfamilies of at most \(2,3,4\) terms suffices. For every fixed \(T>0\), three terms suffice in the window \(d_i\le T(2p)^{2/3}\) for all sufficiently large \(p\).
+
+\textbf{Proof.} Write \(G=(t_{ij})\) for the matrix of an obstruction. All proper principal submatrices are positive semidefinite of rank at most three. We claim that \(\det G\ne0\). If it were zero, all its principal minors would be nonnegative and \(G\) itself would be positive semidefinite. Its rank would be at most three. For \(m\le4\) this follows from singularity, and for \(m=5\) it follows from the vanishing of the four-row principal determinants. Choose a nonsingular principal submatrix indexed by a proper subset of size equal to the rank. That subset has a quaternionic realization. Every remaining vector has uniquely prescribed rational coordinates in the base, and the vanishing Schur complement verifies every norm and inner product. The integral-order argument would give a common root for the entire obstruction.
+
+Modulo \(p\) and modulo 2 the rank of \(G\) is at most one, by (1), including on the diagonal. Hence \((2p)^{m-1}\mid\det G\), for instance by integer Smith normal form. Normalize \(G\) by dividing entry \(ij\) by \(\sqrt{d_i d_j}\), obtaining a real symmetric matrix \(M\) with diagonal entries 1. Set \(C_m=(m-1)^{m-1}/(m-2)^m\). We claim \(|\det M|\le C_m\). If \(M\) is positive definite, Hadamard gives the bound \(1\le C_m\) for these three sizes. Otherwise interlacing with a principal submatrix of size \(m-1\) gives exactly one negative eigenvalue \(-a\). Write \(b_1,\ldots,b_{m-1}>0\) for the others and \(S=\sum b_i=m+a\). The sum of the principal minors of size \(m-1\) is \[
+ (\textstyle\prod b_i)(1-a\sum b_i^{-1})\ge0.
+\] Thus \(a\le S/(m-1)^2\), whence \(a\le1/(m-2)\). The arithmetic-geometric mean inequality yields \[
+ |\det M|\le a\bigl(S/(m-1)\bigr)^{m-1}\le C_m .
+\] The intermediate bound \(a\le1/(m-2)\) is the trace-normalized eigenvalue bound for \((m-1)\)-locally positive semidefinite matrices, with trace \(m\). It also follows directly from Corollary 1 of Blekherman, Dey, Shu and Sun. The additional divisibility constraints below come from quaternionic CM embeddings. \href{https://doi.org/10.1137/20M1387407}{Blekherman--Dey--Shu--Sun, Theorem 2.1 and Corollary 1}.
+
+We sharpen the divisor at 2 for \(m=3,4\). Write \(\epsilon=(\epsilon_1,\ldots,\epsilon_m)^{\mathsf T}\). The integral symmetric matrix \[
+ E=\begin{pmatrix}2&\epsilon^{\mathsf T}\\
+ \epsilon&(G+\epsilon\epsilon^{\mathsf T})/2\end{pmatrix}
+ \quad\hbox{has even diagonal and}\quad
+ \det E=2^{1-m}\det G.
+\] For \(m=4\), \(E\bmod2\) is alternating of odd size, so \(2(2p)^3\mid\det G\). For \(m=3\), expanding an even-diagonal four-row determinant gives \(\det E\equiv(E_{12}E_{34}+E_{13}E_{24}+E_{14}E_{23})^2\bmod4\), since terms involving a diagonal entry vanish modulo 4 after pairing inverse cycles. Consequently \(j=\det G/(4p^2)\) is \(0\) or \(1\bmod4\). If \(j\) is a positive square, take a witnessed pair \(x,y\) with binary Gram determinant \(\Delta\). In their plane prescribe the two required inner products for the third vector. Adding \(\sqrt{\det G}/\Delta\) times \((xy-yx)/2\) gives the exact norm, since this perpendicular vector has norm \(\Delta\). The resulting rational triple gives a common root by the integral-order argument, contrary to minimality. Hence \(j\ne0\) has \(|j|\ge3\).
+
+Finally \(|\det G|\le C_m\prod_i d_i<C_m X^m\), with strict inequality from distinctness. Inserting the divisors just proved and \((2p)^4\) for \(m=5\) gives (2). Its three thresholds are increasing for \(p>3\), and minimality of an empty subfamily proves the testing bounds. \(\square\)
+
+A triple can be necessary close to the first scale. In characteristic \(7211\), the labels \(555,611,615\) have pairwise monic gcds \(X+5520,X+356,X+480\) upon omitting each label in that order, and full gcd 1. Here \(615/(2p)^{2/3}<1.04\). The constants in (2) are exclusion bounds. Unconditional asymptotic attainability remains open.
+
+\section{A sharp example in characteristic 379}\label{a-sharp-example-in-characteristic-379}
+
+Let \(p=379\) and take the discriminant magnitudes, in order, \[
+                  191,\quad239,\quad311,\quad319,\quad335.
+\] They are squarefree and congruent to 3 modulo 4. Euler's criterion gives \((-d)^{189}=-1\bmod379\) for all five. With \(c=191\) and \(\lambda=(1,135,9,115,188)\), equation (1) gives \[
+ G=\begin{pmatrix}
+ 191&13&203&-17&-97\\
+ 13&239&117&-21&-209\\
+ 203&117&311&-153&-115\\
+ -17&-21&-153&319&215\\
+ -97&-209&-115&215&335
+ \end{pmatrix},\qquad \det G=-(2\cdot379)^4 .
+\] Thus all five cannot lie in a single three-dimensional trace-zero space. Each principal minor of size four vanishes. In lexicographic order the ten principal minors of size three equal \((2p k)^2\) for \(k=2,5,3,2,3,4,5,4,2,5\).
+
+For a direct quaternionic verification of all five fourfold intersections, use \(i^2=-191,\ j^2=-11370,\ ij=-ji\). To identify the algebra, note that \(-191\) is a square at \(2,3,5\), \(-11370\) is a square at \(191\), and \(379\) divides \(11370\) exactly once with \(-191\) a nonsquare there. At every remaining finite prime both parameters are units. The ramification set is therefore exactly \(379,\infty\). Take \(v_1=i,\ v_2=(13i+2ij)/191\). Their binary Gram determinant is \(\Delta=45480\). Obtain \(v_3\) by prescribing inner products \(203,117\) in their plane and adding \(1516/\Delta\) times \((v_1v_2-v_2v_1)/2\). The latter vector is perpendicular to the plane and has norm \(\Delta\), so the ternary Gram determinant is \(1516^2\), as required.
+
+For each of the following quadruples, the entries give the rational coordinates of its last vector in its first three. Multiplication by the indicated principal Gram matrix verifies the mixed entries and the norm directly. \[
+\begin{array}{c|rrrrr}
+ \text{quadruple}&1234&1235&1245&1345&2345\\ \hline
+ \text{first coordinate}&5/2&-2&-2/5&-5/2&-1\\
+ \text{second coordinate}&1&-3/2&-4/5&2&2/5\\
+ \text{third coordinate}&-5/2&3/2&3/5&3/2&4/5
+\end{array}
+\] The first column realizes \(1234\). Each other column uses a triple from that first realization. Apply the integral-order argument separately to each quadruple. This proves the required fourfold incidences by rational arithmetic.
+
+The following polynomial certificate identifies the common roots themselves.
+
+Let \(q_i=X^2+b_i X+c_i\). In row \(i\) the polynomial \(q_i\) is the monic gcd after omitting \(H_{-d_i}\). Its discriminant is written as a residue modulo \(379\). The final column records the remainder of the omitted polynomial, in the form \(a+bX\).
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+Omitted \(d_i\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(b_i\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(c_i\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(b_i^2-4c_i\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(H_{-d_i}\bmod q_i\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+191 & 57 & 374 & 237 & \(57+185X\) \\
+239 & 114 & 51 & 285 & \(176+54X\) \\
+311 & 68 & 125 & 334 & \(296+369X\) \\
+319 & 23 & 346 & 282 & \(371+106X\) \\
+335 & 338 & 303 & 90 & \(306+197X\) \\
+\end{longtable}
+}
+
+All five discriminants in the table have 189th power \(-1\bmod379\). Thus each fourfold intersection consists of a pair of conjugate roots in \(\mathbb F_{379^2}\). Here is a compact encoding of the \emph{full} class-polynomial reductions, permitting direct checks by polynomial multiplication and Euclidean division. Write \(H_{-d_i}=Q_i\prod_{j\ne i}q_j\bmod379\). The coefficient vectors of the \(Q_i\), constant term first and in the same order, are \[
+\begin{aligned}
+ &(27,255,105,156,352,1),\\
+ &(68,211,190,8,218,292,223,1),\\
+ &(306,68,313,33,42,25,281,36,190,338,311,1),\\
+ &(240,191,1),\\
+ &(44,133,261,24,325,221,324,199,234,158,1).
+\end{aligned}
+\] The integer class polynomials and all their reductions can be regenerated with python-flint 0.9.0. Apply the ordinary Euclidean gcd to the resulting lists after each omission. The accompanying script prints all coefficients and gcds for any supplied prime and labels.
+
+\begin{verbatim}
+from flint import fmpz_poly, nmod_poly
+def reduced_class_polynomial(d, p):
+    h = fmpz_poly.hilbert_class_poly(-d)
+    return nmod_poly([int(a) % p for a in h.coeffs()], p)
+\end{verbatim}
+
+A finite enumeration with the integer class polynomials also shows that \(379\) is the least characteristic with a five-label obstruction, and that the displayed family is unique there. For each of the 73 primes \(5\le p\le379\), factor all admissible \(H_{-d}\bmod p\). For each irreducible factor \(q\) let \(A_q\) be the set of labels whose polynomial contains it. Any five-label obstruction supplies five distinct omission witnesses \(q_1,\ldots,q_5\). For each \(i\) it requires a label in \((\bigcap_{j\ne i} A_{q_j})\setminus A_{q_i}\). Exactly one unordered five-factor tuple passes these five nonemptiness tests, and its five differences give the displayed family. This finite minimum is additional to the rational sharpness certificate.
+
+Five terms are also necessary below half the characteristic. At \(p=3011\) take \(d=839,1151,1279,1319,1479\). The omission gcds \(X^2+b_iX+c_i\) have coefficients \[
+ (b_i,c_i)=(2811,1778),\ (920,659),\ (2816,753),\ (2690,2228),\ (227,2663).
+\] All five are irreducible and the full gcd is 1. The labels 2831, 3071, 3176, 3279 and 4196 at \(p=10009\) give another example.
+
+\section{Common rational roots}\label{common-rational-roots}
+
+\textbf{Theorem 4.} On replacing \(S_p(d_i)\) by \(S_p(d_i)\cap\mathbb F_p\), the optimal uniform Helly number is four.
+
+\textbf{Proof.} A curve of rational \(j\)-invariant has a model over \(\mathbb F_p\). For such a supersingular model, its Frobenius \(\pi\) has trace zero and norm \(p\). Its image in the local quaternion residue field is zero. Thus every short axis \(x=2a-\epsilon\) at a rational witness satisfies \(\langle x,\pi\rangle=-\operatorname{trd}(a\pi)\in p\mathbb Z\), and \(|\langle x,\pi\rangle|\le\sqrt{dp}<p\) forces orthogonality. Assume every subfamily of at most four has a rational witness. Fix a witnessed pair and its Frobenius \(\pi_0\). The plane argument in the proof of Theorem 1 reconstructs every \(v_i\) in that pair's plane, which is \(\pi_0^\perp\). Adjoining \(\pi_0\) to the lifts \(a_i\) preserves integrality by the same word-ordering argument since \(\pi_0^2=-p\) and \(\operatorname{trd}(\pi_0a_i)=0\). A corresponding supersingular elliptic curve has an endomorphism of degree \(p\). Such an endomorphism factors through relative Frobenius followed by an isomorphism, giving \(j^p=j\). Families of size one are covered by the hypothesis.
+
+At \(p=1811\) take \(d=1092,660,420,1716\). The omission gcds are \(X+1181,X+1206,X+141,X+1559\) and the full gcd is 1. Sharpness persists below \(p/2\). At \(p=11471\) the labels \(3192,4760,2856,5320\) have omission gcds \(X+10289,X+9569,X+2859,X+1453\) and full gcd 1. Exhaustive omission-witness enumeration using linear factors gives \(1811\) and \(11471\) as the least characteristics for their respective ranges, with one obstruction at each. \(\square\)
+
+\textbf{Corollary 5.} For rational roots, testing pairs suffices when \(X\le 3^{1/3}p^{2/3}\), and testing triples suffices when \(X\le(256/27)^{1/4}p^{3/4}\). Indeed, for a minimal rational obstruction of size three or four every proper family is realized in a plane perpendicular to Frobenius. If \(\det G=0\), nonnegativity of all principal minors and the ranks of the proper submatrices give rank at most two. Gluing to a witnessed pair and its Frobenius as above then gives a rational root. For a three-label obstruction with \(\det G>0\), Hadamard gives \(4p^2\le\det G\le X^3\). With \(\det G<0\), the congruence in Theorem 3 gives \(\det G\le-12p^2\). Both alternatives require \(X^3>3p^2\). The four-label determinant bound is identical to the one in Theorem 3.
+
+Under Schinzel's hypothesis H, both rational thresholds are asymptotically sharp. In the three-label boundary construction each binary Gram determinant is \(4p\), so the commutator of the two integral lifts has norm \(p\) and its common point is rational. In the four-label boundary construction the triple configurations lie in planes with a rational normal of norm \(p\). Adjoining that normal to the three integral lifts puts them in a rational type by Theorem 4. The two constructions are given in the accompanying arithmetic certificates.
+
+Lauter--Viray treat pairwise intersections of singular moduli. Xiao--Luo--Deng give criteria for common linear roots in a restricted range and exclude certain triple intersections there. The planar constraint at rational supersingular points also follows from the characterization by the third successive minimum of the Gross lattice. \href{https://arxiv.org/abs/1206.6942}{Lauter--Viray, Corollary 1.3 and Theorem 3.2}, \href{https://arxiv.org/pdf/2101.04937\#page=9}{Xiao--Luo--Deng, Theorems 8--9}, and \href{https://arxiv.org/html/2503.03478v3\#S3.SS4}{He--Korpal--Tran--Vincent, Lemma 3.4.1}.
+
+\section{Common nonrational CM reductions have no finite Helly number}\label{common-nonrational-cm-reductions-have-no-finite-helly-number}
+
+For an odd prime \(p>3\) and a positive absolute fundamental discriminant \(d<p\) with \((-d/p)=-1\), let \(S_p^{\mathrm{nr}}(d)\) be the set of supersingular geometric roots of \(H_{-d}\) outside \(\mathbb F_p\). Its Frobenius orbits have size two. A family has a common element of these sets precisely when the corresponding class polynomials have a common irreducible quadratic factor over \(\mathbb F_p\).
+
+\textbf{Theorem.} Fix an integer \(m\ge3\) and a real number \(\varepsilon>0\). For a positive relative density of primes \(p\) there are \(m\) distinct negative fundamental discriminants \(-d_i\), all inert at \(p\), with \[
+ 0<d_i<\min(\varepsilon p,p/2),\qquad
+ \bigcap_{i=1}^m S_p^{\mathrm{nr}}(d_i)=\varnothing,\qquad
+ \bigcap_{j\ne i} S_p^{\mathrm{nr}}(d_j)\ne\varnothing\quad(1\le i\le m).
+\] The class polynomials of the entire family have exactly one common geometric root, and it is rational over \(\mathbb F_p\). Consequently no constant bounds the cardinality of minimal obstructions to a common irreducible quadratic factor, even with the indicated shortness restriction. The density assertion uses a separate fixed construction for each \(m,\varepsilon\).
+
+\subsection{A plane in a maximal order}\label{a-plane-in-a-maximal-order}
+
+Choose a fixed prime \(s\equiv1\bmod4\) with \(s>\max(5,m+5,1/\varepsilon)\). We shall select primes \(p=sD-4\) with \(D\equiv3\bmod4\). In the definite quaternion algebra generated by \(I^2=-4s,\ J^2=-p,\ IJ=-JI\), set \[
+ x=I,\qquad y=(4I+2IJ)/(4s),\qquad
+ \alpha=x/2,\qquad \gamma=(1+y)/2.
+\] The norm form on the two pure elements has Gram matrix \(\left(\begin{smallmatrix}4s&4\\4&D\end{smallmatrix}\right)\) and determinant \(4p\). The elements \(\alpha,\gamma\) have integral reduced traces, norms and trace of their product. Their quadratic and anticommutator relations show that \(1,\alpha,\gamma,\alpha\gamma\) form a basis of \(O=\mathbb Z[\alpha,\gamma]\). Its reduced discriminant is \(p\). Indeed the trace Gram determinant for \(1,x,y,xy\) is \(-16(4p)^2\), and the basis change has determinant \(1/16\). Since the algebra is definite and some finite prime must ramify, it is \(B_{p,\infty}\), and \(O\) is maximal. The pure element \(\pi=[\alpha,\gamma]\) is normal to the plane, belongs to \(O\), and satisfies \(\pi^2=-p\).
+
+Choose distinct integers \(k_1,\dots,k_m\), specified below. The elements \(\gamma_i=\gamma+k_i\alpha\) have trace one, and their pure Gross vectors \(z_i=2\gamma_i-1=y+k_i x\) have norms \[
+ d_i=D+8k_i+4s k_i^2.
+\] These values are distinct: equality for two integers \(k_i\ne k_j\) would require \(s(k_i+k_j)=-2\). With \(s,k_i\) fixed, \(d_i/p\to1/s\). All \(d_i\equiv3\bmod4\), so it suffices to secure squarefreeness to obtain the indicated fundamental discriminants. For such \(d_i<p\), embedding into \(O\) forces \(p\) to be inert in \(\mathbb Q(\sqrt{-d_i})\), since \(p\) does not divide \(d_i\).
+
+\subsection{The local witnesses}\label{the-local-witnesses}
+
+Choose distinct odd primes \(q_1,\dots,q_m>8s+10\) and impose \[
+ k_i\equiv\delta_{ij}\pmod{q_j},\qquad D\equiv-1\pmod{q_j}.
+\] We shall also ensure \(\gcd_{i,j}(k_i-k_j)=1\). This gcd implies that the \(\gamma_i\) generate \(O\) as a ring, since their differences generate \(\alpha\) over \(\mathbb Z\), which recovers \(\gamma\).
+
+Fix \(i\). At \(q_i\), identify \(O_{q_i}\) with \(M_2(\mathbb Z_{q_i})\). For \(j\ne i\), all \(\gamma_j\) reduce to \(\gamma\). The matrix \(y\bmod q_i\) has the two distinct eigenvalues \(1,-1\), since \(y^2=-D\equiv1\) and its trace is zero. It has the same eigenlines as \(\gamma\). The endomorphism \(\pi\) is invertible modulo \(q_i\), since \(p\equiv-s-4\ne0\bmod q_i\). The identity \(\pi y=-y\pi\) shows that it exchanges these eigenlines. Take the inverse image of one eigenline in \(\mathbb Z_{q_i}^2\). Its endomorphism ring is an adjacent maximal order containing every \(\gamma_j\), \(j\ne i\), while excluding \(\pi\). Indeed a matrix in \(M_2(\mathbb Z_{q_i})\) preserves the inverse image exactly when its reduction preserves the line. Combine this local order with \(O_\ell\) at every other prime. Intersecting the local conditions in \(B_{p,\infty}(\mathbb Q)\) gives a global maximal order \(O_i'\).
+
+For clarity, suppose a maximal order \(R\) contains two of these independent \(z_j\) as Gross vectors, along with a trace-zero element \(\varpi\) of norm \(p\). Write \(z_j=2b_j-\operatorname{trd}(b_j)\). Then \[
+ \langle z_j,\varpi\rangle=-\operatorname{trd}(b_j\varpi)\in p\mathbb Z.
+\] Locally at \(p\), \(\varpi\) belongs to the unique maximal ideal of the division order. The ideal is the kernel of reduction to \(\mathbb F_{p^2}\), so its reduced trace is divisible by \(p\). Since \(\|z_j\|^2=d_j<p\), the absolute inner product is \(<p\). Thus \(\varpi\) is normal to both vectors, forcing \(\varpi=\pm\pi\). This applies to \(O_i'\), since \(m-1\ge2\) and \(\gamma_j\in O_i'\) for all \(j\ne i\). Hence that order cannot be the endomorphism ring of a rational supersingular invariant: an \(\mathbb F_p\)-model would provide a norm-\(p\), trace-zero Frobenius. By the Deuring correspondence and lifting theorem the omitted family has a common nonrational CM reduction. The embedded quadratic orders are maximal since the discriminants are fundamental. \href{https://sxzz.whu.edu.cn/html/2022/2/20220203.htm}{Chen--Xue, §2}
+
+Now consider any geometric common root of the entire family and choose corresponding pure Gross vectors \(z_i'\) in its maximal order. Modulo \(p\) the pure vectors map to the one-dimensional trace-zero space of \(\mathbb F_{p^2}/\mathbb F_p\), so their Gram matrix has rank one modulo \(p\); the same holds for the \(z_i\). All diagonal entries are the prescribed nonzero \(d_i\bmod p\). After independently changing the signs of \(z_i'\), the first rows of the two matrices agree modulo \(p\), and rank one with nonzero first pivot implies agreement of all entries. Each entry has absolute value \(<p/2\), so the signed Gram matrices agree over \(\mathbb Z\). Two independent vectors determine an isomorphism of their quaternion algebras, by their squares and anticommutator. All other vectors are determined by their two inner products in this rank-two plane. The embeddings therefore agree up to quaternion conjugacy. A sign change replaces a trace-one generator by its conjugate \(1-\gamma_i\) and preserves the generated order. The full family generates \(O\), which is maximal, so all geometric common roots have this order type. A norm-\(p\) endomorphism of a supersingular elliptic curve is purely inseparable and factors through relative Frobenius, forcing \(j^p=j\). Since \(\pi\in O\), the common type is rational. A maximal order type corresponds to exactly one Frobenius orbit, so the common root is unique. \href{https://arxiv.org/html/2503.03478v1\#S3}{He--Korpal--Tran--Vincent, §3.1}
+
+\subsection{Simultaneously fundamental labels}\label{simultaneously-fundamental-labels}
+
+Let \(S\) consist of \(s\) and the odd primes \(\ell\le m+5\). In addition to the residue conditions at the \(q_j\), take \(k_1\equiv1,\ k_i\equiv0\ (i>1)\) modulo 2 and modulo each \(\ell^2\) for \(\ell\in S\). Write \(L\) for the product of these pairwise coprime moduli and the \(q_j\). Choose distinct initial CRT representatives \(k_i\). Every prime dividing \(L\) sees at least two different residues, as required for the gcd condition. For each prime \(r\mid(k_1-k_2)\) outside \(L\), replace \(k_3\) by a simultaneous CRT lift of its given residue modulo \(L\) with \(k_3\not\equiv k_1\bmod r\). This is possible for all these finitely many \(r\), preserves distinctness on choosing a large lift, and proves the gcd condition.
+
+At \(\ell\in S\), choose \(D\bmod\ell^2\) so that \(sD-4\not\equiv0\bmod\ell\) and both \(D\) and \(D+8+4s\) are nonzero modulo \(\ell^2\). For \(\ell\ne s\), the first restriction leaves \(\ell(\ell-1)\ge6\) choices, of which the other restrictions remove at most two. At \(\ell=s\), the first restriction is automatic. At \(q_j\), the two values of \(d_i\bmod q_j\) are \(-1\) and \(7+4s\), both nonzero. The chosen residue of \(p\) is also nonzero. At 2 impose \(D\equiv3\bmod4\). Altogether these conditions give one reduced arithmetic progression for \(p=sD-4\).
+
+For a prime \(\ell\) outside these fixed moduli, \(\ell>m+5\) and \(\ell\nmid s\). Among the \(\varphi(\ell^2)\) unit classes for \(p\bmod\ell^2\), at most \(m\) give \(\ell^2\mid d_i\) for some \(i\). The corresponding product of local survival probabilities is positive because \(\sum_\ell m/\varphi(\ell^2)\) converges. For any fixed finite set of these primes the product gives the exact relative prime density in the chosen progression by the prime number theorem in progressions and CRT.
+
+To pass to the infinite set, take primes \(p\le P\). For \(z<\ell\le P^{1/4}\), the Brun--Titchmarsh inequality in each admissible class modulo \(\ell^2\) bounds the total exclusions by \(O_m((P/\log P)\sum_{\ell>z}1/\varphi(\ell^2))\). A nonunit class for \(p\) contributes only the prime \(p=\ell\). For \(P^{1/4}<\ell\ll_{s,k}\sqrt P\), count integers \(p\) in at most \(m\) residue classes modulo \(\ell^2\). The result is \(O_{s,k,m}(P^{3/4}+\sqrt P)\). Larger squares cannot divide the \(d_i\) once \(P\) is large. This proves a positive relative density of primes with all \(d_i\) squarefree and completes the theorem.
+
+\subsection{An independent construction at exponent one half}\label{an-independent-construction-at-exponent-one-half}
+
+For each fixed \(m\), one can take \[
+ \max_i d_i\ll_m\sqrt p\,(\log p)^C
+\] for \(\gg_m P/(\log P)^2\) distinct primes \(P<p\le2P\), with an absolute \(C\). Moreover, for every \(\delta>0\) a positive lower proportion of the primes in each sufficiently large such interval admits a family with \(\max_i d_i\ll_{m,\delta}p^{1/2+\delta}\).
+
+Here \(s\) varies along primes. To fix all congruences in advance, choose an auxiliary prime \(s_0\equiv1\bmod4\) and the \(q_i>8s_0+10\). Choose a fixed \(y_0\) large enough that \(m\sum_{\ell>y_0}1/\varphi(\ell^2)<1/4\), with the sum over primes. Construct the \(k_i\) as above, including all odd primes up to \(y_0\) except the \(q_i\) among the small-prime restrictions. The actual prime \(s\) will be large. Choose its single unit residue modulo each of these moduli and modulo 4, subject to \(s\equiv s_0\bmod q_i\) and \(s\equiv1\bmod4\). At other odd primes one may e.g.~take \(s\equiv1\bmod\ell^2\). For each of those primes choose \(D_0\bmod\ell^2\) by the same two-value argument. At \(q_i\) take \(D_0=-1\bmod q_i\), and at 2 take \(D_0=3\bmod4\). There are now fixed unit classes \(a,b\bmod M\) such that \(s\equiv a\bmod M,\ p\equiv b\bmod M\) encode these conditions once \(p\equiv-4\bmod s\): indeed \(b=aD_0-4\bmod M\). All \(q_i\)-neighbors and the gcd argument remain unchanged, since \(s\bmod q_i=s_0\bmod q_i\).
+
+Write \(z=(\log P)^2\), and let \(B\) be a Bombieri--Vinogradov exponent for an error \(O(P/(\log P)^4)\) in the sum, over all moduli, of the maximum unweighted prime-counting discrepancies on \((P,2P]\). The usual von Mangoldt formulation gives this version by partial summation. Set \(T=\sqrt P/(\log P)^{B+6}\). First take the primes \(s\equiv a\bmod M\) in \((T,2T]\), calling this set \(\mathcal S\). Alternatively, take all such primes in \((P^{1/2-\delta'},T]\), for a fixed \(0<\delta'<\min(\delta,1/7)\). Put \[
+ V=\frac{\operatorname{Li}(2P)-\operatorname{Li}(P)}{\varphi(M)}
+ \sum_{s\in\mathcal S}\frac1{s-1}.
+\] The fixed-modulus prime number theorem for \(s\) gives \(V\asymp_m P/(\log P)^2\) in the first range and \(V\asymp_{m,\delta}P/\log P\) in the second. In the latter range the prime harmonic sum tends to a positive constant, by partial summation. Bombieri--Vinogradov for the distinct moduli \(Ms\) therefore gives \(V+O(P/(\log P)^4)\) pairs \((s,p)\) with the fixed conditions. \href{https://doi.org/10.1112/S0010437X2500747X}{Bombieri--Vinogradov, formulation (1.1)}
+
+For \(y_0<\ell\le z\) outside \(M\), the condition \(\ell^2\mid d_i\) prescribes the one residue \(p\equiv-(2+2sk_i)^2\bmod\ell^2\). A nonunit class contributes nothing as \(p>P>\ell\). The maps \((s,\ell)\mapsto Ms\ell^2\) are injective since \(s>z\). The moduli stay below \(\sqrt P/(\log P)^B\) for large \(P\). Summing the same discrepancy once for each of the \(m\) labels bounds the number of exclusions by \[
+ mV\sum_{\ell>y_0}\varphi(\ell^2)^{-1}
+    +O_m(P/(\log P)^4) < V/4+o(V).
+\] For \(\ell>z\), forget primality of \(p\) and count the possible integers \(D=(p+4)/s\) for each \(s\) and each label. The values \(D+8k_i+4sk_i^2\) are consecutive as \(D\) runs over the enclosing interval, and \(0<d_i\ll_m P/s\) since \(s\le2T\). The number of \(D\) with such a square divisor is \[
+ O_m\!\left(\frac{P}{sz}+\sqrt{P/s}\right).
+\] Sum over \(\mathcal S\). The first term is \(O_m(V\log P/z)=o(V)\); the second is \(O_m(\sqrt{PT})=o(V)\), by summing over all integers \(s\le2T\). There remain \(\gg V\) pairs with all labels fundamental. At most two primes \(s\) in the indicated ranges can divide one \(p+4\), because each exceeds \(P^{1/2-1/7}\). The bounds on \(d_i\) follow from \(d_i\ll_m P/s\). This proves both assertions. The exponent is minimal: the reduced discriminant of the order generated by two independent embedded quadratic generators is the binary Gross Gram determinant divided by four, hence a positive multiple of \(p\). Distinct fundamental labels on two independent axes must therefore satisfy \(d_i d_j\ge4p\).
+
+\subsection{A computation in characteristic 65851}\label{a-computation-in-characteristic-65851}
+
+An unconditional small example uses \(s=5,\ D=13171\), \(p=65851\), and \(k=(10,-25,31,25)\). The four absolute discriminants are \((15251,25471,32639,25871)\). Their Hilbert class polynomials have degrees \(58,129,274,248\). Computing the polynomials with FLINT, reducing modulo \(p\), and taking monic gcds gives \(x+28971\) for the entire family. The gcd on omitting the \(i\)-th member is \((x+28971)(x^2+a_ix+b_i)\), where the four irreducible quadratic factors have the following coefficients.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}rrr@{}}
+\toprule\noalign{}
+Omitted absolute discriminant & \(a_i\) & \(b_i\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+15251 & 53066 & 39748 \\
+25471 & 19211 & 8275 \\
+32639 & 37666 & 18139 \\
+25871 & 36067 & 54126 \\
+\end{longtable}
+}
+
+\section{The boundary for pairwise intersection}\label{the-boundary-for-pairwise-intersection}
+
+Let \(S_p(d)\) be the geometric roots of \(H_{-d}\bmod p\) in \(\overline{\mathbf F}_p\), with \(-d\) fundamental and \(p>3\) inert in its quadratic field. By Deuring's reduction and lifting theorems, a collection of such root sets has nonempty intersection exactly when one maximal order in \(B_{p,\infty}\) represents all its labels in the Gross lattice. An empty triangle consists of three root sets intersecting pairwise with empty total intersection. Put \(T_0=(3/4)^{1/3}\).
+
+\textbf{Proposition.} The coherent Gram matrix of three distinct, pairwise intersecting short labels \(d_i\le X<p/2\) has rank two when \(X^3\le3p^2\). Conversely, for every fixed \(T>T_0\), Schinzel's hypothesis H implies the existence of arbitrarily large primes \(p\) with an empty triangle having \(d_i\le T(2p)^{2/3}\). Each pair in the construction has a unique common geometric root, which lies in \(\mathbf F_p\). This also gives conditional sharpness of the pairwise window for rational common roots. The finite examples below hold unconditionally.
+
+\textbf{The determinant restriction.} Choose the coherent signs modulo \(p\) and let \(G\) be the resulting ternary Gram matrix. Its diagonal is \(d_i\), each binary block is positive definite, and \(G\) has rank one modulo \(p\). Its entries satisfy \(G_{ij}\equiv d_i d_j\bmod 2\), so it also has rank at most one modulo 2. These two rank conditions give \(4p^2\mid\det G\), and \(B=\operatorname{adj}(G)/(2p)\) is integral. Its diagonal is even since \(d_i d_j-G_{ij}^2\equiv0\bmod4\). If \(k=\det G/(4p^2)\), then \(\operatorname{adj}(B)=kG\). Each diagonal entry of \(\operatorname{adj}(B)\) is 0 or 3 modulo 4. An odd \(d_i\) is 3 modulo 4, so \(k\equiv0,1\bmod4\). If all \(d_i\) are even then \(G/2\) has even diagonal. Its reduction modulo 2 is an alternating matrix of odd size and has zero determinant. Thus \(16\mid\det G\) and \(k\equiv0\bmod4\) in this case.
+
+Normalizing the diagonal to 1 gives off-diagonals \(r,s,t\) with absolute values strictly below 1. The normalized determinant \(1-r^2-s^2-t^2+2rst\) is strictly greater than \(-4\). A positive determinant is at most 1 by Hadamard's inequality, since the binary blocks are positive definite. Hence \(-4X^3<\det G\le X^3\). Under the stated bound, \(k\) belongs to \((-3,3/4]\), where the congruence leaves only zero. The positive binary minors give rank two. Together with the rank-two gluing argument in the common-support theorem, this yields the pairwise-intersection window.
+
+\textbf{A family of obstructions.} For a positive integer \(n\), set \(u=12n+8,\ v=12n+20,\ w=12n-1\), and put
+
+\[
+A=\begin{pmatrix}2&w&v\\w&2&u\\v&u&2\end{pmatrix},\qquad
+P(n)=\det A/18=192n^3+384n^2+104n-69,\qquad G=-\operatorname{adj}(A)/3 .
+\]
+
+All entries of \(A\) are 2 modulo 3, so \(G\) is integral. Its diagonal consists of \(d_i=(s_i^2-4)/3\) with \((s_1,s_2,s_3)=(u,v,w)\). Its off-diagonals are even. Suppose \(p=P(n)\) is prime, all \(-d_i\) are fundamental, and \(2\max d_i<p\). We have \(\operatorname{adj}(G)=2pA\) and \(\det G=-12p^2\). Each binary block thus has determinant \(4p\).
+
+For any pair write \(d,e\) for its diagonal entries and \(t\) for its off-diagonal. In the rational quaternion algebra on \(x^2=-d,\ y^2=-e,\ xy+yx=-2t\), put \(\alpha=(\epsilon+x)/2,\ \beta=(\eta+y)/2\), where \(\epsilon=d\bmod2,\ \eta=e\bmod2\). Both elements have integral trace and norm. At most one of the three labels is odd, so \(\operatorname{Tr}(\alpha\beta)=(\epsilon\eta-t)/2\) is integral. Their quadratic relations and
+
+\[
+\beta\alpha=-\alpha\beta+\epsilon\beta+\eta\alpha+\operatorname{Tr}(\alpha\beta)-\epsilon\eta
+\]
+
+show that \(1,\alpha,\beta,\alpha\beta\) span an order. Its trace-pairing determinant is \(-((de-t^2)/4)^2=-p^2\), as follows from the basis \(1,x,y,xy\) by a change of determinant \(1/16\). The binary norm form is positive definite, so the quaternion algebra ramifies at infinity. Its finite discriminant divides \(p\) and contains at least one prime by Hilbert reciprocity. It is therefore \(B_{p,\infty}\), and the generated order is maximal. The two quadratic orders have fundamental discriminants and embed optimally. This gives every pair a common type.
+
+Every quadratic field in the construction embeds in the algebra ramified at \(p\). Since \(0<d_i<p\), this forces \(p\) to be inert in each field. For any common type of the pair, the inner product is congruent to \(\pm t\bmod p\) and is smaller than \(p/2\) in absolute value. After a sign change it therefore equals \(t\). The two generators recover the same maximal order up to conjugacy by Skolem--Noether. The implication from a rank-two Gross sublattice of determinant \(4p\) to \(j\in\mathbf F_p\) is the criterion of He, Korpal, Tran and Vincent. Here \(\pi=[\alpha,\beta]=(xy+t)/2\) satisfies \(\pi^2=-p\). This endomorphism of degree \(p\) is purely inseparable and factors as relative Frobenius followed by an isomorphism. Thus \(j^p=j\). The type is a single Frobenius orbit, hence the common geometric root is unique and rational. \href{https://arxiv.org/html/2503.03478v3\#S3.SS2}{He--Korpal--Tran--Vincent, Proposition 3.2.1}
+
+Were there a common type for all three labels, the Gram matrix \(H\) of its three Gross vectors would have rank one modulo \(p\), since their images in the residue field lie on its trace-zero line. The same property holds for \(G\), with identical nonzero diagonal entries. Choose vector signs matching the first row modulo \(p\). The nonzero first entry then determines the remaining off-diagonal modulo \(p\). The binary Cauchy--Schwarz bound for both matrices makes all entries smaller than \(p/2\) in absolute value. Hence \(H=G\) up to these signs, contrary to its negative determinant.
+
+\textbf{The prime-values hypothesis.} The squarefree cores required above factor as
+
+\[
+d_1/4=(2n+1)(6n+5),\qquad d_2/4=(2n+3)(6n+11),\qquad
+d_3=(4n-1)(12n+1).
+\]
+
+They are respectively \(1,1,3\bmod4\). For all sufficiently large \(n\) with the six linear factors prime, each product consists of distinct primes. Apply hypothesis H to the six displayed linear polynomials and \(P\). The cubic is primitive, and its five values at the residues modulo 5 are \(1,1,1,3,4\). Its degree remains three there, proving irreducibility. The primitive linear polynomials are distinct and irreducible. For \(q=2,3,5,7\), respectively, \(n=0,2,3,0\) keeps the product of the seven polynomials nonzero modulo \(q\). For \(q\ge11\), its reduction is nonzero and its degree is at most nine. Thus the system is admissible. Hypothesis H gives infinitely many simultaneous prime values. Along them, \(X=d_2\sim48n^2\), \(p\sim192n^3\), and \(X^3/(3p^2)\to1\). The endpoint inequality \(2X<p\) holds eventually. This proves the conditional assertion. \href{https://doi.org/10.4064/aa-4-3-185-208}{Schinzel and Sierpi\'{n}ski, Acta Arithmetica 4 (1958), 185--208}
+
+\textbf{Finite certificates.} For \(n=32\) one obtains \(p=6687931\) and \((d_1,d_2,d_3)=(51220,54404,48895)\). The three squarefree cores factor as \(5\cdot13\cdot197,\ 7\cdot29\cdot67,\ 5\cdot7\cdot11\cdot127\), respectively. The following values use only the fundamental-discriminant and prime conditions of the construction. The integer certificates include full Lucas witnesses for 130 primes, counting the base prime 2, and the squarefree factorizations of all fifteen cores. The decimals are rounded for display.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}rrrr@{}}
+\toprule\noalign{}
+\(n\) & Digits in \(p\) & Digits in \(X\) & \(X/(2p)^{2/3}\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+32 & 7 & 5 & 0.965494147628 \\
+110 & 9 & 6 & 0.925092110382 \\
+1000076 & 21 & 14 & 0.908562113399 \\
+1000000031 & 30 & 20 & 0.908560298233 \\
+1000000000055 & 39 & 26 & 0.908560296418 \\
+\end{longtable}
+}
+
+The last example has \(0<X^3/(3p^2)-1<6\cdot10^{-12}\), an integer comparison. The endpoint is \(T_0=0.9085602964160698\ldots\). Verification from the accompanying integer data takes only Python's standard library.
+
+\section{Four short CM discriminants at the boundary for triple tests}\label{four-short-cm-discriminants-at-the-boundary-for-triple-tests}
+
+Let \(p>3\) be prime. For a negative fundamental discriminant \(-d\), write \(S_p(d)\) for the roots of \(H_{-d}\bmod p\) in \(\overline{\mathbb F}_p\). We consider inert \(p\) and \(0<d<p/2\). A minimal obstruction of size four has nonempty intersection after every omission and empty intersection for the full family.
+
+\textbf{Theorem.} For every \(\epsilon>0\), Schinzel's hypothesis H implies that arbitrarily large primes \(p\) admit four distinct labels with \[
+ \max_i d_i \ \le\ \bigl((256/27)^{1/4}+\epsilon\bigr)p^{3/4}
+\] forming a minimal obstruction of size four. The intersection after each omission consists of exactly one geometric root, which belongs to \(\mathbb F_p\). The four omission roots are distinct. Thus the lower threshold \((256/27)^{1/4}p^{3/4}\) for four-label obstructions in Theorem 3 is asymptotically optimal under hypothesis H, both for geometric roots and for rational roots. A finite example below is unconditional.
+
+For the rational lower bound, suppose each of the four triples has a rational witness. Each such triple lies in the plane perpendicular to a trace-zero Frobenius of norm \(p\), so its signed Gram matrix has rank two. If the four-row matrix is singular, its principal minors are nonnegative and all ternary principal determinants vanish. It is then positive semidefinite of rank two. Fix one rationally witnessed pair and its Frobenius, and realize the other two vectors by their prescribed rational coordinates in this same plane. Adjoining the fixed Frobenius to the quadratic generators gives an order by the integral anticommutator identity, since the new mixed traces vanish. This yields a common rational root. Hence a rational obstruction also has nonzero four-row determinant, and the divisibility and determinant estimates of the geometric lower bound apply unchanged. See Theorem 4 and Corollary 5.
+
+\subsection{Six linear polynomials and one quartic}\label{six-linear-polynomials-and-one-quartic}
+
+Let \(A\) be the symmetric \(4\times4\) matrix with zero diagonal and with upper triangular entries, in the order \(12,13,14,23,24,34\), \[
+ (a,b,c,d,e,f)=4n+(13,17,29,37,53,41).
+\] Here the scalar \(4n\) is added to each entry. To distinguish labels from edge entries, put \(s_i=\prod_{j<k,\ j,k\ne i} A_{jk}\) and \(D_i=4s_i\). With \(u=af,\ v=be,\ w=cd\), \[
+ \begin{split}
+ P(n)=-\det A
+ &=2uv+2uw+2vw-u^2-v^2-w^2\\
+ &=768n^4+24320n^3+268320n^2+1207920n+1790611 .
+ \end{split}
+\] Suppose the six linear polynomials and \(P\) are simultaneously prime at \(n\ge0\), and set \(p=P(n)\). All six edges are distinct odd primes congruent to \(1\bmod4\). Each \(s_i\) is a product of three distinct primes congruent to \(1\bmod4\), and the four triangles use different triples of primes. Therefore the \(-D_i\) are distinct negative fundamental discriminants.
+
+These seven polynomials satisfy the hypotheses of Schinzel's conjecture. Each is primitive and its leading coefficient is positive. For the quartic, primitivity also follows since its leading coefficient has no prime divisors other than 2 and 3, while its constant term is coprime to 6. Its monic reduction modulo 5 is \(x^4+2\). A root \(x\) in \(\mathbb F_{25}\) would satisfy \(1=x^{24}=3^6=4\bmod5\). This excludes every irreducible factor of degree 1 or 2 and proves irreducibility over \(\mathbb Q\). At \(n=0\) all seven values are primes larger than 7. For a prime \(q\ge11\) the product of the seven primitive polynomials is nonzero modulo \(q\) and of degree at most 10, so it cannot vanish on all of \(\mathbb F_q\). There is no fixed prime divisor. Hypothesis H then supplies arbitrarily large simultaneous prime values. \href{https://doi.org/10.4064/aa-4-3-185-208}{Schinzel and Sierpi\'{n}ski, \emph{Acta Arithmetica} 4 (1958), 185--208}
+
+\subsection{The pair algebra and the four plane configurations}\label{the-pair-algebra-and-the-four-plane-configurations}
+
+Set \(G=2\operatorname{adj}(A)\) and denote its entries by \(g_{ij}\). The diagonal entries are \(D_i\). The complementary-minor identity, using \(\det A=-p\), gives \[
+ D_iD_j-g_{ij}^2=4p A_{k\ell}^2
+ \quad(\{i,j,k,\ell\}=\{1,2,3,4\}),\qquad
+ \det G_{ijk}=0,\qquad \det G=-16p^3 .
+\] Every two-row principal block is positive definite. Each triple is positive semidefinite of rank two by its vanishing determinant and its positive two-row block.
+
+Fix \(i,j\), write \(t=g_{ij}\), and let \(\Delta=D_iD_j-t^2\). Take the quaternion algebra on \(I^2=-D_i,\ J^2=-\Delta/4,\ IJ=-JI\). The pure vectors \[
+ x_i=I,\qquad x_j=(tI+2IJ)/D_i
+\] have the given binary Gram matrix for the reduced norm. The algebra has symbol \((-s_i,-p)\) since \(D_i=4s_i\) and \(\Delta/4=pA_{k\ell}^2\).
+
+To realize a triple \(i,j,k\), solve over \(\mathbb Q\) for the vector \(x_k\) in the span of \(x_i,x_j\) with the two prescribed inner products. The zero ternary determinant gives \(N(x_k)=D_k\). Write \(\alpha_h=x_h/2\) for its three vertices. These elements satisfy \(\operatorname{trd}(\alpha_h)=0,\ N(\alpha_h)=s_h\), and \(\operatorname{trd}(\alpha_h\alpha_m)=-g_{hm}/2\in\mathbb Z\). Their squares are scalars, and \(\alpha_h\alpha_m+\alpha_m\alpha_h=-g_{hm}/2\). Reordering the generators shows that the ring \(R=\mathbb Z[\alpha_i,\alpha_j,\alpha_k]\) is a finite \(\mathbb Z\)-module. Two independent generators span the quaternion algebra over \(\mathbb Q\), so this is a full quaternion order.
+
+\subsection{Each triangle has a unique rational root}\label{each-triangle-has-a-unique-rational-root}
+
+For each pair \(i,j\) the four elements \(1,\alpha_i,\alpha_j,\alpha_i\alpha_j\) form a basis of the pair order, whose reduced discriminant equals \(\Delta/4=pA_{k\ell}^2\). Indeed the reduced-trace Gram determinant for the basis \(1,x_i,x_j,x_ix_j\) equals \(-16\Delta^2\), and the change to this pair basis has determinant \(1/16\). Since the three pair orders lie in \(R\), its reduced discriminant divides the gcd of \(pA_{i\ell}^2,pA_{j\ell}^2,pA_{k\ell}^2\), where \(\ell\) is the omitted vertex. These three edges are distinct primes, so this gcd is \(p\). The ambient algebra is definite since both entries of \((-s_i,-p)\) are negative. Hilbert reciprocity requires a finite ramified prime and the algebra discriminant divides the order discriminant. Both discriminants therefore equal \(p\). Thus the algebra is \(B_{p,\infty}\) and \(R\) is maximal. It contains the maximal quadratic orders \(\mathbb Z[\alpha_h]\) at all three vertices. For \(D_h<p\), embedding into the division algebra at \(p\) forces \(p\) to be inert. Deuring lifting now supplies a common supersingular root. \href{https://sxzz.whu.edu.cn/html/2022/2/20220203.htm}{Chen--Xue, §2}
+
+To check uniqueness, assume \(2\max_iD_i<p\). Modulo \(p\) the pure Gross norm form has rank one. The matrix \(G\bmod p\) likewise has rank one, since \(\det A=-p\) and \(G\) has nonzero diagonal modulo \(p\). Change signs of the three vectors in any other triple realization to match the residues of the corresponding first row of \(G\). Rank one and the nonzero pivot force all other entries to agree modulo \(p\). Both Gram matrices have entries of absolute value less than \(p/2\), by positivity of each binary block and the Cauchy--Schwarz inequality. Thus the signed Gram matrices are equal over \(\mathbb Z\). The first two vectors then define a rational quaternion isomorphism between the two realizations, since their squares and anticommutator fix multiplication on \(1,x_i,x_j,x_ix_j\). The third is their uniquely prescribed rational linear combination. By Skolem--Noether this isomorphism is inner, so it carries the order \(R\) to its counterpart. As \(R\) is maximal, every common root has the same order type.
+
+There is only one geometric supersingular root of this type. To see rationality directly, the three pair commutators \([\alpha_i,\alpha_j]\), \([\alpha_j,\alpha_k]\), \([\alpha_k,\alpha_i]\) are pure and all lie on the same rational line perpendicular to the plane. Their respective norms are \(pA_{k\ell}^2,pA_{i\ell}^2,pA_{j\ell}^2\). Fixing a common orientation writes them as \(\pm A_{k\ell}\pi,\ \pm A_{i\ell}\pi,\ \pm A_{j\ell}\pi\), with \(\pi\in B_{p,\infty}\) pure and \(N(\pi)=p\). The edge gcd is 1, so an integral linear combination gives \(\pi\in R\). A norm-\(p\) endomorphism of a supersingular elliptic curve is purely inseparable of degree \(p\); it factors as relative Frobenius followed by an isomorphism. Hence \(j^p=j\). The Deuring type correspondence identifies geometric invariants of the same maximal-order type with one Frobenius orbit. In this case the orbit has size one. \href{https://arxiv.org/html/2503.03478v1\#S3}{He--Korpal--Tran--Vincent, §3.1} and \href{https://arxiv.org/html/2203.02097v3\#S3}{Xiao--Zhou--Deng--Qu, §§2--3}
+
+If all four labels had a common root, its four vectors could be signed to have Gram matrix \(G\) by the same rank-one and shortness argument. This contradicts \(\det G=-16p^3\). Two different omission triples cannot have the same root, since together they contain all four labels. This proves both the obstruction and its asserted rational multiplicities.
+
+\subsection{Asymptotic and finite checks}\label{asymptotic-and-finite-checks}
+
+The rationality criterion for a norm plane of determinant \(4p\) was given by He, Korpal, Tran and Vincent. In the construction above the pairwise areas are integral multiples of \(2\sqrt p\) with coprime multipliers, so their proposition also proves rationality. The assertion here concerns the intersections and their sharp size threshold. \href{https://arxiv.org/html/2503.03478v3\#S3.SS2}{He--Korpal--Tran--Vincent, Proposition 3.2.1}.
+
+Put \(N=4n\). The six edges are \(N+O(1)\), whence \(p=3N^4+O(N^3)\), \(X=\max D_i=4N^3+O(N^2)\), and \(2X<p\) eventually. Therefore \[
+ \lim\frac{X^4}{p^3}=\frac{256}{27}.
+\] This limit runs through the primes supplied by hypothesis H. The existence of the following individual example uses integer arithmetic alone. At \(n=0\) the six edges are the listed small primes and \[
+ p=1790611,\qquad (D_1,D_2,D_3,D_4)=(321604,80852,79924,32708).
+\] Here \(2X=643208<p\). For a short primality check, \(p-1=2\cdot3\cdot5\cdot17\cdot3511\), with the last factor prime by trial division through 59. One has \(2^{p-1}=1\bmod p\) and the powers \(2^{(p-1)/q}\) in this factor order are \(1790610,387096,1593914,582673,1101117\bmod p\). The order of 2 modulo \(p\) is therefore \(p-1\), proving primality. This single characteristic already gives an unconditional minimal four-label obstruction with four distinct rational omission roots.
+
+The Hilbert class polynomials of these four discriminants have degrees \(272,104,96,64\), in the displayed order. Independently computing them by FLINT and taking monic gcds in \(\mathbb F_{1790611}[x]\) gives \[
+ x+1465677,\quad x+173523,\quad x+1524953,\quad x+171680
+\] on successively omitting the first through fourth polynomials. Thus the respective common roots are \(324934,1617088,265658,1618931\). The gcd of all four polynomials is 1.
+
+One can get much closer to the threshold with independently chosen edges. Add \(10^9\) to \(33,321,349,801,901,1269\), in lexicographic edge order. The six integers are distinct primes congruent to one modulo four. Exact determinants give \[
+\begin{aligned}
+ p&=3000007348005697595569301137789531867,\\
+ X&=4000011884011526159663354276.
+\end{aligned}
+\] The same order computation applies, and \(1<X/[(256/27)^{1/4}p^{3/4}]<1.00000114\) by taking fourth powers. The companion archive includes recursive integer primality certificates, the six binary determinants, and a verifier which constructs the four-label obstruction anew from the six edges.
+
+\section{Sharpness of the five-label bound}\label{sharpness-of-the-five-label-bound}
+
+Let \(S_p(d)\) be the geometric roots of \(H_{-d}\bmod p\), where \(-d\) is a negative fundamental discriminant inert at \(p>3\) and \(d<p\). A five-label obstruction has nonempty intersection after each single omission and empty intersection for all five. Put \(X=\max_i d_i\) and \(X_0(p)=3(p/2)^{4/5}\).
+
+\textbf{Proposition.} There is a five-label obstruction with \(1<X/X_0(p)<1+4.3\cdot10^{-9}\) and \(X/p<1.51\cdot10^{-9}\). Assuming Schinzel's hypothesis H, there are infinitely many primes with five-label obstructions satisfying \(X/X_0(p)\to1\). In both constructions, each omission leaves precisely two nonrational conjugate roots, and the five conjugate pairs are distinct. In particular the exponent and leading constant in the five-label bound are asymptotically sharp under H.
+
+\subsection{An integral construction}\label{an-integral-construction}
+
+Let \(M\) be an integral symmetric matrix of size five with zero diagonal, signature \((1,4)\), determinant \(2p\), and relatively prime entries in each row. Set \[
+        G=-\operatorname{adj}(M),\qquad d_j=G_{jj}.
+\] Suppose the \(-d_j\) are distinct negative fundamental discriminants with \(d_j<p\). We show that \(d_1,\ldots,d_5\) form an obstruction.
+
+Equip \(L=\mathbb Z^5\) with the pairing \(M\). For each standard basis vector \(e_i\), choose \(u\in L\) with \((e_i,u)=1\). The lattice is even, so \(u-(u,u)e_i/2\) is integral, is isotropic, and still pairs to 1 with \(e_i\). These two isotropic vectors split off a unimodular hyperbolic plane. Therefore \[
+                T_i=-\bigl(e_i^\perp/\mathbb Ze_i\bigr)
+\] is a positive definite even ternary lattice of determinant \(2p\). The minus sign reverses the pairing. For a Gram matrix \(T\) of this lattice, the even Clifford order of \(x^{\mathsf t}Tx/2\) has reduced discriminant \(\det(T)/2=p\). Its quaternion algebra is definite and its finite discriminant divides \(p\), so reciprocity forces its finite ramification set to be \(\{p\}\). The order is maximal. The Gram matrix of its Gross lattice in the trace-zero basis \(2i-\operatorname{trd}(i),2j-\operatorname{trd}(j),2k-\operatorname{trd}(k)\) is \(\operatorname{adj}(T)\), as follows from the Clifford multiplication table. Equivalently its norm lattice is \(T_i^*\) with the pairing multiplied by \(2p\). \href{https://link.springer.com/chapter/10.1007/978-3-030-56694-4_22}{Voight, Theorem 22.1.1 and (22.1.2)}
+
+For \(j\ne i\), the \(j\)-th dual basis vector of \(L\) pairs to zero with \(e_i\). It descends to \(T_i^*\) because its pairings with \(e_i^\perp\cap L\) are integral. The Gram matrix of the four descended vectors, with the rescaled pairing, is \[
+              -2p(M^{-1})_{\widehat i}=G_{\widehat i}.
+\] Here a hat deletes the indicated row and column. Each represented norm \(d\) gives an embedding of the quadratic order of discriminant \(-d\) into the maximal order. Indeed a Gross vector \(x\) lifts to \((\epsilon+x)/2\) for \(\epsilon=d\bmod2\). Its characteristic polynomial has discriminant \(-d\), and fundamentality makes the embedded order maximal in its field. Since \(p>d\) and the local quaternion algebra at \(p\) is division, this field is inert at \(p\). Deuring's correspondence now gives a common point for each four labels.
+
+To exclude a common point for all five, suppose a maximal order supplied five Gross vectors with Gram matrix \(H\). Their reductions in the quaternion residue field \(\mathbb F_{p^2}\) lie on the trace-zero line. Hence \(H\bmod p\) has rank one. So does \(G\bmod p\), by the cofactor identity for \(M\) and the nonzero diagonal. The two matrices have the same diagonal. Since \(H_{1j}^2\equiv d_1d_j\equiv G_{1j}^2\pmod p\), the vectors can be signed to make their first row agree with that of \(G\) modulo \(p\). Rank one then forces agreement throughout. At 2, writing \(x_i=2\alpha_i-\epsilon_i\) gives \[
+        \langle x_i,x_j\rangle
+          =\epsilon_i\epsilon_j-2\operatorname{trd}(\alpha_i\alpha_j)
+          \equiv d_i d_j\pmod2 .
+\] Every pair of indices of \(G\) occurs in a realized four-element subset, so its entries satisfy the same parity rule. Thus \(H\equiv G\pmod{2p}\). Both sets of entries have absolute value at most \(\sqrt{d_i d_j}<p\), where Cauchy--Schwarz for \(G\) uses a realized pair. This forces \(H=G\). But all five vectors of \(H\) lie in a three-dimensional space, whereas \(\det G=-(2p)^4\).
+
+\textbf{Roots after one omission.} In the four coordinates other than \(i\), the underlying group of \(T_i\) is the kernel of the primitive row \((M_{ij})_{j\ne i}\) on \(\mathbb Z^4\). Its quotient is \(\mathbb Z\), so the kernel is a direct summand. Restriction of the four coordinate functionals therefore generates the entire dual \(T_i^*\). The four Gross vectors \(x_j\) generate the full Gross lattice, of rank three and determinant \((2p)^2\). Their lifts \(\alpha_j\) and 1 generate the maximal order additively. Indeed, for any element \(a\) of the order, express \(2a-\operatorname{trd}(a)\) as an integral combination of the \(x_j\). Subtracting the same combination of the \(\alpha_j\) from \(a\) gives a rational scalar integral in the order, hence an integer.
+
+In any other realization of these four labels, the sign and parity argument above gives the same Gram matrix. The rank-three configurations are related by a rational isometry of the pure quaternion space. Changing all four signs if necessary makes the isometry orientation preserving, hence an inner automorphism of the quaternion algebra. A sign change replaces a lift \(\alpha_j\) by \(\epsilon_j-\alpha_j\) and preserves the order generated by the lifts. The new order thus contains a conjugate of the first maximal order and equals it. This proves uniqueness of the maximal-order type.
+
+The four vectors contain three independent axes of squared norms below \(p\). The third successive minimum of the Gross lattice is consequently below \(p\), which forces \(j\notin\mathbb F_p\). Deuring's correspondence identifies a maximal-order type with a single Frobenius orbit of supersingular geometric invariants. The orbit here consists of \(j,j^p\), distinct points of \(\mathbb F_{p^2}\). Since \(p>d_j\) also gives squarefree reduction of every class polynomial, the monic gcd for an omission is exactly one irreducible quadratic. Two omissions with the same quadratic would give a common root of all five. \href{https://arxiv.org/html/2503.03478v3\#S3.SS4}{He--Korpal--Tran--Vincent, Lemma 3.4.1}, \href{https://arxiv.org/html/2203.02097v3\#S1}{the Deuring orbit correspondence}, and \href{https://sxzz.whu.edu.cn/html/2022/2/20220203.htm}{Chen--Xue, Corollaries 2.6--2.7}.
+
+For comparison, any five-label obstruction has a nonsingular coherent Gram matrix of signature \((4,1)\) by the rational realization and integral gluing argument of Theorem 3. Its rank is at most one modulo 2 and modulo \(p\), giving \((2p)^4\mid\det G\). After normalization to a matrix \(C\) with diagonal 1, its four-row principal determinants vanish. If the eigenvalues are \(a_1,\ldots,a_4,-b\) with \(a_i,b>0\), then \(\sum a_i=5+b\) and \(\sum 1/a_i=1/b\) by \(\operatorname{tr}(C^{-1})=0\). Cauchy--Schwarz gives \(b\le1/3\), whence \(|\det C|\le(1/3)(4/3)^4=256/243\). The distinct labels give \(\prod d_i<X^5\). Thus \((2p)^4<(256/243)X^5\), or \(X>X_0(p)\).
+
+\subsection{A finite example}\label{a-finite-example}
+
+The construction also applies to the two small examples in the common-support theorem. In the order \(12,13,14,15,23,24,25,34,35,45\) for the upper triangular entries, the following zero-diagonal matrices give \(\det M=2p\) and \(-\operatorname{adj}(M)_{jj}=d_j\).
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}rll@{}}
+\toprule\noalign{}
+\(p\) & Off-diagonal entries of \(M\) & \((d_1,d_2,d_3,d_4,d_5)\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+379 & \(5,2,4,5,4,3,2,3,5,2\) & \(191,239,311,319,335\) \\
+3011 & \(5,6,4,7,4,5,4,5,3,4\) & \(839,1151,1279,1319,1479\) \\
+\end{longtable}
+}
+
+All rows are primitive and all five ternary quotients are positive definite in both cases. At \(379\) every label exceeds \(p/2\), so combining the residue modulo \(p\) with the parity of the inner product is essential to the uniqueness argument given here. Certificate at 379 in the companion archive and certificate at 3011 in the companion archive.
+
+The large finite example and the conditional infinite family come from the matrix \[
+ M(n)=\begin{pmatrix}
+ 0 & n-3 & n+2 & n+4 & n+3\\
+ n-3 & 0 & n+1 & n-3 & n-5\\
+ n+2 & n+1 & 0 & n-5 & n-5\\
+ n+4 & n-3 & n-5 & 0 & n+2\\
+ n+3 & n-5 & n-5 & n+2 & 0
+ \end{pmatrix}.
+\] At \(n=10^9\) this gives \[
+ \begin{aligned}
+ p&=1999999990999999853000000039999999966999999359,\\
+ X=d_2&=3000000001999999896999999673999999679 .
+ \end{aligned}
+\] The table factors the squarefree core \(s_j\), where \(s_j=d_j/4\) for even \(d_j\) and \(s_j=d_j\) otherwise. Substitution in \(-\det M(n)_{\widehat j}\) recovers each \(d_j\).
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}rrl@{}}
+\toprule\noalign{}
+\(j\) & \(d_j/s_j\) & Prime factors of \(s_j\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 4 & \(2,4627571063,81036031893347500469275889\) \\
+2 & 1 & \(7064472853676027,424660135885289412877\) \\
+3 & 1 & \(3,683,697877993,2097972505325930140815463\) \\
+4 & 4 & \(3,107,167,235621,59378027014392473994427267\) \\
+5 & 1 & \(5,7,19891,221093,1020064163,19107070631000281\) \\
+\end{longtable}
+}
+
+The five residues \(d_j\bmod16\) are \((8,15,15,4,15)\). The certificate proves primality recursively for \(p\), the factors above, and their supporting primes, 113 primes including 2. For each omission it constructs an integral ternary Gram matrix of determinant \(2p\) and checks that the four representing vectors generate its full Gross lattice. The same construction at \(p=10009\) gives the labels \((2831,3071,3176,3279,4196)\). In that order the five omission quadratics \(Y^2+bY+c\) have \((b,c)=(6857,3214),(2655,7553),(8299,2848),(4875,5176),(7135,3314)\), as direct CM polynomial arithmetic also confirms. Small matrix certificate in the companion archive and class polynomial calculation in the companion archive.
+
+For the example at \(n=10^9\) one has \[
+  1<\frac{16X^5}{243p^4}<
+       \left(1+\frac{43}{10^{10}}\right)^5 .
+\] Both comparisons are integer operations. This gives the unconditional assertion in the proposition. The companion archive contains the integer certificate and its standard-Python verifier.
+
+\subsection{Conditional asymptotic sharpness}\label{conditional-asymptotic-sharpness}
+
+Put \(P(n)=\det M(n)/2\) and \(D_j(n)=-\det M(n)_{\widehat j}\). Expanding the displayed matrix gives the following coefficients, starting with the constant term. In the last column, reduction modulo the indicated prime preserves degree and is irreducible. This finite assertion can be checked by division by all monic linear and quadratic polynomials over the indicated field, which suffices in degrees four and five.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Polynomial
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Coefficients in ascending powers of \(n\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Prime for irreducibility
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(P\) & \(-641,-33,40,-147,-9,2\) & 17 \\
+\(D_1\) & \(56,196,-37,-30,3\) & 5 \\
+\(D_2\) & \(-321,-326,-103,2,3\) & 11 \\
+\(D_3\) & \(191,36,-70,-4,3\) & 5 \\
+\(D_4\) & \(-604,200,-113,-14,3\) & 7 \\
+\(D_5\) & \(-385,272,-138,-8,3\) & 17 \\
+\end{longtable}
+}
+
+Take \(n=144t+64\) and define \[
+     (F_0,F_1,F_2,F_3,F_4,F_5)(t)
+       =(P,D_1/8,D_2,D_3/3,D_4/12,D_5)(144t+64).
+\] Expansion gives six primitive integer polynomials with positive leading coefficients. For instance the coefficient of \(t^j\) in \(f(144t+64)/c\) is \(144^j\sum_{k\ge j}\binom kj64^{k-j}f_k/c\) for the displayed coefficient list \((f_k)\). In the order of the table, the contents before division are \(1,8,1,3,12,1\). The six normalized polynomials are distinct, and each remains irreducible over \(\mathbb Q\) under the invertible rational substitution.
+
+For each prime \(q\le25\) the following residue of \(t\) makes the product \(F=\prod_{i=0}^5F_i\) a unit modulo \(q\).
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrrrrrrr@{}}
+\toprule\noalign{}
+\(q\) & 2 & 3 & 5 & 7 & 11 & 13 & 17 & 19 & 23 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(t\bmod q\) & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\(F(t)\bmod q\) & 1 & 1 & 4 & 6 & 5 & 9 & 4 & 2 & 4 \\
+\end{longtable}
+}
+
+For \(q\ge29\), primitivity makes the product a nonzero polynomial modulo \(q\), of degree at most \(25<q\). This proves admissibility. Hypothesis H therefore gives infinitely many positive \(t\) at which the six normalized polynomials simultaneously take prime values. \href{https://pldml.icm.edu.pl/pldml/element/bwmeta1.element.bwnjournal-article-aav4i3p185bwm}{Schinzel and Sierpi\'{n}ski, \emph{Acta Arithmetica} 4 (1958), 185--208} and verification of the polynomial identities and local conditions in the companion archive.
+
+At any sufficiently large such parameter, write \(p=F_0(t)\) and \(q_i=F_i(t)>3\). Then \[
+       (d_1,d_2,d_3,d_4,d_5)=(8q_1,q_2,3q_3,12q_4,q_5).
+\] The residues modulo 16 are again \((8,15,15,4,15)\). The odd entries are squarefree and 3 modulo 4. The even entries divided by 4 are squarefree and are respectively 2 and 1 modulo 4. This gives five fundamental discriminants. They are distinct for sufficiently large parameters because the five quartics differ. The gcd of the differences of the four offsets in each row of \(M(n)\) is respectively \(1,2,1,1,1\). The entries in the second row off the diagonal are all odd, proving primitivity there as well. Finally \(M(n)/n\) tends to the matrix with zero diagonal and off-diagonals 1, of eigenvalues \(4,-1,-1,-1,-1\). Thus the signature is \((1,4)\) for large \(n\).
+
+Along this sequence \(p\sim2n^5\), while all five \(d_j\sim3n^4\). In particular \(X<p/2\) eventually, so the integral construction applies, and \(X/[3(p/2)^{4/5}]\to1\). The quintic is eventually strictly increasing, giving infinitely many distinct prime characteristics.
+
+\end{document}

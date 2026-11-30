@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage{microtype,booktabs,array,longtable}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=black,urlcolor=blue!55!black]{hyperref}
+\usepackage{bookmark}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\setlength{\emergencystretch}{2.2em}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\hypersetup{pdftitle={The first shared fundamental CM discriminant among randomly chosen supersingular types},pdfauthor={Hiroki Sugishita}}
+\title{The first shared fundamental CM discriminant among randomly chosen supersingular types}
+\author{Hiroki Sugishita\\[2pt]\small Forcus, Inc.\\[-1pt]\small\texttt{sugishita@forcus.inc}}
+\date{\small Internal research draft \(\cdot\) 1 December 2026}
+\begin{document}
+\maketitle
+\textbf{Abstract.} Select \(k\) distinct Frobenius orbits of supersingular curves in characteristic \(p\). We determine the scale, limiting distribution and leading constant for the first absolute fundamental CM discriminant shared by two of the chosen orbits. The limit is a Rayleigh law on the scale \(p/k\). The argument counts types sharing two labels, evaluates the class-number second moment with a moving inertness condition and uses the dependence graph of the sampled pairs.
+
+\section{The random experiment}\label{the-random-experiment}
+
+A type is a conjugacy class of maximal orders of the rational quaternion algebra ramified at \(p,\infty\). Types correspond to Frobenius orbits of geometric supersingular \(j\)-invariants. A \textbf{label} \(d\) is the absolute discriminant of an imaginary quadratic field whose maximal order embeds in the type. For two distinct types set \(J(R,S)=\min\{d:\ d\text{ labels both }R,S\}\), with minimum \(+\infty\) for the empty set. This is a common CM lift discriminant. The first discriminant distinguishing the two types is a different observable.
+
+Let \(\mathcal X_\ell\) be independent random variables with probabilities \(1/(\ell+1)\) at zero and \(\ell/(2(\ell+1))\) at each of \(+1,-1\), for primes \(\ell\), including 2. Define \[
+ \mathcal M_2=\prod_{\ell}\mathbb E(1-\mathcal X_\ell/\ell)^{-2},
+ \qquad \kappa=\frac{108}{\pi^4}\mathcal M_2 .
+\] Each local expectation is \(1+O(\ell^{-2})\). Extracting \(\zeta(2)^3\) gives the faster equivalent product \[
+ \kappa=\frac{\pi^2}{2}\prod_{\ell}
+    (1-3\ell^{-3}+2\ell^{-4}+\ell^{-5}-\ell^{-6}).
+\] Its tail past \(Y\) is between \(1-3/(2Y^2)\) and 1. Evaluation through \(10^6\) gives \(3.34695306319457<\kappa<3.34695306319961\). All limits in the characteristic are through primes, without averaging them.
+
+\textbf{Theorem 1.} Fix \(\varepsilon>0\). For a uniform pair of distinct types and \(p^{1/4+\varepsilon}\le X\le p^{1-\varepsilon}\), \[
+      \Pr\{J(R,S)\le X\}\ \sim\ \kappa X^2/p^2
+\] uniformly throughout the indicated range.
+
+\textbf{Theorem 2.} From the types choose a uniform sample of \(k=k(p)\) without replacement. Fix \(0<\varepsilon<3/8\) and assume \(p^\varepsilon\le k\le p^{3/4-\varepsilon}\). For each sampled unordered pair, record \(kJ(R,S)/p\). On bounded intervals these points converge in distribution to a Poisson point process of intensity \(\kappa t\,dt\) on \([0,\infty)\). In particular, with \(J_{\min}\) the least discriminant shared by any two sampled types, for fixed \(t>0\) \[
+            \Pr(kJ_{\min}/p>t)\longrightarrow \exp(-\kappa t^2/2).
+\] At the scale \(X=(2p)^{2/3}\) of a single typical type's first lift, a sample of order \(p^{1/3}\) types is required for the chance of a common lift to stay away from zero and one.
+
+\section{A moving inertness condition in the class-number second moment}\label{a-moving-inertness-condition-in-the-class-number-second-moment}
+
+Write \(L_d=L(1,\chi_{-d})\) for negative fundamental discriminants \(-d\). Uniformly for \(p^{1/4+\varepsilon}\le X\le p^{1-\varepsilon}\), we claim \[
+ \sum_{\substack{d\le X,\ -d\ {\rm fundamental}\\\chi_{-d}(p)=-1}} h(-d)^2
+           \sim \frac{3\mathcal M_2}{4\pi^4}X^2.                         \tag{1}
+\] Put \(P_Y(d)=\sum_{n\le Y}\chi_{-d}(n)/n\). We first show, with the sum restricted to negative fundamental discriminants, that \[
+ \limsup_{X\to\infty}X^{-1}\sum_{d\le X}^{\flat}|L_d-P_Y(d)|^2
+              \ll \log(2Y)/Y.                                             \tag{2}
+\] Pólya--Vinogradov permits truncation of \(L_d\) at \(V=\lceil\sqrt X\log^2(2X)\rceil\) with uniform error \(O(1/\log(2X))\). Extend the nonnegative mean square of \(\sum_{Y<n\le V}\chi_{-d}(n)/n\) to all positive \(d\le X\), interpreting the symbol in the Kronecker sense. For \(mn\) a square the contribution after division by \(X\) is bounded by \[
+ \sum_{s\ \mathrm{squarefree}}s^{-2}
+       \left(\sum_{sj^2>Y}j^{-2}\right)^2\ll \log(2Y)/Y.
+\] In the other terms \(d\mapsto(-d/mn)\) is a nonprincipal character up to a constant sign, with possible coprimality restrictions from square divisors. Pólya--Vinogradov and removal of such restrictions bound its sum by \(O_\nu((mn)^{1/2+\nu})\) for fixed \(\nu>0\). Thus the normalized contribution is \(O_\nu(V^{1+2\nu}/X)=o(1)\) for \(\nu<1/2\). This proves (2). Taking \(Y=2\) first bounds the normalized mean square of \(L_d\). Cauchy--Schwarz then permits replacement of \(L_d^2\) by \(P_Y(d)^2\) in mean absolute value with limiting error \(O((\log(2Y)/Y)^{1/2})\).
+
+Fix \(Y\). For a further fixed cutoff \(B\), the dyadic fundamental test and the odd-square exclusions up to \(B\) give a periodic test. At most \(O(X/B)\) admitted indices in \([1,X]\) fail a later test, by the union bound on odd prime squares. The discarded average of \(P_Y^2\) is \(O(\log^2(2Y)/B)\). The remaining bounded weight is periodic, since each \(\chi_{-d}(n)\) with \(n\le Y\) is periodic in \(d\). Split the complete sum against \(\chi_{-d}(p)\) into the finitely many fixed residue classes of its period \(M\). Eventually \(p\nmid M\). On each progression \(d=b+Mh\) Burgess' bound applies on an interval of length \(X/M+O(1)\), after shifting by \(bM^{-1}\bmod p\). The relative cancellation tends uniformly to zero when \(X\ge p^{1/4+\varepsilon}\). Take \(p\to\infty\), then \(B\to\infty\), then \(Y\to\infty\). This proves that the moving twist has mean zero in the limit. \href{https://doi.org/10.1112/plms/s3-12.1.179}{Burgess}
+
+For the untwisted average, negative fundamental discriminants have density \(3/\pi^2\). At each prime the values \(\chi_{-d}(\ell)\) have distribution \(\mathcal X_\ell\), independently for fixed finite sets of primes, by the same square sieve and the Chinese remainder theorem. At 2, the classes \(d=3\bmod4\) or \(d=4,8\bmod16\) give the three equally frequent character values. In the mean of \(P_Y^2\), only products \(mn\) that are squares contribute. The total as \(Y\to\infty\) is absolutely convergent since \(\sum_j\tau(j^2)/j^2<\infty\). It equals \((3/\pi^2)\mathcal M_2\), with the factor \(\ell/(\ell+1)\) on square terms divisible by \(\ell\). Since \(X<p\), the indicator of inertness is \((1-\chi_{-d}(p))/2\). Partial summation gives one further factor of \(1/2\) from the weight \(d\). Apply it first on \([\delta X,X]\) for fixed \(\delta>0\), shrinking the exponent margin if necessary. The omitted initial range costs \(O((\delta X)^2)\) by the untwisted second moment. Finally \(h(-d)=\sqrt d\,L_d/\pi\) for \(d>4\), proving (1). The second moment at fixed local data and the random Euler-product model are theorems of the earlier literature. Here the inertness prime grows with the cutoff. \href{https://www.numdam.org/articles/10.5802/aif.2363/}{Taniguchi} · \href{https://arxiv.org/abs/math/0206031}{Granville and Soundararajan}
+
+\section{Counting shared discriminants without multiplicity}\label{counting-shared-discriminants-without-multiplicity}
+
+Write \(t_p\sim p/24\) for the number of types. For a label \(d<p\), let \(S_d\) count the types on which it occurs. For inert \(p\), \(S_d=(h(-d)+r_d)/2\), where \(r_d\) counts rational roots of the Hilbert class polynomial, and \(r_d\le |\mathrm{Cl}(-d)[2]|\ll_\nu d^\nu\) for every \(\nu>0\). For split \(p\), \(S_d=0\). These formulas count a conjugate pair of nonrational roots once and a rational root once. They use distinctness of the roots for \(d<p\). Formula (1) and \(h(-d)\ll\sqrt d\log(2d)\) give \[
+ \sum_{d\le X}(S_d)_2
+       \sim (3\mathcal M_2/(16\pi^4))X^2,
+       \qquad (s)_2=s(s-1).
+\] Dividing by \((t_p)_2\) yields the constant \(\kappa\). It remains to remove multiple labels for a single pair. \href{https://sxzz.whu.edu.cn/html/2022/2/20220203.htm}{Chen and Xue, Theorem 1.1 and Corollary 2.7}
+
+Let \(A_R=\#\{d\le X:d\text{ labels }R\}\) and \(S_{de}\) be the number of types carrying both distinct labels \(d,e\). The two associated Gross vectors have integer inner product \(s\), with \(de-s^2=4pm>0\). Indeed the order generated by integral quadratic generators \(\alpha,\beta\) has basis \(1,\alpha,\beta,\alpha\beta\) and reduced discriminant \((de-s^2)/4\). Its multiplication table is fixed by \(d,e,s\) and the generators' trace parities. Up to sign one can choose \(0\le s<\sqrt{de}<p\). Of the two possible roots modulo \(p\), at most one has the parity prescribed by the two traces. The generated order is consequently unique up to rational conjugacy when these labels coexist.
+
+At \(p\) there is a unique local maximal order. Away from \(pm\) the generated order is already maximal. At \(\ell\mid m\) the first generator gives the full quadratic integer ring locally. In the unramified field case it allows one homothety class of stable lattices, and in the ramified field case two. In the split case choose the two idempotents as axes; stable lattices are indexed by an integer (the relative exponent), and the two off-diagonal entries of \(\beta\) restrict this index to an interval containing \(v_\ell(m)+1\) integers. This last assertion follows directly from \(\ell\nmid d\) in the split case and from \(\operatorname{nrd}([\alpha,\beta])=pm\): the two off-diagonals have product of valuation \(v_\ell(m)\) since the eigenvalue difference of \(\alpha\) is a unit. This argument also applies at 2. Intersecting the local orders gives \(S_{de}\le\tau(m)\ll p^{o(1)}\).
+
+Counting \(s=O(X)\), \(1\le m\le X^2/(4p)\), and the at most \(\tau(s^2+4pm)\) ordered factorizations \(de=s^2+4pm\), gives \[
+   \sum_R (A_R)_2 \ll (X^3/p)\,p^{o(1)},\qquad
+   \sum_{d<e}(S_{de})_2 \ll (X^3/p)\,p^{o(1)}.
+\] The second inequality uses \((S_{de})_2\le p^{o(1)}S_{de}\). Bonferroni's inequalities now bound the correction to the incidence probability by \(X^3p^{-3+o(1)}\). It is negligible against \(X^2/p^2\) in the claimed range. This proves Theorem 1.
+
+\section{A sample of many types}\label{a-sample-of-many-types}
+
+Form a simple graph on the population, joining two distinct types when they share a label through \(X\). Write \(D_R\) for its degree at \(R\). Then \(D_R\le A_R\,O(\sqrt X\log(2X))\), since this is an upper bound for every \(S_d\) appearing in the sum. Also \(\sum_R A_R=\sum_d S_d\ll X^{3/2}\log(2X)\). It follows that \[
+  \sum_R D_R^2 \ll
+       (X^{5/2}+X^4/p)p^{o(1)}.
+\] Select each vertex independently with probability \(\theta=k/t_p\). For \(k\asymp p/X\) the expected number of pairs of included edges with a common endpoint is \[
+    O\!\left(k^3\,t_p^{-3}\sum_R D_R^2\right)
+                \ll (X^{-1/2}+X/p)\,p^{o(1)}=o(1).
+\] Edges on disjoint vertices are independent. The remaining dependency-graph error is at most \(O(\theta^4\sum_R D_R^2)\), since each edge contributes its own neighborhood as well. Thus the total number of included edges is asymptotically Poisson when its mean tends to a finite limit. For several disjoint fixed intervals of \(kJ/p\), use the first shared label to give each population edge one color and apply the point-process version of the same bound. Joint convergence to independent Poisson counts follows. Theorem 1 gives their means by differences of the cumulative limit (with a smaller \(\varepsilon\) to absorb fixed multipliers). Bounded expected counts on compact intervals give convergence of the locally finite point process. \href{https://doi.org/10.1214/aop/1176991491}{Arratia, Goldstein and Gordon, Theorems 1--2}
+
+To pass to exactly \(k\) sampled vertices, take a uniform random permutation of the population and an independent \(N\) of distribution \(\mathrm{Bin}(t_p,\theta)\). The first \(N\) vertices give the Bernoulli sample, and the first \(k\) give the required uniform sample. The samples are nested. If \(E_X\) is the population edge count, the expected number of edges in their difference is \[
+      E_X\frac{\mathbb E|(N)_2-(k)_2|}{(t_p)_2}
+           \ll \frac{X^2}{p^2}(k^{3/2}+k)=O(k^{-1/2}).
+\] The numerator bound follows from \(\mathbb E|N-k|\le\sqrt k\) and \(\operatorname{Var}(N)\le k\). The probability the colored point counts change is therefore \(o(1)\), proving Theorem 2.
+
+Recording every shared label in a pair gives the same process on compact windows, since the expected number of extra points is \(O(k^2 X^3p^{-3+o(1)})=o(1)\). Both theorems also hold when the vertices are geometric supersingular \(j\)'s and sampling is uniform without replacement there. Indeed the single-label size is then \(h(-d)\) at an inert prime and the population size is \(\sim p/12\); these factors of two cancel in the leading probability. Each two-label population has size at most \(2S_{de}\), and \(\sum_j(A_j)_2\le2\sum_R(A_R)_2\). The same bounds on duplicate labels, degrees and dependent edges follow, including when two distinct vertices are Frobenius conjugates.
+
+Lauter and Viray study simultaneous embeddings at a given supersingular order in the factorization of differences of singular moduli. Aka, Luethi, Michel and Wieser study simultaneous reductions across different primes for one varying CM order. Here the characteristic is common to the chosen types and the CM discriminant is minimized across pairs. The class-number moment and dependency-graph methods have the cited antecedents. The manuscript records an internally checked derivation. Bibliographic priority and external review remain open. \href{https://arxiv.org/abs/1206.6942}{Lauter and Viray} · \href{https://arxiv.org/abs/2005.01537}{Simultaneous supersingular reductions of CM elliptic curves}
+
+\end{document}

@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage{microtype,booktabs,array,longtable}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=black,urlcolor=blue!55!black]{hyperref}
+\usepackage{bookmark}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\setlength{\emergencystretch}{2.2em}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\hypersetup{pdftitle={A delayed directional distinction between two Gross lattices},pdfauthor={Hiroki Sugishita}}
+\title{A delayed directional distinction between two Gross lattices}
+\author{Hiroki Sugishita\\[2pt]\small Forcus, Inc.\\[-1pt]\small\texttt{sugishita@forcus.inc}}
+\date{\small Internal research draft \(\cdot\) 1 December 2026}
+\begin{document}
+\maketitle
+\textbf{Abstract.} Two maximal-order types may share every early fundamental discriminant of one type and still have quite different first CM lifts. For primes \(p\equiv5\pmod{252}\) we give two explicit Gross lattices whose first norm at which the source has more fundamental representations than the target is \(4p/9+O(p^{2/3})\). Reversing the order changes the leading term to \(p/9\). We give an exact squarefree-value formula and the prime density of its smallest possible offset. The result supplies a uniform obstruction to any directed upper bound smaller than \(4p/9\) in the leading term.
+
+\section{The two lattices}\label{the-two-lattices}
+
+For maximal orders \(R,S\) in the rational quaternion algebra ramified at \(p,\infty\), put \(L_R=\{2x-\operatorname{trd}(x):x\in R\}\), with squared norm \(\operatorname{nrd}\). Write \(r_R(n)\) for the number of its vectors of norm \(n\), counting signs, and put \[
+ g_p(R,S)=\min\{n>0:-n\text{ is a fundamental discriminant},\quad r_R(n)>r_S(n)\}.
+\] Set the minimum of the empty set to infinity. The underlying maximal-order type corresponds to a Frobenius orbit of supersingular curves. Fung and Kane prove qualitative results on domination of primitive representation numbers. Short fundamental coefficients and an explicit growing family provide the additional restrictions in this problem. \href{https://arxiv.org/abs/1511.02082}{Fung and Kane} · \href{https://doi.org/10.4153/S0008414X24000592}{Goren and Love}
+
+\textbf{Theorem.} Write \(p=5+252j\) prime. For every such prime greater than 5 there are distinct types \(R,S\) for which \[
+ g_p(R,S)=\frac{4p+7t_p^2}{9},\qquad
+ t_p=\min\left\{t\ge1:t\equiv\pm1\bmod18,\
+                         (4p+7t^2)/9\text{ squarefree}\right\},
+\] where \(t_p=O(p^{1/3})\), and \(g_p(S,R)=p/9+O(p^{2/3})\). The relative natural density of the primes of the progression giving \(t_p=1\) equals \((448/205)A\), with \(A=\prod_{q\ {\rm prime}}(1-1/(q(q-1)))\). The offset \(9g_p(R,S)-4p\) has an unbounded discrete limiting distribution.
+
+Take the even ternary polarizations \[
+ M=\begin{pmatrix}8&1&-2\\1&8&3\\-2&3&2(p+58)/63\end{pmatrix},\qquad
+ M'=\begin{pmatrix}14&0&-6\\0&18&-5\\-6&-5&2(p+499)/252\end{pmatrix}.
+\] They are positive definite even integral matrices of determinant \(2p\). Indeed their first two principal minors are \(8,63\) and \(14,252\), respectively, and expansion gives the last determinant. The positive definite integral ternary quadratic forms with these polarizations give quaternion orders by the even Clifford construction, of reduced discriminant \(\det(M)/2=\det(M')/2=p\). The ambient quaternion algebra is definite, and its finite ramification is supported at \(p\); parity of the number of ramified places forces ramification at \(p\). Thus the orders are maximal. In the canonical trace-zero Gross bases the norm Gram matrices are \(\operatorname{adj}(M)\) and \(\operatorname{adj}(M')\). This is the explicit order--ternary-form correspondence. \href{https://link.springer.com/chapter/10.1007/978-3-030-56694-4_22}{Voight, Chapter 22}
+
+Every norm is obtained from the following completed squares, with \(x,y,z\in\mathbb Z\): \[
+ \begin{aligned}
+ 63n &= 4p\,k+t^2,& k&=4x^2-xy+4y^2,& t&=63z+19x-26y,\\
+ 252n&=4p\,l+s^2,& l&=9x^2+7y^2,& s&=252z+108x+70y .
+ \end{aligned}
+\] The signs of the coefficients in \(t\) and \(s\) can be checked by multiplying the respective adjugates. The vectors with \(x=y=0\) have norms \(63z^2\) or \(252z^2\). Both axes have quadratic field \(\mathbb Q(\sqrt{-7})\) and contain no fundamental norm. Since the least nonzero projection has \(k=4\) or \(l=7\), these axes eventually furnish the unique shortest directions, so the two types are distinct.
+
+\section{Equality of the first source representations}\label{equality-of-the-first-source-representations}
+
+For a common norm \(n=O(p)\) we have \(s^2\equiv4t^2\bmod p\). Both \(|s|\) and \(2|t|\) are \(O(\sqrt p)\), so \(s=\pm2t\) as integers and \(l=4k\). Below \(p/2\) each lattice has at most one sign pair of a given fundamental norm. In fact its norm Gram matrix is of rank one mod \(p\) because it is the adjugate of a rank-two matrix mod \(p\). Two vectors of common norm \(n\) therefore have inner product congruent to \(\pm n\bmod p\). Cauchy--Schwarz and \(2n<p\) give equality as integers up to sign; the vectors are proportional and thus equal up to sign.
+
+The first two distinct positive values of \(k\) are 4 and 7, represented by the coordinate vectors and \(\pm(1,1)\). This follows from completing the binary square \(4k=(4x-y/2)^2+63y^2/4\), or by reducing the form. At \(k=4\) the four residual classes are \(t=\pm19,\pm37\bmod63\). If \(t\) is even, \(n/4=(4p+(t/2)^2)/63\) is \(0\) or \(3\bmod4\), excluding fundamentality. For odd \(t\), the classes \(2t\bmod252\) are exactly \(\pm38,\pm74\). On the target layer \(l=16\) the projections \((\pm1,\pm1)\) give these same residues. Every fundamental source value on this layer is shared. No admissible source-only norm can occur below \(4p/9\).
+
+At \(k=7\) we have \(t=7h\), where \(h=\pm1\bmod9\) (the two signs use opposite projections). The corresponding target layer is \(l=28\); it has only projections \((0,\pm2)\) and residues \(s=\pm112\bmod252\). Thus \(s=\pm2t\) is possible exactly for the even \(h\) allowed at the source. When \(h\) is odd, \(n=(4p+7h^2)/9\equiv3\bmod4\). It gives a positive discrepancy if it is squarefree and \(n<p/2\).
+
+\section{Existence of a small unshared value in every characteristic of the progression}\label{existence-of-a-small-unshared-value-in-every-characteristic-of-the-progression}
+
+We give an elementary sieve with room in the exponents. We first bound large square divisors on the whole source lattice in the relevant window \(n<p/2\). Fix \(a>0\), and suppose that primitive vectors of norms \(a q_1^2,a q_2^2<p/2\) occur. Rank one of the Gram matrix mod \(p\) implies that their inner product is congruent to \(\pm a q_1q_2\bmod p\). Both possible absolute values are \(<p/2\) by Cauchy--Schwarz, giving equality in that inequality. The two primitive vectors are the same up to sign, so their norms coincide. Thus the number of distinct primitive norms \(<p/2\) divisible by some \(q^2,\ q>Y\), is \(O(p/Y^2)\): assign the cofactor \(a\) and use this uniqueness. This argument also applies to the target.
+
+Take \(h=1+18z,\ 0\le z<H\), \(H=\lceil Bp^{1/3}\rceil\) with a sufficiently large fixed \(B\), and \(Y=\lfloor p^{1/3}\rfloor\). These are distinct primitive vectors since their projected coordinates are \((1,1)\) up to sign. Their norms are \(3+112j+28z+252z^2\), lie below \(p/2\) eventually, are \(3\bmod4\) and are units at 7. Modulo 3 the linear coefficient is a unit; there is exactly one root mod 9. At any other odd \(q\le Y\) the discriminant of the quadratic is a unit mod \(q\) (it is \(-448p\)), so at most two classes mod \(q^2\) are excluded. The total number lost on the small squares is at most \[
+ H\left(\frac19+2\sum_{n\ge5}n^{-2}\right)+O(Y).
+\] The coefficient is strictly less than one. Large squares remove at most \(O(p/Y^2)\) more values by the preceding lemma. Choose \(B\) large to leave a survivor. Before the next source layer there is therefore a positive discrepancy on \(k=7\) with \(h=O(p^{1/3})\). Monotonicity in \(|h|\) gives the displayed exact minimum in the theorem.
+
+For the reverse direction the target has \(l=7\) and residue \(s=70+252z\). Its norm is \(4(5+7j+35z+63z^2)\). For each \(j\) a residue \(z\bmod4\) makes the factor in parentheses \(1\) or \(2\bmod4\), since \(3z(z+1)\bmod4\) takes both 0 and 2. It is a unit at 7, has a simple root at 3 and has discriminant \(-7p\). Use the same sieve on this fixed progression; for odd \(q\) the substitution has unit slope. This gives a fundamental norm \(p/9+O(p^{2/3})\). It is smaller than the first nonaxial source norm \(16p/63\) for large \(p\), establishing the reverse estimate.
+
+\section{Prime distribution of the first offset}\label{prime-distribution-of-the-first-offset}
+
+For \(h=1\) the candidate norm is \(3+112j\). It is already odd and a unit at 7, while precisely one residue of \(j\bmod9\) gives a square factor at 3. At \(q\ge5,\ q\ne7\), the forbidden reduced residue of \(p\bmod q^2\) is \(-7/4\). The prime number theorem in progressions gives independence for a finite set of these conditions. To pass to the limit for \(p\le U\), consider first \(B<q\le U^{1/4}\). Brun--Titchmarsh bounds the total by \(O((U/\log U)\sum_{q>B}1/\varphi(q^2))\). At \(U^{1/4}<q\ll \sqrt U\), counting every integer in the forbidden progression costs \(O(U^{3/4}+\sqrt U)\). Hence the relative density is \[
+ \frac89\prod_{q\ge5,\ q\ne7}\left(1-\frac1{q(q-1)}\right)=\frac{448}{205}A.
+\] The sieve takes the prime limit before \(B\) tends to infinity. \href{https://doi.org/10.1112/S0025579300004708}{Montgomery and Vaughan}
+
+The same finite-set argument yields a natural density for every specified first admissible \(h\), by inclusion--exclusion on the finitely many smaller possibilities. Each such density is positive. Assign a different large auxiliary prime square to kill each earlier candidate, choosing residues of \(p\) that are units and do not kill the prescribed \(h\); impose a good local class at 3. The remaining squarefree probability for the chosen \(h\) is a positive Euler product.
+
+To see that these densities sum to one, choose independent uniform reduced local residues for \(p\) in the prescribed progression. For every fixed truncation \(B\) the density among \(h=1\bmod18\) passing those tests is bounded below uniformly by \((8/9)\prod_{q\ge5}(1-2/q^2)>0\). Periodicity makes this a uniform lower bound up to a constant factor on sufficiently long intervals depending on \(B\). For each such \(h\), the conditional choice of a later prime residue excludes it with probability at most \(\sum_{q>B}1/\varphi(q^2)\), uniformly in \(h\). By Markov's inequality the probability that every finitely surviving \(h\) is lost tends to zero as \(B\to\infty\). The finite-pattern prime densities are the marginals of this product law. Consequently the resulting atomic probabilities exhaust mass one.
+
+For illustration, \(p=6053\) has candidate norms 2691 at \(h=1\), 2740 at \(h=8\), and 2915 at \(h=17\). The first has a factor \(3^2\), the second is a shared fundamental norm, and the third gives the directed distinction. This illustrates the need for the oddness condition on \(t_p\). The main assertion here is a statement about this explicit family. Sharp global classification over all pairs requires the separate growing-axis and fixed-axis arguments included in the companion research notes.
+
+\section{Effective proof for every prime in the progression greater than five}\label{effective-proof-for-every-prime-in-the-progression-greater-than-five}
+
+\textbf{Reduction to a finite certificate.} The layer calculation above suffices once there exists a candidate \(h\) with \(14h^2<p\). This inequality is exactly the condition \((4p+7h^2)/9<p/2\). For \(p>504\) a common norm \(n<p/2\) has \(|s|+2|t|<2\sqrt{126p}<p\). Thus \(s\equiv\pm2t\pmod p\) implies actual equality up to sign. Source layers with \(k\ge8\) cost at least \(32p/63>p/2\). Every fundamental norm on the source layer 4 is shared, and the only unshared source representations left come from the indicated odd residues of layer 7.
+
+\textbf{Effective sieve for \(p\ge10^{10}\).} Let \(X=p^{1/3}\), \(Y=\lfloor4X/3\rfloor\). Use all integers \(z\) with \(|1+18z|<\sqrt{p/14}\), a consecutive interval with \[
+ H\ge \frac{\sqrt p}{9\sqrt{14}}-1.
+\] The absolute values of \(1+18z\) are distinct, and the projected vector \((1,1)\) or its negative is primitive. The candidate norms are the positive integers \[
+ 3+112j+28z+252z^2,\qquad p=5+252j .
+\] Every value is odd and a unit at 7. Exactly one residue class modulo 9 is bad. The discriminant is \(-448p\), so for each prime \(5\le q\le Y\), \(q\ne7\), at most two classes modulo \(q^2\) are bad. We have \[
+ \sum_{q\ge5,\ q\ne7}\frac1{q^2}
+ \le \zeta(2)(1-2^{-2})(1-3^{-2})-1-7^{-2}
+ =\frac{\pi^2}{9}-1-\frac1{49}<\frac{34}{441}.
+\] Here the sum is over primes and the last estimate uses \(\pi<22/7\). After the small-prime sieve there are at least \((36/49)H-1-2\pi(Y)\) candidates. The primitive square-class uniqueness lemma above bounds all further losses by \(p/(2Y^2)\).
+
+There are 48 reduced classes modulo 210. Counting blocks gives \(2\pi(Y)\le104+16Y/35\). Also \(13X/10\le Y\le4X/3\). Since \(\sqrt{14}<15/4\) and \(p^{1/6}>46\), \[
+ \frac{36}{49}H>X-1.
+\] Consequently the number of surviving candidates exceeds \[
+ X\left(1-\frac{64}{105}-\frac{50}{169}\right)-106>0
+\] because \(X>2100\). This proves existence with \(14h^2<p\) at all primes in the indicated range.
+
+\textbf{Finite computation.} For \(5\le p\le10^{10}\) in the progression, independently take the six fixed values \(h=1,17,19,35,37,53\). For every one of the 39,682,540 integers \(p=5+252j\) in this range, check whether at least one satisfies \(14h^2<p\) and yields a squarefree norm. At odd primes different from 3 and 7, the failing residue is \[
+ j\equiv-(20+7h^2)1008^{-1}\pmod {q^2}.
+\] At 3 solve \(20+1008j+7h^2\equiv0\pmod{81}\) for the unique class modulo 9. At 2 and 7 there is no condition. For each candidate all possible prime squares up to its greatest possible norm are covered. Intersecting the six sets of failures leaves precisely
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}rr@{}}
+\toprule\noalign{}
+Uncovered integer & Small prime divisor \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+5 & prime \\
+1517 & 37 \\
+3785 & 5 \\
+4,176,187,853 & 17 \\
+8,074,195,673 & 19 \\
+\end{longtable}
+}
+
+The standard-library verifier \texttt{cover\_certificate.py} reproduces this calculation; its composite test is trial division. A second implementation, \texttt{certify\_all.py}, first sieves the progression for primes and then works with the linear candidate norm \(112j+(20+7h^2)/9\). Exactly 6,320,284 primes greater than 5 are covered, with the six first-candidate counts \[
+ (5{,}165{,}113,\,1{,}025{,}913,\,120{,}907,\,8{,}064,\,277,\,10).
+\] Direct enumeration of the adjugate Gram matrices gives \(g_{257}(R,S)=115\). This handles the only remaining prime greater than 5 and at most 504. At 5 the columns \((-1,0,-3),(1,-3,7),(0,1,-1)\) form a determinant-one matrix \(U\) satisfying \(U^t M U=M'\).
+
+\textbf{Logarithmic improvement.} In the preceding asymptotic sieve replace the error from small primes \(O(Y)\) with \(O(\pi(Y))\). For \(Y=(p\log p)^{1/3}\) both \(\pi(Y)\) and \(p/Y^2\) are \(O(p^{1/3}/(\log p)^{2/3})\). A sufficiently large fixed multiple of this last quantity for the interval of parameters leaves a survivor. This applies to both directions, since on the reverse progression modulo 4 all odd-prime moduli are coprime to the step. The remainder in each directed norm is therefore \(O(p^{2/3}/(\log p)^{4/3})\).
+
+\end{document}

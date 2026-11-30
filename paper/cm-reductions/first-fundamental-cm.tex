@@ -1,0 +1,273 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage{microtype,booktabs,array,longtable}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=black,urlcolor=blue!55!black]{hyperref}
+\usepackage{bookmark}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\setlength{\emergencystretch}{2.2em}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\hypersetup{pdftitle={The first fundamental CM discriminant in a growing supersingular characteristic},pdfauthor={Hiroki Sugishita}}
+\title{The first fundamental CM discriminant in a growing supersingular characteristic}
+\author{Hiroki Sugishita\\[2pt]\small Forcus, Inc.\\[-1pt]\small\texttt{sugishita@forcus.inc}}
+\date{\small Internal research draft \(\cdot\) 1 December 2026}
+\begin{document}
+\maketitle
+\textbf{Abstract.} For a supersingular elliptic curve in characteristic \(p\), consider the smallest absolute discriminant of an imaginary quadratic maximal order embedded in its geometric endomorphism ring. The characteristic is fixed while the curve is sampled. After division by \((2p)^{2/3}\), the resulting distribution need not converge through the primes. We describe its subsequential laws using an adelically marked random unimodular lattice. All laws agree up to squared radius \(3/2^{4/3}\). Immediately above that threshold a four-vector circuit detects the cube class of the characteristic modulo \(9\). At each fixed threshold in an explicit interval the within-characteristic hit proportion itself has a smooth limiting density over the primes. The right tail of each one-curve law has the same leading term \(C T^{-3}\). We give the constant \(C\) and a second term of order \(T^{-6}\). The proof uses finite-level homogeneous equidistribution, optimal embeddings, geometry of the first four-vector circuit, and a sieve on a saturated line of lifts.
+
+\section{Introduction}\label{introduction}
+
+A CM lift by the full ring of integers of an imaginary quadratic field requires a geometric endomorphism ring containing this order. For a supersingular elliptic curve \(E/\overline{\mathbb F}_p\) put \[
+ f(E)=\min\{|D_K|:\ \mathcal O_K\hookrightarrow \operatorname{End}(E),
+                          \quad K\text{ imaginary quadratic}\}.
+\] The embedding is unital. The discriminant of the \textbf{field} is central to this question. A quadratic suborder of conductor greater than one already furnishes endomorphisms, while its maximal order may first occur in a different quaternion order. The Deuring lifting theorem interprets the maximal-order embedding as a lift to characteristic zero with that CM action.
+
+For \(p>3\) write \(F_p(T)=\Pr_p(f(E)\le (2p)^{2/3}T)\), where the default sample is uniform on the Frobenius orbits of geometric supersingular \(j\)-invariants. Choosing each geometric \(j\) with equal probability, or using inverse-automorphism mass on the geometric classes, gives the same limiting results at fixed \(T\). These three conventions can be distinguished in a finite computation. Sampling only \(j\in\mathbb F_p\) gives a substantially different question.
+
+Elkies, Kaneko and Yang studied small CM lifts when the quadratic order can vary in conductor. Kane studied which specified fundamental discriminants give all supersingular reductions for a fixed prime. Love and Boneh investigated curves with an endomorphism of small degree. Pham establishes effective equidistribution of real Gross-lattice shapes and the distributions of their ordinary successive minima. Our starting arithmetic condition requires one congruence test at 2 and a square-divisor test at every odd prime. We use Pham's adelic input before passage to unmarked real shapes. The required lift uses the determinant-one component. \href{https://intlpress.com/site/pub/files/_fulltext/journals/pamq/2008/0004/0004/PAMQ-2008-0004-0004-a014.pdf}{Yang, \emph{Minimal CM liftings}} · \href{https://doi.org/10.5802/jtnb.692}{Kane} · \href{https://doi.org/10.2140/obs.2020.4.7}{Love and Boneh} · \href{https://arxiv.org/html/2611.18167v1\#S5.SS1}{Pham, §§3--5}
+
+\textbf{Theorem 1 (subsequential laws).} There is a continuous family \(F_u(T)\), indexed by \(u\in\widehat{\mathbb Z}^{\times}\), of continuous distribution functions on \([0,\infty)\). If primes \(p\to\infty\) approach \(u\) modulo every fixed modulus, then \(F_p(T)\to F_u(T)\) for every \(T\). Every subsequential distributional limit has this form. The average of \(F_p\) over primes tends pointwise to the Haar average of \(F_u\). The values \(F_p(T)\) themselves, viewed as data indexed by primes, have limiting law the image of Haar by \(u\mapsto F_u(T)\).
+
+\textbf{Theorem 2 (first arithmetic split).} Put \(t_0=3/2^{4/3}\) and \(t_1=(4/3)^{2/3}\). The number \(F_u(T)\) is independent of \(u\) for \(0\le T\le t_0\). For every \(t_0<T<t_1\) its distribution over Haar \(u\) has a nonzero, compactly supported, smooth probability density. For reduced classes \(a=\pm1\pmod9\), \(b=\pm2,\pm4\pmod9\), \[
+    \langle F_p(T)\rangle_{p\equiv b(9)}-
+    \langle F_p(T)\rangle_{p\equiv a(9)}=K H(T)>0 .
+\] Angle brackets give the natural average over primes within the indicated progression. \(H(T)\) is the Haar probability that the short real lattice vectors contain a four-line circuit of rank three, and \(0.00003930528<K<0.00003930686\). In particular a single distribution valid along all primes does not exist. At \(T=1.20\) quadrature gives \(H(T)\simeq3.98264\cdot10^{-8}\). The arithmetic difference here is about \(1.57\cdot10^{-12}\). The positivity assertion uses exact local counts.
+
+\textbf{Theorem 3 (universal right tail).} Put \[
+ \delta=\frac{11}{16}\prod_{q\ {\rm odd\ prime}}(1-q^{-2}-q^{-3}+q^{-4}),
+ \qquad \rho=\zeta(3)\delta,\qquad
+ C=(1-\rho)\frac{4+3\log3}{12\zeta(3)}.
+\] For every determinant component, \[
+            1-F_u(T)=C T^{-3}+D T^{-6}+o(T^{-6})\qquad(T\longrightarrow\infty),
+\] where \(D>0\) is independent of \(u\). In particular a positive moment of order \(s\) of the limiting minimum is finite precisely when \(s<3\). The two-term expansion is uniform in \(u\). Here \(C\) is about \(0.1800\). The limit first describes the random-lattice laws. Transferring it to \(T\) growing with \(p\) requires an additional uniform estimate; throughout the proofs we specify which variable is tending to infinity.
+
+The split of Theorem 2 occurs where four directions begin to impose a local condition on a projective frame. The common tail in Theorem 3 comes from lattices for which a single very short primitive direction fails an arithmetic test and all transverse vectors are long. The two geometric explanations concern different regions of the space of lattices.
+
+\section{From supersingular curves to a marked lattice}\label{from-supersingular-curves-to-a-marked-lattice}
+
+Let \(R=\operatorname{End}(E)\) and \(L=R^T=\{2x-\operatorname{trd}x:x\in R\}\). Give the trace-zero space squared length \(Q=\operatorname{nrd}\). The rank-three lattice has covolume \(2p\). A primitive vector \(v\), up to sign, gives the order generated by \((\tau+v)/2\), where \(\tau\in\{0,1\}\) is determined by its trace parity. The absolute discriminant of that order is \(Q(v)\). Its image is optimal precisely when the class of the generator in \(R/\mathbb Z\) is primitive. Thus \(f(E)\) is the smallest squared length of a vector with \(-Q(v)\) fundamental. Such a vector is primitive. For the finite approximations we impose primitivity explicitly.
+
+Away from \(p\), the split maximal order \(M_2(\mathbb Z_q)\) has Gross vectors \[
+ \begin{pmatrix} a&2b\\2c&-a\end{pmatrix},
+ \qquad Q_0(a,b,c)=-a^2-4bc .
+\] At 2 use \(Q_0\equiv3\bmod4\) or \(Q_0\equiv4,8\bmod16\). At every odd \(q\) use \(q^2\nmid Q_0\). Each test is invariant under multiplying the vector by a local unit. The Gram determinants of \(Q\), in an integral basis, and \(Q_0\) are \(4p^2\) and \(4\). Hence the determinant of any local change to the split coordinates is exactly \(\pm p\) in characteristic zero. Composing with \(-I\) makes it \(+p\).
+
+\textbf{Model.} Give the space of oriented unimodular real lattices Haar probability and select a measurable integral basis for each lattice. For each prime \(q\), independently choose \(V_q\) with Haar probability on the matrices in \(GL_3(\mathbb Z_q)\) of determinant \(u_q\), independently of the real lattice. A primitive integral column \(m\) survives when \(Q_0(V_qm)\) passes at every \(q\). The probability of a surviving column in the real ball of squared radius \(T\) is \(F_u(T)\). A different oriented integral basis gives the same probability. Different vectors in one lattice use the same matrix at a given prime.
+
+\textbf{Finite-level transfer.} Fix \(N=16\prod_{q\in S}q^2\) with \(S\) finite and odd, and take \(p\nmid N\). Set \(\Gamma=SL_3(\mathbb Z)\), \(G=SL_3(\mathbb R)\), and \(B_N=\operatorname{im}(SL_3(\mathbb Z/N)\to PGL_3(\mathbb Z/N))\). In the adelic projective quotient at principal level \(N\), the identity orbit of the simply connected cover projects to \(\Gamma\backslash(G\times B_N)\). Indeed for \(h_f\in SL_3(\mathbb A_f)\) the rational lattice \(\mathbb Q^3\cap h_f\widehat{\mathbb Z}^3\) has a rational basis of determinant \(+1\): its local determinant lattices are all integral unit lattices. Thus some \(\gamma\in SL_3(\mathbb Q)\) has \(k=\gamma h_f\in SL_3(\widehat{\mathbb Z})\). Conversely every element of \(B_N\) lifts to this compact special linear group. These finite-level coordinates follow by quotienting the coordinates in Pham's Proposition 4.2(1) by the principal congruence subgroup. Normalized Haar on that component gives an independent uniform \(B_N\) coordinate after selecting a fundamental real domain.
+
+Use the reference Gram matrix \(G_p\). Write the packet point using its isometries \(h_f,h_\infty\) and real normalization \(\xi^{-t}\xi^{-1}=(\det G_p)^{-1/3}G_p\). For \(g=\gamma h_\infty\xi\), the actual vector \(x=\gamma^{-1}m\) then gives \[
+        \|g^{-1}m\|^2=(2p)^{-2/3}Q(x),\qquad
+        Q(k^{-1}m)=Q(x)\quad\text{at every finite place}.
+\] If \(D_N\) is the reference change to split coordinates at \(N\), the tested finite column is \(D_N k^{-1}m\). The scalar kernel of the map to the projective group acts by units and preserves the tests. As \(k\) ranges over the neutral component the induced uniform testing law is on the determinant-\(p\bmod N\) coset. This is the point where the characteristic enters the law.
+
+The homogeneous measure of this packet integrates a curve observable constant on its local isometry fibers with mass proportional to \(1/|\operatorname{Aut}E|\), by Pham's Propositions 3.2, 4.8 and the calculation of Lemma 4.7. Theorem 5.1 there applies to smooth compactly supported functions at any fixed principal level. Its main term is Haar on the indicated component. Probability convergence follows by approximation; the boundary event that a nonzero integer column has squared length exactly \(T>0\) has Haar measure zero. Finitely many changes \(D_N\) are possible at fixed \(N\). This proves the finite-level approximation with an error tending to zero uniformly over the reduced classes at that level. Only \(j=0,1728\) can change the normalized mass from geometric-uniform by \(O(1/p)\). The number of rational supersingular \(j\)'s is \(O(\sqrt p\log p)\) by Deuring's class-number formula, among \(p/12+O(1)\) geometric classes. Pushing forward geometric-uniform to Frobenius orbits therefore costs \(O(p^{-1/2}\log p)\) in total variation. \href{https://arxiv.org/html/2611.18167v1\#S3}{Pham, §§3--5} · \href{https://arxiv.org/abs/1503.05884}{Einsiedler, Margulis, Mohammadi and Venkatesh} · \href{https://doi.org/10.1016/j.jnt.2021.03.006}{Morton}
+
+\textbf{The square tail.} Write \(w_E=|\operatorname{Aut}E|/2\), \(u_D=|\mathcal O_{-D}^{\times}|/2\), and \(r_E^*(D)\) for the number of primitive sign pairs of norm \(D\). For \(p\nmid D\) the global optimal embedding formula gives \[
+ \sum_E r_E^*(D)/w_E =
+      \frac{h(-D)}{2u_D}\left(1-\left(\frac{-D}{p}\right)\right).
+\] The factor two counts the orientations of the quadratic embedding, and its target stabilizer is the quadratic unit group. The mass \(\sum_E1/w_E=(p-1)/12\). For \(X=T(2p)^{2/3}<p\), the mean number of short primitive pairs divisible in norm by some \(q^2\) with odd \(q>Z\) is \[
+ \ll \frac{X^{3/2}}p\sum_{q>Z}(q+1)/q^3
+ \ll \frac{T^{3/2}}{Z\log(2Z)} .
+\] Here the ring class number formula gives \(h(-m q^2)/u_{mq^2}\le(q+1)h(-m)/u_m\), and counting reduced binary forms gives \(\sum_{m\le Y}h(-m)\ll Y^{3/2}\), with inadmissible discriminants assigned zero. The latter follows by summing over \(A\le\sqrt{Y/3},\ |B|\le A,\ A\le C\le(Y+B^2)/(4A)\). All three sampling measures satisfy the bound by domination by constant multiples. \href{https://link.springer.com/chapter/10.1007/978-3-030-56694-4_30}{Voight, Chapter 30}
+
+In the model, a fixed primitive column becomes uniform over primitive local columns in each determinant coset. At odd \(q\) its failure probability is \[
+                \beta_q=\frac{q+1}{q(q^2+q+1)}.
+\] Indeed the number of nonzero isotropic columns modulo \(q\) is \(q^2-1\); one in \(q\) of their lifts is isotropic modulo \(q^2\). The mean real number of primitive sign pairs up to \(T\) is \(2\pi T^{3/2}/(3\zeta(3))\). Thus model truncation has the same uniform order. At 2 the single-column success density among all columns is \(11/16\): odd trace accounts for \(1/2\), and among the even trace columns the condition \(-(a/2)^2-bc\equiv1,2\bmod4\) has density \(3/8\). All successful columns are primitive at 2. Since primitive local columns have density \(7/8\), the success probability is \(11/14\). Multiplication over primes gives \(\rho=\zeta(3)\delta\), and the expected number of surviving sign pairs is \((2\pi/3)\delta T^{3/2}\).
+
+Taking \(p\to\infty\) before \(Z\to\infty\) proves the subsequential and prime-averaged assertions. Compactness extracts a convergent choice of residues from any prime sequence, and Dirichlet's theorem realizes every profinite unit by a diagonal sequence of primes. Continuity at finite \(T\) follows from the countable union of sphere boundaries. The tail theorem below shows that these laws have mass one. Uniform finite-level approximation and the prime number theorem in progressions, applied first to a continuous test of \(F_p(T)\), give the asserted pushforward law.
+
+\section{Arithmetic dependence at the first four-line circuit}\label{arithmetic-dependence-at-the-first-four-line-circuit}
+
+\subsection{The first connected frame}\label{the-first-connected-frame}
+
+Write \(S\) for the primitive unoriented lines of squared length at most \(T\) in a covolume-one lattice. For \(T<t_1\), Hadamard's inequality makes any independent triple in \(S\) an integral basis, since \(T^{3/2}<2\). If \(S\) has rank at most two, saturate its span; the complementary integral basis direction can absorb any local unit determinant without changing the points of \(S\). For rank three, first choose a short basis. Every other short vector has coordinates \(0,\pm1\) by the minor bound. A vector with three nonzero coordinates forms a four-element circuit with the basis. If two vectors have two nonzero coordinates on different pairs, relabel those pairs \(\{1,2\}\) and \(\{2,3\}\); these two vectors together with \(e_1,e_3\) form a circuit. In all remaining cases \(S\) is contained in a basis plane together with its complementary coordinate line. Scaling that line realizes any local determinant and fixes all the short lines projectively. The local admissibility tests are invariant under scaling by units.
+
+For a four-element circuit \(V=(v_1,\ldots,v_4)\), Cauchy--Binet gives \(\det(VV^{t})\ge4\) and the trace bound gives \(\det(VV^t)\le(4T/3)^3\). Thus \(T\ge t_0\). At equality every member lies on the boundary sphere, a Haar-null event. For larger \(T\), the covolume-one lattice with three basis vectors of Gram diagonal \(t_0\), off-diagonal \(-t_0/3\), and fourth vector minus their sum, gives all four strictly inside the ball. A neighborhood in shape space has positive Haar measure.
+
+Any such circuit is integrally equivalent, up to signs, to \(e_1,e_2,e_3,-e_1-e_2-e_3\), since each of its triple minors is a unit. If a fifth line is short, its coordinates in this basis are \(0,\pm1\), and replacing a basis vector by the sum vector gives all differences of coordinates in \(0,\pm1\). It must therefore be the sum of two of the circuit vectors up to sign. Let this sum be \(w=v_1+v_2\), orienting the circuit so all four sum to zero. Put \(a=(v_1-v_2)/2,\ b=(v_3-v_4)/2\). Then \(|a|^2,|b|^2\le T-|w|^2/4\) by averaging the squared norms inside each pair. Hence \[
+ 1=|\det(v_1,v_2,v_3)|=|\det(w,a,b)|
+ \le |w|(T-|w|^2/4)\le 3T^{3/2}/4 .
+\] The last inequality uses \(|w|\le\sqrt T\) and monotonicity on this interval. It contradicts \(T<t_1\). The bound for a fifth direction is attained by choosing \(w,a,b\) orthogonal with \(|w|^2=T\), \(|a|^2=|b|^2=3T/4\). This proves the announced exact open window and removes the need to infer a gap from a numerical enumeration of shapes.
+
+Every proper subset in the circuit is contained in a unimodular basis, so its success probability is independent of the marking determinant, at each prime and globally. On shapes without a circuit the preceding decomposition proves the same for the whole hit event. Inclusion-exclusion on the four lines now gives functions \(B(T)\) and \(H(T)>0\) independent of \(u\) such that \[
+                 F_u(T)= B(T)-H(T)\prod_{\ell}\alpha_\ell(u_\ell).
+\] Here \(\alpha_\ell\) is the probability the four lines all pass at the indicated prime. The coefficient of the product is negative because it comes from the fourth inclusion-exclusion term for a union.
+
+\subsection{Local counts and the progression difference}\label{local-counts-and-the-progression-difference}
+
+At odd \(q\), let \(\beta_i\) be the probability that \(i\) specified lines of the frame are all bad. For \(i\le3\) this is independent of determinant. Counting points of a smooth conic and then distinct reductions yields, with \(P=q^2+q+1\), \[
+ \beta_1=(q+1)/(qP),\qquad \beta_2=1/(q^2 P),\qquad
+ \beta_3=(q-1)/(q^5P).
+\] For example after the first two points reduce to two distinct conic points, an independent third point has \(q^4\) possibilities modulo \(q^2\) in projective coordinates, of which \(q(q-1)\) lie on the conic. Write \(\beta_4(d)\) for the probability all four are bad for determinant \(d\), and \(\overline\beta_4\) for its determinant average.
+
+Over \(R=\mathbb Z/q^2\) any ordered projective frame is the image of the coordinate frame by a unique projective transformation. Four points of the smooth conic form a frame exactly when their reductions are distinct. The parametrization is \((s:t)\mapsto(2st,s^2,-t^2)\). The first three points can be moved to \(\infty,0,1\) by a unique element of \(PGL_2(R)\); its induced matrix has cube determinant because it is conjugate to the symmetric square of a binary transformation. For the fourth point \(x\), where \(x,1-x\) are units, the determinant class of the projective frame map is \[
+                  -2\,x^2(x-1)^2\quad\bmod (R^\times)^3 .
+\] Indeed \(P(x)=x(x-1)P(\infty)+(1-x)P(0)+xP(1)\) and the three normalized columns have determinant 2 before scaling. There are \(q(q-2)\) possible parameters \(x\). With \(|PGL_2(R)|=q^4(q^2-1)\) and \(|PGL_3(R)|=q^{11}(q^3-1)(q^2-1)\) this gives \[
+ \overline\beta_4=\frac{q-2}{q^6(q^3-1)},\qquad
+ \alpha_q(d)=1-4\beta_1+6\beta_2-4\beta_3+\beta_4(d).
+\] Every \(\alpha_q(d)\ge1-4\beta_1>0\) for \(q\ge3\), and their infinite product is bounded away from zero uniformly in \(d\).
+
+For \(q=3\), every allowed \(x\equiv2\bmod3\) gives \(x(x-1)\equiv2\bmod9\). The determinant class is therefore 1. The three determinant cube classes have equal size, so \(\beta_4(d)=3\overline\beta_4=1/6318\) for \(d=\pm1\bmod9\), and vanishes for the other classes. At 2, the local test depends only on the coordinates modulo 4. A uniform first-row functional modulo 2 is \((1,1,1)\) with probability \(1/7\); then all four traces are odd. In the other six cases there are two even traces at linearly independent mod-2 columns. For each even column, direct enumeration of the four-coordinate lifts of its parity (or the norm formula) gives conditional success \(1/2\). These two vector lifts are independent under uniform lifts of the matrix. The determinant restriction makes no difference because every odd unit is a cube in \(\mathbb Z_2^\times\). Thus \(\alpha_2=5/14\).
+
+Prime-Cesàro averaging in a single reduced class modulo 9 leaves independent full determinant averages at the other primes. This proves the displayed difference with \[
+ K=\frac{5}{14\cdot6318}\prod_{q\ge5\ {\rm prime}}
+       \left(1-4\beta_1+6\beta_2-4\beta_3+\overline\beta_4\right).
+\] For an integral cutoff \(Y\), the omitted product lies between \(1-4/Y\) and 1. Indeed each local loss is at most \(4/q^2\) by the union bound and the sum of \(n^{-2}\) over integers \(n>Y\) is at most \(1/Y\). The finite product was multiplied with rounding down and up separately on a grid of spacing \(10^{-20}\). The accompanying implementation enumerates all projective frames on the conic modulo 9 and 49 and all dyadic matrices modulo 4.
+
+\subsection{Smooth distribution across primes}\label{smooth-distribution-across-primes}
+
+For every \(q\equiv1\bmod3\) the three cube classes modulo \(q^2\) are detected modulo \(q\). Let \(n_j\) be the number of \(x\ne0,1\) in \(\mathbb F_q\) with \(-2x^2(x-1)^2\) in the \(j\)-th cube class. Then \(\beta_4(d_j)=3\overline\beta_4 n_j/(q-2)\). Let \(\chi\) have order 3 and let \(\omega=e^{2\pi i/3}\), labeling the classes by \(\chi(d_j)=\omega^j\). The sum \(\sum_j n_j\omega^j\) is a constant of modulus 1 times \(J(\chi^2,\chi^2)\), with absolute value \(\sqrt q\). For completeness use the nontrivial additive character sum \(G(\eta)\) of a nontrivial multiplicative character: expanding its squared absolute value and substituting one nonzero summation variable into the other gives \(|G(\eta)|^2=q\). In \(G(\eta)^2\) group by \(x+y\); the zero group contributes zero when \(\eta^2\) is nontrivial, and the other groups give \(J(\eta,\eta)G(\eta^2)\). This proves the absolute value stated above with \(\eta=\chi^2\). Fourier inversion on the three classes then gives \[
+ \max n_j-\min n_j\asymp\sqrt q,\quad
+ \max_j\log\alpha_q(d_j)-\min_j\log\alpha_q(d_j)\asymp q^{-17/2}.
+\] Both comparison constants are absolute. For instance \(\sum_j(n_j-\bar n)^2=2q/3\). This shows the local factor varies for every prime \(q\equiv1\bmod3\).
+
+Under Haar \(u\), write \(W=\sum_q\log\alpha_q(u_q)\), an absolutely and uniformly convergent sum of independent bounded variables. For large real \(s\), take the primes \(q\equiv1\bmod3\) in \([A|s|^{2/17},2A|s|^{2/17}]\) with \(A\) a sufficiently large fixed constant. Over this interval the range of \(s\log\alpha_q\) lies between a fixed positive constant and \(\pi/2\). The minimum and maximum each have probability at least \(1/3\), so the modulus of the single-prime characteristic function is bounded by \(1-\eta\) for an absolute \(\eta>0\), by expanding its squared modulus as the average of pairwise cosines. The number of these primes is \(\gg |s|^{2/17}/\log |s|\). Independence gives \[
+ \left|\mathbb E e^{is W}\right|\le
+ \exp\left[-c\,|s|^{2/17}/\log |s|\right].
+\] Fourier inversion, also after multiplying by any power of \(s\), yields a \(C^\infty\) compactly supported density for \(W\). Since \(H(T)>0\) and \(W\) ranges in a bounded interval, \(z\mapsto B(T)-H(T)e^z\) carries this to a compactly supported smooth density. A continuous probability density is positive somewhere, hence its support contains a nondegenerate interval. The continuous image of profinite units is compact and contains the support. Each unit is approachable by a sequence of primes by Dirichlet and a diagonal choice. This proves the assertion about subsequential limits. The argument persists after fixing any finite system of reduced congruences on \(p\).
+
+\section{Asymptotics of the right tail}\label{asymptotics-of-the-right-tail}
+
+Fix a determinant component and write \(Z\) for its smallest surviving squared length, so \(\Pr(Z\le T)=F_u(T)\). Put \(C_{\rm void}=C\) as in Theorem 3. These conventions apply throughout this section.
+
+\subsection{Uniform sieve on any saturated line of lifts}\label{uniform-sieve-on-any-saturated-line-of-lifts}
+
+Let \(e,w\) extend to an integral basis of \(\mathbb Z^3\). For any interval of consecutive integers of length \(H\), write \(P_H\) for the probability that every \(w+ke\) in the interval fails at some finite prime. For every \(A>0\) there is a constant \(C_A\), independent of the pair, interval, and determinant component, for which \(P_H\le C_A(1+H)^{-A}\).
+
+\textbf{The dyadic place.} Condition on the binary marked frame at 2. If the first Gross coordinate of \(e\) is odd we can choose \(k\)'s parity so that the first coordinate of \(w+ke\) is odd. If only that of \(w\) is odd every \(k\) works. If both are even, the two \((b,c)\)-columns form a basis modulo 2. Put \(H(k)=(a(w+ke)/2)^2+b(w+ke)c(w+ke)\). Then
+
+\[
+H(k+2)-H(k)\equiv2(b_e c_w+c_e b_w)\equiv2\pmod4.
+\]
+
+At least one value lies in \(\{2,3\}\bmod4\). Thus there is a residue class modulo 16 of \(k\)'s passing at 2 in every case. Retain one such class by any deterministic selection. Its indices form \(k_0+16n\) with \(n\) in an interval of length \(L\gg H\) for \(H\) large.
+
+\textbf{The small odd primes.} For every \(q>2\), after fixing its random mark, the polynomial \(Q(w+(k_0+16n)e)\bmod q\) is nonzero and has at most two roots. Indeed \(e,w\) remain independent modulo \(q\), and a nondegenerate ternary quadratic form in odd characteristic has no totally isotropic plane. If the polynomial were zero, all three coefficients of the quadratic form on this plane would vanish.
+
+Set \(y=(\log L)^4\). After excluding all roots modulo the primes \(3\le q\le y\), there remain at least \(M\gg L/(\log y)^2\) integers, uniformly in the realized roots. Here is an elementary lower sieve. Let \(\nu_q\le2\) be the root counts, \(z_q=\nu_q/q\), \(A_y=\sum z_q\le2\log\log y+O(1)\). The independence product satisfies \(\prod(1-z_q)\gg(\log y)^{-2}\) by Mertens, since \((1-2/q)/(1-1/q)^2=1-1/(q-1)^2\) for odd primes. In lower Bonferroni take an odd \(j\) with \(j\asymp C\log\log y\) for a sufficiently large absolute \(C\). The omitted probability error is at most \(A_y^{j+1}/(j+1)!\ll(\log y)^{-3}\), by applying the next Bonferroni bound to the product-space union of bad classes. For integer interval counts each squarefree product of \(i\) primes costs at most \(2^i\) in CRT rounding error, giving total \(O((2y)^{j+1})=L^{o(1)}\). Combined these give the lower bound.
+
+\textbf{The large primes.} Conditional on the dyadic and small-prime matrices, let \(X_q\) count retained indices whose marks fail modulo \(q^2\), \(q>y\). The \(X_q\) are independent, and deterministically \(0\le X_q\le B=2(L/y+1)\), by the mod-\(q\) root bound above. Each vector in the progression is primitive. Its individual failure probability is \((q+1)/(q(q^2+q+1))\le 2/q^2\), whence \(m=\sum\mathbb E X_q\le C L/y\). If every retained vector fails then \(\sum X_q\ge M\). Convexity of \(x\mapsto e^{tx}\) on \([0,1]\), independence, and exponential Markov give
+
+\[
+\Pr(\text{all fail})\le\left(\frac{em}{M}\right)^{M/B}
+ \le \exp\!\left[-c\,y/\log y\right]\ll_A L^{-A}.
+\]
+
+The exponential estimates apply first to finite prime intervals and then by monotone convergence. This also shows the assertion remains uniform if the position of the interval of \(k\)'s is changed. The proof only conditions at primes \(\le y\). It never assumes independent marks for vectors sharing a prime.
+
+\subsection{Uniformly exhausting the cusp}\label{uniformly-exhausting-the-cusp}
+
+Fix a real lattice and write \(\lambda_i\) for its Euclidean successive minima. The saturation of the span of two independent vectors of length \(\le\lambda_2\) contains these vectors and has a planar Gauss-reduced basis of lengths \(\le\lambda_2\). Take that basis \(e,w\). If \(R/\lambda_2\) is sufficiently large the vectors \(w+ke\), \(1\le k\le R/\lambda_2-1\), belong to the ball. Therefore
+
+\[
+\Pr(Z>R^2\mid\Lambda)\le C_A\min\{1,(\lambda_2/R)^A\}.
+\]
+
+We will integrate this against the law seen from a shortest primitive line. Ties for the shortest occur on an unmarked Haar-null set since each equality of norms of a distinct integral pair is a nonconstant analytic equation. Unfold the (unoriented) primitive line \(e\) of length \(r\), retaining the indicator that it is shortest. Its radial intensity is \((2\pi/\zeta(3))r^2\,dr\). The orthogonal projection lattice has covolume \(1/r\). Rescaling it by \(\sqrt r\) gives a Haar planar lattice \(L_2\). The shear coordinates on its torus are uniform. These descriptions follow by disintegrating the stabilizer of the primitive vector, by primitive-vector unfolding.
+
+When \(e\) is shortest, \(r\le C\) by Minkowski in dimension three. Lift a shortest projected vector with longitudinal coordinate of absolute value \(\le r/2\). Since the planar Hermite bound gives \(\lambda_1(L_2)\le C\), we have
+
+\[
+\lambda_2\le \max\bigl(r,r^{-1/2}\lambda_1(L_2)+r/2\bigr)\le C'/\sqrt r.
+\]
+
+Thus, with \(s=rR^2\), the conditional integrand including the shortest-line indicator is bounded by \(C_A\min(1,s^{-A/2})\). Multiplication by \(s^2\) gives an integrable dominant for \(A>6\). The bound is uniform over the projected shape and shear.
+
+\subsection{Pointwise cusp limit and constant}\label{pointwise-cusp-limit-and-constant}
+
+At fixed \(s>0\) and fixed projected shape, \(r=s/R^2\) tends to zero. Every transverse vector has projected length at least \(r^{-1/2}\lambda_1(L_2)\gg r\), so the anchor is eventually shortest. If \(\lambda_1(L_2)>\sqrt s\), every transverse vector lies outside the real ball. Only the primitive anchor can be eligible and it fails with probability \(1-\rho\).
+
+If \(\lambda_1(L_2)<\sqrt s\), take a primitive shortest projected vector and lift it to \(w\). The pair \(e,w\) is saturated. Its projected length is \(R\,\lambda_1(L_2)/\sqrt s<R\), leaving a longitudinal interval with length \(2R\sqrt{1-\lambda_1(L_2)^2/s}\). Dividing by \(r\) gives an unbounded number of consecutive integer lifts, independent of the shear up to a shift. The sieve on the saturated line above implies the conditional void probability tends to zero. Equality is negligible on integrating \(s\). Dominated convergence gives
+
+\[
+\lim_{R\to\infty}R^6\Pr(Z>R^2)
+=\frac{2\pi(1-\rho)}{\zeta(3)}
+  \int_0^\infty s^2\Pr(\lambda_1(L_2)^2>s)\,ds
+=\frac{2\pi(1-\rho)}{3\zeta(3)}\mathbb E\lambda_1(L_2)^6 .
+\]
+
+In the modular domain \(y\ge\sqrt{1-x^2}, |x|\le1/2\) the squared shortest length is \(1/y\), and Haar probability on shape has density \(3/(\pi y^2)\). Therefore
+
+\[
+\mathbb E\lambda_1(L_2)^6
+=\frac{3}{4\pi}\int_{-1/2}^{1/2}(1-x^2)^{-2}\,dx
+=\frac{4+3\log3}{8\pi}.
+\]
+
+Substitution gives the stated constant. This conclusion is made for the limiting marked measure. Any passage to growing windows in finite characteristic requires additional uniform estimates.
+
+\subsection{Conditional geometry of a large minimum}\label{conditional-geometry-of-a-large-minimum}
+
+The same dominated convergence proof may include any bounded observable of the unfolded real shape and finite marks. Conditional on \(Z>T\), asymptotically the planar quotient shape has its Haar law tilted by \(\lambda^6\), where \(\lambda=\lambda_1(L_2)\). Independently \(U=rT/\lambda^2\) has limiting density \(3u^2\,du\) on \((0,1)\). The finite marked saturated frame is conditioned on failure of \(e\), with the transverse shear \(\theta\) uniform. Indeed the limiting integral in \(s=rT\) restricts to \(0<s<\lambda^2\) and has density \(s^2\,ds\). In particular \(\lambda_2/\sqrt T\) tends in law to \(U^{-1/2}\), with probability \(z^{-6}\) above \(z\ge1\).
+
+For almost every such projected shape the shortest direction is unique. For fixed \(s,\theta\) and marks with \(h<\infty\), eventually it dominates every alternative projected direction by its strictly positive squared-length gap divided by \(r\). The first eligible lift accordingly has squared length \(\lambda^2/r+r^2h^2\), and the second successive minimum squared is \(\lambda^2/r+r^2\operatorname{dist}(\theta,\mathbb Z)^2\). Thus \(Z/\lambda_2^2\to1\) in conditional probability. The limiting conditional probability of actual equality \(Z=\lambda_2^2\) is \(1-Q_1/(1-\rho)\), approximately \(0.66658\). The nearest integer is unique almost surely and the distribution of its two-frame is invariant under integral shear. The conditional proportion whose shortest line fails at 2 tends to \((3/14)/(1-\rho)\), approximately \(0.60223\). These are conditional statements about the marked model.
+
+\subsection{Boundary layer and the second coefficient}\label{boundary-layer-and-the-second-coefficient}
+
+Write \(\lambda=\lambda_1(L_2)\). For a primitive transverse direction with locally marked frame \(e,w\) and an independent uniform \(\theta\in[0,1)\), set
+
+\[
+h=\min\{|n+\theta|:n\in\mathbb Z,\ w+ne\text{ eligible}\}.
+\]
+
+The sieve on the saturated line above implies that \(h\) exists almost surely and has moments of all positive orders. The pair may be chosen as the first two columns of an independent marked saturated frame. The joint law of \(h\) and the anchor's eligibility is independent of determinant components. The longitudinal shear of a primitive projected vector is uniform modulo one. Then
+
+\[
+\Pr(Z>T)=C_{\rm void}T^{-3}+D T^{-6}+o(T^{-6}),\qquad
+D=\frac{2\pi}{\zeta(3)}\mathbb E[\lambda^{10}]
+\,\mathbb E[\mathbf1_{\{e\ {\rm fails}\}}h^2]>0.
+\]
+
+To prove this, take \(C\) so large that \(\lambda/\sqrt C<1/2\) for all shapes. In the primitive shortest-line Palm integral, the region \(s>C\) has a primitive shortest projected vector of length at most \(R/2\). If the anchor is shortest then \(r\le C_1\) and its admissible interval of integer lifts has length \(\gg R\). The line sieve gives \(O_A(R^{-A})\). The original \(r^2\,dr\) integral is bounded by an absolute constant on \(r\le C_1\). This error is negligible to arbitrary algebraic order. On \(s<\lambda^2\) the integrand contributes the leading term exactly for large \(R\). Necessarily \(s\le\sup\lambda^2\) and \(r\ll R^{-2}\).
+
+For \(\lambda^2\le s\le C\) put \(y=R^6(s-\lambda^2)\). The shortest projected lift has squared length \(R^2\lambda^2/s+s^2R^{-4}(n+\theta)^2\), giving the interval \(|n+\theta|\le\sqrt y/s^{3/2}\). The probability that all such lifts fail is at most \(C_A(1+\sqrt y/C^{3/2})^{-A}\). For almost every \(L_2\) its shortest sign pair is unique. For fixed \(y>0\) and \(R\) large no other nonzero projected direction enters the ball and the anchor is shortest. The residual void probability tends to \(\Pr(e\ {\rm fails},h^2>y/\lambda^6)\). Integrating with \(s^2\,dy\) by dominated convergence yields \(\lambda^4\int_0^\infty \Pr(e\ {\rm fails},h^2>y/\lambda^6)\,dy\). This is the asserted factor \(\lambda^{10}\mathbb E[\mathbf1_{\{e\ {\rm fails}\}}h^2]\). A uniform shift almost surely has nonzero distance from the nearest integer, so positivity follows from \(1-\rho>0\). The elementary modular-domain integral gives \(\mathbb E\lambda^{10}=(17/18+(3/8)\log 3)/(2\pi)\).
+
+The second-order remainder is uniform in the determinant component. Indeed take an arbitrary sequence \(R\to\infty,u_R\). For almost every fixed planar shape and every fixed positive boundary-layer coordinate, eventually just the shortest projected line can contribute in addition to the axis. The marked law of this saturated pair is exactly the same in every component, since its third column can adjust the determinant. The random shift is continuous, so its distances \(|n+\theta|\) have no positive atoms. The preceding integrable majorant is independent of the component, which permits dominated convergence along this sequence.
+
+\section{A check in the small window}\label{a-check-in-the-small-window}
+
+The first coefficient of the hit probability is governed by the single-column density, while the second already records correlations within a plane. In the Haar model let \(N\) count eligible sign pairs of squared length at most \(T\). A saturated unoriented plane \(P\) is the kernel of a primitive dual line. Write \(N_P\) for the count in the plane. For \(T<1\), Hadamard's inequality excludes three independent vectors, so \[
+                 (N-1)_+=\sum_P (N_P-1)_+ .
+\] Two distinct short lines determine one such plane. The area \(s\) of the plane is its primitive dual length and has intensity \((2\pi/\zeta(3))s^2\,ds\). Dividing the planar lattice by \(\sqrt{s}\) gives a Haar lattice of area one. In that plane the marks use a saturated pair of local columns, whose distribution is independent of \(u\). Let \(\eta_i\) be the increasing squared lengths of the eligible planar sign pairs. Integrating the last identity and using Tonelli's theorem gives \[
+ F_u(T)=aT^{3/2}-bT^3\quad(0\le T\le1),\qquad
+ a=2\pi\delta/3,\quad b=\frac{2\pi}{3\zeta(3)}\,\mathbb E\sum_{i\ge2}\eta_i^{-3}.
+\] Finiteness also follows from the independent-pair term of the Rogers integration formula in dimension three; the expected number of ordered independent primitive pairs in bounded sets is finite. Continuity gives the endpoint. \href{https://doi.org/10.1112/jlms.12830}{Kim, \emph{Adelic Rogers integral formula}}
+
+In a comparison model retain each primitive line independently with probability \(\rho\). Its first coefficient is still \(a\); its second coefficient changes. The accompanying exact polygon-and-Euler computation gives the conservative enclosures \[
+ 0.3746512626\le b\le0.3746512642,\qquad
+ 0.3765695677\le b_{\rm ind}\le0.3765695684.
+\] The comparison uses one independent Bernoulli variable per unoriented primitive line. The arithmetic survival process thus gives a strictly higher hit probability than independent thinning for every \(0<T\le1\). Both probabilities tend to zero at the same leading rate as \(T\downarrow0\).
+
+For the calculation use \(x+iy\) in the modular fundamental domain and set \(v=x^2+y^2\). The length ordering of the primitive columns \((m,n)\) is that of \(m^2+2mnx+n^2v\); the walls are straight lines in \((x,v)\). Multiplying the inverse sixth power of length by the planar Haar density cancels every factor of \(v-x^2\), leaving \[
+          \frac{3}{2\pi}\frac{dx\,dv}{(m^2+2mnx+n^2v)^3}.
+\] Integration over each rational polygon is rational up to the common factor \(1/\pi\). Inclusion-exclusion over the first few columns uses their joint local probabilities. The missed contribution past the last retained rank is bounded by that rank's weight times the probability that the retained prefix failed. The quoted enclosures use 14 ranks and 151 bounded ordering cells. Midpoint quadrature in the independent coordinates \((x,1/v)\) checks the separation numerically. The exact calculation and its rounding bounds accompany this draft.
+
+\section{Computations and scope}\label{computations-and-scope}
+
+The three-dimensional lattice enumeration and the finite-place calculations answer different experimental questions. The former determines exact minima for each finite characteristic in the census. For small primes, independent factorization of CM class polynomials checks the full short primitive spectrum, including orbit degrees. The latter counts all projective frames modulo \(9\) and \(49\) and all invertible dyadic matrices modulo \(4\); its counts supply the exact sign of the gap in Theorem 2. It is the second computation that is sensitive enough to resolve the first arithmetic split.
+
+For the numerical size of the real factor in Theorem 2, unfold a positively oriented circuit with sum zero and divide by its 24 positive parametrizations. With \(r=|v_1+v_2|\), put \(h=r(T-r^2/4)\), \(y=\sqrt{1+s^2}\), \(m=\log(h/y)\) and \(f_r(x)=\sqrt{T-x}-r/2\). Polar integration of the determinant-one constraint gives \[
+ H(T)=\frac8{\zeta(3)}\int_{r>0:\ h>1}dr\int_0^{\sqrt{h^2-1}}ds
+         \int_{-m}^{m}f_r(ye^v/r)f_r(ye^{-v}/r)\,dv.
+\] Changing Gauss--Legendre order from 44 to 88 at \(T=1.20\) changes the computed value by less than \(4\cdot10^{-22}\). An independent rational enclosure, including errors in \(K\) and \(H\), gives \[
+   1.5609702957378\cdot10^{-12}\ \le K H(6/5)\le\
+   1.5698568071842\cdot10^{-12}.
+\] For the enclosure use symmetry in \(v\), put \(b=h^2-1,\ s=\sqrt b\,x\) and \(ye^v=y+(h-y)t\) with \(x,t\in[0,1]\). Rationalizing both square-root differences extracts the nonnegative weight \(b^{7/2}(1-x^2)^3(1-t^2)\). Integrate the polynomial parts exactly and bound all remaining operations on rational boxes with outward-rounded integer square roots. The companion calculation uses 4,096 radial subdivisions and 24 in each remaining coordinate. It also supplies the local frame enumeration and the complete transformed integrand.
+
+A second enclosure interpolates \(u^2\) between \(y^2\) and \(h^2\), uses an integer grid of spacing \(10^{-33}\), and bounds \(\zeta(3)\) independently. Its \(8192\times40\times40\) boxes narrow the bounds on the same progression difference to \[
+  1.5623190300099642\cdot10^{-12}\le K H(6/5)
+       \le 1.5685166452595926\cdot10^{-12}.
+\]
+
+The scope of these results differs from equidistribution of reductions for one varying CM discriminant at a fixed prime, and from the ordinary successive minima of the unmarked ternary lattice. El-Baz's work on finite-adelic windows and visible lattice points is an antecedent for truncating local tests. The determinant coset of this particular supersingular packet and its first rank-three circuit are required here. Fixed-level homogeneous equidistribution is invoked in its cited preprint form. The associated verification files record internal checks. External review is pending. \href{https://arxiv.org/html/1710.07944\#S9}{El-Baz, §§7--9} · \href{https://arxiv.org/abs/2611.18167}{Pham}
+
+\end{document}

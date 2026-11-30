@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage{microtype,booktabs,array,longtable}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=black,urlcolor=blue!55!black]{hyperref}
+\usepackage{bookmark}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\setlength{\emergencystretch}{2.2em}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\hypersetup{pdftitle={Positive CM tests for identifying a supersingular type},pdfauthor={Hiroki Sugishita}}
+\title{Positive CM tests for identifying a supersingular type}
+\author{Hiroki Sugishita\\[2pt]\small Forcus, Inc.\\[-1pt]\small\texttt{sugishita@forcus.inc}}
+\date{\small Internal research draft \(\cdot\) 1 December 2026}
+\begin{document}
+\maketitle
+\textbf{Abstract.} A list of fundamental CM discriminants identifies a supersingular type positively if that type admits all the specified maximal quadratic orders and no other type does. We determine the distribution, over prime characteristics, of the number of types that a single short test can identify. Its mean is \(9\), its variance is \(53/8\), and its possible values range from \(0\) to \(21\). The norms of three linearly independent Gross vectors identify their type when the vectors form a basis and each norm is less than \(p/2\). At squared-length scale \((2p)^{2/3}\), we calculate the frequency with which a uniformly sampled type has such a basis of fundamental norms. Its onset has exponent \(7/2\) and an arithmetic factor of approximately \(0.253711\). The one-test calculation uses classical class-number and genus theory. The three-vector law uses finite-level equidistribution of Gross packets and a square-divisor sieve.
+
+\section{Positive identification}\label{positive-identification}
+
+Let \(p>3\) be prime and let the types be the conjugacy classes of maximal orders \(O\) in \(B_{p,\infty}\). They are the Frobenius orbits of geometric supersingular \(j\)-invariants. Write \(L_O=(\mathbb Z+2O)\cap B^0\), with squared length given by the reduced norm. For a negative fundamental discriminant \(-d\), a \emph{positive test} with label \(d\) means that \(O\) admits \(\mathcal O_{-d}\). Equivalently \(L_O\) contains a vector of norm \(d\). A list identifies \(O\) if the intersection of the corresponding supports consists of its type alone. In a characteristic with only one type the empty list suffices. Distinct lists identifying a type count once in the number of identifiable types.
+
+The single-test question keeps the whole range \(2d<p\). The three-test question uses the smaller growing range \(d\le X=T(2p)^{2/3}\). Every fixed \(T\) satisfies \(2X<p\) for all sufficiently large \(p\).
+
+\section{The frequency of one-test identification}\label{the-frequency-of-one-test-identification}
+
+\textbf{Theorem 1.} Let \(S(p)\) be the number of types whose shortest positive list has one label \(d<p/2\). For sufficiently large \(p\) the following algorithm is exact. For each \[
+  d=3,4,7,8,11,19,43,67,163
+\] count one if \((-d/p)=-1\). For each of the following pairs \((a,b)\) of prime discriminants, count a further one when \((a/p)=-1,\ (b/p)=1\): \[
+\begin{gathered}
+(5,-3),(5,-4),(8,-3),(5,-7),(5,-8),(17,-3),\\
+(13,-4),(8,-11),(13,-7),(5,-23),(41,-3),(37,-4),\\
+(17,-11),(29,-8),(5,-47),(89,-3),(13,-31),(61,-7).
+\end{gathered}
+\] Here the label is \(d=-ab\). For arbitrary \(p\) impose \(2d<p\) separately. In characteristics \(331,389,433\) subtract one from the number of qualifying labels to count distinct types. In single-type characteristics set \(S(p)=0\).
+
+The limiting distribution over primes has mean \(9\), variance \(53/8\) and support all integers from \(0\) to \(21\). The density at \(0\) is \(1/131072\), and that at \(21\) is \(1/524288\). In particular a vanishing proportion of \emph{all types} can be identified by a single positive short test, although for most characteristics at least one such type exists.
+
+\textbf{Proof.} Reduction of the Hilbert class polynomial of discriminant \(-d\) has \(h(-d)\) distinct supersingular roots at an inert prime \(p>d\). This is the injective range of reduction of this fixed CM packet. A split prime gives no supersingular root. If \(u\) of the \(h(-d)\) roots are rational over \(\mathbb F_p\), the support has \((h(-d)+u)/2\) types. It has size one precisely for \(h=u=1\), or \(h=2,u=0\). The classical class-number tables give the two lists above. In the second case the Hilbert class field equals the genus field \(\mathbb Q(\sqrt a,\sqrt b)\) with \(a>0>b\); the singular moduli of its ambiguous ideal classes are real. Their quadratic field is \(\mathbb Q(\sqrt a)\). The splitting type is therefore irreducible precisely when \((a/p)=-1\); requiring \(p\) inert in \(\mathbb Q(\sqrt{ab})\) gives \((b/p)=1\). \href{https://sxzz.whu.edu.cn/html/2022/2/20220203.htm}{Chen and Xue, Corollaries 2.6--2.7} · \href{https://magma.maths.usyd.edu.au/~watkins/papers/smallcn.pdf}{Watkins, \emph{Class numbers of imaginary quadratic fields}}
+
+Rational and nonrational orbits cannot coincide. For two successful labels of the same degree, their reduced monic class polynomials agree if and only if their unique Frobenius orbits agree. Consequently only primes dividing every coefficient difference need inspection. In the rational case the two exceptional pairs are \(67,163\) at \(331\) and \(43,163\) at \(433\); in the nonrational case the pair is \(88,148\) at \(389\). The appendix provides the 27 integer polynomials and a direct check of every pair. Independently, Kaneko's inequality for distinct quadratic fields prevents a collision whenever \(4p>de\), so the check is intrinsically finite. \href{https://www2.math.kyushu-u.ac.jp/~mkaneko/papers/06supersingular_j_invariants.pdf}{Kaneko, Theorem 2\ensuremath{^{\prime}}}
+
+The square classes appearing in the test are generated by the independent classes \[
+ -1,\,2,\,3,\,5,\,7,\,11,\,13,\,17,\,19,\,23,\,29,\,31,\,37,\,41,\,
+ 43,\,47,\,61,\,67,\,89,\,163 .
+\] In the compositum of their quadratic fields the Frobenius signs are jointly uniform over the \(2^{20}\) choices. The mean is \(9/2+18/4=9\). For the other assertions, the following gives finite integer counts for every value of \(S(p)\); the denominator in the density is \(1{,}048{,}576\).
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}rrrrrr@{}}
+\toprule\noalign{}
+\(S\) & Count & \(S\) & Count & \(S\) & Count \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 8 & 8 & 164,496 & 16 & 6,932 \\
+1 & 128 & 9 & 156,962 & 17 & 2,666 \\
+2 & 948 & 10 & 132,339 & 18 & 825 \\
+3 & 4,748 & 11 & 102,335 & 19 & 189 \\
+4 & 17,882 & 12 & 73,662 & 20 & 28 \\
+5 & 49,374 & 13 & 48,820 & 21 & 2 \\
+6 & 98,101 & 14 & 29,067 & & \\
+7 & 143,821 & 15 & 15,243 & & \\
+\end{longtable}
+}
+
+These counts are computed by summing the nine indicators \((1-\chi(-d))/2\) and the eighteen indicators \((1-\chi(a))(1+\chi(b))/4\) at each sign vector. The variance follows by weighting \((S-9)^2\). An independent enumeration conditions on the eight negative labels in the second list and multiplies the generating polynomials of the remaining independent signs. It obtains the same counts in 256 conditional cases. This is a distribution of distinct types over prime characteristics. Uniform sampling \emph{within} a characteristic divides \(S(p)\) by the type number, which grows as \(p/24\).
+
+\section{Rigidity of a short fundamental basis}\label{rigidity-of-a-short-fundamental-basis}
+
+\textbf{Lemma.} If three independent vectors in \(L_O\) have fundamental norms at most \(X=T(2p)^{2/3}\), \(T<2^{2/3}\) and \(2X<p\), then their three labels identify the type of \(O\).
+
+The covolume of \(L_O\) is \(2p\). Hadamard's inequality bounds the index of the generated lattice by \(X^{3/2}/(2p)=T^{3/2}<2\), so the three vectors are a basis. To reconstruct its Gram matrix from the norms at another type, observe that the Gross norm Gram matrix in either lattice has rank one over \(\mathbb F_p\). Indeed in a Clifford basis it is the adjugate of a ternary polarization of determinant \(2p\). Thus its pairing mod \(p\) is a scalar times a product of linear forms. Each of our three norms is a unit mod \(p\). Once the first sign is chosen, the second and third can be chosen so their inner products with the first vector match the given basis mod \(p\). The remaining pairing matches as well, by the rank-one identity \(g_{12}g_{13}=g_{11}g_{23}\). All entries have absolute value at most \(X<p/2\), so congruence gives integer equality. It follows that the second type has the same full basis. An isometry of Gross lattices identifies their orders: after changing its total sign if necessary, it gives an orientation-preserving isometry on the pure quaternion space, hence an inner algebra isomorphism; trace parity reconstructs \(O\) from \(L_O\). \href{https://link.springer.com/chapter/10.1007/978-3-030-56694-4_22}{Voight, Chapter 22}
+
+Represented short norms have at most one sign pair: for two vectors of the same unit norm the inner product is congruent to that norm or its negative, and equality in Cauchy--Schwarz follows as above. In particular the independent three labels are distinct. The lemma asserts that the displayed list suffices. Some of these types may also admit a shorter positive list.
+
+\section{A universal frequency at the cubic scale}\label{a-universal-frequency-at-the-cubic-scale}
+
+\textbf{Theorem 2.} For a uniformly sampled type let \(P_p(T)\) denote the probability of admitting three linearly independent fundamental Gross vectors of squared norm at most \(T(2p)^{2/3}\). It is zero for \(T<1\). Put \(\tau=(4/3)^{1/3}\). For fixed \(1<T<\tau\), \(P_p(T)\) converges through the primes to \[
+ P(T)=\rho_3\,\frac{4\pi}{\zeta(3)}
+       \int_0^b (b-s)^2 e^{2s}\arccos(e^{-s})\,ds,\qquad b=\tfrac32\log T,
+\] where, writing \(P_q=q^2+q+1\), \[
+ \rho_3=\frac{13}{28}\prod_{q\ {\rm odd\ prime}}
+ \left(1-\frac{3(q+1)}{qP_q}+\frac{3}{q^2P_q}-\frac{q-1}{q^5P_q}\right),
+ \qquad 0.25371047<\rho_3<0.25371125.
+\] For each fixed \(T\) in this interval, \(2T(2p)^{2/3}<p\) for all sufficiently large \(p\), so the lemma identifies every type admitting such a triple. Consequently \(P(T)\) bounds from below the limiting inferior of the proportion identifiable by at most three labels at that cutoff.
+
+\textbf{Real geometry.} In determinant-one coordinates every independent triple in the ball is a basis if \(T^{3/2}<2\). Suppose it is accompanied by a fourth primitive unoriented line. If every triple is independent, Cauchy--Binet and arithmetic--geometric means give \(4\le(4T/3)^3\). If three directions lie in a plane, express them in a basis containing two of them. The minors are integral and of absolute value less than two; the third direction in that plane is \(v_1\pm v_2\) up to sign. The parallelogram area of \(v_1,v_2\) is at most \(\sqrt3\,T/2\), twice the area of a triangle with side lengths at most \(\sqrt T\). The last independent vector then gives \(1\le\sqrt3\,T^{3/2}/2\). Both cases are excluded below \(\tau\).
+
+There are exactly 24 positively oriented ordered sign choices for one set of three basis lines. To unfold this basis, use Haar measure \(\delta(\det(v_1,v_2,v_3)-1)\,dv_1dv_2dv_3/(\zeta(2)\zeta(3))\). The normalization follows from the primitive two-frame mean: with \(v_3=(v_1\times v_2)/|v_1\times v_2|^2+s v_1+t v_2\), the fiber measure is \(ds\,dt\) with integer translation stabilizer. For fixed \(v_1,v_2\) of lengths \(r,s\) and angle \(\theta\), put \(A=rs\sin\theta\). The integral over \(v_3\) is \(\pi(T-A^{-2})_+/A\). Integrating the cosine of the angle, and using \(w=\sqrt T\,rs\), gives the unmarked probability \[
+ \frac{4\pi}{\zeta(3)}\int_{1}^{T^{3/2}}
+       w\log(T^{3/2}/w)
+       \left(\arccos(1/w)-\frac{\sqrt{w^2-1}}{w^2}\right)dw .
+\] Setting \(w=e^s\) and integrating by parts gives the integral in Theorem 2. The 24-fold unfolding is valid across the whole displayed interval because there are exactly three short lines whenever an independent triple occurs. \href{https://doi.org/10.1112/jlms.12830}{Kim, primitive-frame and Rogers integration}
+
+\textbf{Finite places.} For \(q\ne p\), pass to split coordinates with norm \(Q(a,b,c)=-a^2-4bc\). On a unimodular basis, the three residual columns form a projective frame over \(\mathbb F_q\). At an odd \(q\) one column fails the test \(q^2\nmid Q\) with probability \((q+1)/(qP_q)\). Two specified columns fail with probability \(1/(q^2P_q)\). For three, choose three distinct points on the nonsingular conic in the projective plane; they are noncollinear and hence a projective basis. Counting possible ordered independent columns, followed by the three independent linear lifting conditions modulo \(q^2\), gives \((q-1)/(q^5P_q)\). Inclusion--exclusion gives the local factor. At two the first binary row of a random invertible basis has weights \(1,2,3\) with frequencies \(3/7,3/7,1/7\). Each even first-coordinate column passes the local norm test with conditional probability \(1/2\), independently after its next lift. The factor is \((3/4+3/2+1)/7=13/28\). These calculations are unchanged by fixing a unit determinant component, since multiplying any one column by a unit changes the determinant without changing any test. The convergent product is positive.
+
+\textbf{Passage to the arithmetic packet.} Apply fixed-level equidistribution to the real basis event with the dyadic test and finitely many odd primes. Shape boundaries have zero Haar measure. To remove the remaining primes, the discrepancy is bounded by the mean number of short primitive vectors failing a square-divisor test at some \(q>Y\). Optimal-embedding counts and \(h(-m q^2)\ll(q+1)h(-m)\), summed over \(m\) up to the norm limit divided by \(q^2\), bound the limsup by \(O_T(1/Y)\). This is precisely the one-vector tail estimate proved in the accompanying article on the first fundamental CM discriminant. Let \(Y\to\infty\). The result holds in every local determinant component, giving convergence along all primes. The finite-level input is in preprint form; all probabilities in the finite characteristic are type-uniform. \href{https://arxiv.org/html/2611.18167v1\#S5.SS1}{Pham, §5.1} · \href{https://link.springer.com/chapter/10.1007/978-3-030-56694-4_30}{Voight, optimal embeddings}
+
+First take \(p\to\infty\) with \(T\) fixed. Expanding the resulting one-dimensional integral at \(T=1+\delta\) then gives \[
+ P(1+\delta)
+ =\rho_3\frac{72\pi\sqrt3}{35\zeta(3)}\,\delta^{7/2}
+      \left(1-\frac56\delta+\frac{203}{264}\delta^2+O(\delta^3)\right).
+\] Indeed \(\frac{d}{ds}\arccos(e^{-s})=(e^{2s}-1)^{-1/2}\). Integrating its Taylor series yields \(e^{2s}\arccos(e^{-s})=\sqrt{2s}(1+11s/6+67s^2/40+O(s^3))\). Integrating the three terms against \((b-s)^2\) and substituting \(b=(3/2)\log(1+\delta)\) proves the expansion. At \(T=1\), equality in Hadamard's inequality forces an orthonormal basis. The positive identification statement uses short-shell rigidity for the Gross lattice and the actual joint survival rate of all three labels. Independent Haar and local enumerations accompany the draft.
+
+\section{Finite checks and antecedents}\label{finite-checks-and-antecedents}
+
+\subsection{The minimum number of positive labels}\label{the-minimum-number-of-positive-labels}
+
+For each of the \(8{,}710{,}678\) types at all \(6{,}540\) primes \(5\le p<65{,}536\), we computed the minimum number \(m_p(O)\) of positive labels \(2d<p\) identifying the type. The last column gives the largest prime in this finite range exhibiting the indicated minimum.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}rrr@{}}
+\toprule\noalign{}
+\(m_p(O)\) & Types & Last prime in range \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(0\) & 3 & 13 \\
+\(1\) & 58,756 & 65,521 \\
+\(2\) & 8,651,520 & 65,521 \\
+\(3\) & 161 & 9,791 \\
+\(\infty\) & 238 & 6,173 \\
+\end{longtable}
+}
+
+The empty list identifies the sole type at \(p=5,7,13\). For a target with competitors, every eligible label gives its support among the types at that prime. Intersect all supports containing the target. If a competitor survives, it satisfies every available positive test for the target, so \(m_p(O)=\infty\). Otherwise a search by increasing cardinality gives the exact finite minimum. No type in the range had a finite minimum greater than three. The number with \(m_p(O)=1\) agreed with Theorem 1 in every characteristic.
+
+\subsection{Independent short triples and the integral}\label{independent-short-triples-and-the-integral}
+
+For the comparison with Theorem 2 we included every type at 288 predetermined primes, totaling \(366{,}114\) types. We selected 32 evenly spaced prime ranks, including the first and last, in each of nine bands. The first two bands were \(5\)--\(4095\) and \(4096\)--\(8191\), followed by consecutive bands of width \(8192\) through \(65{,}535\). For each \(T\), the next table counts types containing an independent triple within \(X=\lfloor T(2p)^{2/3}\rfloor\), then those containing one whose three norms are fundamental. The two observed rates for the latter count weight all types equally and all 288 primes equally, respectively. The final column encloses \(100P(T)\) by numerical integration. Its width measures integration and Euler-product error. At \(T=1\) the value is the limiting endpoint.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+\(T\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Any triple
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Fundamental
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+By type (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+By prime (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Integral (\%)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1.00 & 0 & 0 & 0 & 0 & 0 \\
+1.02 & 2 & 1 & 0.000273 & 0.000184 & {[}0.00026285, 0.00026300{]} \\
+1.05 & 82 & 21 & 0.005736 & 0.003952 & {[}0.00633882, 0.00634243{]} \\
+1.08 & 421 & 111 & 0.030318 & 0.032635 & {[}0.03208038, 0.03209916{]} \\
+1.10 & 909 & 225 & 0.061456 & 0.061416 & {[}0.06899072, 0.06903191{]} \\
+\end{longtable}
+}
+
+At \(T=1.02\) the only fundamental triple occurred at \(p=44563\), with labels \(2015,2024,2035\). We also tested the strict endpoint by the integer inequality \(3d_{\max}^3<16p^2\), where \(d_{\max}\) is the largest of the three norms. Of 928 types with an independent triple, 231 had three fundamental labels. Each of the 231 lists identified its type. Among subsets of those particular lists, 126 types required two labels and 105 required all three. The supplementary measurements at \(1.11\le T\le1.55\) lie beyond the interval of the integral formula.
+
+In the full window \(2d<p\), all 231 of these types had minimum \textbf{two}. We exhibited a pair for each type, checked its intersection against every type at that prime, and checked that the target represents none of the singleton labels of Theorem 1. For example, at \(p=3361\) each pair from the short basis with norms \(344,359,391\) occurs in two types. The labels \(596\) and \(751\) have supports of sizes seven and eight, respectively, and the target is their unique common type. Thus the 105 certificates requiring their third displayed label contribute none of the 161 types of global minimum three in the full census.
+
+\textbf{Reproduction.} In the evidence archive, \texttt{witnesses/summarize\_positive.py} checks the nine positive-test ledgers and the one-label counts. An independent ledger covers primes through 997. To reproduce the 288 prime records and the 231 identifying pairs, run these commands in \texttt{work/gross-3h/witnesses/triple-data}.
+
+\begin{verbatim}
+python sample_input.py verify sampled-matrices.jsonl.gz .
+python global_minima.py --out pairs.json
+\end{verbatim}
+
+The script \texttt{certificates.py} checks every proper subset of the 231 displayed certificates. The integral enclosures in \texttt{witnesses/triple-curve.json} use 4,096 integration steps.
+
+For the singleton count, the least prime at least 859 with \(S(p)=0\) is \(12079369\). The least in that range with \(S(p)=21\) is \(2846677\). These illustrations use a prime sieve and the individual signs of Theorem 1; the attached implementation independently verifies the primes and their label lists. Work of Parent already uses small class-number CM supports for generation questions and proposes congruence density arguments. Frobenius splitting criteria for individual class polynomials have been treated by Morton and by Li, Li and Ouyang. Here we use those criteria to compute the entire one-test count distribution. For Theorem 2 the equidistribution and sieve inputs are developed in the companion paper \emph{The first fundamental CM discriminant in a growing supersingular characteristic}, especially its introduction on finite-level transfer and removal of the large-place cutoff. \href{https://www.imj-prg.fr/preprints/353.pdf}{Parent, Lemma 5.2 and §6} · \href{https://arxiv.org/abs/1409.0691}{Morton} · \href{https://arxiv.org/abs/2108.00168}{Li, Li and Ouyang}
+
+\end{document}

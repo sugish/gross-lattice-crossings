@@ -1,0 +1,198 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage{microtype,booktabs,array,longtable}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=black,urlcolor=blue!55!black]{hyperref}
+\usepackage{bookmark}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\setlength{\emergencystretch}{2.2em}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\hypersetup{pdftitle={The first fundamental CM discriminant of a supersingular cyclic isogeny},pdfauthor={Hiroki Sugishita}}
+\title{The first fundamental CM discriminant of a supersingular cyclic isogeny}
+\author{Hiroki Sugishita\\[2pt]\small Forcus, Inc.\\[-1pt]\small\texttt{sugishita@forcus.inc}}
+\date{\small Internal research draft \(\cdot\) 1 December 2026}
+\begin{document}
+\maketitle
+\textbf{Abstract.} We determine the worst first fundamental CM discriminant for a supersingular cyclic 2-isogeny. Its upper limit, divided by the characteristic, is \(4/3\); its lower limit is zero. The extremal edges in large characteristic congruent to two modulo three have an endpoint with \(j=0\). For every fixed odd prime level we give a finite formula for the upper limit in terms of reduced primitive binary quadratic forms.
+
+\textbf{Definitions and main theorem.} Let \(p>3\) be prime. For a supersingular geometric elliptic curve \(E\) and a subgroup \(C\subset E[2]\) of order two, put \(R=\{u\in\operatorname{End}(E):uC\subset C\}\) and \(f(R)=\min\{|D|:\mathcal O_D\hookrightarrow R,\ D<0\text{ fundamental}\}\). In this definition a split or ramified prime 2 is allowed. Put \(M_2(p)=\max_{(E,C)}f(R)\). The result concerns the simultaneous CM action on the isogeny (on the source, on its kernel, and hence on the target). Allowing the two curves to have unrelated CM actions would define a different invariant. The proof uses an elementary modification of the one-vertex preprint \href{https://github.com/sugish/gross-lattice-crossings/blob/93e095b7b92a118419b3dc65d5d17cb4dbef2dab/paper/fundamental-cm/draft.md}{Sugishita, §§2--5}.
+
+\textbf{Theorem.} As \(p\) ranges over the primes, \(\limsup M_2(p)/p=4/3\) and \(\liminf M_2(p)/p=0\). On every sufficiently large \(p\equiv2\pmod3\), the maximizing edges have an endpoint of invariant \(j=0\). Every such edge has the same value, and
+
+\[
+             4p/3\le M_2(p)\le 4p/3+O(p^{7/10}).
+\]
+
+On edges which have no \(j=0\) endpoint the upper limit of the normalized minima is strictly smaller than \(4/3\). All maxima and inequalities above are invariant under reversing the isogeny and under Frobenius. The proof does not require the map from supersingular pairs to order types to be injective.
+
+\section{The lattice of the edge}\label{the-lattice-of-the-edge}
+
+The ring \(R\) is an Eichler order of reduced discriminant \(2p\); at odd primes it agrees with the source maximal order. Write \(T(x)=2x-\operatorname{trd}(x)\), \(\Lambda=T(R)\simeq R/\mathbb Z\) and \(N=\operatorname{nrd}\) on trace-zero vectors, with inner product \(\langle x,y\rangle=(N(x+y)-N(x)-N(y))/2\). For nonscalar \(x\in R\), the order \(\mathbb Z[x]\) has discriminant \(-N(Tx)\); the converse follows by choosing an integral generator of a quadratic maximal order. The edge/order identification follows from \href{https://arxiv.org/abs/2203.03531}{Arpin, Theorems 1.3 and 3.7}. The relation with reduction of CM points on modular curves with level structure is treated in \href{https://arxiv.org/abs/0908.3905}{Jetchev--Kane}, whose fixed-prime, varying-order regime differs from this minimization.
+
+At 2, elements of \(R_2/\mathbb Z_2\) have unique representatives \(x=\left(\begin{smallmatrix}t&b\\2c&0\end{smallmatrix}\right)\), with \(t,b,c\in\mathbb Z_2\). Thus \(N(Tx)=-t^2-8bc\). The dyadic condition for \(-n\) to be fundamental is \(n\equiv3\pmod4\) or \(n\equiv4,8\pmod{16}\). An odd \(t\) gives \(n\equiv7\pmod8\). For even \(t\), \(n/4=-(t/2)^2-2bc\) is \(1\) or \(2\bmod4\) exactly when \(b,c\) are both odd. Call the resulting five classes in \(\Lambda/2\Lambda\) good. The only bad nonzero classes are \(B=(0,1,0)\) and \(C_0=(0,0,1)\). Their sum \(H=(0,1,1)\) is good. Every saturated rank-two sublattice has a good class because its reduction contains three nonzero classes.
+
+Let \(d\) be the least nonzero norm in \(\Lambda\) and take a shortest vector \(v=e_3\). In an integral basis of \(\Lambda\) its Gram matrix is \(G=\operatorname{adj}M\) with \(M\) even integral, positive definite, \(\det M=4p\). Here is a direct verification of the change of scale. The edge lattice has index two in the vertex lattice of determinant \((2p)^2\), so \(\det G=(4p)^2\). At odd primes \(4pG^{-1}\) is integrally congruent to twice the vertex matrix \(2pG_{\rm vertex}^{-1}\). In the displayed dyadic coordinates the Gram matrix of \(-t^2-8bc\) has blocks \([-1]\) and \(\left(\begin{smallmatrix}0&-4\\-4&0\end{smallmatrix}\right)\). Its inverse multiplied by \(4p\) is integral with even diagonal. Thus \(M=4pG^{-1}\) is globally even integral, and its determinant and adjugate have the claimed values. The vertex identity and the converse construction of an order from \(M\) follow from the even Clifford correspondence. \href{https://link.springer.com/chapter/10.1007/978-3-030-56694-4_22}{Voight, Chapter 22}
+
+Reduce the leading block of \(M\) to \(U=\left(\begin{smallmatrix}2a&w\\w&2b\end{smallmatrix}\right)\), \(0\le w\le a\le b\), and let \(h\) be its first two entries of the last column. Put \(F(x,y)=bx^2-wxy+ay^2\), \(d=4ab-w^2\ge3a^2\), \(\xi=(x,y)^{\mathsf T}\). Then
+
+\[
+ dN(x,y,z)=8pF(x,y)+(dz-h^{\mathsf T}\operatorname{adj}(U)\xi)^2.
+\]
+
+For the primitive lift \(w_0=e_2+z_0v\) centered by \(|s|=|\langle v,w_0\rangle|\le d/2\), put \(e=N(w_0)\ge d\). The plane \(P=\mathbb Zv+\mathbb Zw_0\) is saturated, \(de-s^2=8pa\), and \(d^2\le(32/3)pa\). Consequently \(d\ll p^{2/3}\) and \(a\ll p^{1/3}\). The block \(a,w,b\) may have common factor two. In particular, removing imprimitive blocks as in the vertex problem would lose the extremum.
+
+\section{Choosing a line with a good dyadic class}\label{choosing-a-line-with-a-good-dyadic-class}
+
+If \(-d\) is fundamental, \(f(R)=d\). Otherwise the whole axial line is unavailable. If one of \(w_0,w_0+v\) has good class, use the line of projection \((0,1)\), whose transverse contribution is \(8pa/d\). When \(d<12\), the edge local norm and positivity allow \(d=4,7,8\) only: odd norms are \(7\bmod8\), and positive even norms are divisible by four. These three discriminants are fundamental. For \(d\ge12\), \(8a/d\le 8/\sqrt{3d}\le4/3\), with equality possible only for \(d=12,a=2\).
+
+If both classes of \(w_0,w_0+v\) are bad, they are \(B,C_0\); then \(v\equiv H\bmod2\Lambda\). In particular \(d\equiv4,8\bmod16\). A nonfundamental \(-d\) of this shape requires an odd prime square in \(d/4\), so \(d\ge36\). The classes of \(e_1,e_1+v\) have odd \(t\), because \(w_0,v\) span the entire \(t=0\) plane modulo 2. The projection \((1,0)\) is available with contribution \(8pb/d\). The projection \((0,2)\) is also available with odd \(z\), giving the class \(H\), at contribution \(32pa/d\). Vectors \(2w_0+zv\) with odd \(z\) are primitive. Use whichever contribution is smaller. For \(a=1\), \(32a/d\le 8/9\). For \(a\ge2\),
+
+\[
+ 8b/d=\frac2a(1+w^2/d)\le\frac8{3a}\le4/3.
+\]
+
+Equality in this branch would require \(a=2,w=2,d=12\), excluded by \(d\ge36\). For every branch the chosen value of \(8F/d\) tends uniformly to zero as \(d\to\infty\), since the fallback \(32a/d\le32/\sqrt{3d}\) is always available in the second branch. These elementary bounds leave a fixed gap below \(4/3\) outside \(d=12,a=2\): for large \(d\) use the bound just given, then check the finitely many fixed blocks below any chosen cutoff.
+
+\section{\texorpdfstring{Large odd squares, including norms above \(p\)}{Large odd squares, including norms above p}}\label{large-odd-squares-including-norms-above-p}
+
+For \(0<C<2\) and \(X\le Cp\), a rational square class with norms \(mb_i^2\le X\) and \(p\nmid mb_i\) contains at most \(2/(2-C)\) distinct primitive unoriented lines of \(\Lambda\). Indeed \(\operatorname{adj}G=4pM\) gives rank at most one modulo \(p\). Choose signs relative to one reference line, so \(\langle v_i,v_0\rangle\equiv mb_i b_0\bmod p\). One fixes these signs simultaneously using the rank-one identity
+
+\[
+ \langle v_i,v_j\rangle N(v_0)\equiv\langle v_i,v_0\rangle\langle v_j,v_0\rangle\pmod p.
+\]
+
+It follows that \(\langle v_i,v_j\rangle\equiv mb_ib_j\bmod p\) for all \(i,j\). Modulo two the pairing is the product of the two trace parities; it therefore has the same congruence modulo two. Distinct primitive lines are strictly noncollinear, so Cauchy--Schwarz and the combined congruence imply \(\langle v_i,v_j\rangle\le mb_ib_j-2p\). After normalization their unit vectors have inner product at most \(1-2/C<0\). The nonnegative squared norm of their sum proves the bound. Each primitive line contains just one sign pair of primitive vectors. In particular the number of primitive vectors with \(N\le X\) divisible by \(q^2\) for some prime \(q>Y\) is \(O_C(X/Y^2)\) whenever \(Y\to\infty\) and \(p\) is large. Use \(m=N/q^2\le X/Y^2<p\), \(b_i=q< p\), and sum over \(m\). This argument also applies to the maximal-order Gross lattice. Kaneko's Theorem 2\ensuremath{^{\prime}} gives uniqueness below \(p\) in the maximal-order case. \href{https://www2.math.kyushu-u.ac.jp/~mkaneko/papers/06supersingular_j_invariants.pdf}{Kaneko}
+
+\section{A uniform squarefree sieve}\label{a-uniform-squarefree-sieve}
+
+\textbf{The one-dimensional range.} Suppose \(d\le p^{1/4}\) and \(-d\) is nonfundamental. Choose a projection \(\xi\) as in §2 and center an integral lift \(l\) by a multiple of \(v\). Restrict \(z\) in \(l+zv\) to one required parity; take \(K=\lceil p^{7/20}\rceil\) consecutive such values near zero. For \(\xi=(0,2)\) this means the parity giving an odd coefficient of \(v\) relative to \(2w_0\). All vectors are primitive. On this progression
+
+\[
+ P(z)=N(l+zv)=8pF(\xi)/d+O(dK^2)\le4p/3+O(p^{19/20})<3p/2.
+\]
+
+For odd \(q\ne p\), \(l,v\) remain independent modulo \(q\): each chosen projection is a unit multiple of a primitive projection at odd \(q\). The ambient ternary norm is nondegenerate there since \(\det G=(4p)^2\). The binary restriction cannot vanish identically, as a two-dimensional totally isotropic plane in a nondegenerate ternary space is impossible. Thus \(P\) is a nonzero polynomial mod \(q\), has at most two roots and is nonzero at some argument, also for \(q=3\). For \(q\nmid2pF(\xi)\) its discriminant \(-32pF(\xi)\) is a unit, so there are at most two roots mod \(q^2\). The factor 2 introduced by parametrizing the fixed parity is invertible at every odd \(q\).
+
+First avoid all odd \(q\mid F(\xi)\) entirely. Inclusion--exclusion leaves in every congruence class modulo \(m\) coprime to \(2F(\xi)\) a count \(\delta K/m+O(3^{\omega(F(\xi))})\), where \(\delta\ge3^{-\omega(F(\xi))}=p^{-o(1)}\). Here \(F(\xi)\ll d\), as \(8F/d\le4/3\). For the other odd \(q\le Y=p^{1/3}\), square divisibility costs at most \(2\delta K\sum_{j\ge3,\,j\text{ odd}}j^{-2}+O(Yp^{o(1)})<0.468\delta K+O(Yp^{o(1)})\). By §3, \(q>Y\) costs \(O(p^{1/3})\) vectors over the entire lattice. Hence \(f(R)\le8pF(\xi)/d+O(dp^{7/10})\). For fixed \(d\) the error is \(O_d(p^{7/10})\); for \(d\to\infty\) within this range the normalized bound tends to zero.
+
+\textbf{The two-dimensional range.} If \(d\ge p^{1/4}\), use the saturated plane \(P\) of §1 with \(Q(z,y)=dz^2+2szy+ey^2\). Put \(\ensuremath{\ell}=\log\log p\), \(X=p\ensuremath{\ell}^4/\log p\), \(U=\kappa\sqrt{X/d}\), \(V=\kappa\sqrt{Xd/(pa)}\), \(A=UV\), with sufficiently small absolute \(\kappa>0\). Since \(d^2\ll pa\), \(V\ll U\); completing the square bounds \(Q\le X\) on \(0<z\le U,\ 0<y\le V\). We have \(\min(U,V)>p^{1/20}\) eventually and \(A\gg p^{1/3}\ensuremath{\ell}^4/\log p\). Fix a good nonzero class in \(P/2P\); §1 proves it exists even when neither lift in the first transverse line is good. All retained pairs have at least one odd coordinate.
+
+For odd \(q\ne p\), \(Q\bmod q\) is nonzero by the same plane argument. Its zeros modulo \(q\) have proportion \(\beta_q\le2/q\). Sieving out zeros for odd \(q\le L=(\log p)^2\) leaves \(\gg A/\ensuremath{\ell}^2\) points. Specifically, for a squarefree product \(m\) count classes modulo \(2m\) to obtain \(A\prod_{q\mid m}\beta_q/4+O((U+V)m+m^2)\). Truncate lower Bonferroni at an odd integer \(20\log\log L+O(1)\). All moduli, their number and the total multiplicative factor in the errors are \(p^{o(1)}\); the next elementary symmetric sum is \(o((\log L)^{-2})\) since \(\sum\beta_q\le2\log\log L+O(1)\). The product is \(\gg(\log L)^{-2}\) by Mertens' theorem. Common factors \(>L\) cost \(O(A/L)\), using \(\sum_{n>L}\lfloor U/n\rfloor\lfloor V/n\rfloor\); the plane is saturated, so the remaining vectors are primitive.
+
+Set \(Y=p^{1/3}\ensuremath{\ell}^{3/2}\). At \(L<q\le Y\), \(q\nmid2ap\), a primitive root of \(Q=0\bmod q^2\) lies in one of at most two sublattices of index \(q^2\), by projective Hensel lifting, since \(\det Q=8pa\). Any index \(h\) lattice in this box contributes \(O(1+A/h)\) primitive pairs: if all its vectors in the centered box lie on one line there are at most two, while two independent box vectors span an index \(H\) sublattice with fundamental parallelogram in twice the centered box; count \(H/h\) cosets using disjoint translates and volumes. These primes therefore cost \(O(A/L+\pi(Y))\). If \(q>L\) divides \(a\), the nonzero rank-one reduction gives one line modulo \(q\), costing \(O(\omega(a)(1+A/L))\) in total. Finally §3, with \(X<p/2\), bounds the tail by \(O(X/Y^2)\). Since \(\pi(Y)\ll p^{1/3}\ensuremath{\ell}^{3/2}/\log p\), \(X/Y^2=p^{1/3}\ensuremath{\ell}/\log p\), and \(A/\ensuremath{\ell}^2\gg p^{1/3}\ensuremath{\ell}^2/\log p\), all these costs are \(o(A/\ensuremath{\ell}^2)\). Consequently \(f(R)\ll p(\ensuremath{\ell}^4/\log p)\) in this range.
+
+\textbf{Fixed-block refinement.} For fixed \(d\) the error in the first range improves to \(O_d(\sqrt p(\log p)^4)\). More generally the same conclusion holds for each fixed level \(N\) in the companion proofs, with a constant also depending on \(N\). Let \(K_0=F(\xi)\) be the chosen fixed transverse value and write \(dP=D+t^2\), \(D=4NpK_0\), where \(t=dz+s\) for the chosen lift. On one fixed progression in \(z\) impose all the good level and dyadic classes and avoid odd squares at primes dividing \(dK_0\). At a prime away from the level the local nonzero-polynomial argument suffices; at a level prime use the local good class already selected. Thus \(t\) lies in one class of fixed modulus \(B\). Take \(H=A D^{1/4}(\log D)^2\) and \(H<t\le2H\), giving \(H/B+O(1)\) candidates. For the remaining odd primes \(q\) there are at most two roots modulo \(q^2\) and \(p^2\) exceeds all candidate norms. For \(q\le Y=\delta H\log H\) the cost is at most \(0.468H/B+2\pi(Y)+O(1)\); choose \(\delta\) sufficiently small in terms of \(B\).
+
+For \(q>Y\), divisibility of \(P\) by \(q^2\) implies that of \(t^2+D\). The large-square bound of Friedlander--Iwaniec, equation (4.1), applies to the full dyadic interval with \(D^{1/4}\le4H\le\sqrt D\) and \(\tau(D)=O_{N,d}(1)\). Dividing their bound by \(H/B\), its first term is \(O_{N,d}((A\delta)^{-2/3})\), its second \(O_{N,d,A,\delta}((\log D)^{-1})\), and its third \(O_{N,d,A}((\log D)^{-2})\); the two remaining terms tend to zero. Choose \(A\) large after \(\delta\), then \(p\) large. A fundamental survivor has \(t^2/d=O_{N,d}(\sqrt p(\log p)^4)\). For any fixed marked block the lower bound \(4NpK_0/d\) is exact when \(K_0\) is the least dyadically and level-admissible transverse value. This proves the claimed fixed-block refinement, including on the extremal progression. \href{https://www.cambridge.org/core/services/aop-cambridge-core/content/view/F7023D0C01F0F50F6BDDCB6586475B63/S0013091508000989a.pdf/squarefree_values_of_quadratic_polynomials.pdf\#page=4}{Friedlander--Iwaniec, §4}
+
+\section{The endpoint and the two limits}\label{the-endpoint-and-the-two-limits}
+
+If \(p\equiv2\pmod3\), the supersingular curve \(E\) with \(j=0\) has an automorphism \(\omega\) with \(\omega^2+\omega+1=0\). In the source maximal-order Gross lattice, \(v=T\omega\) has norm 3 and its line is \(\mathbb Zv\), since \(\mathbb Z[\omega]\) is maximal. The irreducible polynomial of \(\omega\bmod2\) shows that it preserves none of the three lines of \(E[2]\). The edge intersection on the axial line is exactly \(2\mathbb Zv\), with norms \(12k^2\), all nonfundamental. For any nonaxial vector \(u\), the independent pair \(u,v\) in the \emph{source} lattice satisfies \(3N(u)-\langle u,v\rangle^2\in4p\mathbb Z_{>0}\). To see the factor \(4p\), complete \(u,v\), after taking the saturation of their plane, to a basis and use that the diagonal entries of \(\operatorname{adj}G_{\rm source}=2pM_{\rm source}\) are divisible by \(4p\). Thus \(N(u)\ge4p/3\). Units generated by \(\omega\) act transitively on the three lines, giving all such outgoing edges the same minimum; their reversals have isomorphic endomorphism order.
+
+Conversely, the only remaining block that can approach \(4/3\) has \(d=12,a=2\). A discriminant \(-12\) generator in \(R\), after integral translation and possibly sign, gives \(A=2\omega\in R\) with \(\omega^2+\omega+1=0\). The element \(\omega\) is integral in both endpoint orders at all odd primes. At 2 write \(A=\left(\begin{smallmatrix}r&s\\2t&u\end{smallmatrix}\right)\). Its trace \(-2\) and determinant \(4\) force \(r,u\) even. If \(s\) is even, \(A/2\) lies in the source maximal order. If \(s\) is odd, \(4=ru-2st\) forces \(t\) even, and \(A/2\) lies in the other endpoint order \(\left(\begin{smallmatrix}\mathbb Z_2&\tfrac12\mathbb Z_2\\2\mathbb Z_2&\mathbb Z_2\end{smallmatrix}\right)\). The global intersection of local orders now puts \(\omega\) in one geometric endomorphism ring. Its automorphism of order three forces \(j=0\) in characteristic \(p>3\). This proves the assertion about maximizing edges by the fixed gap of §2 and the growing-\(d\) estimate. Along these primes the maximizing \(d\) is 12 for large \(p\), giving the stated error from §4. Infinitely many such primes exist by Dirichlet's theorem.
+
+For the lower limit choose increasing \(p>T\) with \(p\equiv1\bmod\operatorname{lcm}(1,\ldots,T)\). A norm \(n\le T\) in any edge order would embed the imaginary quadratic field of \(-n\), whose primitive quadratic character has conductor at most \(T\). The prime \(p\) splits in that field, contrary to its embedding in the quaternion algebra ramified at \(p\). Therefore \(d>T\) for every edge. The uniform growing-\(d\) estimates establish \(M_2(p)/p\to0\) along a subsequence. This proves the theorem.
+
+\section{Fixed odd prime levels}\label{fixed-odd-prime-levels}
+
+For a fixed odd prime \(\ell\), define \(M_\ell(p)\) with a cyclic subgroup of order \(\ell\) and put \(C_\ell=\limsup_{p\to\infty}M_\ell(p)/p\), where \(p\ne\ell\). Here all limits in the characteristic keep the level fixed.
+
+\textbf{Theorem.} Start with \(4/3\). For every triple of integers \(0\le w\le a\le b\), with \(a\ge1\), put \(d=4ab-w^2\). Retain the triple exactly when all the following hold:
+
+\begin{itemize}
+\tightlist
+\item
+  \(\gcd(a,w,b)=1\) and \(d<3\ell^2\).
+\item
+  \(-d\) is a nonfundamental quadratic order discriminant.
+\item
+  The quadratic field \(\mathbf Q(\sqrt{-d})\) splits or ramifies at \(\ell\).
+\end{itemize}
+
+Then \(C_\ell\) is the maximum of the starting value and of all the numbers \(4\ell a/d\) for the retained triples. Also \(\liminf_p M_\ell(p)/p=0\). For each retained triple, infinitely many primes support an edge of shortest norm \(d\) and least fundamental norm \((4\ell a/d)p+O_{\ell,d}(p^{7/10})\). Thus the formula gives actual limits of sequences of geometric isogenies. We do not assert uniform error terms when \(\ell\) and \(p\) grow together.
+
+\textbf{Examples.} \(C_3=4/3\), \(C_5=15/11\), \(C_7=7/3\). If \(\ell\ge5\) and \(\ell\equiv1,3\bmod8\), then \(C_\ell=3\ell/8\). If \(\ell\equiv5,7\bmod8\) and \(\ell\equiv1\bmod3\), then \(C_\ell=\ell/3\). The prime \(5\) has a primitive extremal block \(d=44\), \((a,w,b)=(3,2,4)\), of field \(\mathbf Q(\sqrt{-11})\). One example progression there is \(p\equiv17\bmod44\): take \((u,v_1)=(1,0)\) and \(c=(5p+3)/44\). The independent formulas and example checks use no elliptic-curve or quaternion software. The accompanying level enumeration gives an independent finite calculation.
+
+\subsection{The two local conditions}\label{the-two-local-conditions}
+
+Let \(R=\operatorname{End}(E,C)\) be the Eichler order of reduced discriminant \(\ell p\), and write \(\Lambda=T(R)\), \(T(x)=2x-\operatorname{trd}(x)\). At \(\ell\), representatives of \(R_\ell/\mathbf Z_\ell\) are \(\left(\begin{smallmatrix}t&b\\\ell c&0\end{smallmatrix}\right)\). Their Gross norm is \(-t^2-4\ell bc\). For a nonzero class modulo \(\ell\), divisibility by \(\ell^2\) occurs exactly when \(t=0\) and \(bc=0\) in \(\mathbf F_\ell\). The bad nonzero classes therefore form just two projective points. For independent \(v,w\) mod \(\ell\), the affine line \(w+zv\) contains \(\ell\) elements, none zero, and meets each of the two bad lines in at most one point. Since \(\ell\ge3\), some \(z\bmod\ell\) works. Every saturated plane also has a good nonzero class. At \(\ell=2\) both affine candidates can fail, leading to the exceptional second branch in the separate level-two proof.
+
+At 2 the order is maximal. On any saturated plane with basis \(v,w\), a good dyadic class exists on \(w+zv\). Indeed, odd trace parity immediately gives a norm \(3\bmod4\). When both parities are even, both norms are divisible by 4, and both basis vectors have even pairing with every vector by trace parity. Their pairing \(s\) must be \(2\bmod4\): otherwise expansion in a full basis gives \(16\mid\det G\), contrary to \(\det G=4(\ell p)^2\). For the polynomial \(P(z)=N(w+zv)\), \((P(z+2)-P(z))/4=N(v)(z+1)+s\equiv2\bmod4\); one of the alternatives gives \(N/4=1\) or \(2\bmod4\). The two local progressions can be imposed simultaneously by CRT.
+
+\subsection{Geometry and the uniform sieve for fixed level}\label{geometry-and-the-uniform-sieve-for-fixed-level}
+
+Take a shortest \(v\) as third basis vector and use \(G=\operatorname{adj}M\), \(\det M=2\ell p\), with \(M\) even integral. This scale follows from the even Clifford correspondence, or from the local calculation of the level-two proof above using the displayed level-\(\ell\) coordinates. With
+
+\[
+ M=\begin{pmatrix}2a&w&v_1\\w&2b&u\\v_1&u&2c\end{pmatrix},
+ \quad U=\begin{pmatrix}2a&w\\w&2b\end{pmatrix},\quad h=(v_1,u)^{\mathsf T},
+\]
+
+the binary reduction gives \(0\le w\le a\le b\), \(d=4ab-w^2\ge3a^2\), \(H(u,v_1)=au^2-wuv_1+bv_1^2\), and
+
+\[
+ \begin{gathered}dc=\ell p+H(u,v_1),\qquad F(x,y)=b x^2-wxy+ay^2,\\
+dN(x,y,z)=4\ell p F(x,y)+(dz-h^{\mathsf T}\operatorname{adj}(U)(x,y)^{\mathsf T})^2.\end{gathered}
+\]
+
+The minimum of nonzero \(F\) is \(a\), attained at \((0,1)\). The saturated plane through this projection and the axis has norm matrix \(\left(\begin{smallmatrix}d&s\\s&e\end{smallmatrix}\right)\), centered so \(|s|\le d/2\), and \(de-s^2=4\ell pa\). In particular \(d^2\le(16/3)\ell pa\), \(d\ll_\ell p^{2/3}\) and \(a\ll_\ell p^{1/3}\). All vectors off the axis have norm \(\ge4\ell pa/d\). If \(-d\) is fundamental then \(f(R)=d\). Otherwise none of the axial multiples qualify. The local calculation proves that a lift of the very first projection \((0,1)\) is admissible both at \(2\) and at \(\ell\).
+
+The one-dimensional and plane sieves from the level-two proof above give, with fixed \(\ell\),
+
+\[
+ \begin{aligned}
+ 4\ell pa/d\ \le f(R)&\le 4\ell pa/d+O_\ell(dp^{7/10})
+ &&\text{if }d\le p^{1/4},\ -d\text{ nonfundamental},\\
+ f(R)&\ll_\ell p(\log\log p)^4/\log p
+ &&\text{if }d\ge p^{1/4}.
+ \end{aligned}
+\]
+
+Here are the details that change with the level. In one dimension the CRT progression has step \(4\ell\) and the exceptional odd primes apart from the level divide \(a\). At every other odd \(q\ne p,\ell\) the ambient ternary form is nondegenerate, the projected pair remains independent and the same local root count applies. The discriminant of the norm polynomial is \(-16\ell pa\). At large \(q\) the square-class counting lemma must cover bounds \(X\le C p\) with arbitrary fixed \(C\), since \(C_\ell\) can exceed 2. Its simultaneous sign argument still gives unit vectors on distinct primitive lines with mutual squared Euclidean distance \(\ge4/C\). Open balls of radius \(1/\sqrt C\) around them are disjoint and fit in the radius \(1+1/\sqrt C\) ball in real dimension three. At most \((1+\sqrt C)^3\) lines occur in a square class with unit norms mod \(p\). For \(q>Y\to\infty\), write \(N=mq^2\le Cp\); eventually \(m<p\) and \(q<p\). Hence the cost is \(O_C(X/Y^2)\), just as before. The two-dimensional sieve fixes one good pair modulo \(16\ell\) by CRT and omits \(\ell\) from the ordinary small-prime and bad-prime lists. That chosen pair has a nonzero coordinate mod 2 and a nonzero coordinate mod \(\ell\), which suffices for the primitivity sieve. The determinant of the binary form is \(4\ell pa\), so at all remaining \(q\) the projective-root lifting and lattice-index bounds in the plane proof are unchanged. All initial box and counting bounds absorb fixed factors in \(\ell\). The same split-prime diagonal construction as for level two gives the lower limit zero.
+
+Consequently normalized first discriminants tend to zero whenever the shortest norm grows. For any fixed nonfundamental block their limit is \emph{exactly} \(4\ell a/d\).
+
+\subsection{Necessity, construction and the universal lower bound}\label{necessity-construction-and-the-universal-lower-bound}
+
+For \(d\ge3\ell^2\), the slope satisfies \(4\ell a/d\le4\ell/\sqrt{3d}\le4/3\). For fixed \(d<3\ell^2\), any prime dividing the block content \(\gcd(a,w,b)\) divides \(\ell p\) by the determinant equation, and \(p>d\) eventually. If \(\ell\) divides the content, then \(d\ge3\ell^2\), impossible here. The conductor of the order of discriminant \(-d\) is less than \(\ell\), since every imaginary quadratic field discriminant has absolute value at least three. Therefore at \(\ell\) the quadratic order on the shortest line is maximal. An unramified nonsplit maximal quadratic order does not embed in the Eichler order there: on the source \(\mathbf F_\ell^2\) its residue field \(\mathbf F_{\ell^2}\) cannot preserve a one-dimensional subspace. This proves the three necessary tests.
+
+For sufficiency fix a retained triple. When \(\ell\nmid d\), choose integers \(u,v_1\) with \(H(u,v_1)\) coprime to \(d\). This is possible independently modulo each prime \(q\mid d\) because the binary polynomial has primitive coefficients. One of its values at \((1,0),(0,1),(1,1)\) is a unit there. Take infinitely many \(p\) in the unit progression \(\ell p\equiv-H\bmod d\), omitting \(p=\ell\), and set \(c=(\ell p+H)/d\). Then \(M\) has determinant \(2\ell p\) and is positive definite by its leading principal minors. The rank-two quotient of \(M\bmod\ell\) is its nonsingular leading block \(U\), and is split because \((-d/\ell)=1\).
+
+If \(\ell\mid d\), the conductor bound gives \(v_\ell(d)=1\) and \(d' =d/\ell\) is a unit at \(\ell\). Choose \(u,v_1\) divisible by \(\ell\) with \(H\) coprime to \(d'\) by CRT. The leading block has rank one modulo \(\ell\) by primitivity. Choose \(c_0\in\mathbf F_\ell^\times\) such that its nonsingular one-dimensional part and \(\langle2c_0\rangle\) form a split binary space. In the progression \(c\equiv c_0\bmod\ell\) the integer \(p=d'c-H/\ell\) ranges in one unit class modulo \(d\): at \(\ell\) it equals \(d'c_0\), and at each \(q\mid d'\) it equals \(-H/\ell\). Dirichlet thus again gives infinitely many primes. In this construction too \(M\bmod\ell\) has a split rank-two quotient.
+
+For either construction a split rank-two quotient yields a nonsingular isotropic vector of the reduced ternary form over \(\mathbf F_\ell\). Hensel lifting shows the even Clifford algebra splits over \(\mathbf Q_\ell\). Its order has reduced discriminant \(\ell p\), so the algebra ramifies at \(p\) and infinity by reciprocity. At \(\ell\) the order is an index-\(\ell\) suborder of a split maximal order. Its reduction is a three-dimensional unital subalgebra of \(M_2(\mathbf F_\ell)\), hence a Borel. Indeed its trace-orthogonal line is invariant under left multiplication. An invertible generator would force the subalgebra to be scalar; a rank-one generator gives an invariant image line. Thus the order is Eichler of level \(\ell\) and is realized by a supersingular geometric pair: choose a maximal overorder as \(\operatorname{End}(E)\) and take the subgroup given by the line modulo \(\ell\). The shortest axis is genuinely shortest once \(4\ell pa/d>d\); the norm identity excludes all smaller nonaxial vectors. This proves realization.
+
+Finally for every \(p\equiv2\bmod3\) the supersingular \(j=0\) curve has \(\omega^2+\omega+1=0\). Its action on \(E[\ell]\) is nonscalar: otherwise \((\omega-k)/\ell\) would be an endomorphism for some integer \(k\), whereas it lies in \(\mathbf Q(\omega)\) outside the full integer ring \(\mathbf Z[\omega]\). Choose any noninvariant line. On the source norm-three line the edge retains just the multiples of \(\ell T\omega\), all nonfundamental. Outside that line the vertex area inequality gives \(N\ge4p/3\). The dual isogeny has the same first discriminant. Together these arguments prove the formula.
+
+\subsection{Which characteristic realizes the top at levels 3, 5 and 7?}\label{which-characteristic-realizes-the-top-at-levels-3-5-and-7}
+
+At level 3 the top \(4/3\) can only come from a block of content three and \(d=27\): primitive blocks have slope at most \(3(3/8)=9/8\), and dividing the imprimitive block by three gives one of discriminant \(-d_0\) with slope \(4a_0/d_0\le4/\sqrt{3d_0}\). Equality at \(4/3\) forces \(d_0=3\). All larger \(d_0\) have a fixed gap. A norm 27 in the edge gives \(A=3\omega\in R\) with \(\omega^2+\omega+1=0\). At 3 write \(A=\left(\begin{smallmatrix}r&s\\3t&u\end{smallmatrix}\right)\). Its trace \(-3\) and determinant \(9\) force \(3\mid r,u\) and either \(3\mid s\) or \(3\mid t\). Thus \(\omega\) belongs to one endpoint maximal order at 3. It belongs to both at every other prime, so that endpoint has \(j=0\). Conversely, for \(p\equiv2\bmod3\) exactly one of the four subgroup lines at \(j=0\) is invariant (the nonscalar reduction of \(\omega\) has polynomial \((X-1)^2\) in characteristic 3). The invariant edge has first discriminant 3. The remaining three subgroups form a single projective orbit of the order-three automorphism and each has first discriminant at least \(4p/3\). Hence \textbf{at every sufficiently large \(p\equiv2\bmod3\), precisely the edges with a noninvariant \(j=0\) endpoint maximize}, including their reversals, and \(M_3(p)=4p/3+O(p^{7/10})\).
+
+On \(p\equiv1\bmod3\), the second upper limit is \(9/8\). The only primitive block with this slope is \(d=32,(a,w,b)=(3,2,3)\). Its determinant congruence is \(3p\equiv-3u^2+2uv_1-3v_1^2\bmod32\). Any odd value is \(5\bmod8\); taking \(v_1=0,\ u=1,3,5,7\) realizes the four classes \(5\bmod8\) modulo 32. The field \(\mathbf Q(\sqrt{-2})\) splits at 3. Thus this block occurs at every \(p\equiv7\bmod24\), and no other prime \(p\equiv1\bmod3\) supports it. All other primitive blocks have slope at most 1, and among the imprimitive blocks with \(d_0>3\) only \(d_0=4\) can reach 1.
+
+On \(p\equiv19\bmod24\) the \(j=1728\) curve is supersingular. The prime 3 is inert in \(\mathbf Q(i)\), so none of its four lines is invariant under \(i\). The source norm-four line has only nonfundamental multiples on these edges and nonaxial norms are at least \(p\) by the vertex plane-area inequality. The exact first-projection result and the preceding exclusions give \(M_3(p)=p+O(p^{7/10})\) here. Every maximizing edge for sufficiently large such \(p\) has a \(j=1728\) endpoint: the primitive \(d=12\) needed for slope 1 is incompatible with \(p\equiv1\bmod3\), and the imprimitive \(d_0=4\) gives \(A=3i\) in the edge, with trace zero and determinant 9. The just-proved endpoint matrix argument puts \(i\) in one endpoint order.
+
+For every \(\ell\ge5\) with \(\ell\equiv1,3\bmod8\), the same determinant test for \(d=32\) shows \(M_\ell(p)/p\to3\ell/8\) along the progression \(\ell p\equiv5\bmod8\), and there is a fixed gap outside it. Its relative prime density is \(1/4\). When \(\ell\equiv5,7\bmod8\) and \(\ell\equiv1\bmod3\), the \(d=12\) extremal block occurs at every \(p\equiv2\bmod3\). The congruence here is \(\ell p\equiv-u^2-3v_1^2\bmod12\); \((u,v_1)=(1,0),(2,1)\) give the eligible residues 11 and 5. The other primes split in its field and have a fixed gap. In particular the level-seven top occurs on precisely this half of the primes, in the asymptotic sense.
+
+For \(\ell=5\) the \(d=44\) block occurs at all sufficiently large \(p\) with \((p/11)=-1\). In \(5p\equiv-H\bmod44\) one has \(H=3u^2-2uv_1+4v_1^2\). Modulo 11 this is \(3(u-4v_1)^2\); \(3\) and \(5\) are nonzero squares and \(-1\) is a nonsquare. Thus the nonsquare condition is necessary and sufficient modulo 11. Modulo 4 take \(u\) odd and vary the parity of \(v_1\) to meet either odd target. CRT and the split leading quotient mod 5 finish the construction. It is the only top block, as shown by finite reduction. The next baseline \(4/3\) and the top \(15/11\) are separated by just \(1/33\).
+
+\subsection{Two limiting operations}\label{two-limiting-operations}
+
+In addition, as the \emph{level} ranges over the odd primes,
+
+\[
+          \limsup_{\ell\to\infty} C_\ell/\ell=3/8,\qquad
+          \liminf_{\ell\to\infty} C_\ell/\ell=0 .
+\]
+
+For a primitive binary block with nonfundamental \(-d\), the maximum of \(4a/d\) is \(3/8\): for \(d\ge49\) use \(4a/d\le4/\sqrt{147}<1/3\), and for \(d\le48\) reduce binary forms as in \href{https://github.com/sugish/gross-lattice-crossings/blob/8a153274ae26c2ff5c19b29a8e3a94ce956dfd56/paper/fundamental-cm/draft.md}{Sugishita, Section 2}. The maximum is unique at \(d=32,(a,w,b)=(3,2,3)\). Its field \(\mathbf Q(\sqrt{-2})\) splits at every \(\ell\equiv1,3\bmod8\), so infinitely many levels attain the upper limit. On levels where this field is inert, the next possible slope \(1/3\) is attained exactly at \(d=12\), field \(\mathbf Q(\sqrt{-3})\), when \(\ell\equiv1\bmod3\). For the lower limit fix \(T\), and choose increasing primes \(\ell>T\) with \(\ell\equiv-1\bmod\operatorname{lcm}(1,\ldots,T)\). For every candidate \(d\le T\) its primitive quadratic character \(\chi\) has conductor at most \(T\) and is odd, so \(\chi(\ell)=\chi(-1)=-1\). All such candidates are excluded. Consequently \(C_\ell/\ell\le\max(4/(3\ell),4/\sqrt{3T})\) on these levels. Taking \(T\to\infty\) proves the assertion. These are nested limits; a simultaneous limit with prescribed growth of \(\ell=\ell(p)\) remains open here.
+
+\end{document}

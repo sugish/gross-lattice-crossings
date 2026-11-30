@@ -1,0 +1,1154 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  english,
+  10pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={The least fundamental CM discriminant at prime-field supersingular curves},
+  pdfauthor={Hiroki Sugishita · Forcus, Inc.},
+  pdflang={en},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{The least fundamental CM discriminant at prime-field supersingular curves}
+\author{Hiroki Sugishita · Forcus, Inc.}
+\date{Research working paper · 1 December 2026 (JST)}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For a supersingular elliptic curve of rational \(j\)-invariant in characteristic \(p\), let \(f\) be the least absolute discriminant of an imaginary quadratic maximal order that embeds in its geometric endomorphism ring. We give a marked planar lattice description of the distribution of \(f/\sqrt p\) at fixed thresholds. The law depends on \(p\bmod8\) and the splitting of \(-p\) at odd primes. Its one-direction acceptance probability \(J_1(p)\) controls both the initial slope and the upper tail. For a density-one proportion of primes, the tail is asymptotic to \(6(1-J_1(p))/(\pi y)\), uniformly throughout all windows \(1\ll y\ll\sqrt p\) with diverging endpoint margins. The arithmetic mean is \((3(1-J_1(p))/\pi+o(1))\sqrt p\log p\). Uniform sampling over pairs \((p,j)\) gives the horizontal constant \(3(1-6/\pi^2)/\pi\). On the high-moment side of the transition at order one, explicit local multiplicities of short nonmaximal-order lines give the main terms, with an all-prime result from the second moment onward. These assertions and the finite computations are presented for external mathematical review.
+\end{abstract}
+
+{
+\setcounter{tocdepth}{1}
+\tableofcontents
+}
+\subsection*{Conventions and proof structure}\label{conventions-and-proof-structure}
+\addcontentsline{toc}{subsection}{Conventions and proof structure}
+
+Each \(j\in SS(\mathbb F_p)\) is a distinct geometric isomorphism class, counted once. The endomorphisms are taken over \(\overline{\mathbb F}_p\). The primitive Gross lattice is \(\{2x-\operatorname{Tr}(x):x\in\operatorname{End}(E)\}\), with reduced norm giving the positive quadratic form. An optimal embedding of discriminant \(-d\) gives a primitive sign pair of norm \(d\). The integer \(d\) reaches the fundamental sieve precisely when \(d\equiv3\bmod4\) or \(d\equiv4,8\bmod16\), and no odd prime square divides \(d\).
+
+Correspondence: \href{mailto:sugishita@forcus.inc}{\nolinkurl{sugishita@forcus.inc}}.
+
+All limits in density are over primes in dyadic intervals \([P,2P]\). Thus an assertion of error \(o(1)\) in density means that, for every positive tolerance, the proportion of primes exceeding the tolerance tends to zero. Equation labels inside the proofs are local to their titled section. The arithmetic and geometric proof lines meet through their single-direction density; the moving arithmetic estimates use explicit form coefficients and character sums. The final aggregation over rational pairs includes an unnormalized first-moment bound to control exceptional characteristics.
+
+The starting correspondence with binary forms belongs to Kaneko, Xiao--Zhou--Deng--Qu, He--Korpal--Tran--Vincent and Kazalicki--Slijepčević. The last work is a 2026 preprint. The finite-level transfer uses Einsiedler--Lindenstrauss--Michel--Venkatesh. The moving-window estimates use Burgess, Siegel--Walfisz and the classical large sieve, with Brun--Titchmarsh at the small end. Source links are given at their point of use and collected in the final bibliography. The full statements, including the density qualifications, remain internal proof drafts pending external review.
+
+\subsection*{Numerical checks}\label{numerical-checks}
+\addcontentsline{toc}{subsection}{Numerical checks}
+
+The consecutive ternary census covers every prime \(5\le p\le65{,}521\), with 8,710,678 Frobenius orbits, 16,860,624 geometric \(j\)-invariants and 560,732 rational \(j\)-invariants. All minima were found below \(p\). Full class-polynomial spectra and Frobenius degrees agree with the ternary enumeration at every prime below 16,384. The raw rational shortest-axis formula agrees on 2,142,704 cells indexed by a prime and candidate discriminant.
+
+For distant characteristics we certified the actual minima of all 50,087,353 rational curves in 231 prime characteristics. The prime selection consists of all primes in the first 500 integers beginning at \(10^k\) for \(5\le k\le12\), and the first 100 integers for \(k=13,14\). Every curve was resolved by exact enumeration below \(p\). Finite CDFs through \(12\sqrt p\) agree in seventeen cells per prime with an independent enumeration routine, and the first four class-number checkpoints use an additional genus-theoretic calculation. All these are finite validations.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.98\linewidth,height=\textheight,keepaspectratio,alt={Rational CDFs in the decade-12 window and the separate mod-24 comparison window. The displayed planar-model CDF uses an odd-prime cutoff of 20,000; the maximum change under doubling the geometric quadrature resolution is below 6.3\textbackslash times10\^{}\{-6\} over the tested thresholds.}]{rational-validation.png}
+\caption{Rational CDFs in the decade-12 window and the separate mod-24 comparison window. The displayed planar-model CDF uses an odd-prime cutoff of 20,000; the maximum change under doubling the geometric quadrature resolution is below \(6.3\times10^{-6}\) over the tested thresholds.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.98\linewidth,height=\textheight,keepaspectratio,alt={Complete rational minima in the decimal windows. The right panel compares the exact prime-wise mean, the determinant lower bound and the predicted coefficient.}]{rational-tail-validation-final.png}
+\caption{Complete rational minima in the decimal windows. The right panel compares the exact prime-wise mean, the determinant lower bound and the predicted coefficient.}
+\end{figure}
+
+\section{The rational Gross plane and two-axis intersections}\label{sec-binary-extension}
+
+Internal working proof and a proposed continuation. Below \(p>3\), \(f\) is the least fundamental Gross norm, and each rational geometric \(j\)-invariant has weight one.
+
+\subsection{\texorpdfstring{An exact inclusion--exclusion formula up to \(4\sqrt p\)}{An exact inclusion--exclusion formula up to 4\textbackslash sqrt p}}\label{an-exact-inclusionexclusion-formula-up-to-4sqrt-p}
+
+Let \(X<p\), \(X<4\sqrt p\), and let \(r_d(p)\) denote the number of rational supersingular \(j\)'s whose Gross lattice represents the fundamental discriminant \(-d\). The genus formula in \hyperref[sec-thin-window]{Appendix. Disjoint fundamental atoms and the geometric left tail} computes \(r_d(p)\) for every \(d<p\); for \(d>2\sqrt p\) this count can include earlier hits. Define \(B_2(X)\) to be the set of triples
+
+\[
+ d_1<d_2\le X,\qquad d_1d_2-t^2=4p,\qquad t\ge0,
+\]
+
+with both \(-d_i\) fundamental. Let \(B_3(X)\) be the subset satisfying
+\(d_2<d_3=d_1+d_2-2t\le X\) with \(-d_3\) fundamental. Then
+
+\[
+ \#\{j\in SS(\mathbb F_p): f(j)\le X\}
+ =\sum_{d\le X,\,-d\ {\rm fundamental}} r_d(p)
+      -|B_2(X)|+|B_3(X)|.
+\]
+
+If \(X<4\sqrt{p/3}\) there is no triple correction. For any geometric nonrational \(j\), two short independent lines cannot coexist if \(X<\sqrt{8p}\).
+
+\href{https://arxiv.org/pdf/2101.04937}{Xiao--Luo--Deng, §3.2.2, Theorems 8--9 and the class-counting algorithm} already analyze the common-root condition \(d_1d_2-t^2=4p\) and absence of triple collisions in the smaller \(4\sqrt{p/3}\) window, allowing nonmaximal quadratic orders. \href{https://www2.math.kyushu-u.ac.jp/~mkaneko/papers/06supersingular_j_invariants.pdf}{Kaneko, Theorem 1} establishes coverage of all rational \(j\)'s in that window when conductors are unrestricted. The calculation here restricts to fundamental discriminants, permits the triple-intersection term and treats the entire range \(X<\min(p,4\sqrt p)\).
+
+\textbf{Proof.} A rational type has a plane \(\Lambda\) in its Gross lattice with Gram determinant \(4p\). This plane is saturated because any saturated enlargement would have Gram determinant \(4p/k^2\) where every integral Gross plane has determinant a positive multiple of \(4p\). The three-lattice has covolume \(2p\), so the spacing between successive parallel planes is \((2p)/\sqrt{4p}=\sqrt p\). All vectors of norm \(<p\) belong to \(\Lambda\). For two independent vectors their plane Gram determinant is \(4pk^2\), with \(k\) their index in \(\Lambda\). If their norms are at most \(X<4\sqrt p\), then \(k=1\), and every such independent pair is a basis of \(\Lambda\). The existence of the determinant-\(4p\) plane follows from \href{https://arxiv.org/html/2503.03478v1\#S3}{He--Korpal--Tran--Vincent, Propositions 3.1--3.2}. In a nonrational type every plane has Gram determinant at least \(8p\) because equality at \(4p\) characterizes rational types.
+
+Distinct primitive sign pairs are independent. Norms of two different primitive axes cannot be equal at \(d<p\): the inner product \(t\) has the same parity as \(d\) for two equal norms, and the integral factors \((d-t)/2,(d+t)/2\) are positive and both smaller than \(p\), whereas their product is divisible by \(p\). For any pair choose signs so its inner product is \(t\ge0\). It therefore gives one member of \(B_2\).
+
+Conversely take a triple in \(B_2\). Form the rational quaternion algebra on \(v,w\) with \(v^2=-d_1,\ w^2=-d_2,\ vw+wv=-2t\). The positive determinant ensures definiteness and linear independence of \(1,v,w,vw\). With \(\tau,\sigma\in\{0,1\}\) equal to the parities of \(d_1,d_2\), let \(x=(\tau+v)/2,\ z=(\sigma+w)/2\). Their traces and norms are integral. Since \(t\equiv\tau\sigma\bmod2\), the relation \(zx=-xz+\tau z+\sigma x-(\tau\sigma+t)/2\) gives an integral order with basis \(1,x,z,xz\). Its reduced discriminant is the reduced norm of \(xz-zx\), namely \((d_1d_2-t^2)/4=p\). A definite rational quaternion algebra ramifies at some finite place; its discriminant divides that of the order, so the algebra has discriminant \(p\) and this order is maximal. The commutator is trace zero of norm \(p\), and the associated supersingular \(j\) is rational. Its Gross lattice contains \(v,w\), necessarily primitive since the two embedded quadratic orders are maximal. Any other occurrence of the same triple has rationally conjugate ordered generators by Skolem--Noether and generates its containing maximal order. Thus exactly one rational geometric \(j\) contains these two discriminants simultaneously.
+
+If three sign pairs in \(\Lambda\) coexist, any two of them give a basis. In that basis a third vector has both coordinates \(\pm1\), up to signs. Both \(v+w\) and \(v-w\) cannot occur because they generate an index-two sublattice. Therefore there are at most three. With the two smallest norms \(d_1<d_2\), a third eligible norm is necessarily \(d_1+d_2-2t\), since \(d_1+d_2+2t\ge4\sqrt p>X\). The reverse construction always supplies that primitive vector. Thus every triple intersection is counted exactly once by \(B_3\), and inclusion--exclusion terminates. For \(X<4\sqrt{p/3}\), a triangle of three side lengths at most \(\sqrt X\) has area at most \(\sqrt3 X/4\), whereas the triangle generated by a basis of this plane has area \(\sqrt{4p}/2=\sqrt p\). This rules out three sign pairs. The program \texttt{collisions.py} checks each atom of this identity against the complete ternary orbit census.
+
+\subsection{Which binary forms a limiting law must sample}\label{which-binary-forms-a-limiting-law-must-sample}
+
+Write \(Q_\Lambda\) for the integral binary norm. Its discriminant as a form \([a,b,c]\) is \(-16p\). If its content is 4, write \(Q_\Lambda=4q\) with primitive \(q\) of discriminant \(-p\), possible only for \(p\equiv3\bmod4\). Otherwise it is primitive: an even-valued Gross norm takes only multiples of four, and a larger content cannot divide a form of discriminant \(-16p\) in this range.
+
+\href{https://arxiv.org/html/2203.02097v3\#S3}{Xiao--Zhou--Deng--Qu, Theorems 3.3, 3.5, Remark 3.6} give precisely the primitive forms of discriminant \(-16p\) in the non-principal genus, and, for \(p\equiv3\bmod4\), all primitive forms of discriminant \(-p\). In the first branch the relevant norm is the form value itself; in the second it is four times the form value. The inverse proper forms correspond to the same geometric \(j\). For \(p\equiv3\bmod4\), the exceptional ambiguous form in each branch corresponds to the same \(j=1728\), and both binary norms have least fundamental value 4 there. Counting all proper classes in both prescribed sets therefore gives two copies of each geometric \(j\). For \(p>5\) the branch of content four has relative weight \(0,1/4,1/2\) for \(p\equiv1\bmod4,\ 3\bmod8,\ 7\bmod8\), respectively. These weights come from \(h(-p)/(h(-p)+h(-4p))\). They are needed even when only the real normalized shape is considered.
+
+\href{https://arxiv.org/abs/2608.13371}{Kazalicki--Slijepčević, Propositions 3.4--3.5} identify these binary forms directly with the Gross sublattices perpendicular to Frobenius. Their main theorem concerns the span of Gross vectors modulo two for fixed \(p\). The identification of the binary lattices is a prior input here.
+
+For a fixed real \(y>0\) and all sufficiently large \(p\), \(y\sqrt p<p\). Every candidate for \(f\le y\sqrt p\) then lies in \(\Lambda\). Normalize this planar lattice to covolume one; the squared-radius threshold is \(y/2\). A natural limiting object consists of a Haar-distributed oriented planar lattice together with a residue basis at each relevant prime, with the quadratic form from the prescribed local genus in that basis. The residue data mark all primitive vectors on the \emph{same} lattice simultaneously; different vectors generally have correlated marks.
+
+\begin{itemize}
+\tightlist
+\item
+  At an odd \(\ell\ne p\) put \(\chi(\ell)=(-p/\ell)\). When \(\chi(\ell)=-1\), the form modulo \(\ell\) is anisotropic, and no primitive vector fails here. When \(\chi(\ell)=1\), remove vectors reducing to either of two isotropic lines modulo \(\ell^2\). For a single primitive local vector there are \(2\ell(\ell-1)\) excluded residues among \(\ell^4-\ell^2\), giving the acceptance factor \(1-2/(\ell(\ell+1))\).
+\item
+  In the primitive \(-16p\) branch, the 2-adic form diagonalizes to \(u x^2+4p u^{-1}y^2\) with \(u\equiv3\bmod4\). This follows by choosing an odd represented unit and completing the square; the original Gram determinant is \(4p\). For \(x\) odd the Gross norm passes. For \(x=2z\) and \(y\) odd the eligibility of \(Q/4\) modulo 4 holds for exactly one parity of \(z\). The single primitive vector passes with probability \(5/6\).
+\item
+  In the content-four branch the primitive form \(q=[a,b,c]\) has \(b\) odd. On any primitive residue class modulo two, changing a coordinate by two using the other odd coordinate changes \(q\) by two modulo four. Exactly half the lifts have \(q=1,2\bmod4\). Thus the dyadic single-vector factor is \(1/2\).
+\end{itemize}
+
+For \(0<y\le2\) the unit-covolume ball has squared radius at most one and, outside a boundary of Haar measure zero, supports at most one primitive sign pair. The planar primitive Siegel mean is \(\pi y/(4\zeta(2))\). Multiplying the preceding local success factors and the branch weights exactly reproduces all four slopes of \hyperref[sec-rational-law]{The arithmetic slope in the disjoint-axis window}. This checks the proposed model against a theorem independent of any shape equidistribution.
+
+\subsubsection{\texorpdfstring{A uniform large-square estimate for fixed \(y\)}{A uniform large-square estimate for fixed y}}\label{a-uniform-large-square-estimate-for-fixed-y}
+
+For a quadratic order discriminant \(-d\), including nonmaximal orders, with \(d<p\), each primitive quadratic embedding gives a ring class polynomial root. Its number of rational roots is bounded by \(2U_p(d)\), where
+\[
+ U_p(d)=\prod_{\substack{\ell\mid d\\\ell\ {\rm odd}}}(1+\chi(\ell)).
+\]
+Indeed \href{https://sxzz.whu.edu.cn/html/2022/2/20220203.htm}{Chen--Xue, Theorems 1.1 and 1.3} require \(\chi(\ell)=1\) at every odd \(\ell\mid d\) and bound the remaining root count by \(2^{1+\#\{\ell\ {\rm odd}:\ell\mid d\}}\). Split \(p\) gives no supersingular roots. In the following \(p>d\) rules out ramification at \(p\) in that quadratic order.
+
+For \(X=y\sqrt p\) the fraction of rational \(j\)'s containing a primitive axis of norm \(d\le X\) divisible by \(q^2\) for some odd \(q>Z\) is at most
+\[
+ \frac4{R_p}\sum_{Z<q\le\sqrt X}\sum_{m\le X/q^2}U_p(m).
+\]
+Here \(U_p(q^2m)\le2 U_p(m)\). Uniformly for \(t\ge p^{1/4+\epsilon}\), \(t\le2y\sqrt p\), one has \(\sum_{m\le t}U_p(m)\ll_{\epsilon,y}t L(1,\chi)\). Indeed away from \(2,p\) the series has factors \((1-\ell^{-2s})/((1-\ell^{-s})(1-\chi(\ell)\ell^{-s}))\). At \(p\) the numerator is replaced by 1, and at 2 one removes its \(L\)-factor. The remaining absolutely convergent product and its Dirichlet coefficients satisfy exactly the estimates used for (3) in \hyperref[sec-rational-law]{The arithmetic slope in the disjoint-axis window}. The weaker upper bound follows from the resulting asymptotic by Siegel's lower bound. Apply this at \(q\le p^{1/16}\), for which \(t=X/q^2\ge y p^{3/8}\). For larger \(q\) use \(U_p(m)\le 2^{\omega(m)}\) and its elementary partial-sum bound \(O(t\log(2t))\), and divide by \(R_p\asymp\sqrt p L(1,\chi)\). Consequently
+\[
+ \limsup_{p\to\infty}\Pr_{\rm rat}
+    (\exists\,\text{primitive axis of norm }\le y\sqrt p
+               \text{ divisible by some }q^2,\ q>Z)
+ \ll_y\sum_{q>Z}q^{-2}.
+\]
+The Haar-model large-square contribution is at most \(\pi y/(4\zeta(2))\) times \(\sum_{q>Z}2/(q(q+1))\), by its primitive Siegel first moment. Both tails vanish as \(Z\to\infty\).
+
+\subsubsection{Finite-level identification for the full CDF}\label{finite-level-identification-for-the-full-cdf}
+
+For fixed \(Z\) the test is a bounded function on a fixed congruence cover of the modular surface, with binary form residue modulo \(16\prod_{q\le Z}q^2\). Its geometric boundary is contained in the countable union of length-equality curves, of zero Haar measure. The necessary packet statement must retain the marking at ramified and conductor-two primes. \hyperref[sec-rational-model]{The marked planar proof} supplies this step from Einsiedler--Lindenstrauss--Michel--Venkatesh's adelic theorem, identifies the two dyadic branches, and applies the uniform sieve above to the full fixed-\(y\) CDF. The finite inclusion--exclusion formula in the first part of this note is independent of equidistribution.
+
+\section{The arithmetic slope in the disjoint-axis window}\label{sec-rational-law}
+
+Internal theorem and proof. In this note a rational \(j\) means a geometric supersingular isomorphism class whose \(j\)-invariant belongs to \(\mathbb F_p\), counted once. All endomorphisms are geometric. Let
+
+\[
+ F_p^{\rm rat}(X)=
+ \frac{\#\{j\in SS(\mathbb F_p): f(j)\le X\}}{\#SS(\mathbb F_p)}.
+\]
+
+Here \(f\) is the least absolute fundamental CM discriminant represented by the Gross lattice of \(\operatorname{End}(E_j)\).
+
+\subsubsection{Theorem}\label{theorem}
+
+For primes \(p>3\), write \(\chi=\chi_{D_p}\), with \(D_p=\operatorname{disc}\mathbb Q(\sqrt{-p})\), and define the uniformly absolutely convergent product
+
+\[
+ H_p=\prod_{\ell>2}
+ \big(1+(1+\chi(\ell))/\ell\big)(1-1/\ell)(1-\chi(\ell)/\ell).
+\]
+
+Let \((\kappa_1,\kappa_3,\kappa_5,\kappa_7)=(5\pi/32,9\pi/64,5\pi/32,\pi/8)\). For any fixed \(0<\epsilon<1/4\), there is \(\eta>0\) such that, uniformly in \(p^{1/4+\epsilon}\le X\le2\sqrt p\),
+
+\[
+ F_p^{\rm rat}(X)=
+ \left(\kappa_{p\bmod8}H_p+O_\epsilon(p^{-\eta})\right)\frac{X}{\sqrt p}.
+ \tag{1}
+\]
+
+The constant in the error may be ineffective. Each local factor in \(H_p\) is \(1+O(\ell^{-2})\) with a uniform positive lower bound on the full product. Thus the leading term describes relative as well as absolute errors.
+
+\textbf{Consequence.} Even within \(p\equiv1\bmod8\), the conditional laws of \(f/\sqrt p\) on rational \(j\)'s do not approach a single limiting distribution. For two sequences of such primes the limiting CDFs on \(0<y\le2\) are respectively \(5y/(4\pi)\) and \(25y/(24\pi)\). No assertion about the distribution beyond \(y=2\) is needed.
+
+\subsection{Reduction to a multiplicative mean}\label{reduction-to-a-multiplicative-mean}
+
+Write every odd squarefree \(m\) as the product of its odd prime factors and set
+
+\[
+ g_p(m)=\mu^2(m){\bf1}_{2\nmid m}\prod_{\ell\mid m}(1+\chi(\ell)).
+\]
+
+Set \(G_a(x)=\sum_{m\le x,\,m\equiv a\bmod4}g_p(m)\) for \(a=1,3\). Empty sums are zero. In the range \(X\le 2\sqrt p<p\), the exact genus count and disjointness argument in \hyperref[sec-thin-window]{the companion proof} give the numerator
+
+\[
+\begin{split}
+ R_X(p)={}&\tfrac12 G_3(X)
+ +{\bf1}_{p\equiv3\ (4)}G_1(X/4)\\
+ &+{\bf1}_{p\equiv5,7\ (8)}G_1(X/8)
+ +{\bf1}_{p\equiv1,7\ (8)}G_3(X/8).
+\end{split}\tag{2}
+\]
+
+For an odd prime \(\ell\), let \(\ell^*=(-1/\ell)\ell\). The sign requirement \((\ell^*/p)=\operatorname{sgn}\ell^*\) is equivalent by quadratic reciprocity to \((-p/\ell)=1\), i.e.~\(\chi(\ell)=1\). Thus an odd fundamental discriminant \(-m\) contributes \(g_p(m)/2\) for \(m\equiv3\bmod4\). For \(-4m\), \(m\equiv1\bmod4\), the dyadic factor \(-4\) passes precisely at \(p\equiv3\bmod4\). For \(-8m\) the dyadic factor is \(-8\) for \(m\equiv1\bmod4\) and \(8\) for \(m\equiv3\bmod4\). The two respective sign tests give the last two indicators in (2). In every even case an additional prime discriminant doubles the genus factor. Since \(2\sqrt p\) is not an integer, including this real endpoint never reaches a norm-product equality.
+
+We claim for \(a=1,3\) and \(p^{1/4+\epsilon/2}\le x\le2\sqrt p\) that
+
+\[
+ G_a(x)=\frac{x}{4}\, L(1,\chi)
+   (1-\chi(2)/2)H_p+O_\epsilon(xp^{-\eta_0})
+ \tag{3}
+\]
+
+for some \(\eta_0>0\). The \(1/4\) contains the removal of 2 from the zeta factor as well as division into the two odd residue classes.
+
+The Dirichlet series of \(g_p\) is \(\zeta^{(2)}(s)L^{(2)}(s,\chi)H_p(s)\), where superscript \((2)\) deletes the factor at 2. Write \(h_p(n)\) for the coefficients of \(H_p(s)\), which has the Euler product in the theorem with \(1/\ell\) replaced by \(\ell^{-s}\). The local polynomial has degree at most three; its nonconstant coefficients begin at degree two and are bounded absolutely by 3. Hence for each \(\sigma>1/2\),
+\[
+ \sup_p\sum_{n\ge1}|h_p(n)|n^{-\sigma}<\infty.
+\]
+
+For \(D_p=-p\), \(\chi(n)=(n/p)\). For \(D_p=-4p\), \(\chi(n)=\chi_4(n)(n/p)\), where \(\chi_4\) is the nonprincipal character modulo \(4\). On odd residue classes both \(\chi\) and \(\chi\chi_4\) are therefore fixed signs times a Legendre symbol. For each fixed \(\alpha>0\) Burgess's bound implies that, uniformly for \(z\ge p^{1/4+\alpha}\),
+\[
+ \left|\sum_{n\le z,\,2\nmid n}\chi(n)\right|
+ +\left|\sum_{n\le z}\chi(n)\chi_4(n)\right|
+ \ll_\alpha z p^{-\delta_\alpha}
+ \tag{4}
+\]
+with some \(\delta_\alpha>0\). For \(z\le 4p\), split into finitely many progressions modulo 4, divide the step modulo \(p\), and apply Burgess to a translated interval. For larger \(z\), remove full periods or use the Pólya--Vinogradov bound. Partial summation up to a multiple of \(p\), followed by the periodic character-sum bound, gives
+\[
+ \sum_{n\le V,\,2\nmid n}\frac{\chi(n)}{n}
+ =L(1,\chi)(1-\chi(2)/2)+O_\alpha(p^{-\delta'_\alpha})
+ \qquad(V\ge p^{1/4+\alpha}).
+\]
+For the infinite tail past \(p\), Pólya--Vinogradov gives \(O(p^{-1/2}\log p)\). See \href{https://doi.org/10.1112/plms/s3-13.1.524}{Burgess, \emph{On character sums and L-series II}}.
+
+Here is the hyperbola step. For any fixed \(\beta>0\), take \(z\ge p^{1/4+\beta}\), \(z\le2\sqrt p\), and \(V=p^{1/4+\beta/2}\). In the convolution of the two Euler factors, write \(n=ab\) with \(a,b\) odd and with the character on \(b\). In the subsum \(b\le V\), the number of odd \(a\le z/b\) is \(z/(2b)+O(1)\), producing
+\[
+ \frac z2 L(1,\chi)(1-\chi(2)/2)+O_\beta(zp^{-\delta})
+\]
+for some \(\delta>0\). In the terms \(b>V\), first fix \(a\le z/V\), then apply (4) to the two initial sums at \(z/a\) and \(V\). Their errors sum to \(O_\beta(zp^{-\delta_\alpha}\log(2z))\), with \(\alpha=\beta/2\). The \(\chi_4\)-twisted convolution has only the error term: when \(b\le V\), the sum of \(\chi_4(a)\) is bounded by 1; for \(b>V\) use the second part of (4). Thus division into the two residue classes costs exactly a factor \(1/2\) in the main term.
+
+Convolve with \(h_p\), also with its \(\chi_4\)-twist for the residue-class difference. For \(n\le p^{\epsilon/8}\) the above estimate applies at \(z=x/n\) with a fixed positive margin (\(\beta=\epsilon/4\) suffices). For larger \(n\), the absolute convolution of the two first factors through \(x/n\) is at most \((x/n)(1+\log x)\). Uniform absolute convergence at \(\sigma=3/4\) bounds the total tail by \(O(x\log(2x)p^{-\epsilon/32})\); extending the main sum to all \(n\) costs the same bound since \(L(1,\chi)\ll\log p\). This proves (3).
+
+Finally, the rational supersingular count for \(p>3\) is
+\[
+ R_p=\tfrac12\left(h(-4p)+{\bf1}_{p\equiv3\ (4)}h(-p)\right)
+     =\frac{\sqrt p}{\pi}L(1,\chi)\,c_p,
+\]
+with \(c_p=2\) for \(p\equiv3\bmod8\) and \(c_p=1\) otherwise. This uses the conductor-two class number formula when \(D_p=-p\); there \(h(-4p)=(2-\chi(2))h(-p)\). Combining (2) and (3), the numerator is
+\[
+ \frac{X}{2}L(1,\chi)(1-\chi(2)/2) H_p
+ \left(\frac14+\frac{{\bf1}_{p\equiv3(4)}}8+
+       \frac{{\bf1}_{p\equiv5,7(8)}+{\bf1}_{p\equiv1,7(8)}}{16}\right)
+ +O_\epsilon(Xp^{-\eta_0}).
+\]
+Taking \(p\) sufficiently large ensures that \(X/8\) satisfies (3) by reducing the positive margin. Divide by \(R_p\) and use Siegel's \(L(1,\chi)\gg_\nu p^{-\nu}\) with \(\nu=\eta_0/2\). Substitution of the four odd residue classes gives exactly the four coefficients in (1).
+
+\subsection{Two distinct slopes and the horizontal mixture}\label{two-distinct-slopes-and-the-horizontal-mixture}
+
+For \(\chi(\ell)=-1\) the local \(H_p\)-factor is \(1-\ell^{-2}\); for \(\chi(\ell)=+1\) it is \((1+2/\ell)(1-1/\ell)^2\). Their ratio (positive to negative) is \(1-2/(\ell(\ell+1))\). Prescribe \(p\equiv1\bmod8\) and \((-p/\ell)=-1\) at the first \(k\) odd primes. The Chinese remainder theorem and Dirichlet's theorem give arbitrarily large unramified primes obeying this prescription. Choose an increasing sequence with \(k\to\infty\). The uniform product tail gives \(H_p\to\prod_{\ell>2}(1-\ell^{-2})=8/\pi^2\). Repeat with only the sign at 3 reversed, reducing the product by \(5/6\). This proves the two stated CDF slopes and the lack of a universal weak limit, since a common limiting CDF has at most countably many discontinuities.
+
+In fact, over primes uniformly chosen in \([P,2P]\), \(\kappa_{p\bmod8}H_p\) converges in distribution to the same convergent product with independent equiprobable signs at all odd primes, and an independent uniform odd class modulo 8. This uses the prime number theorem in fixed progressions for any finite selection of signs, followed by uniform control of the tail. This is a law on the \emph{slopes for rational curves}. It is compatible with the possibility of a single limiting law under uniform sampling of all Frobenius orbits because their rational fraction tends to zero.
+
+\textbf{Positive-density separation modulo 24.} The supports of the possible slopes for \(p\equiv1\bmod24\) and \(p\equiv17\bmod24\) are already disjoint. In both cases \(\kappa=5\pi/32\); their signs \((-p/3)\) are respectively \(-1,+1\). Set \(r_\ell=1-2/(\ell(\ell+1))\). Relative to the all-minus baseline \(5/(4\pi)\), the second slope is at most \(r_3=5/6\), and the first is at least
+\[
+ \prod_{\ell\ge5}r_\ell
+ \ge \frac{37}{38}
+   \prod_{\ell=5,7,11,13,17,19,23,29,31,37}r_\ell
+ > \frac{167}{200}>\frac56.
+\]
+The finite product inequality follows by rational multiplication. For the omitted primes, the sum of \(2/(n(n+1))\) over odd \(n\ge39\) is bounded by the telescoping sum of \(1/(m(m+1))\) over all \(m\ge38\): pair \(m=n-1,n\). The tail product is at least one minus this sum. The two progression-wise CDFs therefore separate uniformly for any fixed \(0<y\le2\) as \(p\) grows. This is a statement about their limiting ranges; individual finite primes need not satisfy the limiting inequalities.
+
+\subsection{Scope and prior work}\label{scope-and-prior-work}
+
+\href{https://sxzz.whu.edu.cn/html/2022/2/20220203.htm}{Chen--Xue} give the rational-root criterion for each ring class polynomial under the inertness and separation hypotheses. \href{https://arxiv.org/abs/2203.02097}{Xiao--Zhou--Deng--Qu} relate prime-field supersingular curves and binary quadratic forms. \href{https://arxiv.org/abs/2503.03478}{He--Korpal--Tran--Vincent} characterize prime-field curves by Gross minima. Equation (1) uses the minimum over all \emph{fundamental} embeddings, the growth of the prime characteristic and the explicit dependence on its local symbols. This is an internal proof with no assertion of exhaustive priority clearance.
+
+\section{The marked planar limiting law}\label{sec-rational-model}
+
+Internal derivation using the cited adelic equidistribution theorem and the explicit binary-form description of rational supersingular endomorphism rings. The 2026 treatment of that description is cited as a preprint. Fix \(p>5\). Let \(\mu_p\) be uniform on the rational geometric supersingular \(j\)-invariants, and write \(\chi_p(\ell)=(-p/\ell)\) at odd \(\ell\ne p\). The model below depends on \(p\bmod8\) and on the set of odd primes with \(\chi_p(\ell)=1\).
+
+\subsubsection{Model and conclusion}\label{model-and-conclusion}
+
+Choose a unimodular planar lattice with Haar shape. In any integral basis impose independent local marks, shared by all primitive vectors of the lattice, as follows.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  At each odd split prime \(\ell\), choose an unordered pair of projective lines in \(\mathbb P^1(\mathbb Z/\ell^2)\) uniformly among pairs having distinct reductions modulo \(\ell\). A primitive vector fails if its line is one of these two. Other odd primes impose no condition.
+\item
+  The primitive branch has probability \(1-w_p\), with \(w_p=0\) for \(p\equiv1\bmod4\), \(1/4\) for \(p\equiv3\bmod8\), and \(1/2\) for \(p\equiv7\bmod8\). In the primitive branch exclude a single uniform line of the six in \(\mathbb P^1(\mathbb Z/4)\).
+\item
+  In the content-four branch, for each of the three points of \(\mathbb P^1(\mathbb F_2)\) choose independently a uniform one of its two lifts modulo 4 to accept. Exclude the other lift.
+\end{enumerate}
+
+The finite marks are taken independently of the real shape conditional on the branch. This basis-independent probability law can equivalently be defined using the congruence covers of the space of lattices. Let \(G_p(y)\) be the probability that an accepted primitive sign pair has squared length at most \(y/2\). Then for every fixed \(y>0\),
+\[
+ \mu_p(f\le y\sqrt p)-G_p(y)\longrightarrow0.
+ \tag{1}
+\]
+In particular, along any sequence of primes on which \(p\bmod8\) and each fixed odd-prime sign eventually stabilize, the CDFs converge to the model with those prescribed local signs. This is a family of limiting laws; its explicitly distinct initial slopes are given in \hyperref[sec-rational-law]{The arithmetic slope in the disjoint-axis window}.
+
+\subsection{Finite-level transfer}\label{finite-level-transfer}
+
+For each \(y\) and \(p>y^2\), the ball of norm at most \(y\sqrt p\) lies inside the rational type's saturated Gross plane of Gram determinant \(4p\). Its two possible kinds, including branch weights, are precisely those of \hyperref[sec-binary-extension]{The rational Gross plane and two-axis intersections}. After normalization to area one the squared radius is \(y/2\). We retain the dyadic test and the odd-square tests through a fixed bound \(Z\). The levels divide \(M=16\prod_{2<q\le Z}q^2\).
+
+\textbf{Underlying packet.} For the primitive branch start with the order \(\mathcal O\) of discriminant \(\Delta=-16p\); for the content-four branch use \(\Delta=-p\), possible only for \(p\equiv3\bmod4\). A positively oriented basis of the principal ideal defines the reference normalized integral norm \(q_{\mathcal O}\), namely \([1,0,4p]\) and \([1,1,(p+1)/4]\), respectively. For an invertible fractional ideal \(I\), the associated binary form is \(q_I=N_{K/\mathbb Q}/N(I)\) expressed in an oriented integral basis. Its discriminant is \(\Delta\). The real shape is \(q_I/(\sqrt{|\Delta|}/2)\). Multiply the unnormalized norm by four when applying the fundamental-discriminant mark in the second branch.
+
+Take the full adelic torus packet of \(K^\times/\mathbb Q^\times\) in \(\mathrm{PGL}_2\), embedded by multiplication on \(\mathcal O\), with its archimedean translate chosen to give the reference shape and the finite reference lattice \(\widehat{\mathcal O}\). Projection to level one, modulo archimedean rotations, gives the proper ideal classes of \(\mathcal O\), each with equal weight. This follows directly from \(I=K\cap t_f\widehat{\mathcal O}\) for finite ideles \(t_f\), with stabilizer \(K^\times\widehat{\mathcal O}^\times\) up to rational ideles. The latter add only homotheties, since rational ideal classes over \(\mathbb Q\) are trivial.
+
+At finite level, the normalized norm has an exact projective-coordinate description. Let \(\gamma\) carry the chosen oriented basis of \(I\) to the reference coordinates. With the reference area convention, \(\det\gamma=1/N(I)>0\). Thus \(u_\ell=\gamma t_\ell\in\mathrm{GL}_2(\mathbb Z_\ell)\). On coordinates \(m\in\mathbb Z^2\) the form of the ideal satisfies
+\[
+ q_I(m)=\det(u_\ell)\,q_{\mathcal O}(u_\ell^{-1}m).
+ \tag{2}
+\]
+Indeed \(m=\gamma t_\ell (u_\ell^{-1}m)\); the quadratic norm of \(t_\ell\) is its determinant, and the division by \(N(I)\) gives the first factor. Replacing \(u_\ell\) by a scalar unit multiple leaves (2) exactly invariant. Integral basis changes on the left change all coordinates and the real Gram form together. This gives a well-defined test on the quotient by the principal projective compact open of level \(M\), including the archimedean shape. For each \(M\) one can first pass to a subsequence on which \(p\bmod 4M\) is fixed, so that the reference norm in (2) modulo \(M\) is fixed.
+
+\textbf{Equidistribution and its components.} \href{https://annals.math.princeton.edu/wp-content/uploads/annals-v173-n2-p05-p.pdf}{Einsiedler--Lindenstrauss--Michel--Venkatesh, Theorem 4.6} says that every weak limit of full homogeneous toral packets for \(\mathrm{PGL}_2\) with discriminants growing to infinity is a probability measure invariant under the image of \(\mathrm{SL}_2(\mathbb A)\). Here the quadratic fields have unbounded fundamental discriminant, the orders have bounded conductor \(1,2,4\), and the finite discriminants of the torus packets are unbounded (equivalently their volumes grow, also visible from the proper class numbers). This is the adelic form of Duke's theorem. No auxiliary split prime is imposed here.
+
+Concretely one may realize the finite-level quotient using the real positive determinant representatives and \(u\in\mathrm{PGL}_2(\mathbb Z/M)\), with the diagonal left action of the positive integral basis group. Components of the image of \(\mathrm{SL}_2(\mathbb A)\) are indexed by the determinant class of \(u\) in \((\mathbb Z/M)^\times/((\mathbb Z/M)^\times)^2\). This description uses that over \(\mathbb Q\) the underlying rank-two integral lattice is free and that reduction \(\mathrm{SL}_2(\mathbb Z)\to\mathrm{SL}_2(\mathbb Z/M)\) is onto. Within each component the invariant probability is Haar for the planar shape and uniform for the finite special-linear residue actions. To see the product description, reduce the real basis to a fundamental domain first; its boundary has zero Haar measure. Right translation by \(\mathrm{SL}_2(\mathbb R)\) gives the Haar shape, and by the finite \(\mathrm{SL}_2(\mathbb Z/M)\) image gives uniform residue matrices in the prescribed determinant component, independently of the location inside that real domain. The Chinese remainder theorem gives independent special-linear residue actions at the finitely many marked primes. The component masses themselves need not be equal. Only the following component-invariant expectations are used.
+
+\textbf{Selecting the correct genus.} The proper class group for \(\Delta=-p\) has one genus. For \(\Delta=-16p\) there are two, by Gauss's genus count with one odd prime divisor and \(-\Delta/4=4p\equiv4\bmod8\). The two dyadic classes are distinguished by the odd units represented modulo four: \(1\) in the principal genus and \(3\) in the required non-principal genus. Indeed the principal form is \(x^2+4p z^2\); in (2) an odd represented unit is therefore \(\det u_2\bmod4\). A primitive Gross plane has an odd value, which must be \(3\bmod4\). Thus the selection is a clopen union of entire components depending only on the residue at 2. Its mass at finite \(p\) is exactly one half of the full \(-16p\) packet, since the two genera have equal size. Restriction and normalization preserve special-linear invariance of all its weak limits. The two proper-class collections give exactly two copies per rational geometric \(j\); the shared exceptional \(j=1728\) has the same least fundamental value in both plane realizations. \href{https://arxiv.org/html/2203.02097v3\#S3}{Xiao--Zhou--Deng--Qu, §3} and \href{https://arxiv.org/abs/2608.13371}{Kazalicki--Slijepčević, Propositions 3.4--3.5}.
+
+\textbf{Local laws independent of the remaining component masses.} At a good odd \(\ell\), multiplying a form by any unit has no effect on its square-divisibility screen. In the split case, the two isotropic lines modulo \(\ell\) lift to two lines modulo \(\ell^2\), and integral special-linear changes of basis act transitively on ordered pairs of lines whose reductions are distinct. Indeed one may rescale either of two generating columns by a unit to normalize the determinant to one. In the inert case there is no rejected primitive vector.
+
+In the selected primitive branch, choose a basis with an odd norm \(v\equiv3\bmod4\); diagonalization by a determinant-one shear gives \(v x^2+4p v^{-1}z^2\) over \(\mathbb Z_2\). When \(x\) is odd eligibility is automatic. When \(x\) is even and \(z\) odd, exactly one of \(x/z=0,2\bmod4\) fails. This is a single projective line, uniform under the special-linear action.
+
+In the content-four branch the integral form \(q=[a,b,c]\) has \(b\) odd. On each of the three primitive residue lines modulo 2 the two projective lifts modulo 4 have \(q\)-values differing by 2 modulo 4. This follows by changing the coordinate opposite an odd coordinate by 2. Thus one of the lifts meets \(q=1,2\bmod4\). The group \(\mathrm{SL}_2(\mathbb Z/4)\) acts transitively on the eight sections obtained by choosing one lift above each point of \(\mathbb P^1(\mathbb F_2)\). For example, enumerate the 48 determinant-one matrices on six representatives \((1,0),(1,1),(1,2),(1,3),(0,1),(2,1)\); equivalently, the modulo-two kernel can flip any two fibers, while an element permuting fibers interchanges the two resulting parity classes of sections. The short exact enumeration in \texttt{rational\_model\_checks.py} certifies transitivity. Therefore each arriving determinant component gives the same uniform section law; the three choices are independent. The preceding statements identify the full limiting finite-level test without assuming a priori that the determinants of the CM packet run through all components.
+
+Boundaries of the real length test lie in a countable union of Haar-null equality curves, so the weak convergence applies to its indicator. For the infinite sieve, \hyperref[sec-binary-extension]{The rational Gross plane and two-axis intersections} gives a uniform \(O_y(\sum_{q>Z}q^{-2})\) upper bound for the actual large-square loss and the same bound for the model. Combining these with compactness of the finite residue signs proves (1). If a sequence violated (1), a diagonal subsequence would have stable residue classes at every fixed level, and arbitrarily large fixed \(Z\) would contradict the discrepancy.
+
+The model CDF is continuous for \(y>0\), by the same length-equality argument, and has total mass one. Indeed the event that no primitive vector is ever accepted is invariant under simultaneous changes by \(\mathrm{SL}_2(\mathbb Z)\). This group is dense in \(\mathrm{SL}_2(\widehat{\mathbb Z})\); ergodicity of its action on the indicated product of finite homogeneous mark spaces follows from transitivity at each finite product. A given vector has positive survival probability, uniformly in the odd signs since \(\sum_\ell 2/(\ell(\ell+1))<\infty\). The invariant zero-survivor event therefore has probability zero in either branch.
+
+\subsection{The first nonlinear window in the model}\label{the-first-nonlinear-window-in-the-model}
+
+For \(0<y\le4\), put \(T=y/2\). On the usual fundamental domain for \(\mathrm{SL}_2(\mathbb Z)\) write \(z=a+ib\), \(|a|\le1/2,\ a^2+b^2\ge1\), with probability density \(3\,da\,db/(\pi b^2)\). The three candidate sign pairs have squared lengths
+\[
+ R_1=1/b,\qquad R_2=(a^2+b^2)/b,\qquad
+ R_3=((1-|a|)^2+b^2)/b
+\]
+in this order. Indeed the squared length of \((m,n)\) is \((m+na)^2/b+n^2b\), and for \(|n|\ge2\) it exceeds 2. For \(n=0\) only \(m=\pm1\) is primitive. For \(n=1\), \(|m+a|\le\sqrt{b(T-b)}\le T/2\le1\), giving only \(m=0,-\operatorname{sgn}(a)\) off a null boundary.
+
+Let \(J_k(p)\) be the probability that \(k\) of these distinct local directions all pass, for \(1\le k\le3\). Then
+\[
+ J_k=\left((1-w_p)(1-k/6)+w_p\,2^{-k}\right)
+ \prod_{\substack{\ell>2\\\chi_p(\ell)=1}}
+ \left(1-\frac{2k}{\ell(\ell+1)}
+       +\frac{k(k-1)}{\ell^3(\ell+1)}\right).
+\]
+The \(k\) directions reduce to distinct lines at every prime. At each split odd prime each one has failure probability \(2/(\ell(\ell+1))\), any given two fail together with probability \(2/(\ell^3(\ell+1))\), and three cannot all fail there. Finite inclusion--exclusion gives the local factor. The planar primitive Siegel formula and inclusion--exclusion on the three candidate vectors now give
+\[
+ G_p(y)=J_1\,\frac{3y}{2\pi}
+       -J_2\,\Pr(R_2\le T)
+       -(2J_2-J_3)\Pr(R_3\le T).
+\]
+The geometric probabilities are integrals over the displayed fundamental domain. They vanish respectively below \(y=2\) and \(y=4/\sqrt3\). For \(y\le2\) the first term exactly matches the independently proved arithmetic slope; the formula also displays where the two-axis and three-axis correlations first contribute.
+
+\section{The cusp constant of the planar model}\label{sec-rational-tail}
+
+Let \(Y=f/\sqrt p\) under the uniform counting measure on rational supersingular \(j\)-invariants. Let \(G_p\) denote the prime-dependent limiting planar model in \hyperref[sec-rational-model]{The marked planar limiting law}, and \(J_1(p)\) the survival probability of any specified primitive line under its local marks. All constants below are uniform in the local splitting signs. The convergence of the arithmetic CDF to \(G_p\) was established at each fixed threshold. The second proposition below gives a separate finite-characteristic statement.
+
+\subsection{The cusp contribution}\label{the-cusp-contribution}
+
+As \(y\longrightarrow\infty\),
+\[
+ 1-G_p(y)=\frac{6(1-J_1(p))}{\pi y}+O(y^{-3}).
+ \tag{1}
+\]
+In particular every sign-stabilized planar limiting distribution has finite absolute moment of order \(s\) for \(0<s<1\), and infinite moment for \(s\ge1\). Its median is bounded uniformly in the signs.
+
+\textbf{Proof.} Set \(T=y/2\). In the standard fundamental domain \(|a|\le1/2,\ b\ge\sqrt{1-a^2}\), the normalized measure is \(3\,da\,db/(\pi b^2)\) and the squared length of \((m,n)\) is \((m+na)^2/b+n^2b\). At \(b>T\), with \(T>2\), the only available primitive sign pair is \((1,0)\). Cusp area equals \(3/(\pi T)\) exactly, and the probability that this sign pair fails equals \(1-J_1\).
+
+At \(b\le T\) consider only the vectors \((m,1)\), where \(|m+a|\le\sqrt{b(T-b)}\). There are \(H=2\sqrt{b(T-b)}+O(1)\) consecutive candidates. Whatever the dyadic marks, at least \(H/2-O(1)\) survive them: in the content-four branch each parity of \(m\) has two lifts and exactly one passes. In the primitive branch at most one residue class of \(m\bmod4\) is removed. For each odd split \(q\) a bad line removes at most one residue of \(m\bmod q^2\). All \(q\le\sqrt H\) together therefore remove at most
+\[
+ H\sum_{q>2}2/q^2+O(\sqrt H)
+ \ \le\ (\pi^2/4-2)H+O(\sqrt H),
+\]
+where \(\pi^2/4-2<1/2\). This leaves at least \(cH\) candidates for a fixed absolute \(c>0\) once \(H\) exceeds an absolute threshold.
+
+For \(q>\sqrt H\) at most two candidates can fail at that prime. The probability that some candidate fails there is at most \(2H/(q(q+1))\), and those events are independent across primes. Their total expectation is \(O(\sqrt H)\). Complete rejection requires at least \(cH/2\) distinct primes. The exponential Markov inequality for a sum of independent indicators, or its finite form followed by monotone convergence, bounds this probability by \((C/\sqrt H)^{cH/2}\) for sufficiently large \(H\). It is \(O_A((1+H)^{-A})\) for every fixed \(A>0\).
+
+On \(b\le T/2\), \(H\gg\sqrt T\) for large \(T\), giving \(O(T^{-3})\) after integration. On \(T/2\le b\le T\), substitute \(u=T(T-b)\). Here \(db/b^2\ll T^{-3}du\), and \(1+H\gg1+\sqrt u\). The integral of \((1+\sqrt u)^{-A}\) over \(u\ge0\) is finite for \(A>2\). This bounds the full contribution from outside the cusp by \(O(T^{-3})\) and proves (1). Since \(J_1\le5/6\), its leading constant is uniformly positive.
+
+\subsection{An arithmetic lower bound for the mean}\label{an-arithmetic-lower-bound-for-the-mean}
+
+For every fixed \(0<\epsilon<1/4\), with \(H_p,\chi,c_p\) as in \hyperref[sec-rational-law]{The arithmetic slope in the disjoint-axis window},
+\[
+ \frac{\mathbb E_{\rm rat} f}{\sqrt p\log p}
+ \ \ge\ \frac{\pi}{8c_p}(1-\chi(2)/2)\,H_p(1/4-\epsilon)+o_\epsilon(1).
+ \tag{2}
+\]
+In particular \(\liminf_{p\to\infty}\mathbb E_{\rm rat} f/(\sqrt p\log p)>0\), although all fixed quantiles bounded away from 1 are \(O(\sqrt p)\) by (1) and the fixed-threshold convergence. \hyperref[sec-rational-mean]{The complete intermediate-window argument} gives a matching mean asymptotic with the cusp coefficient at a density-one proportion of characteristics. An all-characteristic upper bound of matching order remains open here.
+
+\textbf{Proof.} Take an odd squarefree \(m\equiv3\bmod4\) with \(p^{1/4+\epsilon}<m\le\sqrt p/3\). The conductor-two order of discriminant \(-4m\) has \(g_p(m)/2\) rational supersingular CM reductions admitting an optimal embedding, in the notation of \hyperref[sec-rational-law]{The arithmetic slope in the disjoint-axis window}. For clarity, the odd-prime conditions are exactly \((-p/\ell)=1\) at all \(\ell\mid m\), which imply inertness in \(\mathbb Q(\sqrt{-m})\) by reciprocity. The dyadic test from Chen--Xue always passes: for \(p=1,5\bmod8\) the residue \(-p-m\) is \(0\) or \(4\bmod8\), for \(p=3\bmod8\) the residue \(-p-4m\) is \(1\bmod8\), and \(p=7\bmod8\) passes directly. The genus count is \(2^{\omega(m)-1}\) for both \(-m\) and \(-4m\), also following from the odd size of the conductor-two ring-class kernel. \href{https://sxzz.whu.edu.cn/html/2022/2/20220203.htm}{Chen--Xue, Theorems 1.1 and 1.3}.
+
+Each such curve has a primitive Gross line of norm \(4m<2\sqrt p\). These sets of curves are disjoint as \(m\) varies: two such primitive lines would be independent, contradicting the determinant lower bound \(4p\). The primitive generator of the line is nonfundamental and its nonprimitive multiples are also nonfundamental. Every fundamental vector is independent of it. The plane determinant bound yields \(4m\,f\ge4p\), hence \(f\ge p/m\).
+
+The rational total equals \(R_p=c_p\sqrt p L(1,\chi)/\pi\). Summing over these disjoint curves gives
+\[
+ \mathbb E_{\rm rat} f\ge
+ \frac{p}{2R_p}\sum_{\substack{p^{1/4+\epsilon}<m\le\sqrt p/3\\m\equiv3\bmod4}}\frac{g_p(m)}m.
+\]
+Partial summation in the proved uniform asymptotic for \(G_3(t)\) gives the sum as
+\[
+ \tfrac14 L(1,\chi)(1-\chi(2)/2)H_p
+  ((1/4-\epsilon)\log p-\log3)
+ +O_\epsilon(p^{-\eta}\log p).
+\]
+Siegel's lower bound absorbs the last term after division by \(L(1,\chi)\), proving (2). Since \(c_p\le2\), \((1-\chi(2)/2)/c_p\ge1/2\), and \(H_p\) has an absolute positive lower bound, the asserted liminf follows.
+
+\subsection{Relation to the maximum}\label{relation-to-the-maximum}
+
+There is also a direct specialization of the public repository's manuscript \emph{The least fundamental CM discriminant of a supersingular endomorphism ring}. In a rational type with bounded nonfundamental first norm \(d\), the rational Gross plane contains every vector of norm less than \(p\) and has determinant \(4p\). A shortest vector extends to a basis of that plane, so the first coefficient \(a\) in the manuscript's projected form is 1. Its \(4a/d\) limit is therefore \(4/d\). The smallest possible nonfundamental order discriminant is \(-12\), realized at every sufficiently large \(p\equiv2\bmod3\) by the unique inert rational reduction of its class-number-one order. The corresponding maximum over rational \(j\)'s has upper limit \(1/3\) after division by \(p\). The zero lower limit follows from the all-type maximum. These statements use the manuscript's bound for unbounded \(d\) and its asymptotic for fixed \(d\); separate priority is not asserted.
+
+\section{All primitive first-axis multiplicities}\label{sec-raw-axis}
+
+Let \(d_1(j)\) be the least primitive Gross norm and let \(Z_p(t)\) be the fraction of rational supersingular \(j\)'s with \(d_1(j)\le t\). For every fixed \(0<\epsilon<1/4\) and \(p^{1/4+\epsilon}\le t\le2\sqrt p\) one has, uniformly over primes \(p\),
+\[
+ Z_p(t)=\left(\frac{3}{2\pi}+O_\epsilon(p^{-\eta})\right)\frac t{\sqrt p}
+ \qquad(\eta=\eta(\epsilon)>0).
+ \tag{1}
+\]
+In particular, for \(2\le y\le p^{1/4-\epsilon}\),
+\[
+ \Pr_{\rm rat}(f>y\sqrt p)\ \ge\
+ \frac{6(1-J_1(p))/\pi+O_\epsilon(p^{-\eta})}{y}.
+ \tag{2}
+\]
+Here \(J_1(p)\) is the local acceptance probability in \hyperref[sec-rational-model]{The marked planar limiting law}. The leading constant of this arithmetic lower bound is the full leading constant of the limiting model's upper tail. Integrating (2) shows, along every sequence of primes,
+\[
+ \liminf_{p\to\infty}
+ \left(\frac{\mathbb E_{\rm rat}f}{\sqrt p\log p}
+       -\frac{3(1-J_1(p))}{2\pi}\right)\ \ge\ 0 .
+ \tag{3}
+\]
+The lower bound holds even though fixed-threshold convergence alone gives no convergence uniform on this polynomially growing range.
+
+\subsection{The exact rational count}\label{the-exact-rational-count}
+
+For \(d<2\sqrt p\) every rational \(j\) has at most one primitive sign pair of norm at most \(d\). The plane description in \hyperref[sec-binary-extension]{The rational Gross plane and two-axis intersections} counts each rational \(j\) twice in the collection of proper binary form classes. In the primitive discriminant \(-16p\) branch one takes the nonprincipal genus. When \(p\equiv3\bmod4\) the content-four branch consists of four times every proper form of discriminant \(-p\). The two occurrences of \(j=1728\) agree on every norm below \(p\). Let \(a_p(d)\) be the number of rational \(j\)'s with least norm exactly \(d\). Put
+\[
+ U_p(n)=\prod_{\ell\mid n}(1+(-p/\ell))
+\]
+for odd \(n<p\), including \(U_p(1)=1\). For odd \(d\equiv3\bmod4\), \(2a_p(d)=U_p(d)\). The other odd residues and \(d\equiv2\bmod4\) contribute zero. For \(d=4\cdot2^e n\), \(n\) odd,
+\[
+ 2a_p(d)=U_p(n)(A_e+B_e).
+\]
+The next table lists the two coefficients.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+\(e\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Primitive branch \(A_e\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Content-four branch \(B_e\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & \(\mathbf1_{n\equiv-p\bmod4}\) & \(\mathbf1_{p\equiv3\bmod4}\) \\
+1 & \(2\mathbf1_{6n-p\equiv1\bmod8}\) & \(2\mathbf1_{p\equiv7\bmod8}\) \\
+2 & \(2\mathbf1_{p\equiv3\bmod8}\) & \(2\mathbf1_{p\equiv7\bmod8}\) \\
+\(\ge3\) & \(2\mathbf1_{p\equiv7\bmod8}\) & \(2\mathbf1_{p\equiv7\bmod8}\) \\
+\end{longtable}
+}
+
+To count a proper primitive binary form representing a primitive value \(a\) smaller than \(\sqrt{|\Delta|}/2\), put this vector first in an oriented integral basis. The forms \([a,b,c]\) are parametrized by \(b\bmod2a\), \(b^2\equiv\Delta\bmod4a\), requiring \(\gcd(a,b,c)=1\). Two roots representing inequivalent choices of first sign or complement produce the same \(b\bmod2a\) precisely under the permitted basis shears: the primitive line is unique, with its two signs exchanged by \(-I\). For odd \(a=d\) in the primitive branch, the number of roots at the odd prime powers is \(U_p(d)\), by Hensel's lemma. A form of this genus represents the odd unit \(3\bmod4\), so precisely \(d\equiv3\bmod4\) survives.
+
+For \(a=d=4m\) in the primitive branch write \(b=4k\). Then \(c=(k^2+p)/m\). Primitivity is equivalent at 2 to \(c\) odd, and the nonprincipal genus requires \(c\equiv3\bmod4\). Hence \(k\bmod2m\) satisfies \(k^2\equiv3m-p\bmod4m\). At odd divisors of \(m\) this has \(U_p(n)\) choices. At 2, enumerate \(k\bmod2^{e+1}\) with \(k^2\equiv3\cdot2^e n-p\bmod2^{e+2}\). For \(e=0\) only the even root can qualify. For \(e\ge1\), existence requires an odd square modulo 8, and all such residues modulo \(2^{e+2}\) have four roots, giving two classes modulo \(2^{e+1}\). This gives \(A_e\). In the content-four branch one counts \(b\bmod 2m\) with \(b^2\equiv-p\bmod4m\). Its discriminant is fundamental so primitivity is automatic. The odd part again gives \(U_p(n)\); the dyadic choices give \(B_e\).
+
+\subsection{Arithmetic average}\label{arithmetic-average}
+
+For \(r=1,3\), one has
+\[
+ \sum_{\substack{n\le u\\n\equiv r\bmod4}}U_p(n)
+ =c(p)\,u+O_\epsilon(up^{-\eta_0}),\qquad
+ c(p)=\frac{2}{\pi^2}\,L(1,\chi)(1-\chi(2)/2).
+\]
+This holds uniformly for \(p^{1/4+\epsilon/2}\le u\le2\sqrt p\). Indeed for \(\ell>2,\ell\ne p\) the Euler factor is \((1-x^2)/((1-x)(1-\chi(\ell)x))\), with \(x=\ell^{-s}\). The possible \(p\)-factor changes the constant by \(1+O(p^{-2})\), absorbed in the error. The uniformly absolutely convergent \(1/\zeta_{\rm odd}(2s)\) factor is handled exactly as in the hyperbola and Burgess estimates of \hyperref[sec-rational-law]{The arithmetic slope in the disjoint-axis window}. Its value at 1 is \(8/\pi^2\). The \(\chi_4\)-twisted sum has the same power-saving upper bound. For large \(e\) with \(2^e>p^{\epsilon/4}\), the trivial bound \(\sum_{n\le u}U_p(n)\le\sum_{n\le u}\tau(n)\ll u(1+\log u)\) makes the omitted tail \(O_\epsilon(tp^{-\epsilon/4}\log p)\).
+
+Substituting the table and summing its geometric series gives the total count \(c(p)t\) multiplied by \(3/4,\ 1,\ 3/4,\ 3/2\) at \(p\equiv1,3,5,7\bmod8\), respectively. The rational total is \(R_p=(\sqrt p/\pi)c_p L(1,\chi)\) with \(c_p=2\) at \(p\equiv3\bmod8\) and \(1\) otherwise. Siegel's lower bound permits division with a power saving, and all four resulting constants equal \(3/(2\pi)\). This proves (1).
+
+For (2), take \(t=4\sqrt p/y\le2\sqrt p\). If a rational curve has \(d_1<t\) and this first axis is nonfundamental, every fundamental vector is independent of it and satisfies \(f\ge4p/d_1>y\sqrt p\). The canonical arithmetic slope for the fundamental event at \(t\) is \(3J_1(p)/(2\pi)\). Subtraction from (1) proves (2). At a possible integer boundary use \(d_1<t\) and \(t'= \lceil t\rceil-1\); its relative \(O(1/t)\) change is absorbed in the power saving. The lower cutoff for \(t\) has slack from the factor 4, or from replacing \(\epsilon\) by a smaller positive margin. Integrating over \(2\le y\le p^{1/4-\epsilon}\) and then letting \(\epsilon\downarrow0\) proves (3).
+
+\section{Small arithmetic windows at almost all primes}\label{sec-rational-almost-all}
+
+Let \(Y=Y(P)\to\infty\). For a density-one proportion of the primes \(P\le p\le2P\), simultaneously for all \(Y\le t\le2\sqrt p\),
+\[
+ \begin{split}
+ \Pr_{\rm rat}(d_1\le t)&=\left(\frac3{2\pi}+o(1)\right)t/\sqrt p,\\
+ \Pr_{\rm rat}(f\le t)&=\left(\frac{3J_1(p)}{2\pi}+o(1)\right)t/\sqrt p .
+ \end{split}\tag{1}
+\]
+Here and below the \(o(1)\) in density means that for every fixed error tolerance its exceptional proportion tends to zero, also for the indicated supremum over \(t\). The two leading coefficients are bounded above and below by absolute positive constants. Equation (1) extends the all-characteristic bounds that require \(t\ge p^{1/4+\epsilon}\). As a consequence, at a density-one proportion of primes, uniformly for \(2\le y\le4\sqrt p/Y\),
+\[
+ \Pr_{\rm rat}(f>y\sqrt p)\ge
+ \frac{6(1-J_1(p))/\pi+o(1)}{y}.
+ \tag{2}
+\]
+In particular, choosing \(Y=(\log P)^{10}\) and integrating proves in density
+\[
+ \frac{\mathbb E_{\rm rat} f}{\sqrt p\log p}\ge
+ \frac{3(1-J_1(p))}{\pi}+o(1).
+ \tag{3}
+\]
+This bound comes from forced gaps following short nonfundamental axes. \hyperref[sec-rational-mean]{The horizontal square-sieve and mean proof} supplies the matching upper estimate.
+
+\subsection{Comparing short multiplicative means}\label{comparing-short-multiplicative-means}
+
+Use \(U_p(n),g_p(n)\) from \hyperref[sec-raw-axis]{All primitive first-axis multiplicities} and \hyperref[sec-rational-law]{The arithmetic slope in the disjoint-axis window}. Only odd \(n\) occur. Both functions admit a linear expansion over odd squarefree \(d\):
+\[
+ U_p(n)=\sum_{d\mid n}\mu^2(d)\chi_p(d),\qquad
+ g_p(n)=\mu^2(n)\sum_{d\mid n}\chi_p(d).
+\]
+All the arguments \(n\) here are \(<p\) for large \(p\). For \(V\in\{U,g\}\) and \(a=1,3\), put \(A_{p,V,a}(u)=u^{-1}\sum_{n\le u,\ n\equiv a\bmod4}V_p(n)\). At \(u_0=P^{1/3}\) the uniform Burgess proof identifies this quantity, up to \(O(P^{-\eta})\), with its main coefficient \(C_{p,V}\), independent of \(a\). The coefficients are \(2L_{\rm odd}/\pi^2\) and \(L_{\rm odd}H_p/4\), respectively.
+
+For squarefree odd \(d\), let \(b_{d,V,a}(u)\) be the coefficient of \(\chi_p(d)\) in \(A_{p,V,a}(u)\). It is zero for \(d>u\) and is always \(O(1/d)\). For \(d\le u\) it approximates a number \(c_{d,V}\) independent of \(u,a\):
+\[
+ \begin{array}{c|c|c}
+ V & c_{d,V} & |b_{d,V,a}(u)-c_{d,V}|\\ \hline
+ U&1/(4d)&O(1/u)\\
+ g&\dfrac{2}{\pi^2d}\prod_{\ell\mid d}(1+1/\ell)^{-1}
+   &O(\tau(d)/\sqrt{ud}).
+ \end{array}
+\]
+The second estimate counts squarefree integers \(k\le u/d\), coprime to \(d\), in the odd class \(ad^{-1}\bmod4\). Insert \(\sum_{v^2\mid k}\mu(v)\) and \(\sum_{h\mid(k,d)}\mu(h)\), restricting first to \((v,2d)=1\) since coprimality and oddness are required. The progression main term is \((u/d)/4\) times \(\prod_{\ell\nmid2d}(1-\ell^{-2})\prod_{\ell\mid d}(1-\ell^{-1})\). Summing rounding and extension errors gives \(O(\tau(d)\sqrt{u/d})\) before division by \(u\). One obtains in both cases
+\[
+ \sum_d |b_{d,V,a}(u)-c_{d,V}|^2\ll (1+\log u)^4/u
+ \tag{4}
+\]
+by \(\sum_{d\le u}\tau(d)^2/d\ll(1+\log u)^4\) and a square-summable \(d^{-2}\) tail.
+
+Take \(K=(\log P)^8\). For the \(d>K\) part of \(A_{p,V,a}(u)-A_{p,V,a}(u_0)\), group by dyadic \(d\asymp D\le3\sqrt P\). The dual classical large sieve at the primitive characters \((\cdot/d)\), quadratic reciprocity and \(b_d=O(1/d)\) give mean square over the primes \(O(\log P/K)\), using the triangle inequality in \(L^2\) to sum the geometric block bounds. For \(d\le K\), Siegel--Walfisz modulo at most \(4K^2\) makes the quadratic characters for distinct odd squarefree \(d\) asymptotically orthogonal over those primes, with \(O_A((\log P)^{-A})\) errors after summing all coefficients. Their diagonal is controlled by (4). Thus uniformly for \(2\le u\le3\sqrt P\),
+\[
+ \mathbb E_{P\le p\le2P}|A_{p,V,a}(u)-C_{p,V}|^2
+ \ll \frac{(1+\log u)^4}{u}+\frac{\log P}{K}
+      +\frac{(1+\log u_0)^4}{u_0}.
+ \tag{5}
+\]
+
+For any fixed \(\delta>0\), summing (5) on a geometric \((1+\delta)\)-mesh starting at any \(Y'\to\infty\) costs \(o(1)\). Indeed \(\sum_{j\ge0}(1+\log((1+\delta)^jY'))^4/((1+\delta)^jY')\to0\), and the two \(P\)-dependent errors are repeated \(O_\delta(\log P)\) times. Markov's inequality controls all mesh points outside a set of primes of proportion \(o(1)\).
+
+For use after division by \(L_{\rm odd}\), this quantity stays bounded and bounded away from zero \emph{in probability} over the primes. Here is a direct justification sufficient for both bounds. Truncate its character series at \(P^{1/3}\) by Burgess and sort by the squarefree part as in \hyperref[sec-horizontal-law]{Horizontal laws of the local signs}. For \(d>K\) the large-sieve estimate just used gives mean square \(O(\log P/K)\). For \(z<d\le K\), where \(z\) is fixed, Siegel--Walfisz and orthogonality give \(O(1/z)+o(1)\) mean square. For \(d\le z\), coefficient convergence and the prime number theorem in fixed progressions give the joint limiting random sum \((\pi^2/8)\sum_{d\le z,\ d\ {\rm odd,squarefree}} d^{-1}\prod_{\ell\mid d}\varepsilon_\ell\), with independent fair signs. As \(z\to\infty\) it converges in \(L^2\) by orthogonality. Its limit is \((\pi^2/8)\prod_{\ell>2}(1+\varepsilon_\ell/\ell)\): finite prime products expand in the same orthogonal terms and their \(L^2\) tails vanish. This product is positive and finite almost surely since its logarithm has an absolutely summable deterministic second-order term and a convergent independent mean-zero series of finite total variance. Thus \(L_{\rm odd}\) converges in distribution to a positive finite variable; the desired lower and upper tightness follow.
+
+Divide the uniform mesh error in probability by \(L_{\rm odd}\) and interpolate the nonnegative unnormalized partial sums monotonically. Taking successively arbitrarily small fixed \(\delta\) gives \(A_{p,V,a}(u)=C_{p,V}+o(L_{\rm odd})\), uniformly in \(Y'\le u\le 2\sqrt p\) in density.
+
+\subsection{Reassembling the dyadic branches}\label{reassembling-the-dyadic-branches}
+
+For \(f\), the rational numerator is a finite combination of \(g\)-sums at \(t,t/4,t/8\). Apply the preceding result with \(Y'=Y/8\) to recover its slope uniformly. For \(d_1\), use the dyadic table of \hyperref[sec-raw-axis]{All primitive first-axis multiplicities}. At \(2^e\le\sqrt{Y}\) all occurring cutoffs are at least \(\sqrt Y/4\), so the same uniform estimate applies and their geometric errors sum to \(o(tL_{\rm odd})\). To bound the leftover branches uniformly, choose \(Y'=\sqrt Y/4\). For those \(e\) whose cutoff \(u=t/(4\cdot2^e)\) is still \(\ge Y'\), the established estimate gives \(O(uL_{\rm odd})\) per branch and total \(O(tL_{\rm odd}/\sqrt Y)\). For the remaining \(u<Y'\), the deterministic bound \(\sum_{n\le u}U_p(n)\le u(1+\log u)\) and the geometric sum give \(O(Y'\log(2Y'))\), which is \(o(tL_{\rm odd})\) in density since \(t\ge Y\). This proves both assertions in (1). The determinant argument of \hyperref[sec-raw-axis]{All primitive first-axis multiplicities}, using \(t'=\lceil 4\sqrt p/y\rceil-1\) to handle integer endpoints and beginning the comparison at \(Y/2\), proves (2) and hence (3).
+
+\section{The far arithmetic tail}\label{sec-rational-far-tail}
+
+Let \(Y(P)\to\infty\), fix \(0<\beta<1\), and sample rational supersingular geometric \(j\)'s uniformly at each prime. For a density-one proportion of primes \(P\le p\le2P\), uniformly throughout the nonempty part of
+\[
+ \frac{p^{1/4}}{(\log p)^\beta}\le y\le\frac{4\sqrt p}{Y(P)},
+\]
+one has the two-sided arithmetic asymptotic
+\[
+ \Pr_{\rm rat}(f>y\sqrt p)
+ =\frac{6(1-J_1(p))/\pi+o(1)}{y}.
+ \tag{1}
+\]
+The \(o(1)\) is in the simultaneous density sense of \hyperref[sec-rational-almost-all]{Small arithmetic windows at almost all primes}. This covers polynomially rare arithmetic events at thresholds growing almost to the linear worst-case scale; \(Y\to\infty\) avoids any assertion at a fixed positive fraction of \(p\). The constant agrees with the independently computed cusp tail of the planar model in \hyperref[sec-rational-tail]{The cusp constant of the planar model}. No two-sided arithmetic estimate for the entire interval between fixed large \(y\) and \(p^{1/4}/(\log p)^\beta\) is asserted.
+
+We adapt the square-class uniqueness and elementary plane sieve of the repository's manuscript \emph{The least fundamental CM discriminant of a supersingular endomorphism ring}, §§3--5. The determinant of a rational Gross plane is exactly \(4p\); the sharpened cutoffs below exploit this identity.
+
+\subsection{Close to the first transverse line}\label{close-to-the-first-transverse-line}
+
+Write \(d=d_1(j)\) and \(L=\log p\). For every fixed \(0<\gamma<1\), uniformly on rational types with nonfundamental first norm
+\[
+ d\le p^{1/4}L^\gamma,\qquad
+ f=\frac{4p}{d}(1+O_\gamma(L^{-\eta})),\quad \eta>0.
+ \tag{2}
+\]
+The lower bound is the plane determinant bound, valid for any vector independent of a shortest primitive line. A fundamental vector in the perpendicular layer outside the rational plane has norm at least \(p\), so this causes no exception.
+
+For the upper bound, extend a shortest primitive vector \(v\) to a basis \(v,w\) of the saturated plane, with \(t=\langle v,w\rangle\) reduced to \(|t|\le d/2\). Set \(P(k)=Q(w+kv)=(4p+(t+kd)^2)/d\), an integral quadratic polynomial of discriminant \(-16p\). The dyadic eligibility rule accepts at least \(K/2-O(1)\) of \(1\le k\le K\), by the two actual dyadic branch descriptions in \hyperref[sec-rational-model]{The marked planar limiting law}: along the points \((k,1)\), at most one residue modulo 4 fails in the primitive branch and at most two fail in the content-four branch. An odd \(q\ne p\) has at most two roots of \(P\bmod q^2\), since its discriminant is a unit even if its leading coefficient is not. Thus all odd \(q\le W\) remove at most \((\pi^2/4-2)K+2\pi(W)\), with \(\pi^2/4-2<1/2\).
+
+Use \(K=\lfloor\sqrt p/(dL^\lambda)\rfloor\), \(W=K L^{1-\delta}\), where \(\lambda,\delta>0\) are fixed so small that \(2\gamma+3\lambda+2\delta<2\). Here \(K\ge p^{1/4-o(1)}\), hence \(\pi(W)=o(K)\). All candidate norms are bounded by \(X=(4p/d)(1+O(L^{-2\lambda}))<p/2\), since \(d\ge12\) for a nonfundamental CM discriminant. At most \(X/W^2\) candidate sign pairs have norm divisible by the square of an odd prime above \(W\). Indeed writing such a norm as \(h q^2\) gives \(h\le X/W^2\), and for each square class there is at most one primitive axis with norm \(<p/2\). Two such axes would have inner product congruent modulo \(p\) to one of the two square roots of the product of the norms; its possible real size forces equality and collinearity. The bound relative to \(K\) is \(O(d^2 L^{3\lambda-2+2\delta}/\sqrt p)=o(1)\). A candidate survives, proving (2).
+
+\subsection{Larger first norms}\label{larger-first-norms}
+
+For all fixed \(0<\beta'<\gamma<1\), if \(d\ge p^{1/4}L^\gamma\), then
+\[
+ f\le X=p^{3/4}L^{-\beta'}
+ \tag{3}
+\]
+for all sufficiently large \(p\). A fundamental first norm already satisfies (3) since plane reduction gives \(d\le4\sqrt{p/3}\). In a reduced basis as above consider all integer pairs \(1\le z\le U,\ 1\le n\le V\) with
+\[
+ U=c\sqrt{X/d},\qquad V=c\sqrt{Xd/p}
+\]
+for a sufficiently small absolute \(c>0\). All norms are \(\le X\) by completing the square and \(d^2\ll p\). Both sides tend uniformly to infinity, since \(V\gg L^{(\gamma-\beta')/2}\) and \(U\gg p^{1/8-o(1)}\). The rectangle area is \(\mathcal A=c^2 X/\sqrt p\).
+
+Fix a sufficiently large constant \(B\). At 2 take a primitive dyadically acceptable congruence class modulo 4 in plane coordinates; such a class exists in both branches. At each odd \(q\le B\), exclude pairs divisible by \(q\) in both coordinates and primitive pairs with norm divisible by \(q^2\). For \(p>B\) the odd form is nondegenerate at all these primes. At most two projective roots modulo \(q^2\) remove at most \(2/q^2\) of all pairs; the nonprimitive residue pairs have proportion \(1/q^2\). The retained CRT density is at least the absolute constant \((1/16)\prod_{q>2}(1-3/q^2)>0\), independent of \(B,p\) and the plane. Counting in the rectangle for this fixed modulus gives its density times \(\mathcal A\), with \(o_B(\mathcal A)\) error. Nonprimitive pairs due to a prime above \(B\) cost at most \(\sum_{n>B}\lfloor U/n\rfloor\lfloor V/n\rfloor\ll\mathcal A/B\).
+
+Take \(W=p^{1/4}L^\nu\) with \(0<\nu<1-\beta'\). For \(B<q\le W\), each of the at most two projective roots is an index-\(q^2\) sublattice. The number of points primitive in \(\mathbb Z^2\) from an index-\(h\) lattice in the rectangle is \(O(1+\mathcal A/h)\), with an absolute constant. If vectors in the centered box span at most one line there is at most one primitive sign pair. Otherwise choose two independent points spanning determinant \(H\); the attached fundamental parallelograms fit within a fixed dilate of the box, giving \(O(\mathcal A/H)\) points per coset and \(H/h\) cosets. Thus these primes cost \(O(\mathcal A/B+\pi(W))\), with \(\pi(W)=o(\mathcal A)\). For \(q>W\) the same square-class uniqueness as before costs \(O(X/W^2)=o(\mathcal A)\). Choose \(B\) large enough compared to the fixed CRT proportion, and then \(p\) sufficiently large. A primitive pair with fundamental norm survives, proving (3).
+
+\subsection{Deducing (1)}\label{deducing-1}
+
+Choose \(\beta<\beta'<\gamma<1\). At the threshold \(y\sqrt p\), (3) excludes all \(d\ge p^{1/4}L^\gamma\) since \(X/(y\sqrt p)\le L^{\beta-\beta'}\). A fundamental \(d\) cannot give the upper-tail event as \(d\ll\sqrt p\). For all remaining curves, (2) sandwiches that event between having a nonfundamental first norm below \(t=4\sqrt p/y\) and having one at most \((1+O(L^{-\eta}))t\). Both cutoffs lie in \([Y/2,2\sqrt p]\) for large \(p\), allowing a unit adjustment for integer endpoints. At each cutoff the probability of a nonfundamental first norm is the difference of the two CDFs in \hyperref[sec-rational-almost-all]{Small arithmetic windows at almost all primes}, because there is at most one short primitive axis. Substitution proves (1).
+
+\section{The horizontal square sieve}\label{sec-rational-middle-tail}
+
+Fix \(0<\epsilon<1/5\). There exists \(A=A(\epsilon)\) such that, at a density-one proportion of primes \(P\le p\le2P\), uniformly over
+\[
+ (\log P)^A\le y\le P^{1/5-\epsilon},
+ \qquad
+ \Pr_{\rm rat}(f>y\sqrt p)
+ =\frac{6(1-J_1(p))/\pi+o(1)}{y}.
+ \tag{1}
+\]
+The distant range \(y\ge p^{1/4}/(\log p)^\beta\), \(\beta<1\), is treated in \hyperref[sec-rational-far-tail]{The far arithmetic tail} by a deterministic cusp sieve and the horizontal first-axis law. The present argument measures the frequency of exceptions in the intervening bulk by averaging binary coefficients. Prime sampling is uniform; \(j\)-invariants are uniform conditional on each prime.
+
+\subsection{Reduction to many large square divisors}\label{reduction-to-many-large-square-divisors}
+
+Fix \(0<\theta<1/4\). The bound (2) of \hyperref[sec-rational-almost-all]{Small arithmetic windows at almost all primes} gives the lower half of (1). For the upper bound, indices with a fundamental shortest line satisfy \(f=d_1\ll\sqrt p\) and cannot contribute. Nonfundamental first lines with \(d_1\le(1+\theta)4\sqrt p/y\) contribute at most \((1+\theta)(6(1-J_1(p))/\pi+o(1))/y\) by the same two left CDFs. We bound the number \(E_p(y,\theta)\) of curves with \(f>y\sqrt p\) and \(d_1>(1+\theta)4\sqrt p/y\).
+
+Use the reduced binary forms \(m[a,b,c]\) for rational curves with \(m=1\) or \(4\) and discriminant \(b^2-4ac=-16p/m^2\). Each rational \(j\) contributes two proper classes. For an upper bound we may count all integral triples with \(|b|\le a,\ 1\le c\ll P/a\), \(\sqrt P/y\ll a\ll\sqrt P\), dropping the prime and genus restrictions after inferring necessary divisibility. Indeed \(d_1=ma\), and \(c=(b^2+16p/m^2)/(4a)\). Write \(C=P/a\), so \(a\ll C\). All constants depending on \(\theta\) are harmless.
+
+For each such actual exceptional triple take \(H=\lfloor c_\theta\sqrt{y\sqrt P/a}\rfloor\) consecutive candidates \(1\le k\le H\). For \(c_\theta\) sufficiently small and all large \(P\), every \(m(ak^2+bk+c)\le y\sqrt p\). Indeed its completed square is \(4p/(ma)+ma(k+b/(2a))^2\), with the first term \(<y\sqrt p/(1+\theta)\). Uniformly \(\sqrt y\ll_\theta H\ll_\theta y\). Every candidate vector \((k,1)\) is primitive. At least \(H/2-O(1)\) pass the actual dyadic test. For an actual prime characteristic, the binary polynomial has at most two roots modulo \(q^2\) for every odd \(q\ne p\). The \(q\le\sqrt H\) in total remove at most \((\pi^2/4-2)H+O(\sqrt H)\), strictly less than \(H/2\) for large \(H\). Therefore at least \(c_0H\) distinct values \(k\) must each have an odd divisor \(q^2\mid ak^2+bk+c\) with \(q>\sqrt H\). Each such \(q\) accounts for at most two \(k\)'s, since \(q^2>H\). Assign one such \(q\) to each of these \(k\)'s and retain just one \(k\) per distinct \(q\): there are \(\gg H\) pairs with the primes and the \(k\)'s both distinct.
+
+Put \(Q=y^{1+4\delta}\), choosing a small fixed \(\delta>0\) below. Split the primes \(q\le Q\) into \(O(\log P)\) dyadic blocks \(U<q\le2U\); begin at \(\sqrt H\), so \(U\gg_\theta y^{1/4}\). The rest \(q>Q\) form one last group. At least one group contains \(\gg H/\log P\) distinct assigned pairs.
+
+\subsection{The three counting bounds}\label{the-three-counting-bounds}
+
+\textbf{Very large primes.} For fixed \(a,b,k\), varying \(c\) over its interval makes \(ak^2+bk+c\) run over an interval of length \(O(C)\) inside \([1,X]\), \(X\ll_\theta y\sqrt P\); restricting to the positive portion can only decrease the count. The number divisible by \(q^2\) for some \(q>Q\) is
+\[
+ \ll C/Q+X^{1/3}+C(1+\log X)/X^{1/3}.
+\]
+Indeed for \(Q<q\le W=X^{1/3}\) sum \(O(C/q^2+1)\). Above \(W\), write the value as \(h q^2\), \(h\le X/W^2\); the \(q\)-interval has at most \(1+O(C/(hW))\) integers. This upper bound also works when \(Q>W\) by enlarging the remaining large-prime set. Sum over \(k\) and divide by \(\gg H/\log P\). After normalization by \(C\), the proportion is \(O((\log P)^2 y^{-1-\delta})\), if \(\delta\) is sufficiently small in terms of \(\epsilon\), because \(C\gg\sqrt P\) and \(y\le P^{1/5-\epsilon}\).
+
+\textbf{Smaller dyadic blocks, \(U\le y^{1/2+\delta}\).} Fix \(a,b\). For a fixed list of \(j\) distinct \(q_i\asymp U\) and \(j\) distinct \(k_i\le H\), the conditions on \(c\) specify a single class modulo \(\prod_i q_i^2\). Counting such lists then dividing by the \(\gg_j (H/\log P)^j\) available to each exception gives, relative to the interval length \(C\), at most
+\[
+ O_j((\log P)^j(U^{-j}+U^j/C)).
+\]
+Choose the least \(j\) with \(U^j\ge y^{1+4\delta}\). Uniformly \(j\le6\) for large \(P\) and small \(\delta\), since \(U\gg_\theta y^{1/4}\). Also \(U^j\le y^{3/2+5\delta}\). Since \(C\gg\sqrt P\) and \((5/2+6\delta)(1/5-\epsilon)<1/2\) for sufficiently small \(\delta>0\), the bound is \(O((\log P)^6y^{-1-\delta})\).
+
+\textbf{Larger dyadic blocks, \(U>y^{1/2+\delta}\).} Now let \(b,c\) both vary for a fixed \(a\). Two distinct assigned \(q_1,q_2\asymp U\) with distinct \(k_1,k_2\le H\) impose an affine lattice on \((b,c)\) of index \(q_1^2q_2^2\) by CRT on \(c\). Its difference lattice has shortest vector in the sup norm at least \(c_1 U^2/H\). Indeed for a smaller vector \((v,w)\), the two congruences \(k_i v+w=0\bmod q_i^2\) would both be equalities in the integers, forcing \(v=w=0\).
+
+In a rectangle of dimensions \(O(a),O(C)\), that coset therefore has
+\[
+ O(1+CH/U^2+aC/U^4)
+\]
+points. If the differences of its points span one line, use the shortest-vector bound on its diameter \(O(C)\). If they span two dimensions, choose two independent differences in the centered rectangle, of determinant \(h\); their parallelogram is inside a fixed rectangular dilate, giving \(O(aC/h)\) translates per coset of their span. Its index inside the difference lattice is \(h/(q_1^2q_2^2)\). Summing the resulting bound over \(\ll U^2H^2\) ordered choices, and dividing by \(\gg(H/\log P)^2\), gives a relative contribution
+\[
+ O((\log P)^2(U^{-2}+U^2/(aC)+H/a)).
+\]
+The first two terms are \(O(y^{-1-\delta})\), since \(U\le Q\), \(aC=P\), and \(y\le P^{1/5-\epsilon}\). For the last term, recall that each fixed \(a\) has comparison weight \(aC=P\). Uniformly in the block (set it empty for an inapplicable \(a\)),
+\[
+ \frac1{\sqrt P}\sum_{c_2\sqrt P/y\le a\le c_3\sqrt P}\frac{H}{a}
+ \ll_\theta \frac{\sqrt{y\sqrt P}}{\sqrt P}
+        \sum_{a\ge c_2\sqrt P/y}a^{-3/2}
+ \ll_\theta y/\sqrt P\ll y^{-1-\delta}.
+\]
+The dyadic block endpoints may vary with \(a\) through \(\sqrt H\): group them by their ordinal index from the initial endpoint, retaining at most \(O(\log P)\) groups. All displayed bounds are uniform within each group.
+
+\subsection{Passing back to prime characteristics}\label{passing-back-to-prime-characteristics}
+
+Summing over both branches, all \(a\), and blocks gives
+\[
+ \sum_{P\le p\le2P} E_p(y,\theta)
+ \ll_{\epsilon,\theta} P^{3/2}(\log P)^7y^{-1-\delta}.
+ \tag{2}
+\]
+Each counted triple determines at most one \(p\) per branch. Discarding primality loses at most the logarithmic factor resulting from division by \(\#\{p\asymp P\}\asymp P/\log P\). Consequently the prime-average of \(y E_p/\sqrt p\) is \(O((\log P)^8 y^{-\delta})\). Choose \(A>12/\delta\). On a fixed-ratio \(1+\theta\) mesh in the stated range, Markov's inequality and summation make all these quantities \(o(1)\) in density. The ratio \(\sqrt p/R_p\) is tight in probability by the positive limiting random Euler product for \(L_{\rm odd}\) in \hyperref[sec-rational-almost-all]{Small arithmetic windows at almost all primes}. Thus each exceptional proportion relative to rational \(j\)'s is \(o(1/y)\) on the mesh. Monotonicity interpolates the full upper-tail CDF between adjacent thresholds. Decreasing the fixed \(\theta\) arbitrarily and using the simultaneous first-axis asymptotics proves (1).
+
+\section{The prime-dependent arithmetic mean}\label{sec-rational-mean}
+
+For a density-one proportion of the primes \(P\le p\le2P\), the uniform mean over the rational geometric supersingular \(j\)-invariants satisfies
+\[
+ \boxed{\quad
+ \frac{\mathbb E_{\rm rat} f}{\sqrt p\log p}
+ =\frac{3(1-J_1(p))}{\pi}+o(1).
+ \quad}\tag{1}
+\]
+The prime-dependent coefficient \(J_1(p)\) is the survival probability of a single primitive direction under the local marks in \hyperref[sec-rational-model]{The marked planar limiting law}. Its relation to the small-window slope is \(3J_1(p)/(2\pi)=\kappa_{p\bmod8}H_p\). Thus the support bands of \hyperref[sec-horizontal-law]{Horizontal laws of the local signs} also determine the horizontal distribution of the normalized means, by the affine map \(s\mapsto3/\pi-2s\).
+
+More precisely, for any fixed \(\alpha>0\) and any \(Y(P)\to\infty\), in density and uniformly throughout
+\[
+ (\log P)^\alpha\le y\le 4\sqrt p/Y(P),\qquad
+ \Pr_{\rm rat}(f>y\sqrt p)
+ =\frac{K_p+o(1)}{y},\qquad K_p=\frac6\pi(1-J_1(p)).
+ \tag{2}
+\]
+Only the nonempty interval is in question. These results describe individual conditional distributions at most primes, including the modulus-dependent coefficient. For every sufficiently large prime without a density exception, \hyperref[sec-raw-axis]{All primitive first-axis multiplicities} supplies the weaker positive mean lower bound.
+
+\subsection{Completing the polynomial window}\label{completing-the-polynomial-window}
+
+Write \(L=\log P\) and retain \(E_p(y,\theta)\), the exceptional count of \hyperref[sec-rational-middle-tail]{The horizontal square sieve}. Fix \(0<\theta<1/4\) for the geometric slack. We improve the bound there for
+\[
+ P^{1/10}\le y\le P^{1/4}L^{-9/10}.
+\]
+For an actual exceptional binary form and its \(H\asymp_\theta\sqrt{y\sqrt P/a}\) transverse candidates, the number surviving the dyadic test and all odd \(q\le R=cH\log H\) is still \(\gg H\). Indeed the cost of these odd primes is at most \((\pi^2/4-2)H+2\pi(R)\). Since \(\pi^2/4-2<1/2\), choose \(c>0\) sufficiently small and use the elementary upper bound for \(\pi(R)\). Every \(q>R\) hits at most two candidates. We may therefore select \(\gg H\) distinct pairs whose primes and candidate indices are both distinct.
+
+Put \(Q=yL^4\), \(X=C_\theta y\sqrt P\), retaining \(C=P/a\) for the length scale of the \(c\)-coordinate. For fixed \(a,b,k\), the number of \(c\)'s for which a square \(q^2\) with \(q>Q\) divides \(ak^2+bk+c\) is
+\[
+ O_\theta(C/Q+X^{1/3}).
+ \tag{3}
+\]
+For clarity, in any interval \([M,M+C']\subset[1,X]\) of length \(C'=O(C)\), put \(W=X^{1/3}\). The primes \(Q<q\le W\) cost \(O(C/Q+W)\). For \(q>W'=\max(W,Q)\), write the value as \(h q^2\), where \(h\le(M+C')/(W')^2\). The possible integers \(q\) form an interval whose length is \(C'/(\sqrt h(\sqrt{M+C'}+\sqrt M))\). Summing lengths and rounding errors gives \(O(C'/W'+X/(W')^2)\). This proves (3), including intervals close to zero. The total contribution of forms with at least a fixed positive fraction of their \(H\) assignments above \(Q\), relative to the comparison box at fixed \(a,b\), is \(O_\theta(1/Q+X^{1/3}/C)\).
+
+All other exceptions have \(\gg H\) assignments among the \(O(L)\) dyadic blocks between \(R\) and \(Q\). If \(h_i\) of their assignments fall in block \(i\), Cauchy--Schwarz gives \(\sum_i h_i(h_i-1)\gg H^2/L\), since \(H\gg P^{1/20}\). Sum the ordered pairs across the blocks and divide the total only once by \(H^2/L\). On a block of size \(U\), both primes have \(\ll U/\log U\) choices. The index and minimum of the two-congruence affine lattice in \((b,c)\) were proved in \hyperref[sec-rational-middle-tail]{The horizontal square sieve}. Its number of points is \(O(1+CH/U^2+aC/U^4)\) for fixed \(a,k_1,k_2,q_1,q_2\). Relative to \(aC\), the resulting bound at fixed \(a\) is
+\[
+ \ll L\sum_U\left(\frac1{U^2(\log U)^2}
+             +\frac{U^2}{P(\log U)^2}
+             +\frac{H}{a(\log U)^2}\right)
+ \ll_\theta \frac1{H^2 L^3}+\frac{Q^2}{P L}+\frac Ha .
+\]
+Here \(\log U\asymp_\theta L\), \(R\gg_\theta H L\); the first two geometric sums are dominated by their respective ends. When \(R>Q\), the sum is simply empty. As in the companion proof, averaging over \(a\) gives \(H/a\ll_\theta y/\sqrt P\) on average, while \(H^2\gg_\theta y\) for every \(a\). The integer comparison boxes sum to \(O_\theta(P^{3/2})\). Dividing by the prime count and by \(\sqrt p\), the total average obstruction is bounded by
+\[
+ \mathbb E_{p\asymp P}\frac{y E_p(y,\theta)}{\sqrt p}
+ \ll_\theta \frac1{L^3}
+  +L P^{-1/3} y^{4/3}
+  +\frac1{L^2}
+  +\frac{y^3L^8}{P}
+  +\frac{L y^2}{\sqrt P}.
+ \tag{4}
+\]
+For the first term use \(yL/Q=L^{-3}\), and for the second use \(C\gg\sqrt P\). On a fixed-ratio \(1+\theta\) mesh there are \(O_\theta(L)\) points. The two purely logarithmic terms sum to \(o(1)\). The other terms are powers of \(y\), so their sums are bounded by constants depending on \(\theta\) times their values at the top endpoint. At that endpoint they are \(O(L^{-1/5})\), \(O(P^{-1/4}L^8)\), \(O(L^{-4/5})\), respectively. Hence the whole sum of (4) tends to zero. Markov's inequality, tightness of \(\sqrt p/R_p\), monotonicity and then \(\theta\downarrow0\) give (2) in this middle range.
+
+\subsection{Lower logarithmic thresholds}\label{lower-logarithmic-thresholds}
+
+For \((\log P)^\alpha\le y\le(\log P)^A\), with \(A\) any fixed constant, the one-variable CRT moments of \hyperref[sec-rational-middle-tail]{The horizontal square sieve} admit arbitrary fixed order. Here are the bounds needed to account for the loss from dropping primality. Choose fixed \(M>1+4/\alpha\), put \(Q=y^M\), and discard the \(q\le\sqrt H\) deterministically as before. The very large \(q>Q\) group costs \(O(C/Q+X^{1/3})\) per candidate by (3). If at least a fixed positive fraction of all assignments is in this group, divide by \(\gg H\). Otherwise one of only \(O_M(1+\log y)\) dyadic blocks with \(U\gg_\theta y^{1/4}\) contains \(\gg_M H/(1+\log y)\) distinct pairs. In that block take the least \(j\) with \(U^j\ge y^M\); then \(j\le 5M+2\) for large \(P\), and \(U^j\ll y^{2M}\). The normalized CRT bound per block is
+\[
+ O_{M,\theta}((1+\log y)^j(y^{-M}+y^{2M}/C)).
+\]
+This time all powers of \(1+\log y\) are \(O_{M,A,\theta}((1+\log L)^{5M+4})\), and \(y^{2M}\le L^{2MA}\). Multiplying by \(yL\) accounts for the relative tail scale and the loss from counting all integers in place of primes. The largest inverse-power term is at most \(L^{1-\alpha(M-1)}(1+\log L)^{5M+4}\); the terms with a negative power of \(P\) vanish faster than any inverse power of \(L\). These estimates still vanish on summing over the \(O_{\alpha,A,\theta}(1+\log L)\) geometric mesh points. Thus (2) holds throughout this logarithmic range.
+
+\subsection{Joining the estimates and integrating}\label{joining-the-estimates-and-integrating}
+
+Use \hyperref[sec-rational-middle-tail]{The horizontal square sieve}, for example with \(\epsilon=1/40\), between its fixed logarithmic cutoff and \(P^{7/40}\), overlapping the middle range of (4). The large range of \hyperref[sec-rational-far-tail]{The far arithmetic tail} starts at \(p^{1/4}(\log p)^{-\beta}\). Taking \(\beta=19/20\) makes this smaller than \(P^{1/4}L^{-9/10}\) for all \(P\le p\le2P\) once \(P\) is sufficiently large. The uniform lower bound on all intervals follows from \hyperref[sec-rational-almost-all]{Small arithmetic windows at almost all primes}, with a harmless slack such as \(Y/2\) for endpoint rounding. There are only finitely many joins. This proves (2).
+
+Take \(\alpha=1/2,\ Y=L\). Integration over the interval in (2) contributes \((K_p/2+o(1))\log p\) to \(\mathbb E_{\rm rat}(f/\sqrt p)\), since \(\log L=o(\log p)\). The low end contributes at most \(\sqrt L\). At the upper end, (2)--(3) of \hyperref[sec-rational-far-tail]{The far arithmetic tail} imply that every contributing curve has nonfundamental first norm \(d\ll L\) and \(f\ll p/d\). By the exact multiplicity formulas in \hyperref[sec-raw-axis]{All primitive first-axis multiplicities}, there are \(O(\tau(d))\) rational curves with a given such \(d\). The upper-end remainder of the normalized mean is therefore
+\[
+ O\!\left(\frac{\sqrt p}{R_p}\sum_{d\ll L}\frac{\tau(d)}d\right)
+ =O\!\left(\frac{\sqrt p}{R_p}(1+\log L)^2\right)
+ =o(\log p)
+\]
+in density, again by tightness of \(\sqrt p/R_p\). This proves (1).
+
+\section{All diverging windows and the moment transition}\label{sec-rational-moments}
+
+Write \(Y_j=f(j)/\sqrt p\), \(R_p=\#SS(\mathbb F_p)\), and \(K_p=6(1-J_1(p))/\pi\). Uniformly for arbitrary \(u(P),v(P)\to\infty\), at a density-one proportion of \(P\le p\le2P\),
+\[
+ \sup_{u(P)\le y\le4\sqrt p/v(P)}
+ \left|y\Pr_{\rm rat}(Y_j>y)-K_p\right|=o(1)
+ \tag{1}
+\]
+whenever the interval is nonempty. This improves the lower threshold in \hyperref[sec-rational-mean]{The prime-dependent arithmetic mean}; the upper threshold and the mean asymptotic there are unaltered.
+
+\subsection{Prime counting at the small end}\label{prime-counting-at-the-small-end}
+
+Only \(u(P)\le y\le L=\log P\) needs another argument. Follow the notation of the logarithmic-window section in \hyperref[sec-rational-mean]{The prime-dependent arithmetic mean}, put \(Q=y^4\), and keep the prime condition when the congruence modulus is small. For fixed ordinary form coefficients \(a,b\) and branch \(m\in\{1,4\}\), write \(C=P/a\). Specifying \(c\bmod N\) forces the associated prime \(p=m^2(4ac-b^2)/16\) into one residue modulo \(aN/\gcd(aN,4)\): subtracting two such relations gives \(4(p-p')=m^2a(c-c')\). If the residue is non-coprime and the modulus is \(<P\), there are no eligible primes. When \(N\le P^{1/8}\), \(a\ll\sqrt P\), the Brun--Titchmarsh bound on the dyadic interval gives
+\[
+ \#\{c\text{ in the specified class yielding }P\le p\le2P\}
+ \ll \frac{C}{N L}\frac{a}{\varphi(a)}\frac{N}{\varphi(N)} .
+ \tag{2}
+\]
+Indeed the modulus is \(\asymp aN\) and the linear relation is injective in \(c\). This uses \href{https://doi.org/10.1112/S0025579300004708}{Montgomery--Vaughan, \emph{The large sieve} (1973)}. The average of \(a/\varphi(a)\) over \(a\le t\) is bounded, as follows by expanding \(a/\varphi(a)=\sum_{d\mid a}\mu^2(d)/\varphi(d)\) and using the convergent Euler product for \(\sum\mu^2(d)/(d\varphi(d))\).
+
+The deterministic geometry again leaves \(\gg H\) distinct assignments \(k,q\) with \(q>\sqrt H\) and \(\sqrt y\ll H\ll y\). Suppose a positive fraction have \(q>Q\). For \(Q<q\le P^{1/16}\) specialize (2) to \(N=q^2\) for each \(k\), sum \(1/q^2\ll1/Q\), and divide by \(\gg H\). For \(q>P^{1/16}\) use the integer interval estimate (3) in \hyperref[sec-rational-mean]{The prime-dependent arithmetic mean} with \(Q'=P^{1/16}\); this costs \(O(CP^{-1/16}+X^{1/3})\) at fixed \(k\), with \(X\ll y\sqrt P\). The loss from discarding primality here is a logarithm against a power saving in \(P\).
+
+Otherwise a block \(U<q\le2U\) with \(U\gg_\theta y^{1/4}\) carries \(\gg H/(1+\log y)\) distinct assignments. For the least \(j\) with \(U^j\ge y^4\) one has \(j\le22\) for large \(y\), \(U^j\le y^8\). Each choice of \(j\) primes and \(j\) indices fixes \(c\) modulo \(N=\prod q_i^2\ll y^{16}\), which meets (2). The factor \(N/\varphi(N)=O(1)\) uniformly for this fixed-order list. After summing and dividing by the available factorial number of assignments the bound per \(a,b\), including the choice of block, is
+\[
+ \ll_\theta \frac C L\frac{a}{\varphi(a)}
+       (1+\log y)^{24}y^{-4}.
+\]
+The underlying \(a,b\)-boxes have \(O(a)\) possible \(b\)'s per \(a\) and \(aC=P\); the factor \(a/\varphi(a)\) therefore costs only an absolute constant on summation. With uniform prime averaging, the resulting mean of \(yE_p(y,\theta)/\sqrt p\) is at most
+\[
+ O_\theta((1+\log y)^{24}y^{-3})+O(P^{-1/20})
+\]
+for \(u(P)\le y\le L\). The power-saving error absorbs fixed powers of \(\log P\). On a fixed-ratio mesh starting at \(u(P)\to\infty\), the sum of these bounds tends to zero. The same first-axis approximation, tightness and monotone interpolation as in \hyperref[sec-rational-mean]{The prime-dependent arithmetic mean} prove (1).
+
+\subsection{Moments}\label{moments}
+
+Let \(M_s(G_p)\) be the \(s\)th moment of the prime-specific model variable with CDF \(G_p\). For \(d<2\sqrt p\), let \(a_p(d)\) denote the exact rational shortest-axis multiplicities from \hyperref[sec-raw-axis]{All primitive first-axis multiplicities}. Define
+\[
+ W_s(p)=\sum_{\substack{d<2\sqrt p\\-d\text{ nonfundamental order discriminant}}}
+          a_p(d)(4/d)^s.
+\]
+For each fixed \(s>0\) the following statements hold.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Range & Asymptotic & Characteristics \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(0<s<1\) & \(\mathbb E_{\rm rat}Y_j^s=M_s(G_p)+o(1)\) & density one \\
+\(s=1\) & \(\mathbb E_{\rm rat}Y_j/\log p=K_p/2+o(1)\) & density one \\
+\(1<s<2\) & \(p^{-s}\sum_j f(j)^s=W_s(p)+o(1)\) & density one \\
+\(s\ge2\) & \(p^{-s}\sum_j f(j)^s=W_s(p)+o(1)\) & all primes \\
+\end{longtable}
+}
+
+Here \(W_s(p)\) is uniformly bounded because \(a_p(d)\ll\tau(d)\) and \(s>1\). The errors in the last two rows are additive, allowing \(W_s(p)\) itself to approach zero along special prime sequences. The arithmetic upper moments and the limiting model moments use different normalizations.
+
+For \(0<s<1\), integrate the fixed-\(y\) CDF convergence of \hyperref[sec-rational-model]{The marked planar limiting law} on compact intervals by dominated convergence (also for the varying \(G_p\)). To control large \(y\), first fix \(B\) large and use (1) up to \(4\sqrt p/L\). More explicitly, the double limit as \(B\to\infty\) of the upper density of primes failing a fixed tolerance on \([B,4\sqrt p/L]\) is zero. Otherwise a diagonal choice \(B(P)\to\infty\) would contradict (1). The integral of \(s y^{s-1}/y\) from \(B\) to infinity is \(O_s(B^{s-1})\). The model has the same uniform bound by \hyperref[sec-rational-tail]{The cusp constant of the planar model}. Arithmetic curves beyond the top cutoff have nonfundamental \(d\ll L,\ f\ll p/d\) by \hyperref[sec-rational-far-tail]{The far arithmetic tail}, so their contribution to \(\mathbb E Y_j^s\) is
+\[
+ O_s\left(\frac{\sqrt p}{R_p}p^{(s-1)/2}
+     \sum_{d\ll L}\frac{\tau(d)}{d^s}\right)=o(1)
+\]
+in density. This proves the first row. The second is \hyperref[sec-rational-mean]{The prime-dependent arithmetic mean}.
+
+For \(s>1\), the \(d\le L\) curves with nonfundamental shortest line have \(f=(4p/d)(1+o(1))\) uniformly by the one-line sieve. Their total normalized contribution is \(W_s(p)+o(1)\), the omitted range bounded by \(O_s(\sum_{d>L}\tau(d)/d^s)=o(1)\). Curves with fundamental first norm satisfy \(f=d\ll\sqrt p\), and contribute \(O_s(R_p p^{-s/2})=o(1)\) even using \(R_p\ll\sqrt p\log p\). All remaining curves have \(f\ll p/L\) by the two deterministic estimates of \hyperref[sec-rational-far-tail]{The far arithmetic tail}. On these curves, the layer-cake integral for \(p^{-s}\sum f^s\) up to \(y\le \log P\) is \(O_s(R_p p^{-s/2}L^s)=o(1)\). Between \(\log P\) and \(O(\sqrt p/L)\), (1), applied with a suitable constant times \(L\) in the upper-cutoff denominator, makes the integral \(O_s((R_p/\sqrt p)L^{1-s})=o(1)\) in density by upper tightness. This proves the third row.
+
+For \(s\ge2\), extend the near-axis sum to \(d\le p^{1/4}(\log p)^\gamma\), with fixed \(1/2<\beta<\gamma<1\). The same uniform one-line approximation and absolute convergence give \(W_s(p)+o(1)\) for all primes. The other nonfundamental first norms have \(f\le p^{3/4}(\log p)^{-\beta}\), hence contribute
+\[
+ O_s\left(p^{1/2-s/4}(\log p)^{1-\beta s}\right)=o(1)
+\]
+using only the elementary upper bound for \(R_p\). This proves the final row.
+
+\section{Horizontal laws of the local signs}\label{sec-horizontal-law}
+
+Let \(S_p=\kappa_{p\bmod8}H_p\), the initial rational CDF slope in \hyperref[sec-rational-law]{The arithmetic slope in the disjoint-axis window}. Fix \(0<y\le2\). Sample primes uniformly from \([P,2P]\), possibly within any single odd residue class modulo 8. The slopes \(S_p\) and the observed fractions \(\Pr_{\rm rat}(f\le y\sqrt p)/y\) have the same limiting distribution. It has a smooth compactly supported density. Retaining \(p\bmod8\) yields two disjoint intervals in its support; mixing all primes fills one interval.
+
+Put \(r_q=1-2/[q(q+1)]\), \(R=\prod_{q\ge5}r_q\) over primes, and
+\[
+ B_1=B_5=\frac5{4\pi},\qquad B_3=\frac9{8\pi},\qquad B_7=\frac1\pi .
+\]
+Conditional on \(p\equiv i\bmod8\), the exact support is
+\[
+ [B_i(5/6)R,\ B_i(5/6)]\ \cup\ [B_iR,\ B_i].
+ \tag{1}
+\]
+The odd-prime signs at 3 on the two bands are respectively \(+1,-1\). Every open subinterval of either band has positive limiting frequency, and the density has no atoms at the endpoints. For \(p\equiv1\bmod8\), in particular, fixing \(p\bmod24\) selects an entire band. Without the modulo-eight condition the support is exactly \([5R/(6\pi),5/(4\pi)]\), approximately \([0.225211,0.397887]\). The separate bands, to six decimals, are
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}rll@{}}
+\toprule\noalign{}
+\(p\bmod 8\) & \((-p/3)=+1\) & \((-p/3)=-1\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 or 5 & \([0.281514,0.331573]\) & \([0.337816,0.397887]\) \\
+3 & \([0.253362,0.298416]\) & \([0.304035,0.358099]\) \\
+7 & \([0.225211,0.265258]\) & \([0.270253,0.318310]\) \\
+\end{longtable}
+}
+
+\textbf{Proof.} The prime number theorem in fixed progressions and quadratic reciprocity give independent fair limiting signs at any finite list of odd primes, also after fixing \(i\bmod8\). Truncating the uniformly convergent product, one obtains the law of \(B_i\prod_{q>2}r_q^{\xi_q}\) for independent Bernoulli variables \(\xi_q\) with both outcomes of probability \(1/2\). The factor at \(q=p\) is \(1+O(p^{-2})\) relative to the all-inert baseline. The CDF assertion follows from the power-saving estimate of \hyperref[sec-rational-law]{The arithmetic slope in the disjoint-axis window}.
+
+Write \(b_q=-\log r_q\). At \(q=3\), \(b_3>\sum_{q\ge5}b_q\) since \(R>5/6\), already shown by a rational lower bound in the companion proof. At every \(q\ge5\), \(b_q<\sum_{\ell>q}b_\ell\). For \(q=5,7,11,13,17,19,23\), direct multiplication gives \(\prod_{q<\ell\le q_{+4}} r_\ell<r_q\), where \(q_{+4}\) is the fourth next prime. For \(q\ge29\), the next two primes are at most \(6q/5\) and \(36q/25\). Since \(b_q<2/q^2\), and \(b_\ell\ge2/(\ell(\ell+1))\), the two later terms have sum at least
+\[
+ \frac{2}{q^2}\frac{25}{26}\left((5/6)^2+(5/6)^4\right)>\frac{2}{q^2}.
+\]
+The prime-interval bound is due to \href{https://doi.org/10.3792/pja/1195570997}{Nagura (1952)}.
+
+All subsums \(\sum_{q\ge5}\epsilon_qb_q\) thus fill the entire interval \([0,\sum_{q\ge5}b_q]\): at each step the two intervals for the remaining tail overlap, so an arbitrary target can be retained recursively. Every point obtained is in the probability support because every finite sequence of signs has positive measure and the tail tends uniformly to zero. Restoring \(q=3\) and exponentiating proves (1). For the unconditional support, the six upper endpoints after multiplication by \(\pi\) are \(5/6,15/16,1,25/24,9/8,5/4\), in increasing order; the corresponding lower endpoint multiplies each by \(R\). Adjacent intervals overlap since \(R\le r_5r_7r_{11}=39/44<8/9\), the smallest ratio of adjacent upper endpoints. Endpoints displayed numerically are approximations; an independently controlled product follows by truncating beyond \(Q\) and bounding the missing sum of \(1-r_q\) by \(2/Q\).
+
+Finally, the characteristic function of \(\sum_{q\ge5}\xi_qb_q\) has absolute value \(\prod_{q\ge5}|\cos(tb_q/2)|\). For \(\sqrt{|t|}\le q\le\sqrt{2|t|}\) and large \(|t|\), the cosine argument has absolute value between \(0.45\) and \(1.05\). By the prime number theorem there are \(\gg\sqrt{|t|}/\log |t|\) such primes. The characteristic function therefore decays as \(\exp(-c\sqrt{|t|}/\log |t|)\), so Fourier inversion after multiplication by any polynomial gives a \(C^\infty\) density. Mixing the finitely many dyadic and ternary components, and exponentiating on a compact interval bounded away from zero, preserve smoothness.
+
+\subsection{A horizontal full CDF}\label{a-horizontal-full-cdf}
+
+If the sampling experiment selects a prime uniformly first and then selects a rational \(j\) uniformly at that prime, \hyperref[sec-rational-model]{The marked planar limiting law} gives one annealed limiting CDF at all fixed \(y>0\). At each odd prime independently, with probability \(1/2\) impose the split two-line exclusion and otherwise impose no exclusion. The content-four branch has probability \(3/16\), the average of \(0,1/4,0,1/2\); the real shape is Haar. This follows by the same fixed-modulus truncation and the uniform large-square bound. Its upper tail is \(6(1-\mathbb E J_1)/(\pi y)+O(y^{-3})\) by \hyperref[sec-rational-tail]{The cusp constant of the planar model}. Selecting uniformly among all pairs \((p,j)\) would reweight primes by their class numbers and defines a different sampling experiment.
+
+\subsubsection{Uniform sampling of all rational pairs}\label{uniform-sampling-of-all-rational-pairs}
+
+Select \((p,j)\) uniformly among all rational supersingular geometric \(j\)-invariants for primes \(P\le p\le2P\). For every fixed \(y>0\), the limiting CDF of \(f/\sqrt p\) is again the planar model with independent local marks. The content-four branch now has probability \(1/4\). Independently at each odd \(\ell\), impose the split two-line exclusion with probability \((1+1/\ell)/2\). The four characteristic classes modulo 8 have probabilities \(3/16,4/16,3/16,6/16\), respectively. The formula (1) for the support of the initial slope at fixed \(p\bmod8\) still holds for this weighted sampling, and its smoothness proof applies since the finitely tilted Bernoulli parameters stay uniformly bounded away from 0 and 1.
+
+Here are details of the prime weighting. Write \(L_{\rm odd}=L(1,\chi_{D_p})(1-\chi_{D_p}(2)/2)\). For any prescribed dyadic class and fixed signs \(\chi_p(\ell)=s_\ell\) at a finite set \(S\) of odd primes, averaging \(L_{\rm odd}\) over the primes in those classes yields the limit
+\[
+ \frac{\pi^2}{8}\prod_{\ell\in S}(1+s_\ell/\ell).
+ \tag{2}
+\]
+This also holds when primes are weighted by \(\sqrt p\). To verify the unweighted assertion, truncate \(\sum_{n\ {\rm odd}}\chi_{D_p}(n)/n\) at \(N=P^{1/3}\) with a uniform \(O(P^{-\eta})\) error, using Burgess and partial summation as in \hyperref[sec-rational-law]{The arithmetic slope in the disjoint-axis window}. Write \(n=dm^2\) with \(d\) odd squarefree. The coefficient of \(\chi_p(d)\) is \(a_d=d^{-1}\sum_{m\le\sqrt{N/d},\ m\ {\rm odd}}m^{-2}\ll1/d\). By reciprocity \(\chi_p(d)=(-1/d)(p/d)\), where \((\,\cdot\,/d)\) is primitive of conductor \(d\). On each dyadic block \(D<d\le2D\le 2N\), the dual classical large sieve, summed over all integers in \([P,2P]\), bounds the total square by
+\[
+ O((P+D^2)\sum_{d\asymp D}|a_d|^2)=O(P/D).
+\]
+After dividing by the number of primes in the prescribed fixed progressions, the root mean square is \(O_S(\sqrt{\log P/D})\). Summing its geometric tail from \(D>(\log P)^4\) gives \(o(1)\). For \(d\le(\log P)^4\), Siegel--Walfisz in progressions gives cancellation uniform even after the fixed conditions, unless every prime factor of \(d\) belongs to \(S\). The latter finitely many terms have fixed sign \(\prod_{\ell\mid d}s_\ell\), and \(a_d\to\pi^2/(8d)\), which sums to (2). The same large-sieve bound works on the whole dyadic interval with a bounded positive weight. For small \(d\), partial summation of Siegel--Walfisz applies to the smooth weight \(\sqrt{p/P}\). This establishes the weighted assertion.
+
+The rational total at \(p\) has the form \((\sqrt p/\pi)L_{\rm odd}\,c_p/(1-\chi_{D_p}(2)/2)\). The four remaining dyadic multipliers are \(1,4/3,1,2\). They give the stated normalized class weights. Formula (2) tilts each odd-prime sign independently by \(1+s_\ell/\ell\), giving probability \((1+1/\ell)/2\) for a split prime. Averaging the branch probabilities \(0,1/4,0,1/2\) now gives \(1/4\). The finite-level model estimate holds at every sufficiently large prime, while the large-square error is uniform at fixed \(y\); multiplying by positive \(R_p\) and normalizing therefore proves the claim.
+
+\section{The pair-weighted mean}\label{sec-weighted-mean}
+
+Select a pair \((p,j)\) uniformly among all \(P\le p\le2P\) and all rational geometric supersingular \(j\)-invariants at the chosen prime. Then
+\[
+ \frac{\displaystyle\sum_{P\le p\le2P}\sum_{j\in SS(\mathbb F_p)}
+                     f(j)/(\sqrt p\log p)}
+      {\displaystyle\sum_{P\le p\le2P}R_p}
+ \longrightarrow \frac3\pi\left(1-\frac6{\pi^2}\right).
+ \tag{1}
+\]
+This uniformity of pairs differs from first sampling a prime uniformly and then a rational \(j\) there. Convergence in probability of the prime-wise mean alone does not justify taking this expectation. The following unnormalized \(L^1\) estimate also controls the exceptional primes:
+\[
+ \mathbb E_{p\asymp P}\left|
+ \frac{\sum_j f(j)}{p\log p}
+ -\frac{R_p}{\sqrt p}\frac{K_p}{2}
+ \right|\longrightarrow0.
+ \tag{2}
+\]
+
+\textbf{Short-axis counts before division.} Write \(L=\log P\), \(\mathcal B_p(t)=\#\{j:d_1\le t,\ d_1\text{ nonfundamental}\}\), and \(\nu_p=(R_p/\sqrt p)K_p/4\). The proof of \hyperref[sec-rational-almost-all]{Small arithmetic windows at almost all primes} gives
+\[
+ \mathbb E_{p\asymp P}\sup_{L/2\le t\le2\sqrt p}
+ |\mathcal B_p(t)/t-\nu_p|=o(1).
+ \tag{3}
+\]
+Indeed sum the individual mean-square bounds (5) of that note over a fixed-ratio mesh as there. Since the squared maximum is bounded by the sum of the squares, the maximum absolute error for each of the four multiplicative means tends to zero in \(L^2\) on that mesh; this holds for any divergent lower end such as \(\sqrt L/8\). On interpolation the additional error is \(O(\theta C_{p,V})\) for mesh ratio \(1+\theta\). The constants \(C_{p,V}\) are bounded in \(L^2\): the proof of \(L_{\rm odd}\) convergence there bounds its squared large-\(d\) tails in the large sieve and Siegel--Walfisz mean square, while its constant and small-\(d\) finite random sums are bounded in \(L^2\). The finite products \(H_p\) are uniformly bounded. The dyadic table can therefore be summed in \(L^1\): above \(2^e>\sqrt{L/2}\) but with argument still \(\ge\sqrt{L/2}/4\) the geometric total is \(O(L^{-1/2})\) in \(L^1\) after normalization; the smaller arguments contribute \(O(L^{-1/2}\log L)\) by the elementary divisor bound. Now send the fixed \(\theta\) to zero. Subtracting raw and fundamental counts in the disjoint-axis window proves (3).
+
+\textbf{Tail area in \(L^1\).} Denote by \(A_p(y)\) the number with \(f>y\sqrt p\). The first term in (2) is \((\log p)^{-1}\int_0^\infty A_p(y)/\sqrt p\,dy\). For \(\sqrt L\le y\le 4\sqrt p/L\) the forced nonfundamental first axes below \(t=4\sqrt p/y\) give \(A_p(y)\ge\mathcal B_p(\lceil t\rceil-1)\). Their normalized tail satisfies \(y\mathcal B_p(\lceil t\rceil-1)/\sqrt p=4\nu_p+o_{L^1}(1)\) uniformly by (3); the rounding error in the scale of \(t\) is negligible because \(t\ge L\) and \(\nu_p\) has bounded \(L^1\) norm.
+
+For the upper bound use a fixed small \(\theta\). On the same geometric meshes as \hyperref[sec-rational-mean]{The prime-dependent arithmetic mean}, in the small and middle ranges,
+\[
+ A_p(y)\le\mathcal B_p((1+\theta)t)+E_p(y,\theta).
+\]
+The estimates in that proof and \hyperref[sec-rational-middle-tail]{The horizontal square sieve} give \(\sum_{y\ {\rm on\ mesh}}\mathbb E_p[yE_p(y,\theta)/\sqrt p]=o(1)\), before any division by \(R_p\). The far range instead has the deterministic cutoff \(\mathcal B_p((1+o(1))t)\) from \hyperref[sec-rational-far-tail]{The far arithmetic tail}. At a moving end round the mesh thresholds outward by a factor at most \(1+\theta\); the cutoffs in (3) have slack and the overlaps of the three proof intervals are by powers of \(P\) or of \(L\). The CDF is monotone and mesh interval lengths are \(\theta y\). Comparing these floor and ceiling estimates and integrating shows that the absolute normalized central-area discrepancy from \((R_p/\sqrt p)K_p/2\) has upper expected limit \(O(\theta)\). Here \(\log(4\sqrt p/(L\sqrt L))=(1/2)\log p+O(\log L)\), \(\nu_p\) is bounded in \(L^1\), and (3) controls the same first moment of the error uniformly. Sending \(\theta\to0\) removes this slack.
+
+The part below \(\sqrt L\) is at most \(\sqrt L\,R_p/\sqrt p\) before dividing by \(\log p\), which tends to zero in this normalized \(L^1\) bound. Above \(4\sqrt p/L\), each contributing curve has nonfundamental \(d\ll L\) and \(f\ll p/d\). The upper-end integral before division by \(\log p\) is bounded for \emph{every} prime by \(O(\sum_{d\ll L}\tau(d)/d)=O((1+\log L)^2)\). This proves (2).
+
+Finally multiply (2) by the bounded smooth weight \(\sqrt{p/P}\). The prime-average \(R_p/\sqrt p\) with this weight stays bounded away from zero by the class-number average of \hyperref[sec-horizontal-law]{Horizontal laws of the local signs}. Thus the limit of the pair mean is the pair-weighted expectation of \(K_p/2=3(1-J_1(p))/\pi\). Its local averages are elementary. In this pair weighting the content-four probability is \(1/4\), giving dyadic acceptance \((3/4)(5/6)+(1/4)(1/2)=3/4\). The split sign at each odd prime occurs with probability \((1+1/\ell)/2\), and a split mark fails a given axis with probability \(2/(\ell(\ell+1))\). All these signs are independent horizontally, yielding acceptance \(\prod_{\ell>2}(1-\ell^{-2})=8/\pi^2\) at the odd places. Therefore \(\mathbb E_{\rm pairs}J_1=6/\pi^2\), proving (1). The pair-weighted initial CDF slope is \(9/\pi^3\), and its model tail constant is \(6(1-6/\pi^2)/\pi\).
+
+\subsection{Uniform prime followed by uniform rational curve}\label{uniform-prime-followed-by-uniform-rational-curve}
+
+There is a second, different horizontal expectation:
+\[
+ \mathbb E_{p\asymp P}\left[\frac1{R_p}\sum_j\frac{f(j)}{\sqrt p\log p}\right]
+ \ \longrightarrow\
+ \frac3\pi\left(1-\frac{37}{48}
+       \prod_{\ell>2}\left(1-\frac1{\ell(\ell+1)}\right)\right)
+ \simeq 0.332689.
+ \tag{4}
+\]
+To control the inverse factor \(\sqrt p/R_p\), apply Proposition 2.2 of \href{https://arxiv.org/abs/math/0206031}{Granville--Soundararajan, \emph{The distribution of values of \(L(1,\chi_d)\)}}, with conductor bound \(Q=8P\) and \(A=16\). Apart from \(Q^{1/8+o(1)}\) primitive characters, \(L(1,\chi)\) is its Euler product through \((\log Q)^{16}\), with a multiplicative error \(1+O(1/\log\log Q)\). The characters \(\chi_{D_p}\) for distinct \(p\) are primitive and different. For the nonexceptional ones Mertens' estimate and \((1+1/\ell)^{-1}\le (1-\chi(\ell)/\ell)^{-1}\) imply \(L(1,\chi_{D_p})\gg1/\log\log P\). Hence \(\sqrt p/R_p\ll\log L\) there. For the at most \(P^{1/4}\) exceptional primes for large \(P\), the deterministic bounds of \hyperref[sec-rational-far-tail]{The far arithmetic tail} give \(f<p\). Even the crude bound \(\sqrt p/\log p\) for the normalized mean makes their contribution to the unweighted prime expectation \(O(P^{-1/4})\).
+
+For clarity, before multiplying by this logarithm, keep the interpolation slack relative to the target. For each fixed-ratio mesh \(1+\theta\) in \(u\ge\sqrt{L/2}/4\), (5) of \hyperref[sec-rational-almost-all]{Small arithmetic windows at almost all primes} gives root-mean-square maximum error \(O_\theta(L^{-1/4}(1+\log L)^2)\) for the unnormalized multiplicative coefficients. This follows by taking the square root after summing the geometric \((1+\log u)^4/u\) terms and the \(O_\theta(L)\) copies of \(L/(\log P)^8\). Interpolating between adjacent mesh points contributes only \(O(\theta C_{p,V})\), where \(C_{p,V}\ll R_p/\sqrt p\). In the dyadic reassembly at \(t\ge L/2\) the geometric tail is \(O(C_{p,U}/\sqrt L)\) plus a mesh error of the preceding size; for the very lowest arguments the deterministic remainder is \(O(L^{-1/2}\log L)\). Consequently after division by \(R_p/\sqrt p\) on the good primes the common short-axis error is \(O(\theta)+o_{L^1}(1)\). The sum of the unnormalized exceptional tail areas on the meshes is \(o(1)\) as above; multiplying by \(\log L/\log p\) still gives \(o(1)\). The upper-end remainder after division by \(R_p/\sqrt p\) and by \(\log p\) is \(O((1+\log L)^3/L)\), and the part below \(\sqrt L\) contributes \(O(L^{-1/2})\). Sending \(\theta\to0\) proves that the difference of the normalized conditional mean and \(K_p/2\) tends to zero in \(L^1\) over the uniform primes.
+
+It remains to average the bounded local coefficient \(K_p/2\). For equally weighted primes the content-four probability is \(3/16\), so dyadic acceptance is \((13/16)(5/6)+(3/16)(1/2)=37/48\). Each odd prime is split with probability \(1/2\), independently in the horizontal limit, giving the product in (4). The distinction between (1) and (4) persists in the limit.
+
+\section{The rational extremal spectrum}\label{sec-rational-extrema}
+
+Let \(M_R(p)=\max_{j\in SS(\mathbb F_p)} f(j)\). At odd primes \(\ell\ne p\) use the splitting sign \(\chi_p(\ell)=(-p/\ell)\). For \(p\equiv1\bmod4\), let \(r\) be the first prime \(\ell\equiv3\bmod4\) with \(\chi_p(\ell)=+1\), and \(s\) the first prime \(\ell\equiv1\bmod4\) with that sign. Both exist by Dirichlet's theorem using quadratic reciprocity, since the mod-4 sign and the ramified quadratic character of discriminant \(-4p\) are independent. Then, over all large primes,
+\[
+ \frac{M_R(p)}p =
+ \begin{cases}
+  1/3+o(1),&p\equiv3\bmod4,\ \chi_p(3)=+1,\\
+  1/4+o(1),&p\equiv3\bmod4,\ \chi_p(3)=-1,\\
+  1/r+o(1),&p\equiv1\bmod8,\\
+  \max(1/r,\,1/(2s^2))+o(1),&p\equiv5\bmod8 .
+ \end{cases}
+ \tag{1}
+\]
+The public all-type maximum has a different additional block of slope \(3/8\) on \(p\equiv5\bmod8\). The common rational \(1/3\) example from discriminant \(-12\) and the bounded-\(d\) mechanism are already present in the repository's manuscript \emph{The least fundamental CM discriminant of a supersingular endomorphism ring}. Equation (1) resolves all rational-only components by the least permitted nonfundamental norm.
+
+\textbf{Proof.} For a bounded nonfundamental first norm \(d\), \hyperref[sec-rational-far-tail]{The far arithmetic tail} gives \(f/p=4/d+o(1)\) uniformly in its rational occurrences. Along any set of curves with \(d\to\infty\) one has \(f/p\to0\), by the same two deterministic sieve bounds; for a fundamental first norm \(f=d\ll\sqrt p\).
+
+To identify the first possible bounded nonfundamental \(d\), use the exact table of \hyperref[sec-raw-axis]{All primitive first-axis multiplicities} at \(d<2\sqrt p\). If \(p\equiv3\bmod4\), the norm 16 always occurs (the \(e=2,n=1\) row) and 12 occurs precisely if \(\chi_p(3)=+1\). Those are the only nonfundamental order discriminants through 16.
+
+If \(p\equiv1\bmod4\), every odd prime factor of a represented \(d\) is split. The possible odd \(d\) have \(d\equiv3\bmod4\), and are nonfundamental only if divisible by some odd square. Writing \(d=hq^2\) shows \(h\) necessarily contains a split \(3\bmod4\) prime, hence \(d\ge9r\). For \(d=4n\) with \(n\) odd the only allowed \(n\) are \(3\bmod4\); these always give nonfundamental \(d\), with smallest \(d=4r\). There are no \(16\mid d\). For \(d=8n\), \(n\) odd, nonfundamentality means \(n\) has an odd square factor. The \(p\equiv1\bmod8\) row requires \(n\equiv3\bmod4\), and therefore \(n\ge9r\). The \(p\equiv5\bmod8\) row requires \(n\equiv1\bmod4\). Its least possible square-divisible value is \(\min(r,s)^2\), since that is the square of the least split odd prime and itself qualifies. Comparing \(8\min(r,s)^2\) with \(4r\) gives \(\min(4r,8s^2)\). These norm rules give the claimed arithmetic candidates even when the formal least candidate is large: along a sequence on which it tends to infinity, no bounded nonfundamental first axis occurs, so \(M_R(p)/p\to0\). Along any bounded-candidate subsequence the exact formula applies eventually. This proves (1) over all primes.
+
+\subsection{Horizontal masses}\label{horizontal-masses}
+
+Let \(r_k\) and \(s_j\) be, respectively, the \(k\)-th prime \(3\bmod4\) and the \(j\)-th prime \(1\bmod4\), indexed from 1, and \(N_i(x)\) the number of primes \(\le x\) in the class \(i\bmod4\). Conditional on \(p\bmod8\), the limiting first-success indices on these two lists are independent and each has mass \(2^{-k}\) at index \(k\). This follows by fixed congruences; truncating at the first \(k\) entries misses probability \(2^{-k}\). Thus:
+
+\begin{itemize}
+\tightlist
+\item
+  \(p\equiv3,7\bmod8\) give conditional masses \(1/2,1/2\) at \(1/3,1/4\).
+\item
+  \(p\equiv1\bmod8\) gives conditional mass \(2^{-k}\) at \(1/r_k\).
+\item
+  \(p\equiv5\bmod8\) gives conditional mass \(2^{-k-N_1(\sqrt{r_k/2})}\) at \(1/r_k\) and \(2^{-j-N_3(2s_j^2)}\) at \(1/(2s_j^2)\). The two lists cannot coincide since \(r_k\) is odd.
+\end{itemize}
+
+Mixing the four odd classes with weights \(1/4\) yields a purely atomic horizontal limit. Its atoms \(1/3\) and \(1/4\) have respective masses \(1/2\) and \(1/4\), with the remaining mass on smaller slopes. Zero is a limit point of its support with zero probability. The statement concerns density of limits in isolating neighborhoods, and permits the finite value \(M_R(p)/p\) itself to lie slightly above the limiting atom.
+
+\section{Appendix. Disjoint fundamental atoms and the geometric left tail}\label{sec-thin-window}
+
+Internal proof note. The statements below concern the minimum over all negative fundamental CM discriminants of each geometric supersingular curve, in characteristics \(p\ge5\). Write \(f(E)\) for its absolute value, \(J_p\) for the number of geometric supersingular \(j\)'s, and \(R_p\) for the number of them in \(\mathbb F_p\). The two sampling laws are uniform geometric \(j\) and uniform Frobenius orbit.
+
+\subsection{Exact atoms in the disjointness range}\label{exact-atoms-in-the-disjointness-range}
+
+For a positive \(d\) with \(D=-d\) a fundamental discriminant, let \(h(D)\) denote its proper class number and \(\chi_D=(D/\,\cdot\,)\) the primitive quadratic character of conductor \(d\). If \(d<2\sqrt p\), then \(d<p\). Define
+
+\[
+ A_d(p)=h(D){\bf1}_{\chi_D(p)=-1},\qquad
+ r_d(p)=2^{t-1}{\bf1}_{(D_i/p)=\operatorname{sgn}D_i\ \forall i},
+\]
+
+where \(D=\prod_{i=1}^t D_i\) is the factorization into prime discriminants (including \(-4,8,-8\) when appropriate). Exactly \(A_d(p)\) geometric \(j\)'s, among them \(r_d(p)\) rational \(j\)'s, have \(f=d\). Thus the number of Frobenius orbits with \(f=d\) is \((A_d(p)+r_d(p))/2\).
+
+Indeed, for \(p>d\) inert, distinct CM \(j\)'s of discriminant \(D\) have distinct reductions. They are precisely the curves admitting the fundamental embedding. For split \(p\) there are none. Two distinct fundamental discriminants represented in one Gross lattice give independent vectors, since the only primitive vectors on a line are a single sign pair. The determinant of their rank-two lattice is a positive multiple of \(4p\) and at most the product of the represented norms. If both are at most \(d<2\sqrt p\), the product is strictly smaller than \(4p\). Thus all the degree-\(d\) hits are first hits. See \href{https://arxiv.org/html/2503.03478v1\#S2}{He--Korpal--Tran--Vincent, Proposition 2.4 and references} and \href{https://sxzz.whu.edu.cn/html/2022/2/20220203.htm}{Chen--Xue, Theorem 1.1}.
+
+For completeness, in the Hilbert class field \(H\) the relative Galois group is \(C=\operatorname{Cl}(D)\). Complex conjugation \(c\) acts by inversion. At an inert \(p\) a Frobenius element has the form \(gc\). Its action on the CM \(j\)'s indexed by \(C\) is \(a\mapsto ga^{-1}\) for a principal reference \(j\) fixed by \(c\). It fixes either zero or \(|C[2]|\) classes, the latter precisely for \(g\in C^2\). The fixed field of \(C^2\) is the genus field \(\mathbb Q(\sqrt{D_1},\ldots,\sqrt{D_t})\), on which equality of Frobenius and complex conjugation has exactly the displayed sign test. Gauss genus theory gives \(|C[2]|=2^{t-1}\). The sign test itself forces inertness because \(\prod_iD_i<0\).
+
+\subsection{Uniform statement for almost all characteristics}\label{uniform-statement-for-almost-all-characteristics}
+
+Let \(P\to\infty\), let \(p\) be uniform on primes in \([P,2P]\), and take any deterministic \(Y=Y(P)\to\infty\). For either sampling law within characteristic \(p\), denoted by \(\mu_p\),
+
+\[
+ \sup_{Y\le X<2\sqrt p}
+ \left|\frac{p\,\mu_p(f\le X)}{6C_h X^{3/2}}-1\right|
+ \longrightarrow 0\qquad\text{in probability over }p .
+\]
+
+An empty supremum is taken as zero. The statement also holds for the geometric classes weighted by the reciprocal of the number of automorphisms modulo signs. The class-number mean constant is
+
+\[
+ C_h=\frac{2}{\pi^3}\prod_{\ell}
+ \left(1+\frac{\ell}{(\ell+1)(\ell^2-1)}\right).
+\]
+
+Equivalently, \(6C_h=\pi\delta/3\) with
+\(\delta=(11/16)\prod_{\ell>2}(1-\ell^{-2}-\ell^{-3}+\ell^{-4})\).
+This is a relative lower-tail law at a probability tending to zero. It does not require a marked shape equidistribution theorem. For \(X\) bounded, the residue classes of \(p\) can affect even the presence of the smallest CM discriminant.
+
+\subsubsection{Proof}\label{proof}
+
+Write \(H(x)=\sum_{0<d\le x,\,-d\ {\rm fundamental}}h(-d)\). The negative-fundamental-discriminant class number mean gives \(H(x)\sim C_hx^{3/2}\). Its normalization comes from the density \(3/\pi^2\), the class number formula \(h(-d)=\sqrt d\,L(1,\chi_{-d})/\pi\) for \(d>4\), the limiting first moment \(\prod_\ell(1+\ell/((\ell+1)(\ell^2-1)))\), and partial summation. The two unit exceptions contribute \(O(1)\). Only this unweighted classical mean and the elementary \(h(-d)\ll\sqrt d\log(2d)\) enter the argument. See \href{https://www.math.tau.ac.il/~rudnick/courses/analytic\%20number\%20theory\%202022/meanvalues_of_\%20h\%28d\%29.pdf}{Z. Rudnick, mean values of class numbers, section on fundamental discriminants} and \href{https://arxiv.org/abs/math/0206031}{Granville--Soundararajan, averaged quadratic \(L\)-values}.
+
+Put \(S_p(x)=\sum_{d\le x}h(-d)\chi_{-d}(p)\), summing only over the same fundamental discriminants. Let \(\mathbf E_P\) denote the prime average. In the entire comparison range \(x=O(\sqrt P)\) we have \(p>x\) for large \(P\), so the arithmetic count \(\sum_{d\le x} A_d(p)\) is \((H(x)-S_p(x))/2\).
+
+For \(x\le(1+\epsilon)(\log P)^2\), expand the square of \(S_p(x)\). The diagonal is bounded by \(O(x^2\log^2(2x))\). Each off-diagonal is a nonprincipal real character modulo a divisor of \(d_1d_2\), since distinct negative fundamental discriminants represent distinct quadratic square classes. Its modulus is \(O((\log P)^4)\), so Siegel--Walfisz gives \(\lvert\mathbf E_P\chi_{-d_1}(p)\chi_{-d_2}(p)\rvert\ll_B(\log P)^{-B}\) for every fixed \(B\). This also follows from its progression form by increasing the log saving to pay for summing residue classes. Therefore
+
+\[
+ \mathbf E_P\,|S_p(x)|^2/H(x)^2
+ \ll \frac{\log^2(2x)}x+O_B((\log P)^{-B}).
+\]
+
+For \(x\le 4\sqrt P\), enumerate the distinct primitive characters \(\chi_{-d}\) by their conductors. The dual multiplicative large sieve, majorizing prime inputs by all integers in the interval, gives
+
+\[
+ \sum_{P\le p\le 2P}|S_p(x)|^2
+ \ \ll (P+x^2)\sum_{d\le x}h(-d)^2
+ \ \ll P x^2\log^2(2x).
+\]
+
+The usual dual sieve has coefficient weight \(\varphi(d)/d\le1\) on this right hand side. Dividing by the number of primes and by \(H(x)^2\) yields \(O((\log P)\log^2(2x)/x)\). See \href{https://doi.org/10.1112/S0025579300004708}{Montgomery--Vaughan, the large sieve}.
+
+Take any fixed multiplicative grid with ratio \(1+\epsilon\), \(0<\epsilon<1/4\), beginning at \(Y/(1+\epsilon)\) and ending at the first grid point exceeding \(2\sqrt{2P}\). For the small grid points the sum of the first moment bounds for the \emph{squares} is
+\(O_\epsilon(\log^2(2Y)/Y)+o(1)\). For the grid points larger than \((\log P)^2\) it is \(O_\epsilon((\log\log P)^2/\log P)=o(1)\). Markov's inequality shows that \(\sup_{\rm grid}|S_p|/H\to0\) in probability. Both the arithmetic count \((H-S_p)/2\) and \(H\) are nondecreasing and \(H((1+\epsilon)x)/H(x)\to(1+\epsilon)^{3/2}\) uniformly for \(x\ge Y/(1+\epsilon)\). Interpolate between neighboring grid points and then let \(\epsilon\downarrow0\). This proves \(\sum_{d\le X}A_d(p)\sim H(X)/2\) in the stated simultaneous sense. Interpolation here is for the arithmetic sum, so there is no need to assume the disjointness cutoff holds at a grid point above \(2\sqrt p\).
+
+The geometric count equals this arithmetic sum for \(X<2\sqrt p\). Divide by \(J_p=p/12+O(1)\). For orbit sampling use the exact identity
+
+\[
+ \mu_{\rm orbit}(f\le X)=
+ \frac{\sum_{d\le X}(A_d(p)+r_d(p))}{J_p+R_p}.
+\]
+
+For fundamental \(D\), \(r_d(p)\le2^{\omega(d)}\), and
+\(\sum_{d\le X} 2^{\omega(d)}\le\sum_{a\le X}\lfloor X/a\rfloor\ll X\log(2X)\).
+The standard rational supersingular count and the elementary class-number bound give \(R_p\ll\sqrt p\log(2p)\). Consequently the relative orbit-versus-geometric correction is \(O(\log(2X)/\sqrt X+\log(2p)/\sqrt p)\) wherever the geometric arithmetic count is \(\asymp X^{3/2}\). For automorphism weights only the two exceptional \(j\)-values \(0,1728\) can change the numerator or denominator by \(O(1)\). This proves the result.
+
+\subsubsection{Status and independent verification}\label{status-and-independent-verification}
+
+This note combines known short-vector and quadratic class-number inputs. The proof of the uniform horizontal specialization and its relative orbit transfer is internal. No literature priority or external review is claimed. The program \texttt{left\_tail.py} compares the asserted atom counts separately for rational and all geometric \(j\)'s against every complete ternary census supplied as input. It compares every fundamental discriminant in the interval, including those that have no roots.
+
+\section*{Primary sources}\label{primary-sources}
+\addcontentsline{toc}{section}{Primary sources}
+
+\begin{itemize}
+\tightlist
+\item
+  M. Kaneko, \emph{Supersingular \(j\)-invariants as singular moduli mod \(p\)}, Osaka J. Math. 26 (1989), 849--855. Nonmaximal orders, short-plane constraints and the determinant bound. \href{https://www2.math.kyushu-u.ac.jp/~mkaneko/papers/06supersingular_j_invariants.pdf}{Author's paper}.
+\item
+  G. Xiao, L. Luo and Y. Deng, \emph{Supersingular \(j\)-invariants and the class number of \(\mathbb Q(\sqrt{-p})\)}. Common rational roots and the pre-triple range. \href{https://arxiv.org/abs/2101.04937}{Preprint}.
+\item
+  M. Chen and J. Xue, \emph{On \(\mathbb F_p\)-roots of the Hilbert class polynomial modulo \(p\)}, J. Math. 42 (2022), 108--120. Rational roots of individual ring class polynomials. \href{https://sxzz.whu.edu.cn/html/2022/2/20220203.htm}{Journal article}.
+\item
+  G. Xiao, Z. Zhou, Y. Deng and L. Qu, \emph{The Endomorphism Rings of Supersingular Elliptic Curves over \(\mathbb F_p\) and the Binary Quadratic Forms}. The two branches of the rational correspondence. \href{https://arxiv.org/abs/2203.02097}{Paper}.
+\item
+  C. He, G. Korpal, H. T. N. Tran and C. Vincent, \emph{Gross lattices of supersingular elliptic curves}. Rationality criteria from the first two minima and the associated plane. \href{https://arxiv.org/abs/2503.03478}{Paper}.
+\item
+  M. Kazalicki and S. Slijepčević, \emph{Gross vectors modulo 2 and elliptic curves of prime conductor}. Explicit identification of the two branches. \href{https://arxiv.org/abs/2608.13371}{2026 preprint}.
+\item
+  M. Einsiedler, E. Lindenstrauss, P. Michel and A. Venkatesh, \emph{Distribution of periodic torus orbits and Duke's theorem for cubic fields}, Ann. of Math. 173 (2011), 815--885. Adelic equidistribution input, Theorem 4.6. \href{https://annals.math.princeton.edu/wp-content/uploads/annals-v173-n2-p05-p.pdf}{Journal article}.
+\item
+  D. A. Burgess, \emph{On character sums and \(L\)-series. II}, Proc. London Math. Soc. 13 (1963), 524--536. Moving-characteristic cancellation. \href{https://doi.org/10.1112/plms/s3-13.1.524}{Journal article}.
+\item
+  H. L. Montgomery and R. C. Vaughan, \emph{The large sieve}, Mathematika 20 (1973), 119--134. Large-sieve and Brun--Titchmarsh inputs. \href{https://doi.org/10.1112/S0025579300004708}{Journal article}.
+\item
+  A. Granville and K. Soundararajan, \emph{The distribution of values of \(L(1,\chi_d)\)}, Geom. Funct. Anal. 13 (2003), 992--1028. Proposition 2.2 controls the exceptional characteristics in the unweighted prime mean. \href{https://arxiv.org/abs/math/0206031}{Paper}.
+\item
+  J. Nagura, \emph{On the interval containing at least one prime number}, Proc. Japan Acad. 28 (1952), 177--181. Short prime-interval inequality for the support classification. \href{https://doi.org/10.3792/pja/1195570997}{Journal article}.
+\item
+  H. Sugishita, \emph{The least fundamental CM discriminant of a supersingular endomorphism ring}. The short square-class restriction in the repository's extremal argument and its all-type extremal limits. \href{https://github.com/sugish/gross-lattice-crossings/blob/8a153274ae26c2ff5c19b29a8e3a94ce956dfd56/paper/fundamental-cm/draft.md}{Frozen public working draft}.
+\end{itemize}
+
+\end{document}

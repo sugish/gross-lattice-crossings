@@ -13,6 +13,8 @@ How far must one search to see each of two Gross lattices have more primitive ve
 
 [日本語の概要](#japanese-summary)
 
+**Common CM reductions.** Given a family of short fundamental discriminants, how many at a time must be tested for a common supersingular reduction? The new research drafts give sharp uniform Helly numbers 5 for geometric roots and 4 for prime-field roots, and describe unbounded obstructions for roots outside the prime field. The project includes manuscripts, finite certificates, a type-by-type census and a five-year research plan. [Read the drafts and reproduce the examples](paper/cm-reductions/) · [日本語の研究目録](paper/cm-reductions/README.ja.md)
+
 **New research draft.** What is the smallest absolute discriminant of an imaginary quadratic maximal order that can occur in a CM lift of a given curve? Maximizing this minimum over the curves in characteristic $p$ gives $M(p)$. The draft proves that $M(p)/p$ has upper limit $3/8$ and lower limit zero over primes. It is open for independent external review. [Fixed draft and proof](https://github.com/sugish/gross-lattice-crossings/blob/93e095b7b92a118419b3dc65d5d17cb4dbef2dab/paper/fundamental-cm/draft.md) · [Two finite checks](paper/fundamental-cm/draft.md#finite-verification-and-review)
 
 ## Recognition from endomorphism counts
@@ -81,6 +83,8 @@ The manuscripts and checks were developed with AI assistance. Independent expert
 <a name="日本語の概要"></a>
 
 ## Japanese summary
+
+**共通 CM 還元。** 基本判別式の族に共通する根の有無を、何個ずつ調べれば判定できるかを扱う未査読草稿を公開しました。標数137で直接検算できる例を添えています。[原稿と検算](paper/cm-reductions/README.ja.md) ・ [5年計画](paper/cm-reductions/gross-cm-program-2026-2031.ja.pdf)
 
 **新しい研究草稿。** 各曲線について、虚二次体の整数環全体による CM 持ち上げのうち、判別式の絶対値が最小のものを考えます。その最小値を標数 $p$ の全曲線で最大化した $M(p)$ について、$M(p)/p$ の上極限が $3/8$、下極限が $0$ となる証明を公開しました。外部査読前です。[証明草稿・固定版](https://github.com/sugish/gross-lattice-crossings/blob/93e095b7b92a118419b3dc65d5d17cb4dbef2dab/paper/fundamental-cm/draft.md) · [検算手順](paper/fundamental-cm/draft.md#finite-verification-and-review)
 
