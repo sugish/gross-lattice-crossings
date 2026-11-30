@@ -43,7 +43,7 @@ Chevyrev and Galbraith asked how far their algorithm for constructing supersingu
 
 This preprint gives an explicit search range of $400p$ for every pair. The proof combines a spherical average adapted to both dual lattices with a congruence that propagates a discrepancy when the lattices share a small minimum. The two families above show why the scale matters for computation. For arbitrarily large $p$ all counts agree below $4p/15$, so no uniform search cutoff of order $o(p)$ can work. The bounds leave a gap between $4/15$ and $400$ for the asymptotic constant. [Upper bound](paper/linear.tex) · [Exact first crossings](paper/family.tex)
 
-The revised paper proves Theorem 5.3 with cutoff $400p$. Lean verifies the amplification step and a conditional deduction of the earlier $1369p$ cutoff. The radial Fourier estimate and its use for $400p$ have paper proofs. [Scope of the Lean development](lean/README.md)
+The revised paper proves Theorem 5.3 with cutoff $400p$. The Lean development verifies the amplification step and the deduction of both primitive signs from the arithmetic inputs and the revised estimate for a common shell weight. The construction of that weight and the uniform Fourier bound for the two dual lattices are paper proofs. [Scope and hypotheses of the Lean theorems](lean/README.md)
 
 A second derivation sums the dual error by integrating a lattice-point count, checks finite determination by a modular-form vanishing bound, and follows each possible pair of minima through the final argument. [Proof review of Lemma 5.1 and Theorem 5.3](paper/proof-review.md) · [Literature check on a prescribed sign](paper/prior-work-check.md)
 

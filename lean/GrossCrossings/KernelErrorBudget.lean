@@ -76,13 +76,17 @@ theorem area_small {p d e : ℕ} (hp : 0 < p) (hd : d^4 ≤ p) (he : e^3 ≤ 8*p
   have := (Nat.pow_le_pow_iff_left (by decide : 3 ≠ 0)).mp h
   omega
 
-theorem min_le_cutoff {p e : ℕ} (hp : 0 < p) (he : e^3 ≤ 8*p^2) :
-    e ≤ 1369*p := by
+/-- The Hermite bound puts the minimum inside both support cutoffs. -/
+theorem min_le_twice {p e : ℕ} (hp : 0 < p) (he : e^3 ≤ 8*p^2) :
+    e ≤ 2*p := by
   have h : e^3 ≤ (2*p)^3 := calc
     e^3 ≤ 8*p^2 := he
     _ ≤ 8*p^3 := Nat.mul_le_mul_left 8 (Nat.pow_le_pow_right hp (by decide : 2 ≤ 3))
     _ = (2*p)^3 := by ring
-  have := (Nat.pow_le_pow_iff_left (by decide : 3 ≠ 0)).mp h
-  omega
+  exact (Nat.pow_le_pow_iff_left (by decide : 3 ≠ 0)).mp h
+
+theorem min_le_cutoff {p e : ℕ} (hp : 0 < p) (he : e^3 ≤ 8*p^2) :
+    e ≤ 1369*p :=
+  (min_le_twice hp he).trans (by omega)
 
 end GrossCrossings.AllPairsReduction

@@ -9,6 +9,9 @@ open Lean Elab Command
 run_cmd
   let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
   for decl in #[``GrossCrossings.AllPairsReduction.both_primitive_signs,
+                ``GrossCrossings.AllPairsReduction.both_primitive_signs_400,
+                ``GrossCrossings.AllPairsReduction.kernelEstimate400_of_lattice_errors,
+                ``GrossCrossings.OrderSubring.TraceBasis.three_le_gross_norm,
                 ``GrossCrossings.OrderSubring.amplify_subrings,
                 ``GrossCrossings.Lemma52.common_abs_on_shell,
                 ``GrossCrossings.Lines.unique_coset_representative,
