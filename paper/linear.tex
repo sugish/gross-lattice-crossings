@@ -22,10 +22,10 @@ This supplies the initial coefficient difference for the argument.
 \begin{lemma}\label{lem:lin-kernel}
 For any two Gross lattices $L,L'$ in characteristic $p$, there exists
 a nonnegative continuous radial function $f$ on $\mathbb R^3$, equal
-to $1$ on $|x|^2\le 7p$ and supported in $|x|^2<1369p$, such that
+to $1$ on $|x|^2\le 7p$ and supported in $|x|^2<400p$, such that
 \begin{equation}
  \left|\sum_{x\in L}f(x)-\sum_{x\in L'}f(x)\right|
- <10^{-3}\sqrt p\,\bigl(d_L^{-13/4}+d_{L'}^{-13/4}\bigr).
+ <\tfrac25\sqrt p\,\bigl(d_L^{-2}+d_{L'}^{-2}\bigr).
  \label{eq:lin-error}
 \end{equation}
 \end{lemma}
@@ -39,51 +39,53 @@ By Lemma~\ref{lem:geometry}, $|u_T|\ge 1$ and the second successive
 minimum of $M_T$, measured as a length, is at least
 $d_T^{1/4}/\sqrt{2}$.
 
-Choose two radii $R_T=\sqrt p/(2|u_T|)$ for $T=L,L'$ and sixteen
-further radii all equal to $\sqrt p$. Call their sum $S$. Thus
-$S\le17\sqrt p$. Apply Lemma~\ref{lem:kernel} with these eighteen radii
-and plateau radius $\sqrt{7p}$. The ball $B$ whose indicator enters the
-convolution has radius $\sqrt{7p}+S$. The resulting function $f$
-is continuous, takes values in $[0,1]$, equals one for $|x|\le\sqrt{7p}$,
-and vanishes outside the ball of radius
-$\sqrt{7p}+2S\le(\sqrt 7+34)\sqrt p<37\sqrt p$.
+Choose a radius $R_T=\sqrt p/(2|u_T|)$ for each of $T=L,L'$ and
+eleven further radii all equal to $2\sqrt p/3$. Their sum $S$ is at most
+$(1+22/3)\sqrt p=(25/3)\sqrt p$. Apply Lemma~\ref{lem:kernel} with
+these thirteen radii and plateau radius $\sqrt{7p}$. The resulting
+function $f$ is common to both lattices, takes values in $[0,1]$, and
+equals one for $|x|\le\sqrt{7p}$. The ball $B$ whose indicator enters
+the convolution has radius $\sqrt{7p}+S<11\sqrt p$ since $\sqrt7<8/3$.
+The support of $f$ lies within radius
+$\sqrt{7p}+2S\le(\sqrt7+50/3)\sqrt p<20\sqrt p$.
 
 Fix $T\in\{L,L'\}$ and set $d=d_T$, $M=M_T$.
 For $\xi=z/\sqrt p$ with $z\in M\setminus\{0\}$ on the line
 $\mathbb R u_T$, we have $z=mu_T$ for a nonzero integer $m$.
-The factor $\sin(2\pi R_T|\xi|)/(2\pi R_T|\xi|)$ vanishes.
-All remaining $z$ are independent of $u_T$ and thus satisfy
+The factor $\sin(2\pi R_T|\xi|)/(2\pi R_T|\xi|)$ vanishes there and
+at every dual vector of the same length. All points off the chosen
+line are independent of $u_T$ and thus satisfy
 \[
  |z|\ge b:=\max\{1,d^{1/4}/\sqrt{2}\}.
 \]
-Each of the sixteen equal-radius factors has absolute value at most
-$(2\pi|z|)^{-1}$. The other two factors have modulus at most $1$,
+Each of the eleven equal-radius factors has absolute value at most
+$(4\pi|z|/3)^{-1}<(4|z|)^{-1}$. The other two factors have modulus at most $1$,
 and $|\widehat{\mathbf 1_B}|\le\operatorname{vol}(B)$.
 
 The minimum distance between points of $M$ is at least $1$.
 Disjoint open balls of radius $1/2$ centered at its points give
-$\#\{z\in M:|z|\le t\}\le(1+2t)^3$. On grouping the vectors
-with $|z|\ge b$ by $2^j b\le |z|<2^{j+1}b$, we obtain
+$\#\{z\in M:|z|\le t\}\le(1+2t)^3\le27t^3$ for $t\ge b\ge1$.
+Integrating the count of points with $b\le|z|\le t$ gives
 \[
- \sum_{\substack{z\in M\\ |z|\ge b}} |z|^{-16}
- \le\frac{125}{1-2^{-13}}b^{-13}
- <126\,2^{13/2}d^{-13/4}
- <16128\,d^{-13/4}.
+ \sum_{\substack{z\in M\\|z|\ge b}} |z|^{-11}
+ =11\int_b^\infty \#\{z\in M:b\le|z|\le t\}\,t^{-12}\,dt
+ \le \frac{297}{8}b^{-8}\le594d^{-2}.
 \]
-This also proves absolute summability of $\widehat f$ on $T^*$.
-Poisson summation now follows by periodizing the continuous
-compactly supported function $f$ and using absolute convergence of
-the Fourier series on the torus. The contribution of $\xi=0$ equals
-$\operatorname{vol}(B)/(2p)$ for both lattices, since
-$\operatorname{covol}(T)=2p$. The radius of $B$ is less than
-$20\sqrt p$, so $\operatorname{vol}(B)/(2p)<22000\sqrt p$.
-The total absolute contribution from the remaining dual points for $T$
-is less than
+The last inequality uses $b\ge d^{1/4}/\sqrt2$. This bound includes
+any points on the shell $|z|=b$.
+
+In the Poisson formula of Lemma~\ref{lem:kernel}, the zero-frequency
+term is $\operatorname{vol}(B)/(2p)$ for both lattices since each has
+covolume $2p$. Using $\pi<22/7$ and the radius bound for $B$ gives
+$\operatorname{vol}(B)/(2p)<(44/21)11^3\sqrt p<2800\sqrt p$.
+The absolute sum of the remaining terms for $T$ is therefore less than
 \[
- \frac{22000\cdot16128}{6^{16}}\sqrt p\,d^{-13/4}
- <10^{-3}\sqrt p\,d^{-13/4}.
+ \frac{2800\cdot594}{4^{11}}\sqrt p\,d^{-2}
+ =\frac{51975}{131072}\sqrt p\,d^{-2}
+ <\tfrac25\sqrt p\,d^{-2}.
 \]
-Subtracting the two Poisson formulas proves \eqref{eq:lin-error}.
+Subtracting the two Poisson formulas cancels their zero-frequency
+terms and proves \eqref{eq:lin-error}.
 \end{proof}
 
 \begin{lemma}\label{lem:lin-lines}
@@ -147,7 +149,7 @@ $\sqrt{p/d}\ge p^{3/8}>2$.
 \begin{theorem}\label{thm:lin-crossings}
 Let $p$ be prime and $L,L'$ be the Gross lattices of two
 nonconjugate maximal orders in $B_{p,\infty}$. There are positive
-integers $n_+,n_-\le1369p$ with
+integers $n_+,n_-\le400p$ with
 \[
  a_L(n_+)>a_{L'}(n_+),\qquad a_L(n_-)<a_{L'}(n_-).
 \]
@@ -155,7 +157,7 @@ integers $n_+,n_-\le1369p$ with
 
 \begin{proof}
 Suppose for contradiction that $a_L(n)\ge a_{L'}(n)$ for every
-$1\le n\le1369p$. Then \eqref{eq:lin-primitive} gives the same
+$1\le n\le400p$. Then \eqref{eq:lin-primitive} gives the same
 inequality for $r_L,r_{L'}$ on this range and
 \eqref{eq:lin-initial} gives a strict difference of at least one
 at some $n_0\le6p$. For the radial $f$ of
@@ -165,11 +167,12 @@ sums. The contribution at $0$ cancels, and $f=1$ at all vectors
 of squared length at most $7p$. The difference of the sums is
 therefore at least one.
 
-Write $d=d_L$, $d'=d_{L'}$. Both minima are positive integers.
+Write $d=d_L$, $d'=d_{L'}$. Both minima are at least $3$ by
+Lemma~\ref{lem:geometry}.
 For $p\le100$, the right side of \eqref{eq:lin-error} is at most
-$2\cdot10^{-3}\sqrt p<1$, which is already a contradiction.
+$\tfrac45\sqrt p/9\le8/9<1$, a contradiction.
 For $p>100$ and $\min(d,d')\ge p^{1/4}$, the same bound is at most
-$2\cdot10^{-3}p^{1/2-13/16}<1$.
+$\tfrac45\sqrt p\,p^{-1/2}=4/5<1$.
 
 It remains to consider $p>100$ and $\min(d,d')<p^{1/4}$.
 If $d\ne d'$, write $d_s=\min(d,d')$ and $d_t=\max(d,d')$.
@@ -187,7 +190,7 @@ inequalities at indices within the asserted range.
 If $d=d'$, Lemma~\ref{lem:lin-lines} applies to $n_0$ and gives
 a lower bound $\tfrac12\sqrt{p/d}$ for the difference of the primal
 sums. But \eqref{eq:lin-error} bounds its absolute value by
-$2\cdot10^{-3}\sqrt p\,d^{-13/4}<\tfrac12\sqrt{p/d}$.
+$\tfrac45d^{-3/2}\sqrt{p/d}<\tfrac12\sqrt{p/d}$, since $d\ge3$.
 This final contradiction excludes the assumed dominance. Exchanging
 $L,L'$ excludes the reverse dominance and proves the theorem.
 \end{proof}

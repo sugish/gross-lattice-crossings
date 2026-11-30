@@ -12,7 +12,7 @@
 \newtheorem{remark}[theorem]{Remark}
 \title{Primitive representation counts of Gross lattices\\cross at linear norm}
 \author{Research draft maintained by \texttt{sugish}}
-\date{Version 1.1.0 \quad November 29, 2026}
+\date{Revised November 30, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -20,7 +20,7 @@ Let $L,L'$ be the ternary Gross lattices of two nonconjugate maximal
 orders in the rational quaternion algebra ramified at $p$ and infinity.
 Write $a_L(n)$ for the number of primitive vectors of reduced norm $n$.
 We give a proof that the difference $a_L(n)-a_{L'}(n)$ takes both signs
-for $1\le n\le1369p$. This supplies the uniform bound in the quantitative
+for $1\le n\le400p$. This supplies the uniform bound in the quantitative
 non-domination conjecture of Chevyrev and Galbraith. The proof uses a compactly
 supported radial weight whose Fourier transform vanishes on a shortest
 line of each dual lattice. When the lattices share a small minimum, a
@@ -70,9 +70,12 @@ $r_L(n_0)>r_{L'}(n_0)$, it proves the strict inequality
 \[
   \#\{1\le n\le7p:r_L(n)>r_{L'}(n)\}>\tfrac12\sqrt{p/d}.
 \]
-The general $1369p$ bound of Theorem~\ref{thm:lin-crossings} still
-relies on the paper proof of the radial weight estimate in
-Lemma~\ref{lem:lin-kernel} and its application in Section~\ref{sec:linear}.
+The revised $400p$ bound in Theorem~\ref{thm:lin-crossings} follows from
+the paper proof of the radial weight estimate in Lemma~\ref{lem:lin-kernel}
+and the case analysis in Section~\ref{sec:linear}. For the earlier
+$1369p$ bound, the \href{https://github.com/sugish/gross-lattice-crossings/blob/a96d56fded2f1bbb7b0202ab2dd95ebd38d40feb/lean/GrossCrossings/AllPairsReduction.lean}{Lean reduction}
+derives both primitive signs given the common weight estimate, the
+finite determination input and the stated lattice hypotheses.
 
 \section{A finite example and reproducibility}
 In characteristic $59$, two distinct order types have Gross minimum $15$.

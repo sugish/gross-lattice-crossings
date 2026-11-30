@@ -2,7 +2,7 @@
 
 **Checked 29 November 2026.** Does an absolute constant $C$ work for every prime $p$ and every **ordered** pair of nonconjugate maximal orders in $B_{p,\infty}$, so that $a_L(n)>a_{L'}(n)$ for some $1\le n\le Cp$? Here $L,L'$ are the Gross lattices and $a$ counts primitive vectors, including both signs. Reversing the ordered pair requires a witness in the opposite direction. The stated norm range includes nonfundamental discriminants.
 
-We found this precise assertion as a conjecture and found proofs of several adjacent results. Among the earlier works examined, we found no unconditional theorem giving this linear range for both directions for every pair. Our preprint gives $C=1369$. Priority remains open to correction. [Theorem 5.3 and its proof](linear.tex)
+We found this precise assertion as a conjecture and found proofs of several adjacent results. Among the earlier works examined, we found no unconditional theorem giving this linear range for both directions for every pair. The revised preprint gives $C=400$. Priority remains open to correction. [Theorem 5.3 and its proof](linear.tex)
 
 ## The closest results
 
