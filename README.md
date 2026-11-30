@@ -82,7 +82,7 @@ The [v1.1.0 release](https://github.com/sugish/gross-lattice-crossings/releases/
 
 This is a public, AI-assisted research preprint maintained by the GitHub account `sugish`. Proof development, computational checks and automated review used OpenAI Codex. External expert review is open. For a correction, please give the section or equation, the specific inference at issue, and an example if applicable. [Open an issue](https://github.com/sugish/gross-lattice-crossings/issues)
 
-For the $400p$ bound, cite *Primitive representation counts of Gross lattices cross at linear norm*, revised November 30, 2026, with the [fixed manuscript](https://github.com/sugish/gross-lattice-crossings/blob/3a03193a9886278cebdd6ae57e475ce8fe8bed55/paper/gross-lattice-crossings.pdf). The paper describes the role of Rubinstein's guide and includes the references used in the argument.
+For the $400p$ bound, cite *Primitive representation counts of Gross lattices cross at linear norm*, revised November 30, 2026. Section 8 of the fixed manuscript links to the Lean deduction and identifies the analytic inputs. [Fixed manuscript](https://github.com/sugish/gross-lattice-crossings/blob/6027545223c0c3a4541216e01910638a0517a0e0/paper/gross-lattice-crossings.pdf) · [Audited Lean deduction](https://github.com/sugish/gross-lattice-crossings/blob/e725329e9330b719a372f23501d5ba1f95af68df/lean/GrossCrossings/AllPairsReduction.lean#L185-L196)
 
 <a name="日本語の概要"></a>
 
