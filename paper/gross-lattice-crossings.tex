@@ -70,12 +70,16 @@ $r_L(n_0)>r_{L'}(n_0)$, it proves the strict inequality
 \[
   \#\{1\le n\le7p:r_L(n)>r_{L'}(n)\}>\tfrac12\sqrt{p/d}.
 \]
-The revised $400p$ bound in Theorem~\ref{thm:lin-crossings} follows from
-the paper proof of the radial weight estimate in Lemma~\ref{lem:lin-kernel}
-and the case analysis in Section~\ref{sec:linear}. For the earlier
-$1369p$ bound, the \href{https://github.com/sugish/gross-lattice-crossings/blob/a96d56fded2f1bbb7b0202ab2dd95ebd38d40feb/lean/GrossCrossings/AllPairsReduction.lean}{Lean reduction}
-derives both primitive signs given the common weight estimate, the
-finite determination input and the stated lattice hypotheses.
+For Theorem~\ref{thm:lin-crossings}, the
+\href{https://github.com/sugish/gross-lattice-crossings/blob/e725329e9330b719a372f23501d5ba1f95af68df/lean/GrossCrossings/AllPairsReduction.lean#L185-L196}{Lean reduction}
+deduces both primitive signs by $400p$ from the lattice hypotheses, an
+ordinary-count discrepancy by $6p$, and the common-weight estimate
+\eqref{eq:lin-error}. It derives $d_L,d_{L'}\ge3$ from the trace bases
+and checks the error comparisons in all cases. A
+\href{https://github.com/sugish/gross-lattice-crossings/blob/e725329e9330b719a372f23501d5ba1f95af68df/lean/GrossCrossings/AllPairsReduction.lean#L60-L84}{separate Lean lemma}
+combines the two one-lattice estimates with the same weight and center.
+Lemma~\ref{lem:lin-kernel} constructs the weight and proves the two
+Poisson estimates on paper.
 
 \section{A finite example and reproducibility}
 In characteristic $59$, two distinct order types have Gross minimum $15$.
