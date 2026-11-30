@@ -41,10 +41,23 @@ The equal-minimum pairs both have two representations on each side at norm 15. I
 
 To reproduce the counts with Python 3.9 or later, run `python examples/minimum_ties.py --check` from the repository root. Omitting `--check` prints all 59 rows.
 
-## A square test for the next range
+<a name="a-square-test-for-the-next-range"></a>
+<a name="lemma-square-criterion"></a>
 
-**Next lemma to test beyond the sample.** For a tie A with $s<t\le p$, B holds exactly when $st-4p$ is a nonnegative integer square. The following arithmetic argument does not require $st<8p$.
+## A square criterion for area equality
 
-Choose the left primitive vectors of norms $s,t$, and put $a=|\langle x,y\rangle|$. B gives the square immediately. Conversely, suppose $st-4p=c^2$ with $c\ge0$. The area identity gives $a^2\equiv c^2\pmod{4p}$. Both $a,c$ are smaller than $\sqrt{st}<p$ and have the same parity. If they differed, the positive integers $|a-c|/2$ and $(a+c)/2$ would both be below $p$ and their product would be divisible by $p$. Thus $a=c$ and the chosen pair has determinant $4p$.
+**Hypotheses.** Let $p$ be prime. Let $L_s,L_t$ be the Gross lattices of two distinct maximal-order types in $B_{p,\infty}$, with minimum squared norms $s<t\le p$. Assume A, meaning that the two lattices have the same number of primitive vectors of norm $t$, counting both signs.
 
-In the first band $8p\le st<12p$, a tie can only give determinant $4p$ or $8p$. A search for a tie with B false can therefore focus on pairs with $st-8p$ a square. The existence of the primitive representation at $t$ still has to be checked. None of the 57 unequal-minimum pairs above reaches this band.
+**Lemma (square criterion).** There exist independent primitive vectors $x,y\in L_s$ of norms $s,t$ with Gram determinant $4p$ (condition B) if and only if $st-4p=c^2$ for some integer $c\ge0$.
+
+**Proof.** For a witness $x,y$ to B, take $c=|\langle x,y\rangle|$. The pairing is integral and the Gram determinant is $4p$, so $st-4p=c^2$.
+
+Conversely, suppose $st-4p=c^2$ with $c\ge0$. A shortest vector in $L_t$ is primitive, so A gives a primitive $y\in L_s$ of norm $t$. Choose a shortest vector $x\in L_s$. The only primitive vectors on its line are $\pm x$, so $s<t$ makes $x$ and $y$ independent. Write $a=|\langle x,y\rangle|$. The area identity gives $4p\mid st-a^2$, hence $a^2\equiv c^2\pmod{4p}$. Independence gives $a<\sqrt{st}$, and $c^2=st-4p<st$. Thus $0\le a,c<\sqrt{st}<p$. Reducing the congruence modulo four shows that $a$ and $c$ have the same parity. [Gross-lattice area identity](../paper/geometry.tex)
+
+If $a\ne c$, the integers $|a-c|/2$ and $(a+c)/2$ are both positive and smaller than $p$. Their product is $|a^2-c^2|/4$, a multiple of $p$, contradicting primality. Thus $a=c$, and the pair $x,y$ has Gram determinant $4p$. This includes $c=0$, when the two vectors are orthogonal. $\square$
+
+Together with the earlier implications B $\Rightarrow$ A and A $\Rightarrow$ B when $st<8p$, the criterion decides B at a tie throughout $s<t\le p$. [Both implications](#what-follows-on-paper)
+
+In the first band $8p\le st<12p$, a tie can only give determinant $4p$ or $8p$. None of the 57 unequal-minimum pairs above reaches this band. At $p=163$ there is a tie with $(s,t)=(36,39)$. Each type has exactly two primitive vectors of norm 39, and all four signed pairs on the left have determinant $8p=1304$. Here $st-8p=10^2$, while $st-4p=752$ lies strictly between $27^2$ and $28^2$. [Nine-point hand certificate](https://github.com/sugish/gross-lattice-crossings/blob/cc29854/examples/p163-hand-certificate.md)
+
+From the repository root, run `python examples/verify_area_separation.py` to verify this example with integer arithmetic. The bounded search that locates the pair is included in [find_area_separation.py](find_area_separation.py).
