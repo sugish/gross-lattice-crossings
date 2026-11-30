@@ -30,3 +30,5 @@
 初回の未査読研究草稿を公開したものです。外部査読・投稿・優先権の確認は残っています。計画第4課題で、短い基本判別式の行だけから全整数行格子が生成されるかという全素数の等号も未解決です。公開元の基準版は [Gross 格子リポジトリの固定コミット](https://github.com/sugish/gross-lattice-crossings/tree/8a153274ae26c2ff5c19b29a8e3a94ce956dfd56) です。
 
 [2026年12月からの5年計画](gross-cm-program-2026-2031.ja.pdf) ・ [データの出典と利用条件](PROVENANCE.md)
+
+初回草稿に至るまでの殻の識別、初交差、極値型の計算、次数2の核に関する予備例は、[以前の結果](earlier-results.ja.md)と[証明・コードの補足アーカイブ](https://github.com/sugish/gross-lattice-crossings/releases/download/cm-research-2026-12-01/gross-prior-research.zip)に収録しています。各ノートの未解決問題は、その執筆時点のものです。

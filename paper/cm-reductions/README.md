@@ -36,3 +36,5 @@ The [versioned release](https://github.com/sugish/gross-lattice-crossings/releas
 [Japanese research report](research-report.ja.pdf) · [Five-year research plan](gross-cm-program-2026-2031.ja.pdf)
 
 The [initial programme](first-programme.ja.md) gives the questions posed before the collection was assembled. [Earlier finite pilots](https://github.com/sugish/gross-lattice-crossings/releases/download/cm-research-2026-12-01/gross-five-year-pilots.zip) · [Earlier proof and data materials](https://github.com/sugish/gross-lattice-crossings/releases/download/cm-research-2026-12-01/gross-followup-proofs.zip)
+
+The [historical supplement](https://github.com/sugish/gross-lattice-crossings/releases/download/cm-research-2026-12-01/gross-prior-research.zip) contains earlier work on initial shells, extreme types, shared prefixes and level-two examples. The archive has a standalone verifier and its own table of contents. [Earlier results in Japanese](earlier-results.ja.md)
