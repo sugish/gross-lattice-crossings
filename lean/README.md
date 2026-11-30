@@ -1,6 +1,6 @@
 # Lean proofs for Gross lattice crossings
 
-This package verifies the exact first crossings in Proposition 6.1, the local classification of their quaternion algebra, and the amplification of ordinary representation counts in Lemma 5.2. The general $1369p$ bound in Theorem 5.3 still relies on the paper proof of the radial Fourier estimate and its application. [Paper, Sections 5–6](../paper/gross-lattice-crossings.pdf)
+This package verifies the exact first crossings in Proposition 6.1, the local classification of their quaternion algebra, and the amplification of ordinary representation counts in Lemma 5.2. The November 30 revision proves the general $400p$ bound in Theorem 5.3 on paper. This Lean package contains the conditional reduction for the earlier $1369p$ bound. [Paper, Sections 5–6](../paper/gross-lattice-crossings.pdf)
 
 ## Build and check
 
@@ -21,7 +21,7 @@ All names below start with the namespace `GrossCrossings`.
 
 | Lean declaration | Mathematical statement |
 | --- | --- |
-| `AllPairsReduction.both_primitive_signs` | Conditional deduction of both primitive signs by $1369p$ for two subrings. The inputs include the common shell-weight estimate from Lemma 5.1, the discrepancy by $6p$, the geometric minimum and area bounds, and the relation between ordinary and primitive counts. The proof uses the formal amplification lemma and covers every ordering of the two minima. [Exact assumptions](GrossCrossings/AllPairsReduction.lean) · [Written analytic proof check](../paper/proof-review.md) |
+| `AllPairsReduction.both_primitive_signs` | Conditional deduction of both primitive signs by $1369p$ for two subrings. The inputs include the common shell-weight estimate from the earlier version of Lemma 5.1, the discrepancy by $6p$, the geometric minimum and area bounds, and the relation between ordinary and primitive counts. The proof uses the formal amplification lemma and covers every ordering of the two minima. [Exact assumptions](GrossCrossings/AllPairsReduction.lean) · [Earlier analytic proof check](https://github.com/sugish/gross-lattice-crossings/blob/a96d56fded2f1bbb7b0202ab2dd95ebd38d40feb/paper/proof-review.md) |
 | `Family.first_crossings_at_residue14` and `Family.first_crossings_at_residue11` | Exact counts for the four ternary forms. The signed difference is the count for $A$ minus the count for $B$. Its first positive value is $+2$, and its first negative value is $-2$, at the respective indices in the paper. The flag selects ordinary counts (`false`) or primitive counts (`true`), with both signs of each vector counted. [Coordinate proofs](GrossCrossings/Family.lean) |
 | `Proposition61.proposition_6_1` | For each prime $p\ge59$ with $p\equiv14$ or $11\pmod {15}$, two nonconjugate maximal orders in $(-15,-p)_{\mathbb Q}$ have reduced discriminant $p$, common Gross minimum $15$, and those exact first crossings. `ExactOrderPair` collects these conclusions. [Order statement](GrossCrossings/Proposition61.lean) · [Intrinsic shell counts](GrossCrossings/GrossShells.lean) |
 | `LocalClassification.all_places` | The scalar extensions to $\mathbb R$ and $\mathbb Q_p$ are division algebras. At every other finite prime $q$ the scalar extension is isomorphic to $M_2(\mathbb Q_q)$. [Local classification](GrossCrossings/LocalClassification.lean) |

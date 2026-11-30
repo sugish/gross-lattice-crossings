@@ -4,7 +4,7 @@ How far must we search before each of two Gross lattices wins at least once? At 
 
 ![Signed difference in primitive counts for type 5 minus type 6 at p = 59. The counts tie at norms 1–15, 17 and 18. The difference is +2 at 16 and −2 at 19.](figures/first-crossings-p59.png)
 
-At $p=59$, types 5 and 6 tie through norm 15, where each has two primitive vectors. At 16 only type 5 has primitive vectors, and at 19 only type 6 does, giving the first differences of $+2$ and $-2$. For **every** pair of distinct maximal-order types in the quaternion algebra ramified at $p$ and infinity, the general theorem guarantees both signs by norm **$1369p$**.
+At $p=59$, types 5 and 6 tie through norm 15, where each has two primitive vectors. At 16 only type 5 has primitive vectors, and at 19 only type 6 does, giving the first differences of $+2$ and $-2$. For **every** pair of distinct maximal-order types in the quaternion algebra ramified at $p$ and infinity, the general theorem guarantees both signs by norm **$400p$**.
 
 [Paper (PDF)](paper/gross-lattice-crossings.pdf) · [Question on Lemma 5.1](#review-and-citation) · [Lean proofs and build instructions](lean) · [Prior work and contribution](#contribution-and-relation-to-earlier-work) · [Reproduce the example](examples) · [Version 1.1.0](https://github.com/sugish/gross-lattice-crossings/releases/tag/v1.1.0)
 
@@ -31,7 +31,7 @@ The proof identifies a common absolute inner product across the two lattices at 
 
 ## The general upper bound
 
-Let $a_L(n)$ count primitive vectors of squared length $n$ in a Gross lattice $L$, with both signs counted. For two different order types with lattices $L,L'$, there are $n_+, n_-\le 1369p$ such that
+Let $a_L(n)$ count primitive vectors of squared length $n$ in a Gross lattice $L$, with both signs counted. For two different order types with lattices $L,L'$, there are $n_+, n_-\le 400p$ such that
 
 $$
 a_L(n_+)>a_{L'}(n_+),\qquad a_L(n_-)<a_{L'}(n_-).
@@ -41,9 +41,9 @@ $$
 
 Chevyrev and Galbraith asked how far their algorithm for constructing supersingular elliptic curves must search to rule out a competing maximal order. Using Schiemann's theorem they could detect one unequal count by $6p$, with either sign. They obtained a linear bound for a prescribed sign under a condition on the successive minima and conjectured such a bound for every pair. Fung and Kane proved that both signs eventually occur. Applying the general sign-change theorem of Chen, Lau and Wang to the difference of the theta series gives a search range of $O_\varepsilon(p^{2+\varepsilon})$ for both signs. [Chevyrev–Galbraith, §§2 and 5](https://arxiv.org/html/1301.6875#S5) · [Fung–Kane, §3](https://arxiv.org/html/1511.02082#S3) · [Chen–Lau–Wang, Theorem 1](https://doi.org/10.1353/ajm.2026.a986597) · [Derivation for primitive counts](paper/prior.tex)
 
-This preprint gives an explicit search range of $1369p$ for every pair. The proof combines a spherical average adapted to both dual lattices with a congruence that propagates a discrepancy when the lattices share a small minimum. The two families above show why the scale matters for computation. For arbitrarily large $p$ all counts agree below $4p/15$, so no uniform search cutoff of order $o(p)$ can work. The bounds leave a gap between $4/15$ and $1369$ for the asymptotic constant. [Upper bound](paper/linear.tex) · [Exact first crossings](paper/family.tex)
+This preprint gives an explicit search range of $400p$ for every pair. The proof combines a spherical average adapted to both dual lattices with a congruence that propagates a discrepancy when the lattices share a small minimum. The two families above show why the scale matters for computation. For arbitrarily large $p$ all counts agree below $4p/15$, so no uniform search cutoff of order $o(p)$ can work. The bounds leave a gap between $4/15$ and $400$ for the asymptotic constant. [Upper bound](paper/linear.tex) · [Exact first crossings](paper/family.tex)
 
-The full $1369p$ upper bound (Theorem 5.3) is proved in the paper. Its analytic estimates, including the spherical averages and Poisson summation argument, remain outside the current Lean development.
+The revised paper proves Theorem 5.3 with cutoff $400p$. Lean verifies the amplification step and a conditional deduction of the earlier $1369p$ cutoff. The radial Fourier estimate and its use for $400p$ have paper proofs. [Scope of the Lean development](lean/README.md)
 
 A second derivation sums the dual error by integrating a lattice-point count, checks finite determination by a modular-form vanishing bound, and follows each possible pair of minima through the final argument. [Proof review of Lemma 5.1 and Theorem 5.3](paper/proof-review.md) · [Literature check on a prescribed sign](paper/prior-work-check.md)
 
@@ -53,7 +53,7 @@ The complete type lists now cover seven primes. At $p=59,71$ the longest search 
 
 - An elementary lattice-index computation shows that each squared area spanned by two independent Gross vectors is a positive multiple of $4p$. This constrains both the primal and the dual lattice. [Geometry](paper/geometry.tex)
 - A radial average has positive weights, finite support and a Fourier transform with prescribed zeros. A first construction gives $O(p\log(2p))$ for every pair. [Logarithmic bound](paper/baseline.tex)
-- For the linear bound, two spherical averages eliminate a shortest dual line in each lattice and sixteen more bound the remaining terms. If the two lattices share a small minimum, a congruence modulo $p$ turns one coefficient discrepancy into many of the same sign. [Linear bound](paper/linear.tex)
+- For the linear bound, two spherical averages eliminate a shortest dual line in each lattice and eleven of radius $(2/3)\sqrt p$ bound the remaining terms. If the two lattices share a small minimum, a congruence modulo $p$ turns one coefficient discrepancy into many of the same sign. [Linear bound](paper/linear.tex)
 - For each prime $p\ge59$ congruent to 14 or 11 modulo 15, explicit orders give both first indices exactly. A separate construction from complex multiplication by the order of discriminant $-23$ gives equal counts for all $n<4p/23$ at every inert prime $p>23$. [Exact crossing formulas](paper/family.tex) · [CM construction](paper/sharp.tex)
 
 ## Check the examples
@@ -76,16 +76,16 @@ tectonic gross-lattice-crossings.tex
 
 ## Review and citation
 
-The [v1.1.0 release](https://github.com/sugish/gross-lattice-crossings/releases/tag/v1.1.0) contains the paper, and the [review snapshot at `a96d56f`](https://github.com/sugish/gross-lattice-crossings/tree/a96d56fded2f1bbb7b0202ab2dd95ebd38d40feb) contains the same proof of Lemma 5.1 together with the subsequent rederivation.
+The [v1.1.0 release](https://github.com/sugish/gross-lattice-crossings/releases/tag/v1.1.0) contains the earlier $1369p$ paper. The [review snapshot at `a96d56f`](https://github.com/sugish/gross-lattice-crossings/tree/a96d56fded2f1bbb7b0202ab2dd95ebd38d40feb) checks that version. The November 30 revision proves $400p$ using eleven equal-radius factors and gives a new independent evaluation of the dual sum.
 
-**For the common radial weight in Lemma 5.1, do the second successive minimum bound and the lattice-point estimate give the stated error uniformly for both dual lattices?** The spherical factor chosen for each lattice depends only on the length of the dual vector, so it vanishes on every vector of that lattice's shortest length. The estimate to check is the sum over the remaining dual points in each lattice. [Lemma 5.1 and its proof](https://github.com/sugish/gross-lattice-crossings/blob/a96d56fded2f1bbb7b0202ab2dd95ebd38d40feb/paper/linear.tex#L22-L87) · [Rederivation using the cumulative lattice-point count](https://github.com/sugish/gross-lattice-crossings/blob/a96d56fded2f1bbb7b0202ab2dd95ebd38d40feb/paper/proof-review.md#one-test-function-for-the-two-lattices)
+**For the common radial weight in Lemma 5.1, do the second successive minimum bound and the lattice-point estimate give the stated error uniformly for both dual lattices?** The spherical factor chosen for each lattice depends only on the length of the dual vector, so it vanishes on every vector of that lattice's shortest length. The estimate to check is the sum over the remaining dual points in each lattice. [Lemma 5.1 and its proof](https://github.com/sugish/gross-lattice-crossings/blob/3a03193a9886278cebdd6ae57e475ce8fe8bed55/paper/linear.tex#L22-L89) · [Rederivation using the cumulative lattice-point count](https://github.com/sugish/gross-lattice-crossings/blob/3a03193a9886278cebdd6ae57e475ce8fe8bed55/paper/proof-review.md#one-test-function-for-the-two-lattices)
 
 This is a public, AI-assisted research preprint maintained by the GitHub account `sugish`. Proof development, computational checks and automated review used OpenAI Codex. External expert review is open. For a correction, please give the section or equation, the specific inference at issue, and an example if applicable. [Open an issue](https://github.com/sugish/gross-lattice-crossings/issues)
 
-For citation, use *Primitive representation counts of Gross lattices cross at linear norm*, v1.1.0 (2026), and the versioned release. The paper describes the role of Rubinstein's guide and includes the references used in the argument.
+For the $400p$ bound, cite *Primitive representation counts of Gross lattices cross at linear norm*, revised November 30, 2026, with the [fixed manuscript](https://github.com/sugish/gross-lattice-crossings/blob/3a03193a9886278cebdd6ae57e475ce8fe8bed55/paper/gross-lattice-crossings.pdf). The paper describes the role of Rubinstein's guide and includes the references used in the argument.
 
 <a name="日本語の概要"></a>
 
 ## Japanese summary
 
-素数 $p$ と無限素点だけで分岐する有理四元数環で、互いに共役でない二つの極大整環を取ります。その二つのGross格子がそれぞれ相手より多くの原始ベクトルを持つノルムを、どこまで探せば両方とも見つけられるでしょうか。$p=59$ の例では一方が16で、もう一方が19で初めて上回り、一般にはこのようなどの組でも $1369p$ までに両方向の差が現れることを論文で示しました。さらに、$4p/15$ 未満で表現数が一致する組を無限に構成し、一般には $p$ に比例する探索範囲が必要になることと、その二つの族の初回のノルムをLeanで証明しました。[例の棒グラフ](figures/first-crossings-p59.png) · [論文](paper/gross-lattice-crossings.pdf) · [Leanで検証した定理](lean)
+素数 $p$ と無限素点だけで分岐する有理四元数環で、互いに共役でない二つの極大整環を取ります。その二つのGross格子がそれぞれ相手より多くの原始ベクトルを持つノルムを、どこまで探せば両方とも見つけられるでしょうか。$p=59$ の例では一方が16で、もう一方が19で初めて上回り、一般にはこのようなどの組でも $400p$ までに両方向の差が現れることを論文で示しました。さらに、$4p/15$ 未満で表現数が一致する組を無限に構成し、一般には $p$ に比例する探索範囲が必要になることと、その二つの族の初回のノルムをLeanで証明しました。[例の棒グラフ](figures/first-crossings-p59.png) · [論文](paper/gross-lattice-crossings.pdf) · [Leanで検証した定理](lean)
