@@ -1,6 +1,6 @@
 # Common supersingular reductions of CM discriminants
 
-Hiroki Sugishita, Forcus, Inc. • Research drafts, 1 December 2026. [日本語](README.ja.md)
+Hiroki Sugishita • Research drafts, 1 December 2026. [日本語](README.ja.md)
 
 Fix a prime $p>3$. Each label is a distinct negative fundamental discriminant $-d$, with $d<p$ and $p$ inert in its quadratic field. Do all the corresponding Hilbert class polynomials have a common root modulo $p$? The first paper gives a sharp rule for deciding this from the intersections of small subfamilies.
 

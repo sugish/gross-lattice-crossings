@@ -1,6 +1,6 @@
 # The least fundamental CM discriminant of a supersingular elliptic curve
 
-**Hiroki Sugishita** · Forcus, Inc. · November 30, 2026
+**Hiroki Sugishita** · November 30, 2026
 
 Research draft. Independent external review is open.
 

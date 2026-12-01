@@ -1,6 +1,6 @@
 # A sharp degree bound for recognizing supersingular elliptic curves from endomorphism counts
 
-Hiroki Sugishita, Forcus, Inc.
+Hiroki Sugishita
 
 [Read the paper (fixed PDF), Theorem 1.1 on page 1](https://github.com/sugish/gross-lattice-crossings/blob/2d04a608346e7e75f570191cb63ddd61a33fede1/paper/recognition/sharp-recognition.pdf) · [Standalone LaTeX source](sharp-recognition.tex)
 
