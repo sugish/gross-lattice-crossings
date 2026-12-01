@@ -2,20 +2,20 @@
 
 # Supersingular elliptic curves and Gross lattices
 
-How many endomorphism counts identify a supersingular elliptic curve? For every prime $p$, the counts through degree $\lfloor(p+4)/15\rfloor$ determine the Frobenius orbit of its $j$-invariant. The last degree is necessary for every prime congruent to $11$ or $14$ modulo $15$.
-
-How far must one search to see each of two Gross lattices have more primitive vectors than the other? For distinct maximal-order types in the quaternion algebra ramified at $p$ and infinity, each direction occurs by norm $400p$.
-
-| Question | Paper and main theorem | Reproduce | Cite this version |
-|---|---|---|---|
-| Recognizing a curve from individual geometric endomorphisms | [Recognition paper (PDF)](paper/recognition/sharp-recognition.pdf) · [Theorem 1.1](https://github.com/sugish/gross-lattice-crossings/blob/2d04a608346e7e75f570191cb63ddd61a33fede1/paper/recognition/sharp-recognition.tex#L52-L68) | [Finite proof and independent checks](paper/recognition/README.md#reproduce-the-numerical-proof) | [Manuscript at 2d04a60](https://github.com/sugish/gross-lattice-crossings/blob/2d04a608346e7e75f570191cb63ddd61a33fede1/paper/recognition/sharp-recognition.pdf) |
-| Finding both signs of the primitive-count difference | [Crossing paper (PDF)](paper/gross-lattice-crossings.pdf) · [Theorem 5.3](https://github.com/sugish/gross-lattice-crossings/blob/f144e1d83e03f86ba32c806b60e789fe2c42932b/paper/linear.tex#L149-L157) | [Python examples](examples/README.md) · [Lean scope](lean/README.md) | [Revised $400p$ manuscript](https://github.com/sugish/gross-lattice-crossings/blob/6027545223c0c3a4541216e01910638a0517a0e0/paper/gross-lattice-crossings.pdf) · [Earlier $1369p$ release](https://github.com/sugish/gross-lattice-crossings/releases/tag/v1.1.0) |
+Through what degree must we count endomorphisms to identify a supersingular elliptic curve? In characteristic 59 the curves with $j=48$ and $j=28$ have identical counts through degree 3. At degree 4 the first has **eight** endomorphisms and the second has **six**. For every prime $p$, the counts of individual geometric endomorphisms through degree $\lfloor(p+4)/15\rfloor$ determine the Frobenius orbit of $j$. The last degree is necessary for every prime congruent to 11 or 14 modulo 15. [Degree counts and proof](#recognition-from-endomorphism-counts)
 
 [日本語の概要](#japanese-summary)
 
-**Common CM reductions.** Given a family of short fundamental discriminants, how many at a time must be tested for a common supersingular reduction? The new research drafts give sharp uniform Helly numbers 5 for geometric roots and 4 for prime-field roots, and describe unbounded obstructions for roots outside the prime field. The project includes manuscripts, finite certificates, a type-by-type census and a five-year research plan. [Read the drafts and reproduce the examples](paper/cm-reductions/) · [日本語の研究目録](paper/cm-reductions/README.ja.md)
+## Research questions
 
-**New research draft.** What is the smallest absolute discriminant of an imaginary quadratic maximal order that can occur in a CM lift of a given curve? Maximizing this minimum over the curves in characteristic $p$ gives $M(p)$. The draft proves that $M(p)/p$ has upper limit $3/8$ and lower limit zero over primes. It is open for independent external review. [Fixed draft and proof](https://github.com/sugish/gross-lattice-crossings/blob/93e095b7b92a118419b3dc65d5d17cb4dbef2dab/paper/fundamental-cm/draft.md) · [Two finite checks](paper/fundamental-cm/draft.md#finite-verification-and-review)
+| Question | Result in the manuscript | Reproduce | Version to cite |
+|---|---|---|---|
+| How many degrees identify a curve up to Frobenius? | The sharp uniform cutoff is $\lfloor(p+4)/15\rfloor$. [Theorem 1.1](https://github.com/sugish/gross-lattice-crossings/blob/2d04a608346e7e75f570191cb63ddd61a33fede1/paper/recognition/sharp-recognition.tex#L52-L68) | [Finite proof and independent checks](paper/recognition/README.md#reproduce-the-numerical-proof) | [Recognition paper](https://github.com/sugish/gross-lattice-crossings/blob/2d04a608346e7e75f570191cb63ddd61a33fede1/paper/recognition/sharp-recognition.pdf) |
+| When does each of two distinct maximal-order types first have more primitive Gross vectors than the other? | Both directions occur by norm $400p$. [Theorem 5.3](https://github.com/sugish/gross-lattice-crossings/blob/f144e1d83e03f86ba32c806b60e789fe2c42932b/paper/linear.tex#L149-L157) | [Crossing examples](examples/README.md) · [Lean scope](lean/README.md) | [Revised crossing paper](https://github.com/sugish/gross-lattice-crossings/blob/6027545223c0c3a4541216e01910638a0517a0e0/paper/gross-lattice-crossings.pdf) |
+| How large can the least absolute discriminant of a CM lift with maximal quadratic order be? | For the worst such minimum $M(p)$ in characteristic $p$, the upper and lower limits of $M(p)/p$ over primes are $3/8$ and $0$. | [Two finite checks](paper/fundamental-cm/draft.md#finite-verification-and-review) | [Least-discriminant draft](https://github.com/sugish/gross-lattice-crossings/blob/93e095b7b92a118419b3dc65d5d17cb4dbef2dab/paper/fundamental-cm/draft.md) |
+| How many CM discriminants must be tested together to decide if they all share a reduction? | Take distinct negative fundamental discriminants of absolute value below $p$, with $p>3$ inert in each field. Test all subfamilies of size at most five for a geometric root, or at most four for a prime-field root. Both bounds are sharp. | [Small examples and verifier](paper/cm-reductions/README.md#an-example-in-characteristic-137) | [Common-reductions draft](https://github.com/sugish/gross-lattice-crossings/blob/684a10b7b9f798eda7ad6137a533d1427b11a88e/paper/cm-reductions/common-cm-helly.pdf) |
+
+**A common CM root in characteristic 137.** Any two of the Hilbert class polynomials for $-47,-111,-131$ share a root outside $\mathbb F_{137}$. The only root common to all three is $j=22$, in the prime field. The gcd of all three is $x-22$. Each pair has an additional irreducible quadratic factor in common. [Reproduce the factors](paper/cm-reductions/README.md#an-example-in-characteristic-137) · [CM research catalogue](paper/cm-reductions/README.md)
 
 ## Recognition from endomorphism counts
 
@@ -84,10 +84,12 @@ The manuscripts and checks were developed with AI assistance. Independent expert
 
 ## Japanese summary
 
-**共通 CM 還元。** 基本判別式の族に共通する根の有無を、何個ずつ調べれば判定できるかを扱う未査読草稿を公開しました。標数137で直接検算できる例を添えています。[原稿と検算](paper/cm-reductions/README.ja.md) ・ [5年計画](paper/cm-reductions/gross-cm-program-2026-2031.ja.pdf)
-
-**新しい研究草稿。** 各曲線について、虚二次体の整数環全体による CM 持ち上げのうち、判別式の絶対値が最小のものを考えます。その最小値を標数 $p$ の全曲線で最大化した $M(p)$ について、$M(p)/p$ の上極限が $3/8$、下極限が $0$ となる証明を公開しました。外部査読前です。[証明草稿・固定版](https://github.com/sugish/gross-lattice-crossings/blob/93e095b7b92a118419b3dc65d5d17cb4dbef2dab/paper/fundamental-cm/draft.md) · [検算手順](paper/fundamental-cm/draft.md#finite-verification-and-review)
-
 **曲線の識別。** 標数 $p$ の超特異楕円曲線について、代数閉包上の自己準同型を次数ごとに個別に数えます。Goren–Love の全次数での識別に対し、識別論文は次数 $\lfloor(p+4)/15\rfloor$ までで $j$ 不変量のフロベニウス軌道が決まることを示します。$p\equiv11,14\pmod{15}$ のすべての素数で最後の次数が必要です。$p=59$ では $j=48,28$ の個数が次数1〜3で一致し、次数4で8個と6個に分かれます。[主定理・固定版](https://github.com/sugish/gross-lattice-crossings/blob/2d04a608346e7e75f570191cb63ddd61a33fede1/paper/recognition/sharp-recognition.pdf) · [有限部分の証明と検算](paper/recognition/README.md)
 
 **格子の交差。** 異なる二つの極大整環型の Gross 格子を比べると、原始ベクトルの個数でそれぞれが相手を初めて上回るノルムは、いずれも $400p$ 以下です。$p=59$ の例では16と19です。Lean は明示的な族の初回ノルム、増幅補題、所定の入力からの最終還元を検証し、共通の重みを用いる解析評価は論文で証明しています。[現行の交差論文・固定版](https://github.com/sugish/gross-lattice-crossings/blob/6027545223c0c3a4541216e01910638a0517a0e0/paper/gross-lattice-crossings.pdf) · [旧 $1369p$ 版](https://github.com/sugish/gross-lattice-crossings/releases/tag/v1.1.0) · [Lean の検証範囲](lean/README.md)
+
+**最初の CM 持ち上げ。** 各曲線について、虚二次体の整数環全体による CM 持ち上げのうち、判別式の絶対値が最小のものを考えます。その最小値を標数 $p$ の全曲線で最大化した $M(p)$ について、$M(p)/p$ の上極限は $3/8$、下極限は $0$ です。[証明草稿・固定版](https://github.com/sugish/gross-lattice-crossings/blob/93e095b7b92a118419b3dc65d5d17cb4dbef2dab/paper/fundamental-cm/draft.md) · [検算手順](paper/fundamental-cm/draft.md#finite-verification-and-review)
+
+**共通 CM 還元。** $p>3$ とし、絶対値が $p$ 未満の相異なる負の基本判別式を選び、対応する各虚二次体で $p$ が惰性とします。共通の幾何根は5個以下の全部分族、共通の素体上の根は4個以下の全部分族を検査すれば判定でき、どちらの上限も鋭いです。たとえば標数137で判別式 $-47,-111,-131$ のどの二つにも素体の外に共通根がありますが、三つすべてに共通するのは素体上の $j=22$ だけです。[例の因数分解と検算](paper/cm-reductions/small-common-root-examples.ja.md) · [日本語の研究目録](paper/cm-reductions/README.ja.md)
+
+以上は公開研究原稿に記載した結果です。外部査読と文献上の優先権の確認は未了です。

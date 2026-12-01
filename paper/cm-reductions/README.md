@@ -12,26 +12,32 @@ Fix a prime $p>3$. Each label is a distinct negative fundamental discriminant $-
 
 The companion paper studies the last question with $d\le C\sqrt p$. For each fixed $C>0$ and all sufficiently large primes, the test size increases from 2 to 3, 4 and 5 when $C$ strictly exceeds 10, 70 and 770, respectively. Its proof uses the rational distribution companion. The conditional sharpness assertions for three geometric windows in the first manuscript explicitly assume Schinzel's hypothesis H. The manuscripts use AI assistance and are open for independent mathematical review. Scholarly priority is unconfirmed.
 
-| Manuscript | PDF | LaTeX |
-|---|---|---|
-| Common supersingular reductions of short CM discriminants | [Paper](common-cm-helly.pdf) | [Source](common-cm-helly.tex) |
-| Nonrational common roots in a square-root window | [Paper](nonrational-cm-window.pdf) | [Source](nonrational-cm-window.tex) |
-| Distribution of the first fundamental CM discriminant | [Paper](first-fundamental-cm.pdf) | [Source](first-fundamental-cm.tex) |
-| The prime-field distribution and tails | [Paper](rational-working-paper.pdf) | [Source](rational-working-paper.tex) |
-| CM lifts of specified cyclic isogenies | [Paper](cm-lifts-isogenies.pdf) | [Source](cm-lifts-isogenies.tex) |
-| Directed CM recognition | [Paper](directed-cm-recognition.pdf) | [Source](directed-cm-recognition.tex) |
-| Identification using positive CM labels | [Paper](positive-cm-identification.pdf) | [Source](positive-cm-identification.tex) |
-| Discriminants shared by sampled types | [Paper](shared-cm-discriminants.pdf) | [Source](shared-cm-discriminants.tex) |
-| Integral coefficient rows and Hecke action | [Paper](integral-cm-rows.pdf) | [Source](integral-cm-rows.tex) |
-| First excess in ordinary norm counts | [Proof guide](ordinary-norm-excess.pdf) | [Source](ordinary-norm-excess.tex) |
+## Choose a manuscript
 
-At $p=137$, every pair from $-47,-111,-131$ has a common root outside the prime field, while the only root common to all three is $j=22$. The following reproduces the omission factors and the first primes for both the three-label and four-label examples. Use Python and `python-flint==0.9.0`. [Finite certificates](small-common-root-examples.ja.md) · [Verifier](verify-small-common-roots.py)
+| Question | Manuscript | LaTeX |
+|---|---|---|
+| How many discriminants at a time decide the existence of a common root? | [Common supersingular reductions](common-cm-helly.pdf) | [Source](common-cm-helly.tex) |
+| What changes when the root must lie outside the prime field and $d\le C\sqrt p$? | [Nonrational roots in a square-root window](nonrational-cm-window.pdf) | [Source](nonrational-cm-window.tex) |
+| How large is the first fundamental discriminant for a typical type? | [Distribution of the first fundamental CM discriminant](first-fundamental-cm.pdf) | [Source](first-fundamental-cm.tex) |
+| How does this distribution change over the prime field? | [Prime-field distribution and tails](rational-working-paper.pdf) | [Source](rational-working-paper.tex) |
+| What if a particular cyclic isogeny must lift with the curve? | [CM lifts of specified isogenies](cm-lifts-isogenies.pdf) | [Source](cm-lifts-isogenies.tex) |
+| Which fundamental discriminant first has more representations in one specified type than in another? | [Directed CM recognition](directed-cm-recognition.pdf) | [Source](directed-cm-recognition.tex) |
+| Can the presence of CM labels identify a type? | [Identification using positive labels](positive-cm-identification.pdf) | [Source](positive-cm-identification.tex) |
+| When do sampled types share a discriminant? | [Discriminants shared by sampled types](shared-cm-discriminants.pdf) | [Source](shared-cm-discriminants.tex) |
+| What integral lattice do the CM coefficient rows generate, and how does Hecke act? | [Integral coefficient rows and Hecke action](integral-cm-rows.pdf) | [Source](integral-cm-rows.tex) |
+| At what norm does one type first exceed another in ordinary representation counts? | [First excess in ordinary norm counts](ordinary-norm-excess.pdf) | [Source](ordinary-norm-excess.tex) |
+
+## An example in characteristic 137
+
+At $p=137$, every pair from $-47,-111,-131$ has a common root outside the prime field, while the only root common to all three is $j=22$. From this directory, with Python and `python-flint==0.9.0`, run the verifier to factor the gcd after dropping each discriminant. Dropping $-47$, for instance, gives $(x-22)(x^2+30x+91)$ in $\mathbb F_{137}[x]$. It also checks the four-label example at $p=5101$. [All omission factors](small-common-root-examples.ja.md) · [Verifier](verify-small-common-roots.py)
 
 ```text
-python verify-small-common-roots.py --exhaustive
+python verify-small-common-roots.py
 ```
 
-The [versioned release](https://github.com/sugish/gross-lattice-crossings/releases/tag/cm-research-2026-12-01) contains two downloadable archives. The evidence archive includes the full signed-norm proof, the companion working notes, and an offline verification driver. With the dependency above, run `python -B verify.py --extended --cm` from its extracted root. The census archive contains the least fundamental discriminants for all 8,710,678 types at the 6,540 primes from 5 through 65,521; complete independent class-polynomial comparisons cover 648,659 types. The data dictionary specifies censoring in later-minimum columns. [Third-party data and sources](PROVENANCE.md)
+Add `--exhaustive` to search the earlier primes and verify that 137 and 5101 are the first characteristics for the respective examples.
+
+The [evidence archive](https://github.com/sugish/gross-lattice-crossings/releases/download/cm-research-2026-12-01/gross-research-evidence.zip) includes the full signed-norm proof, the companion working notes, and an offline verification driver. With the dependency above, run `python -B verify.py --extended --cm` from its extracted root. The [census archive](https://github.com/sugish/gross-lattice-crossings/releases/download/cm-research-2026-12-01/gross-census-data.zip) contains the least fundamental discriminants for all 8,710,678 types at the 6,540 primes from 5 through 65,521. Independent class-polynomial comparisons cover 648,659 types. The data dictionary specifies censoring in later-minimum columns. [Release and checksums](https://github.com/sugish/gross-lattice-crossings/releases/tag/cm-research-2026-12-01) · [Third-party data and sources](PROVENANCE.md)
 
 [Japanese research report](research-report.ja.pdf) · [Five-year research plan](gross-cm-program-2026-2031.ja.pdf)
 
