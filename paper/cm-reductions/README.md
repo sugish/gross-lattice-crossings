@@ -6,8 +6,8 @@ Fix a prime $p>3$. Each label is a distinct negative fundamental discriminant $-
 
 | Root sought | Result in the draft |
 |---|---|
-| A geometric root | It suffices to test every subfamily of at most five. Four can fail at $p=379$. |
-| A root in the prime field | Four suffice uniformly. Three can fail at $p=1811$. |
+| A geometric root | It suffices to test every subfamily of at most five. [Four can fail at $p=379$.](#geometric-roots-at-379) |
+| A root in the prime field | Four suffice uniformly. [Three can fail at $p=1811$.](#prime-field-roots-at-1811) |
 | A root outside the prime field | Minimal obstructions have unbounded size as the prime varies. |
 
 The companion paper studies the last question with $d\le C\sqrt p$. For each fixed $C>0$ and all sufficiently large primes, the test size increases from 2 to 3, 4 and 5 when $C$ strictly exceeds 10, 70 and 770, respectively. Its proof uses the rational distribution companion. The conditional sharpness assertions for three geometric windows in the first manuscript explicitly assume Schinzel's hypothesis H. The manuscripts use AI assistance and are open for independent mathematical review. Scholarly priority is unconfirmed.
@@ -26,6 +26,16 @@ The companion paper studies the last question with $d\le C\sqrt p$. For each fix
 | When do sampled types share a discriminant? | [Discriminants shared by sampled types](shared-cm-discriminants.pdf) | [Source](shared-cm-discriminants.tex) |
 | What integral lattice do the CM coefficient rows generate, and how does Hecke act? | [Integral coefficient rows and Hecke action](integral-cm-rows.pdf) | [Source](integral-cm-rows.tex) |
 | At what norm does one type first exceed another in ordinary representation counts? | [First excess in ordinary norm counts](ordinary-norm-excess.pdf) | [Source](ordinary-norm-excess.tex) |
+
+## Families witnessing sharpness
+
+### Geometric roots at 379
+
+Take the five discriminants $-191,-239,-311,-319,-335$. Modulo 379 their five class polynomials have gcd 1. Omit any one and the gcd is an irreducible quadratic, so every four share a conjugate pair of roots. This is why the uniform geometric test needs five. [Five omission gcds and polynomial data](https://github.com/sugish/gross-lattice-crossings/blob/684a10b7b9f798eda7ad6137a533d1427b11a88e/paper/cm-reductions/common-cm-helly.tex#L109-L179)
+
+### Prime-field roots at 1811
+
+Take $-1092,-660,-420,-1716$. The full gcd is 1 modulo 1811. Omitting these discriminants in turn gives $X+1181$, $X+1206$, $X+141$ and $X+1559$. Every three thus share a root in the prime field. This is why the uniform prime-field test needs four. [Theorem 4 and its linear witnesses](https://github.com/sugish/gross-lattice-crossings/blob/684a10b7b9f798eda7ad6137a533d1427b11a88e/paper/cm-reductions/common-cm-helly.tex#L192-L198)
 
 ## An example in characteristic 137
 
