@@ -31,11 +31,11 @@ The companion paper studies the last question with $d\le C\sqrt p$. For each fix
 
 ### Geometric roots at 379
 
-Take the five discriminants $-191,-239,-311,-319,-335$. Modulo 379 their five class polynomials have gcd 1. Omit any one and the gcd is an irreducible quadratic, so every four share a conjugate pair of roots. This is why the uniform geometric test needs five. [Five omission gcds and polynomial data](https://github.com/sugish/gross-lattice-crossings/blob/684a10b7b9f798eda7ad6137a533d1427b11a88e/paper/cm-reductions/common-cm-helly.tex#L109-L179)
+Take the five discriminants $-191,-239,-311,-319,-335$. Modulo 379 their five class polynomials have gcd 1. Omit any one and the gcd is an irreducible quadratic, so every four share a conjugate pair of roots. This is why the uniform geometric test needs five. [Five omission gcds and polynomial data](https://github.com/sugish/gross-lattice-crossings/blob/914f6a12cacd709e932bd2a7d80826f69b2f6351/paper/cm-reductions/common-cm-helly.tex#L109-L179)
 
 ### Prime-field roots at 1811
 
-Take $-1092,-660,-420,-1716$. The full gcd is 1 modulo 1811. Omitting these discriminants in turn gives $X+1181$, $X+1206$, $X+141$ and $X+1559$. Every three thus share a root in the prime field. This is why the uniform prime-field test needs four. [Theorem 4 and its linear witnesses](https://github.com/sugish/gross-lattice-crossings/blob/684a10b7b9f798eda7ad6137a533d1427b11a88e/paper/cm-reductions/common-cm-helly.tex#L192-L198)
+Take $-1092,-660,-420,-1716$. The full gcd is 1 modulo 1811. Omitting these discriminants in turn gives $X+1181$, $X+1206$, $X+141$ and $X+1559$. Every three thus share a root in the prime field. This is why the uniform prime-field test needs four. [Theorem 4 and its linear witnesses](https://github.com/sugish/gross-lattice-crossings/blob/914f6a12cacd709e932bd2a7d80826f69b2f6351/paper/cm-reductions/common-cm-helly.tex#L192-L198)
 
 ## An example in characteristic 137
 
@@ -47,7 +47,7 @@ python verify-small-common-roots.py
 
 Add `--exhaustive` to search the earlier primes and verify that 137 and 5101 are the first characteristics for the respective examples.
 
-The [evidence archive](https://github.com/sugish/gross-lattice-crossings/releases/download/cm-research-2026-12-01/gross-research-evidence.zip) includes the full signed-norm proof, the companion working notes, and an offline verification driver. With the dependency above, run `python -B verify.py --extended --cm` from its extracted root. The [census archive](https://github.com/sugish/gross-lattice-crossings/releases/download/cm-research-2026-12-01/gross-census-data.zip) contains the least fundamental discriminants for all 8,710,678 types at the 6,540 primes from 5 through 65,521. Independent class-polynomial comparisons cover 648,659 types. The data dictionary specifies censoring in later-minimum columns. [Release and checksums](https://github.com/sugish/gross-lattice-crossings/releases/tag/cm-research-2026-12-01) · [Third-party data and sources](PROVENANCE.md)
+The [evidence archive](https://github.com/sugish/gross-lattice-crossings/releases/download/cm-research-2026-12-01/gross-research-evidence-author-edition.zip) includes the full signed-norm proof, the companion working notes, and an offline verification driver. With the dependency above, run `python -B verify.py --extended --cm` from its extracted root. The [census archive](https://github.com/sugish/gross-lattice-crossings/releases/download/cm-research-2026-12-01/gross-census-data.zip) contains the least fundamental discriminants for all 8,710,678 types at the 6,540 primes from 5 through 65,521. Independent class-polynomial comparisons cover 648,659 types. The data dictionary specifies censoring in later-minimum columns. [Evidence archive SHA-256](https://github.com/sugish/gross-lattice-crossings/releases/download/cm-research-2026-12-01/gross-research-evidence-author-edition.sha256) · [Release and census checksums](https://github.com/sugish/gross-lattice-crossings/releases/tag/cm-research-2026-12-01) · [Third-party data and sources](PROVENANCE.md)
 
 [Japanese research report](research-report.ja.pdf) · [Five-year research plan](gross-cm-program-2026-2031.ja.pdf)
 

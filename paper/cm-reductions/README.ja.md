@@ -23,9 +23,9 @@
 ## データと再現
 
 - [共通の有理根を残す最小例](small-common-root-examples.ja.md) は、三つの判別式でこの現象が起こる最初の標数137、四つで起こる最初の標数5101を示す追加資料です。類多項式から最小性を再計算する[検証コード](verify-small-common-roots.py)とともに、この配布フォルダーに収録しています。
-- [研究資料・LaTeX・検証コード](https://github.com/sugish/gross-lattice-crossings/releases/download/cm-research-2026-12-01/gross-research-evidence.zip) に全10英文原稿と日本語報告、証明、明示例、固定入力、再計算手順を収録しています。展開後の `README.ja.md` と `verify.py` が入口です。
+- [研究資料・LaTeX・検証コード](https://github.com/sugish/gross-lattice-crossings/releases/download/cm-research-2026-12-01/gross-research-evidence-author-edition.zip) に全10英文原稿と日本語報告、証明、明示例、固定入力、再計算手順を収録しています。展開後の `README.ja.md` と `verify.py` が入口です。
 - [全6,540標数の型別データ](https://github.com/sugish/gross-lattice-crossings/releases/download/cm-research-2026-12-01/gross-census-data.zip) は素数5～65,521の8,710,678型を含みます。各型の最初の基本 CM 判別式は全件で確定しています。二番目以降の欄で打切りがある場合は、同梱の列仕様に従います。
-- [ファイルごとの SHA-256](https://github.com/sugish/gross-lattice-crossings/releases/download/cm-research-2026-12-01/SHA256SUMS.txt) で、公開用ZIPが配布版と一致することを確かめられます。
+- [研究資料の SHA-256](https://github.com/sugish/gross-lattice-crossings/releases/download/cm-research-2026-12-01/gross-research-evidence-author-edition.sha256) と[型別データの SHA-256](https://github.com/sugish/gross-lattice-crossings/releases/download/cm-research-2026-12-01/SHA256SUMS.txt) で、各ZIPを照合できます。
 
 初回の未査読研究草稿を公開したものです。外部査読・投稿・優先権の確認は残っています。計画第4課題で、短い基本判別式の行だけから全整数行格子が生成されるかという全素数の等号も未解決です。公開元の基準版は [Gross 格子リポジトリの固定コミット](https://github.com/sugish/gross-lattice-crossings/tree/8a153274ae26c2ff5c19b29a8e3a94ce956dfd56) です。
 
