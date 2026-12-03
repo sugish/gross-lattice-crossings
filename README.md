@@ -78,6 +78,8 @@ python crosscheck.py --compare-csv reproduced.csv
 
 ## Review and citation
 
+GitHub’s **Cite this repository** button shows the crossing paper. To cite either paper in LaTeX, use `sugishita2026crossings` for primitive representation counts or `sugishita2026recognition` for the endomorphism degree bound. [BibTeX for both papers](CITATIONS.bib)
+
 For curve recognition, cite Hiroki Sugishita, [*A sharp degree bound for recognizing supersingular elliptic curves from endomorphism counts*](https://doi.org/10.5281/zenodo.24745055), November 30, 2026. For crossings, cite [*Primitive representation counts of Gross lattices cross at linear norm*](https://doi.org/10.5281/zenodo.24745122), revised November 30, 2026. Release v1.1.0 contains the earlier $1369p$ bound. [Fixed recognition paper](https://github.com/sugish/gross-lattice-crossings/blob/914f6a12cacd709e932bd2a7d80826f69b2f6351/paper/recognition/sharp-recognition.pdf) · [Fixed $400p$ crossing paper](https://github.com/sugish/gross-lattice-crossings/blob/6027545223c0c3a4541216e01910638a0517a0e0/paper/gross-lattice-crossings.pdf)
 
 The manuscripts and checks were developed with AI assistance. Independent expert review is open.
