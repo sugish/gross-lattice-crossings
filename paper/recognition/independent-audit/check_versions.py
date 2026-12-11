@@ -14,6 +14,8 @@ HASHES = {
 SUBMITTED_TEX = "7ba048452484b3f93c1154e2c6b0b37a46b8db8b6c877e4e112bb602a1b0e650"
 # Inclusive public line numbers and the offset to the submitted line numbers.
 SECTIONS = [
+    ("Recognition theorem and modular-curve comparison", 35, 87, 3),
+    ("Proposition 2.1, definitions and proof", 120, 189, 3),
     ("Lemma 3.1 and proof", 229, 322, 3),
     ("Section 4", 324, 452, 3),
     ("Section 5 including Table 1", 453, 617, 3),
