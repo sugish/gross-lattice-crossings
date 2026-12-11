@@ -1,0 +1,21 @@
+name: Reproduce the recognition audit
+
+on:
+  push:
+    paths: ['paper/recognition/**', '.github/workflows/recognition-audit.yml']
+  pull_request:
+    paths: ['paper/recognition/**', '.github/workflows/recognition-audit.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Check the public manuscript and certificate versions
+        run: python3 paper/recognition/independent-audit/check_versions.py
+      - name: Recompute Table 1 and every finite pair
+        run: python3 paper/recognition/independent-audit/run.py

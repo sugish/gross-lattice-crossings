@@ -8,6 +8,8 @@ Goren and Love showed that the full sequence of individual geometric endomorphis
 
 One specific question for independent review concerns Lemma 3.1. If $p>5$ and two distinct maximal-order types share a saturated Gross plane, its Gram determinant is $4kp$ for an integer $k$. The proof excludes $k=2,3,4,5$ by showing that the commutator interchanges the two admissible local overorders and identifies their global types. Does that argument account for all saturated realizations? References to an earlier theorem giving the same sharp coefficient for the individual degree counts are also welcome. [Lemma 3.1 and proof](https://github.com/sugish/gross-lattice-crossings/blob/914f6a12cacd709e932bd2a7d80826f69b2f6351/paper/recognition/sharp-recognition.tex#L225-L322) · [Send a correction or reference](https://github.com/sugish/gross-lattice-crossings/issues)
 
+The follow-up audit gives a second proof of the endpoint exchange in Lemma 3.1, reconstructs the 16 blocks of Table 1, and enumerates all 3,114,181 pairs for $p<4096$. It includes a one-command verifier, individual pair and type records, and a line-by-line map from the public source to the submitted version. [Independent audit and reproduction instructions](independent-audit/README.md)
+
 ## Reproduce the numerical proof
 
 Run from this directory with Python 3.10 or later. The first two programs use only the standard library. Run the commands with assertions enabled.
