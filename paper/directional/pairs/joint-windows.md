@@ -53,7 +53,12 @@ $$
 One can choose increasing primes with
 $(B(p)/p-1/6)\log p\to0$ and $\Delta(p)\le p^{7/12+o(1)}$
 by taking $c\downarrow0$ and $\theta\downarrow7/12$ in steps.
-The endpoint power with a bounded multiplier does not follow.
+The endpoint power with a bounded multiplier does not follow from
+this argument. For sufficiently large fixed $c$ the
+[critical-scale bound](delay-sparse-critical.md) gives the order of
+magnitude at the endpoint on arbitrarily long runs of dyadic blocks.
+A [relative upper bound](delay-sparse-critical.md#4-a-relative-upper-bound-on-every-block)
+holds on all large blocks for every fixed $c>0$.
 In the other direction, [large windows](large-window.md) show that
 for $\theta>77/120$ the corresponding fraction tends to one.
 

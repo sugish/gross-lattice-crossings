@@ -194,6 +194,19 @@ with a threshold-dependent constant.
 
 ## How close can we get without a prime-values hypothesis?
 
+At the transition, [a sieve on a squared error](delay-prime-sieve.md)
+and [local amplification](delay-amplified.md) give, for every fixed $k>0$,
+
+$$
+ \#\{P<p\le2P:\ p\ {\rm prime},\ \Delta(p)\le kP^{7/12}\}
+ \asymp_k P^{23/24}/(\log P)^2.
+$$
+
+Even $Z_p=B(p)/p\to s$ and $\Delta(p)/p^{7/12}\to0$ can hold
+[along the same primes for every allowed slope](delay-amplified.md#4-every-slope-survives).
+For sufficiently large fixed $c$, see also [the relative cost](delay-sparse-critical.md)
+of requiring $(Z_p-1/6)\log p<c$.
+
 There are three distinct questions. Write $D_0=4/(13\sqrt3)$ and
 $E_p=\Delta(p)-D_0\sqrt p$.
 

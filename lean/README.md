@@ -36,7 +36,9 @@ explains why one marked pair suffices without a global classification theorem.
 [DelayInverse](GrossCrossings/Directional/DelayInverse.lean)
 checks the inverse identity and denominator estimates for the
 [prime-weighted second moment](../paper/directional/pairs/delay-prime-sieve.md#3-comparison-of-close-frequencies).
-The analytic estimates in that argument are on paper.
+The [local amplification verification map](../paper/directional/pairs/CHECKS.md#the-critical-scale-for-unequal-minima)
+lists the CRT, sieve and zero-set lemmas separately. The analytic
+estimates and final prime counts are on paper.
 
 The earlier reduction in [Limits](GrossCrossings/Directional/Limits.lean) proves the exact progression
 formula and deduces a lower limit of $1/6$ and infinitely many cluster

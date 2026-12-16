@@ -25,6 +25,10 @@ Schinzel and Sierpiński's Hypothesis H each bound is attained as a
 limit. The last column takes the smaller available bound when the
 class is free. Exactly 23 of the 39 slopes allow $D_0$.
 
+At the coarser scale $p^{7/12}$ one can
+[reach zero in every listed residue and slope](delay-amplified.md#4-every-slope-survives)
+unconditionally.
+
 <!-- fibres:start -->
 | All possible $\alpha$ | Slopes $s$ | Lower bound, sharp under H |
 |---|---|---|

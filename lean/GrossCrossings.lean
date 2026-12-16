@@ -185,3 +185,8 @@ import GrossCrossings.Directional.OrderSymbolLocal
 import GrossCrossings.Directional.OrderSymbolRamification
 import GrossCrossings.Directional.RamifiedLimit
 import GrossCrossings.Directional.DelayInverse
+import GrossCrossings.Directional.DelayLocalProduct
+import GrossCrossings.Directional.DelaySieveMass
+import GrossCrossings.Directional.DelayZeroChain
+import GrossCrossings.Directional.DelayLocalInteger
+import GrossCrossings.Directional.DelaySieveBound

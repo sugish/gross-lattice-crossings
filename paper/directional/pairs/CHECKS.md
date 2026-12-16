@@ -13,6 +13,24 @@ These scripts use explicit failure checks that remain active under
 `-O`. No generated table is required. The second script uses the
 [recognition code](../../recognition/verify.py) for the two censuses.
 
+## The critical scale for unequal minima
+
+[Going below the transition](delay-amplified.md) and
+[the sparse relative bound](delay-sparse-critical.md) are analytic proofs.
+Build the [Lean package and audit](../limits/CHECKS.md#lean) to check the
+following finite or abstract steps.
+
+| Files under `GrossCrossings/Directional` | Scope |
+|---|---|
+| [DelayInverse](../../../lean/GrossCrossings/Directional/DelayInverse.lean) | Signed inverse identity, reduced denominator and approximation in the [off-diagonal estimate](delay-prime-sieve.md#3-comparison-of-close-frequencies). |
+| [DelayLocalProduct](../../../lean/GrossCrossings/Directional/DelayLocalProduct.lean) and [DelayLocalInteger](../../../lean/GrossCrossings/Directional/DelayLocalInteger.lean) | Exact CRT average $V/F$ with the extra divisibility constraint and an invertible affine change. |
+| [DelaySieveMass](../../../lean/GrossCrossings/Directional/DelaySieveMass.lean) and [DelaySieveBound](../../../lean/GrossCrossings/Directional/DelaySieveBound.lean) | Comparison of masses, bounds on the transformed coefficients, and the conditional estimate assuming a finite period identity. |
+| [DelayZeroChain](../../../lean/GrossCrossings/Directional/DelayZeroChain.lean) | A run of good indices under nesting, the wider uniqueness region and growth of the log moduli. |
+
+The correspondence of zero sets with Dirichlet characters, the prime
+estimates, the passage from finite periods to interval estimates, and
+the final prime counts have no end-to-end Lean claim.
+
 ## Finite arithmetic
 
 1. [Plane classes](check_plane_layers.py). Enumerate reduced proper

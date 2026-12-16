@@ -793,6 +793,23 @@ run_cmd
                 ``GrossCrossings.Directional.DelayInverse.nonresonant,
                 ``GrossCrossings.Directional.DelayInverse.approximation_abs,
                 ``GrossCrossings.Directional.DelayInverse.zero_shift,
+                ``GrossCrossings.Directional.DelayLocalProduct.subset_product,
+                ``GrossCrossings.Directional.DelayLocalProduct.sum_weight,
+                ``GrossCrossings.Directional.DelayLocalProduct.rho_eq,
+                ``GrossCrossings.Directional.DelayLocalProduct.crt_sum,
+                ``GrossCrossings.Directional.DelayLocalProduct.selected_sum,
+                ``GrossCrossings.Directional.DelayLocalProduct.affine_mean,
+                ``GrossCrossings.Directional.sieve_divisor_mass,
+                ``GrossCrossings.Directional.sieveMass_le_divisor_sum,
+                ``GrossCrossings.Directional.sieveMass_le_coprime,
+                ``GrossCrossings.Directional.DelayZeroChain.clear_infinite,
+                ``GrossCrossings.Directional.DelayZeroChain.clear_sevenfold,
+                ``GrossCrossings.Directional.DelayLocalProduct.rho_int,
+                ``GrossCrossings.Directional.DelayLocalProduct.selected_int,
+                ``GrossCrossings.Directional.squarefree_divisor_mass,
+                ``GrossCrossings.Directional.sieveSlice_bound,
+                ``GrossCrossings.Directional.sieveSlice_square_bound,
+                ``GrossCrossings.Directional.sieve_conditional_bound,
                 ``GrossCrossings.LocalClassification.all_places] do
     let deps ← collectAxioms decl
     let unexpected := deps.filter fun n => !permitted.contains n

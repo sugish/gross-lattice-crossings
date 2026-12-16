@@ -23,7 +23,9 @@ to the right side of (1). Thus the ratio tends to zero for
 $V=o(P^{7/12})$, and the constant in (1) cannot hold at all
 sufficiently small fixed multiples of $P^{7/12}$. The exact asymptotic
 at a fixed multiple and prime attainment at the square-root scale
-remain open.
+remain open. [Prescribing local signs](delay-amplified.md)
+extends the order of magnitude to **every** fixed positive multiplier
+and produces primes with $\Delta(p)=o(p^{7/12})$.
 
 The [smoothed estimate](delay-smoothing.md) uses $P^{7/12}L^{1/3}=o(V)$.
 The saving comes from applying an upper-bound sieve to a **square**
@@ -47,7 +49,9 @@ $$
  H=hB,\quad Y=hP,\quad U=1/h,\quad R=P^{1/1000}.
 $$
 
-Here $U$ alone denotes the reciprocal width. All estimates below
+Here $U$ alone denotes the reciprocal width. Sections 1–3 require
+no positive constant lower bound on $h^3 B$, since both $hN$ and
+its reciprocal are $P^{o(1)}$. All estimates below
 are uniform over the intervals $I$ and prime indices $r$ there.
 For $d\in\mathcal D$ let $S_d(n)=\sum_{4n+v^2\equiv0\bmod d}w_d(v)$,
 $S=\sum_d S_d$. Recall
