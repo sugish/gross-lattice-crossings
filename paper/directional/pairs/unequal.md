@@ -232,7 +232,7 @@ $$
 
 The right neighbor can win even when it is farther away.
 [Optimizing at a fixed prime index](delay-window.md) explains
-the two slopes. [Counting small deficits](delay-smoothing.md)
+the two slopes. [Counting small deficits](delay-prime-sieve.md)
 requires a separate estimate because the density-one conclusion
 alone gives no control on a shrinking target.
 

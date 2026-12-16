@@ -33,6 +33,9 @@ to just above the $P^{7/12}(\log P)^{3/2}$ scale. The [optimized profile and bot
 in Section 1 are checked in Lean. The prime distribution and counting
 arguments are on paper. A [smoothing argument](delay-smoothing.md)
 lowers the logarithmic exponent in the threshold of Section 7 to $1/3$.
+A [sieve on the squared error](delay-prime-sieve.md) removes that logarithm
+and gives the order of magnitude at a sufficiently large fixed multiple of
+$P^{7/12}$.
 [Inverting the distribution](gap-inversion.md) recovers the law of
 consecutive prime gaps if a limiting law exists.
 

@@ -28,6 +28,9 @@ we keep the local densities, which fluctuate with $p$. Their product
 is bounded below outside a small set of primes. This lets us keep
 a positive proportion of candidate moduli.
 
+The [prime-weighted refinement](delay-prime-sieve.md)
+uses this test to reach $P^{7/12}=o(V)$.
+
 ## 1. A weighted local test
 
 We extend the window argument leading to (5) in

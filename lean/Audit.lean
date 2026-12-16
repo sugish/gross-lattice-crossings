@@ -785,6 +785,14 @@ run_cmd
                 ``GrossCrossings.Directional.GrossBridge.exact_max_min,
                 ``GrossCrossings.Directional.GrossBridge.chosen_ramification,
                 ``GrossCrossings.Directional.GrossBridge.maximal_order_liminf,
+                ``GrossCrossings.Directional.DelayInverse.frequency_lift,
+                ``GrossCrossings.Directional.DelayInverse.inverse_identity,
+                ``GrossCrossings.Directional.DelayInverse.cancelled_dvd,
+                ``GrossCrossings.Directional.DelayInverse.denominator,
+                ``GrossCrossings.Directional.DelayInverse.approximation,
+                ``GrossCrossings.Directional.DelayInverse.nonresonant,
+                ``GrossCrossings.Directional.DelayInverse.approximation_abs,
+                ``GrossCrossings.Directional.DelayInverse.zero_shift,
                 ``GrossCrossings.LocalClassification.all_places] do
     let deps ← collectAxioms decl
     let unexpected := deps.filter fun n => !permitted.contains n

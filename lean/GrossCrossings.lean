@@ -184,3 +184,4 @@ import GrossCrossings.Directional.OrderSymbolDivision
 import GrossCrossings.Directional.OrderSymbolLocal
 import GrossCrossings.Directional.OrderSymbolRamification
 import GrossCrossings.Directional.RamifiedLimit
+import GrossCrossings.Directional.DelayInverse
