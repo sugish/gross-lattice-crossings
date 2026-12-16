@@ -22,8 +22,14 @@ listed results, including the final implications. It allows only
 `propext`, `Classical.choice` and `Quot.sound`.
 [Lean workflow](../../../.github/workflows/lean.yml)
 
-For the endpoint theorems on the actual **matrix maximum**, start with
-[the current proof map](matrix.md). The table below explains the inputs
+Start with the [proof map](matrix.md). Inspect
+[MatrixLower](../../../lean/GrossCrossings/Directional/MatrixLower.lean)
+for the two branches at 31 and
+[GrossLimits](../../../lean/GrossCrossings/Directional/GrossLimits.lean)
+for `GrossBridge.gross_liminf` and its exact domain.
+Both proofs are unconditional in their stated models.
+Neither uses a class count, a finite search or an analytic hypothesis.
+ The table below explains the inputs
 of the earlier abstract reduction. The new proof supplies `Covers` and
 `ExtremalData` in the range needed for the exact progression and uses a
 direct congruence obstruction in place of the local division argument.

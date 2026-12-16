@@ -57,6 +57,18 @@ and has $1/6$ as its only accumulation point. The full list of which
 slopes occur and their prime densities remains a
 [paper calculation](../spectrum/README.md).
 
+## The lower endpoint
+
+[`matrix_sixth_unconditional` and
+`matrix_liminf`](../../../lean/GrossCrossings/Directional/MatrixLower.lean)
+give $p\le 6B_M(p)$ for every prime $p\ge1\,468\,408$ and
+$\liminf B_M(p)/p=1/6$. In fact equality in the integer bound
+would make $p$ even. The proof of `matrix_spectrum_unconditional`
+identifies the unique accumulation point of the **whole** cluster set.
+[`gross_liminf`](../../../lean/GrossCrossings/Directional/GrossLimits.lean)
+proves the same limit using intrinsic primitive shells of quaternion
+subrings. See [the two directions of the comparison](#gross-shells-in-hamilton-quaternions).
+
 ## How the geometric hypotheses disappear
 
 1. [`WeakCovers`](../../../lean/GrossCrossings/Directional/IsometricCounts.lean)
@@ -90,7 +102,47 @@ slopes occur and their prime densities remains a
    give the reverse inequality. The [centered root](../../../lean/GrossCrossings/Directional/SharpResidue.lean)
    is unique in $[1,11]$, so the two bounds coincide.
 
-## What remains for the lower limit
+## An effective alternative at 31
+
+Only one binary form in the right residue class is needed. The argument
+does not estimate a class number or the size of a prime in a progression.
+
+1. **Positive sign.** Suppose $(-6p/31)=1$. For $p>3$,
+   [`reduced23_exists`](../../../lean/GrossCrossings/Directional/PlaneFormClass.lean)
+   constructs a reduced $H=[a,2b,c]$ with $ac-b^2=24p$ representing
+   $23\bmod24$. Dirichlet and reciprocity give a prime $q\equiv-1\bmod216$
+   with $(-6p/q)=1$. Start with $[q,2b,(b^2+24p)/q]$ for a root
+   $b^2\equiv-24p\bmod q$ and reduce, carrying along the represented
+   residue. If $a\ge192$ this already gives `PlaneSupply`.
+2. Otherwise $1\le a\le191$. The polynomial $az^2+2bz+c$ has a simple
+   root modulo 31, including when $31\mid a$, in which case $31\nmid b$.
+   [Lift it](../../../lean/GrossCrossings/Directional/PlaneLift31.lean)
+   to a root $z$ modulo $31^2$ and put
+   $H'=[961a,2(b+az),(az^2+2bz+c)/961]$.
+   Its determinant is still $24p$ and
+   $H'(x-zy,961y)=961H(x,y)$. The required residue survives since
+   $961\equiv1\bmod24$.
+3. [Reduce again](../../../lean/GrossCrossings/Directional/PlaneLift31Small.lean).
+   At the start $A=961a\ge192$ and $192A\le24p$ by the stated threshold
+   $8\cdot961\cdot191$. After centering the middle coefficient to $2j$,
+   the last coefficient $e$ satisfies $Ae=24p+j^2$, so $e\ge192$.
+   If $e<A$, swap and repeat with $e$ in place of $A$. This proves
+   `PlaneSupply` on this branch. Two [inequivalent completions](../../../lean/GrossCrossings/Directional/GlueExistence.lean)
+   agree below $p/6$.
+4. **Negative sign.** Now $(-p/4\bmod31)$ is a nonzero square.
+   [Choose](../../../lean/GrossCrossings/Directional/AxisThirtyOneRoot.lean)
+   $1\le t\le15$ and $c$ with $p=31c-4t^2$.
+   The [axis-31 pair](../../../lean/GrossCrossings/Directional/AxisThirtyOne.lean)
+   uses the two binary blocks $[2,1,4]$ and $[1,1,8]$. The common
+   minimum is 31. The first strict excess in the specified direction
+   is two at $(8p+t^2)/31>p/6$. This branch needs no plane of
+   determinant $24p$.
+
+Every prime in range is covered. Combining this lower bound with the
+progressions above proves the limit. The full Lean theorem makes no
+hypothesis about eventual `PlaneSupply`.
+
+## Other routes to the lower bound
 
 [`matrix_spectrum`](../../../lean/GrossCrossings/Directional/MatrixSpectrum.lean)
 proves the full limit statement given eventual `PlaneSupply`. Only the
@@ -124,11 +176,70 @@ The [external proof under GRH](https://github.com/senamakel/lls-grh/blob/649ccd8
 uses a different Lean version and was not imported or audited here.
 The class-number route on paper is unconditional.
 
+## Gross shells in Hamilton quaternions
+
+Take every subring $S$ of $\mathbb H$ admitting a
+[`TraceBasis p S`](../../../lean/GrossCrossings/OrderSubring.lean).
+This is a rank-four integral basis starting with 1 whose integral
+trace pairing $\operatorname{Tr}(a\bar b)$ has determinant $p^2$.
+[`grossMaximum`](../../../lean/GrossCrossings/Directional/GrossLatticeBridge.lean)
+uses the least cutoff for every ordered pair of these subrings with
+nonisometric Gross images. Each shell counts elements of the additive
+image of $a\mapsto 2a-\operatorname{Tr}(a)$ with the given squared norm,
+primitive **in that image**. Opposite signs count separately.
+
+* From a basis, [`polar_exists`](../../../lean/GrossCrossings/Directional/GrossBridge.lean)
+  gives an admissible matrix. The coordinate chart preserves addition,
+  divisibility and squared norms. `reps_eq_count` compares the two
+  counts at each integer. `isometric_iff` checks both directions of
+  integral equivalence.
+* Conversely [`realize`](../../../lean/GrossCrossings/Directional/OrderRealization.lean)
+  constructs a basis for **every** admissible matrix. For $G=\operatorname{adj}M$
+  construct an [oriented pure triple](../../../lean/GrossCrossings/Directional/QuaternionTriple.lean)
+  with Gram matrix $G$. For a cyclic triple of indices take
+  $B_i=(M_{jk}+u_i)/2$. Lean verifies the [16 products](../../../lean/GrossCrossings/Directional/OrderProducts.lean),
+  [integral closure under multiplication](../../../lean/GrossCrossings/Directional/OrderClosure.lean),
+  [trace determinant and projected Gram matrix](../../../lean/GrossCrossings/Directional/OrderTrace.lean)
+  and the [actual subring basis](../../../lean/GrossCrossings/Directional/GrossSubring.lean).
+
+Thus [`gross_eq_matrix`](../../../lean/GrossCrossings/Directional/GrossLimits.lean)
+holds for every positive index, even a composite one. `gross_sixth`,
+`gross_liminf` and `gross_spectrum_unconditional` apply to the prime
+sequence. The [finite shell and attainment theorems](../../../lean/GrossCrossings/Directional/GrossShell.lean)
+include finiteness of every primitive shell and existence of a pair
+achieving the maximum for primes $p\ge1\,468\,408$.
+
+## Nonconjugate orders
+
+The [type version](../../../lean/GrossCrossings/Directional/GrossTypeMaximum.lean)
+quantifies directly over nonconjugate Hamilton subrings with the indicated
+basis. `type_iff_matrix` works at **each cutoff**. For these conjugacy
+classes `type_liminf` and `type_limsup` give $1/6$ and $8/23$
+without hypotheses. `type_attained` supplies the ordered pair for all
+primes $p\ge1\,468\,408$.
+
+* [`conjugate_iff`](../../../lean/GrossCrossings/Directional/GrossConjugacy.lean)
+  proves that two such subrings are conjugate precisely when their
+  Gross images are isometric. It compares [two pure generators](../../../lean/GrossCrossings/Directional/PairConjugacy.lean),
+  accounts for a simultaneous sign on the third, then uses
+  [trace parity](../../../lean/GrossCrossings/Directional/GrossTraceLift.lean)
+  to recover the integral scalar part.
+* [`maximal_in_rational_span`](../../../lean/GrossCrossings/Directional/OrderMaximal.lean)
+  rules out every proper finitely generated overorder in the rational
+  span at a prime index parameter. Indeed a rank-four overorder
+  [has integral trace](../../../lean/GrossCrossings/Directional/OrderTraceIntegral.lean).
+  The [index formula](../../../lean/GrossCrossings/Directional/OrderInclusion.lean)
+  would force its trace determinant to be 1. A [basis starting at 1](../../../lean/GrossCrossings/Directional/OrderUnitBasis.lean)
+  then contradicts the [reduced inequalities](../../../lean/GrossCrossings/Directional/OrderNonunit.lean)
+  $3k^2\le d$ and $3d^2\le16k$ with $k>0$.
+
+The arithmetic identification with types of maximal orders in
+the fixed rational algebra $B_{p,\infty}$ uses the
+[quaternionic dictionary](README.md#1-matrices-short-norms-and-a-common-plane)
+on paper. In particular these declarations do not invoke a formal
+local-to-global classification of rational quaternion algebras.
+
 ## Scope and replay
 
-The passage between even polar matrices and conjugacy classes of
-maximal orders, including the recovery of an order from its Gross
-lattice, is [on paper](README.md#1-matrices-short-norms-and-a-common-plane).
-This is where the identification $B_M(p)=B(p)$ is made.
 [Build and check the axioms](CHECKS.md#lean) in the pinned project.
 A successful audit checks the declarations with their stated hypotheses.

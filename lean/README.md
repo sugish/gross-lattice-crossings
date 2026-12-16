@@ -17,8 +17,14 @@ common cutoff and derives the maximizing pair, the exact progressions and
 the infinite upper spectrum. [MatrixSharp](GrossCrossings/Directional/MatrixSharp.lean)
 proves the sharp upper limit and
 [MatrixTop](GrossCrossings/Directional/MatrixTop.lean) the eleven corrections.
-For the reverse liminf bound the arithmetic input can be given as eventual
-plane supply, reduced-class counts or a least-prime inequality.
+[MatrixLower](GrossCrossings/Directional/MatrixLower.lean) proves the
+lower limit $1/6$ by a dichotomy modulo 31, with no class-number or
+least-prime assumption. [GrossLimits](GrossCrossings/Directional/GrossLimits.lean)
+proves the lower limit for intrinsic primitive counts of Hamilton subrings
+admitting a trace basis of determinant $p^2$.
+[GrossTypeMaximum](GrossCrossings/Directional/GrossTypeMaximum.lean) treats
+nonconjugate subrings and [OrderMaximal](GrossCrossings/Directional/OrderMaximal.lean)
+proves their maximality in their rational span for prime $p$.
 
 The earlier reduction in [Limits](GrossCrossings/Directional/Limits.lean) proves the exact progression
 formula and deduces a lower limit of $1/6$ and infinitely many cluster

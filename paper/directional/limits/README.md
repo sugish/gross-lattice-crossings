@@ -378,8 +378,12 @@ the theorem. [Lean limit argument](../../../lean/GrossCrossings/Directional/Limi
 `matrixMaximum` is defined from the ordered pairs. The formalization
 constructs the centered maximizer when the cutoff is positive, derives
 the half-prime bound and discharges the remaining geometric hypotheses.
-Only the reverse liminf inequality needs eventual plane supply. The
-earlier reductions below describe the intermediate steps.
+The [effective argument at 31](matrix.md#an-effective-alternative-at-31)
+also proves the bound $p<6B_M(p)$ for all primes from $1\,468\,408$
+onward without class counts. [GrossLimits](../../../lean/GrossCrossings/Directional/GrossLimits.lean)
+transfers the full limit and cluster-set statement to intrinsic shell counts
+of quaternion subrings with integral trace basis. The earlier reductions
+below give an alternative route.
 
 [shape_of_centered_geometry](../../../lean/GrossCrossings/Directional/GeometryShape.lean)
 combines the reductions. It assumes the class supply below,
