@@ -106,6 +106,36 @@ in an interval of width $1/1800$. Bounding their remaining contribution
 by the endpoints determines the first 55 decimal places by
 [exact rational arithmetic](check_law.py).
 
+## How close can the ratio get to one sixth?
+
+For **each fixed $C>0$**, let $A_C(X)$ count primes $p\le X$ with
+$(Z_p-1/6)\log p<C$. These primes are infinite in number and the
+sum of their reciprocals converges. In fact, unconditionally,
+
+$$
+ \liminf_{p\to\infty}(Z_p-1/6)\log p=0,\qquad
+ \liminf_{X\to\infty}
+ \frac{\log(X/A_C(X))\log\log X}{\log X}
+ =\frac{17\log2}{24C}.
+$$
+
+A fixed-threshold limit cannot give these conclusions on its own.
+The [uniform cutoff](rate.md) transfers the local tests to a moving
+threshold. The [character and zero estimates](smooth.md) count the
+resulting sets of residue classes even when the modulus exceeds $X$.
+The [counting theorem](windows.md) explains why only a subsequence of
+moduli is needed. At the smaller scale $1/(\log p\log\log p)$ we give
+a separate result assuming GRH for real characters. Its
+[interval counts](dyadic.md) illustrate why the jumps matter.
+
+## An exact test for individual primes
+
+For each prime $p\ge3\cdot10^9$, the [threshold test](effective.md)
+decides $40B(p)>7p$ from axes through 720. When it holds, the test
+returns the **exact** $B(p)$ and a pair of witnesses. For example
+$B(3000000109)=872727308$. Two 48-digit primes on opposite sides of
+the threshold have independent primality proofs in Python and Lean.
+
 ## A separate counting result
 
 How many unordered pairs agree at every primitive norm below $p/6$?

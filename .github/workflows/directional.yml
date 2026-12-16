@@ -1,9 +1,9 @@
 name: Verify directional first differences
 on:
   push:
-    paths: ['paper/directional/**', 'paper/recognition/verify.py', 'paper/recognition/independent-audit/results/type-signatures.csv.gz', '.github/workflows/directional.yml']
+    paths: ['paper/directional/**', 'lean/GrossCrossings/Directional/HeadMass.lean', 'paper/recognition/verify.py', 'paper/recognition/independent-audit/results/type-signatures.csv.gz', '.github/workflows/directional.yml']
   pull_request:
-    paths: ['paper/directional/**', 'paper/recognition/verify.py', 'paper/recognition/independent-audit/results/type-signatures.csv.gz', '.github/workflows/directional.yml']
+    paths: ['paper/directional/**', 'lean/GrossCrossings/Directional/HeadMass.lean', 'paper/recognition/verify.py', 'paper/recognition/independent-audit/results/type-signatures.csv.gz', '.github/workflows/directional.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -38,3 +38,4 @@ jobs:
           python3 -B -O check_upper_atoms.py
           python3 -B -O check_correction.py
           python3 -B -O check_samples.py
+          python3 -B -O check_effective_examples.py

@@ -51,6 +51,12 @@ of the primes in the limit. [Exact weights](paper/directional/spectrum/atoms.csv
 · [Pair counts](paper/directional/spectrum/correction.md)
 · [Proofs and verification scope](paper/directional/spectrum/CHECKS.md)
 
+**Approaching the lower limit.** For every fixed $C>0$ there are
+infinitely many primes with $B(p)/p-1/6<C/\log p$. Their reciprocals
+have finite sum. [Unconditional counting theorem](paper/directional/spectrum/windows.md)
+· [Zero-density argument](paper/directional/spectrum/smooth.md)
+· [Exact test at a large prime](paper/directional/spectrum/effective.md)
+
 ### Sharp directional bound
 
 For each ordered pair of distinct maximal-order types take the first norm at which the left Gross lattice has more primitive vectors. Write $B(p)$ for the largest of these norms, or zero if there is only one type. The [new draft](paper/directional/) gives
@@ -125,7 +131,7 @@ The manuscripts and checks were developed with AI assistance. Independent expert
 
 ## Japanese summary
 
-**下極限と集積点**　方向を指定した初回差の最大値 $B(p)$ について、$B(p)/p$ の下極限は $1/6$ です。それより大きな集積値は、$7/40$ 以上の39個と、それ未満の5つの無限系列に分類できます。$B(p)>p/4$ となる素数の割合は $247/256$ に収束します。[研究ノート](paper/directional/spectrum/) · [Leanと有限検算の範囲](paper/directional/spectrum/CHECKS.md)
+**下極限と集積点**　方向を指定した初回差の最大値 $B(p)$ について、$B(p)/p$ の下極限は $1/6$ です。それより大きな集積値は、$7/40$ 以上の39個と、それ未満の5つの無限系列に分類できます。$B(p)>p/4$ となる素数の割合は $247/256$ に収束します。任意の定数 $C>0$ に対し、$B(p)/p-1/6<C/\log p$ となる素数は無限にあり、その逆数和は収束します。[研究ノート](paper/directional/spectrum/) · [個数の評価](paper/directional/spectrum/windows.md) · [Leanと有限検算の範囲](paper/directional/spectrum/CHECKS.md)
 
 **新しい方向別上界**　各順序対で左の格子が原始表現数で初めて上回るノルムの最大値を $B(p)$ とすると、$B(p)\le\lfloor(8p+121)/23\rfloor$ で、$B(p)/p$ の上極限は $8/23$ です。上極限は紙上の議論で導き、全素数の上界には有限検算も使います。[続編の原稿](paper/directional/directional.pdf) · [再現手順](paper/directional/CHECKS.md)
 

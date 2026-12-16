@@ -37,3 +37,9 @@ import GrossCrossings.Directional.TailJumps
 import GrossCrossings.Directional.HeadMass
 import GrossCrossings.Directional.LongAxis
 import GrossCrossings.Directional.EffectiveHead
+import GrossCrossings.Directional.LargePrimes
+import GrossCrossings.Directional.RateCutoff
+import GrossCrossings.Directional.Reciprocal
+import GrossCrossings.Directional.WindowCrossing
+import GrossCrossings.Directional.DensityGram
+import GrossCrossings.Directional.Doubling

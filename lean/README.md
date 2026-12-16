@@ -30,6 +30,15 @@ plane at indices 6 and 7. [SlopeCutoff](GrossCrossings/Directional/SlopeCutoff.l
 and [ClusterShape](GrossCrossings/Directional/ClusterShape.lean) handle
 the finite sets of slopes and passage to limits.
 
+For the [shrinking-target results](../paper/directional/spectrum/windows.md),
+Lean checks a finite [Gram estimate](GrossCrossings/Directional/DensityGram.lean),
+a [cutoff](GrossCrossings/Directional/RateCutoff.lean), a
+[series criterion](GrossCrossings/Directional/Reciprocal.lean) and the
+[discrete crossing lemma](GrossCrossings/Directional/WindowCrossing.lean).
+The analytic character sums, estimates on zeros and counts of primes
+remain paper proofs. [LargePrimes](GrossCrossings/Directional/LargePrimes.lean)
+verifies primality for the [two exact examples](../paper/directional/spectrum/effective.md).
+
 Several separate checks support the distribution calculation.
 [PowerSign](GrossCrossings/Directional/PowerSign.lean) treats common
 planes of prime-power index prime to the characteristic.

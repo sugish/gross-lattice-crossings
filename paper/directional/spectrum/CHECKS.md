@@ -2,7 +2,8 @@
 
 [Results](README.md) · [Reduction to finite axes](proof.md) ·
 [Exact distribution near the lower end](tail.md) ·
-[Counts of matching pairs](correction.md)
+[Counts of matching pairs](correction.md) ·
+[Individual primes](effective.md) · [Shrinking targets](windows.md)
 
 These are three kinds of evidence. The notes prove the reductions for
 arbitrary primes. Python replays exhaustive finite steps and separate
@@ -27,6 +28,8 @@ python3 -B -O check_tail20.py --csv "$tmp/spectrum.csv"
 python3 -B -O check_upper_atoms.py --table
 python3 -B -O check_correction.py --distribution
 python3 -B -O check_samples.py --by-prime
+python3 -B -O predict.py 3000000109
+python3 -B -O check_effective_examples.py
 ```
 
 The [workflow](../../../.github/workflows/directional.yml) also regenerates
@@ -118,6 +121,28 @@ across 43,135,458 unordered pairs. This last check is independent of
 the orbit enumeration but uses the same proper binary class counter
 as the small-prime comparison.
 
+### A test at a single large prime
+
+[The predictor](predict.py) gives $872727308$ for the displayed input.
+[The separate enumeration](check_effective_examples.py) uses no
+early exit and no call to the predictor until both exact answers have
+been obtained. It verifies 2,534 and 2,166 directed comparisons through
+732, respectively. See [the construction, primality certificates and
+expected outputs](effective.md). The extra twelve axes matter for
+the second witness. In general a negative test at 720 only proves
+$40B(p)<7p$.
+
+### Moving thresholds
+
+The [finite-size estimate](rate.md) combines bounds on short and long
+axes. [The counting proof](windows.md) uses both open branches of
+the [local test](tail.md) with a moving cutoff. The new
+[zero-density argument](smooth.md) combines a short character sum
+estimate, two divisor weights and a bound on a finite Gram matrix.
+The separate [interval calculation](dyadic.md) uses GRH for real
+characters. These are paper arguments. The finite examples do not
+establish asymptotic estimates.
+
 ## What Lean checks
 
 Use the [pinned build instructions](../../../lean/README.md) and the
@@ -134,6 +159,12 @@ Use the [pinned build instructions](../../../lean/README.md) and the
 | [TailLocal](../../../lean/GrossCrossings/Directional/TailLocal.lean), [TailDivisor](../../../lean/GrossCrossings/Directional/TailDivisor.lean) | Necessary local residues and the unique remaining cofactor 7 in the $x>20$ branch. |
 | [TailJumps](../../../lean/GrossCrossings/Directional/TailJumps.lean) | Given the prime-counting expression, its jumps for $x>20$, their sizes, noncollision and infinitely many primes in each family. |
 | [PowerSign](../../../lean/GrossCrossings/Directional/PowerSign.lean), [PlaneThreshold](../../../lean/GrossCrossings/Directional/PlaneThreshold.lean), [CorrectionMass](../../../lean/GrossCrossings/Directional/CorrectionMass.lean) | Common-sign argument at prime powers, selected threshold estimates at $p\ge65536$, and 512 patterns for the correction with their mean and variance. The sharper cutoff 953 uses the paper proof and Python. |
+| [EffectiveHead](../../../lean/GrossCrossings/Directional/EffectiveHead.lean), [LargePrimes](../../../lean/GrossCrossings/Directional/LargePrimes.lean) | Numerical reduction at 720 under its input bounds, and Lucas proofs of both 48-digit primes. |
+| [RateCutoff](../../../lean/GrossCrossings/Directional/RateCutoff.lean) | Short-axis gap, correction and uniform long-axis estimates given `RateInput`. |
+| [DensityGram](../../../lean/GrossCrossings/Directional/DensityGram.lean) | Finite Gram estimate under norm, pairing and row bounds. The analytic estimates on zeros are not formalized. |
+| [Doubling](../../../lean/GrossCrossings/Directional/Doubling.lean) | Main term and combined error on successive intervals when the index at least doubles, given the endpoint bounds. |
+| [Reciprocal](../../../lean/GrossCrossings/Directional/Reciprocal.lean) | Convergence precisely for real $s\ge1$ under two counting estimates. |
+| [WindowCrossing](../../../lean/GrossCrossings/Directional/WindowCrossing.lean) | The discrete intermediate-value argument for the endpoint ratios given one-sided step bounds, a divergent denominator and values on either side. |
 
 In particular the identification of the arithmetic event list, the
 equidistribution step and weak convergence of the empirical measures
