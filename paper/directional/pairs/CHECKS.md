@@ -125,6 +125,17 @@ The index obstruction and the sharp real inequality are Lean theorems
 with explicit geometric inputs. The CM equidistribution, analytic sieves,
 the counting limit and the endpoint expansion are paper arguments.
 
+## The joint cluster set
+
+The [quadrant proof](elementary-clusters.md) uses
+[the finite covering argument](long-gap-centres.md#1-counting-distinct-left-endpoints).
+The two files [LongGapShift](../../../lean/GrossCrossings/Directional/LongGapShift.lean)
+and [LongGapCentres](../../../lean/GrossCrossings/Directional/LongGapCentres.lean)
+verify the translate, the choice of the preceding prime and the multiplicity
+bound. The covering construction, the analytic estimates and the limiting
+argument are on paper. The [relative lower proportion](joint-clusters.md)
+and the [two larger growth scales](long-gap-growth.md) use additional results.
+
 ## Short intervals
 
 The [comparison of hypotheses and lengths](simultaneous-all.md#extensions-beyond-eighth-powers)
@@ -133,7 +144,8 @@ For the analytic argument check [the possible real zero](near-one.md),
 then the [three groups](general-windows.md#6-three-groups-up-to-the-exponent-1330)
 or [the two polynomials](spaced-centers.md#two-polynomials).
 The [Lean audit](../limits/CHECKS.md#lean) includes
-[WindowExponents](../../../lean/GrossCrossings/Directional/WindowExponents.lean)
+[WindowExponents](../../../lean/GrossCrossings/Directional/WindowExponents.lean),
+[OptimalWindow](../../../lean/GrossCrossings/Directional/OptimalWindow.lean)
 and [SpacedCenters](../../../lean/GrossCrossings/Directional/SpacedCenters.lean).
 They prove inequalities for real exponents from moment and large-value
 bounds and check the endpoint examples. The character estimates,

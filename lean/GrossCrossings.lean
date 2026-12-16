@@ -146,3 +146,10 @@ import GrossCrossings.Directional.OrderTraceIntegral
 import GrossCrossings.Directional.OrderMaximal
 import GrossCrossings.Directional.WindowExponents
 import GrossCrossings.Directional.SpacedCenters
+import GrossCrossings.Directional.OrderRational
+import GrossCrossings.Directional.PairConjugacySubring
+import GrossCrossings.Directional.GrossRationalConjugacy
+import GrossCrossings.Directional.LongGapShift
+import GrossCrossings.Directional.LongGapCentres
+import GrossCrossings.Directional.GrossRationalRank
+import GrossCrossings.Directional.OptimalWindow

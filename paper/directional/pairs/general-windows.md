@@ -482,6 +482,10 @@ mean values, Mellin inversion and zero estimates are paper inputs.
 
 ## 9. Interpolation for all fixed powers
 
+For the exact threshold obtainable from these inequalities, see
+[the direct comparison](optimal-window.md). The argument below gives
+a shorter sufficient condition.
+
 In fact every fixed moment order gives some room beyond $13/30$.
 Suppose (1) holds with $\nu\ge8$. In addition to
 $0\le\sigma<\sigma_0$ at the chosen height assume

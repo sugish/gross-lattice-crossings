@@ -233,6 +233,15 @@ primes $p\ge1\,468\,408$.
   then contradicts the [reduced inequalities](../../../lean/GrossCrossings/Directional/OrderNonunit.lean)
   $3k^2\le d$ and $3d^2\le16k$ with $k>0$.
 
+The [rational span](../../../lean/GrossCrossings/Directional/GrossRationalRank.lean)
+$\mathbb Q[S]$ has dimension four with the original basis.
+[`maximal_in_adjoin`](../../../lean/GrossCrossings/Directional/OrderRational.lean)
+states maximality inside this algebra. If $T$ already lies in
+$\mathbb Q[S]$, then $\mathbb Q[T]=\mathbb Q[S]$. In that case
+`adjoin_isometric_iff` gives the equivalence with conjugation by a
+**rational** unit. The [conjugator argument](../../../lean/GrossCrossings/Directional/GrossRationalConjugacy.lean)
+works in any common finite-dimensional rational subalgebra.
+
 The arithmetic identification with types of maximal orders in
 the fixed rational algebra $B_{p,\infty}$ uses the
 [quaternionic dictionary](README.md#1-matrices-short-norms-and-a-common-plane)

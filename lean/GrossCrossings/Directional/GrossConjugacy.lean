@@ -153,18 +153,18 @@ open Orders (innerConjugation)
 def Conjugate (S T : Subring H) : Prop :=
   ∃ q : Hˣ, S.map (innerConjugation q).toRingHom = T
 
-private theorem inner_re (q : Hˣ) (x : H) :
+theorem inner_re (q : Hˣ) (x : H) :
     (innerConjugation q x).re = x.re := by
   have hr (a b : H) : (a*b).re = (b*a).re := by rw [Quaternion.re_mul,Quaternion.re_mul]; ring
   change ((q:H)*x*↑q⁻¹).re = x.re
   rw [hr,← mul_assoc,Units.inv_mul,one_mul]
 
-private theorem inner_norm (q : Hˣ) (x : H) :
+theorem inner_norm (q : Hˣ) (x : H) :
     Quaternion.normSq (innerConjugation q x) = Quaternion.normSq x := by
   change Quaternion.normSq ((q:H)*x*(↑q⁻¹:H)) = Quaternion.normSq x
   rw [map_mul,map_mul,mul_right_comm,← map_mul,Units.mul_inv,map_one,one_mul]
 
-private theorem inner_gross (q : Hˣ) (x : H) :
+theorem inner_gross (q : Hˣ) (x : H) :
     innerConjugation q (gross x) = gross (innerConjugation q x) := by
   have hs (r : ℝ) : innerConjugation q (r:H) = (r:H) := by
     change (q:H)*(r:H)*↑q⁻¹ = (r:H)

@@ -15,9 +15,14 @@ Here $B$ is the largest first primitive excess for ordered pairs of
 distinct types, and $U$ restricts to pairs with different minima.
 These two maxima need not come from the same pair.
 
-**Result with the large-gap input below.** The set of finite cluster
-points of $(A_p,V_p)$ over primes is exactly $[0,\infty)^2$.
-More precisely, for every $0\le a<b<\infty$ and
+**Cluster set.** The finite cluster points fill $[0,\infty)^2$.
+The [proof using a periodic covering](elementary-clusters.md)
+gives $P^{1-o(1)}$ primes in every fixed open rectangle in the quadrant
+in every sufficiently large block $(P,2P]$. It needs no lower-density
+theorem on large gaps. There is also a
+[quantitative growth statement](long-gap-growth.md).
+
+**Relative frequency with the large-gap input below.** For every $0\le a<b<\infty$ and
 $0\le u<v<\infty$,
 
 $$
@@ -29,7 +34,7 @@ $$
 This statement concerns support. It does not assert a limiting
 joint probability distribution or exponential prime gaps.
 
-**External dependency.** For the full vertical range we use that
+**External dependency.** For (1) over the full vertical range we use that
 for each fixed $t>0$ a positive lower proportion of consecutive
 prime gaps exceed $t$ times the logarithm of the left prime.
 See [OpenAI, Theorem 1.1](https://github.com/openai/math/tree/main/preprints/Positive-lower-density-of-large-prime-gaps-September-25-2026)

@@ -16,7 +16,7 @@ exceptional-zero term. The conclusions are averages over centers.
 
 | Centers in a fixed multiple of $[P,2P]$ | Sufficient absolute length | Proof |
 |---|---|---|
-| $(r/\lambda)^d$ for fixed $d>0$, $r$ in a sufficiently large subset of the integers near $P^{1/d}$ | $P^{17/30+\epsilon}$ | [Moments of the centers](general-windows.md#2-which-powers-and-how-many-centers) and [interpolation](general-windows.md#9-interpolation-for-all-fixed-powers) |
+| $(r/\lambda)^d$ for fixed $d>0$, $r$ in a sufficiently large subset of the integers near $P^{1/d}$ | $P^{17/30+\epsilon}$ | [Moments of the centers](general-windows.md#2-which-powers-and-how-many-centers) and [the moment-dependent threshold](optimal-window.md) |
 | The same with $0<d\le8$, including eighth powers of prime indices | $P^{11/21+\epsilon}$ | [Eighth moment](general-windows.md#7-a-gain-from-an-eighth-moment) |
 | $K$ real centers, at most $bK P^{o(1)}$ per interval of length $bP$ | $P^{1/5+\epsilon}$ | [Weighted second moment and large values](spaced-centers.md#6-lengths-above-the-one-fifth-power) |
 
