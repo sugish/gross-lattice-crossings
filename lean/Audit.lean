@@ -810,6 +810,12 @@ run_cmd
                 ``GrossCrossings.Directional.sieveSlice_bound,
                 ``GrossCrossings.Directional.sieveSlice_square_bound,
                 ``GrossCrossings.Directional.sieve_conditional_bound,
+                ``GrossCrossings.Directional.DelayCubicCollision.shell_bounds,
+                ``GrossCrossings.Directional.DelayCubicCollision.all_shell_identity,
+                ``GrossCrossings.Directional.DelayCubicCollision.central_identity,
+                ``GrossCrossings.Directional.DelayCubicCollision.main_pos,
+                ``GrossCrossings.Directional.DelayCubicCollision.all_shells,
+                ``GrossCrossings.Directional.DelayCubicCollision.no_collision,
                 ``GrossCrossings.LocalClassification.all_places] do
     let deps ← collectAxioms decl
     let unexpected := deps.filter fun n => !permitted.contains n

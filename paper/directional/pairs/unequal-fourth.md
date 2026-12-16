@@ -55,6 +55,11 @@ verifies this for every listed candidate. Thus under Hypothesis H
 both progressions occur in full. Section 4 treats the second
 candidate separately with a small certificate.
 
+For an unconditional relaxation of the prime input, [each candidate
+has a family of actual pairs](delay-cubic-attainment.md#2-fixing-the-fourth-coefficient)
+with prime index and at most twelve prime factors of the reduced
+discriminant. This is a statement about the pair's first excess.
+
 **Formal verification.** [DelayFourth.lean](../../../lean/GrossCrossings/Directional/DelayFourth.lean)
 proves the two progressions, their uniqueness and separation,
 finiteness below any bound, the rounding identities in Section 1,

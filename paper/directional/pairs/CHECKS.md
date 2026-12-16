@@ -13,6 +13,21 @@ These scripts use explicit failure checks that remain active under
 `-O`. No generated table is required. The second script uses the
 [recognition code](../../recognition/verify.py) for the two censuses.
 
+## Testing the cubic and fourth coefficients
+
+* [Two consecutive inputs](delay-cubic-order.md#4-two-consecutive-inputs-below-the-sufficient-index-bound)
+  use independent enumerations through $ke$ at $r=17$. Run
+  `python -B -O check_cubic_order.py`. The two inputs have a prime
+  and a semiprime reduced discriminant. Both give counts $(2,0)$.
+  [DelayCubicCollision](../../../lean/GrossCrossings/Directional/DelayCubicCollision.lean)
+  proves the competing plane cannot hit $L$ under the numerical
+  hypotheses at $r\ge24$. The $r=17$ examples are separate checks.
+* [The fixed-branch sieve](delay-kao.md#4-a-rational-check-below-twelve)
+  uses `python -B -O check_delay_kao.py` for the rational inequality
+  below 12. Neither the integration bounds nor these examples prove
+  the infinitude of prime values. The [almost-prime conclusions](delay-cubic-attainment.md)
+  use sieve theorems on paper.
+
 ## The critical scale for unequal minima
 
 [Going below the transition](delay-amplified.md) and
@@ -150,6 +165,8 @@ From this directory use the standard library only.
 ~~~sh
 python -B -O check_parity_almost.py
 python -B -O check_sieve_shells.py
+python -B -O check_cubic_order.py
+python -B -O check_delay_kao.py
 python -B -O check_small_fourth_example.py
 ~~~
 

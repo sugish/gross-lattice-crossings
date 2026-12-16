@@ -76,6 +76,11 @@ It suffices to find primes $q(3q+1)-1-dj$ with $0\le j=o(r^2)$
 along unbounded prime $r$. Here the residue is always $-1\bmod d$
 since $q\equiv1\bmod4$.
 
+Keeping the prime index $r$, the [moving progression argument](delay-cubic-attainment.md#1-moving-down-one-progression)
+gives $j=o(r)$ with at most nine prime factors of $X_r-dj$ and
+establishes the first excess using [direct collision exclusion](delay-cubic-order.md).
+This does not supply a prime in the progression.
+
 ## 2. Conditional counts
 
 Assume [Martin, Appendix B, Hypothesis AP (B.1)](https://arxiv.org/pdf/math/9909180#page=51).

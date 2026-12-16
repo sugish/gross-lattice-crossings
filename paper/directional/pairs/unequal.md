@@ -216,6 +216,13 @@ $E_p=\Delta(p)-D_0\sqrt p$.
 | $\liminf E_p/x^3=11/6$ | [Equivalence with $\liminf g_r/r=0$](unequal-prime-routes.md#1-one-progression-for-the-third-coefficient), where $g_r$ is the first positive step to a prime in one specified progression for each prime $r$ | A prime within $o(r)$ steps along an unbounded sequence of prime indices |
 | The $29/8$ penalty and the next coefficient $23/16$ for $p\equiv1\bmod4$ | [A second criterion and constructions](unequal-parity-almost.md) with at most three and nine prime factors respectively | Infinitely many prime discriminants satisfying the respective constraints |
 
+At the next two scales, [orders with almost-prime discriminant](delay-cubic-attainment.md)
+realize the cubic coefficient $11/6$ with at most **nine** prime factors
+and each listed fourth coefficient with at most **twelve**, counted with
+multiplicity. The index stays prime. The [geometric argument](delay-cubic-order.md)
+excludes collisions on the entire competing shell, with no primality
+assumption on the discriminant.
+
 The almost-prime results count actual pairs of orders in a common
 definite rational algebra. At composite reduced discriminant $N$
 the statistic is the first excess $h_X$ of the constructed pair.

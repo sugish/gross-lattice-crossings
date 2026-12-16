@@ -71,6 +71,9 @@ $P^{23/24}/(\log P)^2$ before imposing a slope restriction.
 [What survives without Hypothesis H?](paper/directional/pairs/unequal.md#how-close-can-we-get-without-a-prime-values-hypothesis)
 Reaching the cubic coefficient $11/6$ is equivalent to finding primes
 early in a specific family of progressions. This infinitude remains open.
+[Allowing almost-prime discriminants](paper/directional/pairs/delay-cubic-attainment.md)
+gives actual pairs with a prime index, at most nine prime factors for the
+cubic coefficient and at most twelve for each fourth coefficient.
 [Six complete shell counts](paper/directional/pairs/sieve-shells.md)
 illustrate the difference between prime and composite discriminants.
 
