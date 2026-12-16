@@ -21,3 +21,14 @@ import GrossCrossings.Directional.ExactAxis
 import GrossCrossings.Directional.GlueBridge
 import GrossCrossings.Directional.GlueExistence
 import GrossCrossings.Directional.Limits
+import GrossCrossings.Directional.SlopeCutoff
+import GrossCrossings.Directional.ClusterShape
+import GrossCrossings.Directional.PlaneThreshold
+import GrossCrossings.Directional.SevenSign
+import GrossCrossings.Directional.Axis39
+import GrossCrossings.Directional.HighSlope
+import GrossCrossings.Directional.UpperMass
+import GrossCrossings.Directional.PowerSign
+import GrossCrossings.Directional.SlopeConnection
+import GrossCrossings.Directional.TailDivisor
+import GrossCrossings.Directional.TailLocal

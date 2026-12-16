@@ -20,6 +20,28 @@ the geometric alternatives for a maximizing direction. These inputs for
 actual maximal orders remain on paper. There is no hypothesis about the
 limiting values themselves.
 
+[SlopeConnection](GrossCrossings/Directional/SlopeConnection.lean) proves
+`shape_of_geometry`. The set of cluster values is countably infinite, finite
+above each fixed cutoff greater than $1/6$, and has just one accumulation
+point, $1/6$. It retains `PlaneSupply` and `Covers` and strengthens
+`ExtremalData` to `RefinedExtremal`. This asks for reduced lift data at
+every axis length, a lower bound off the axis, and one off the shared
+plane at indices 6 and 7. [SlopeCutoff](GrossCrossings/Directional/SlopeCutoff.lean)
+and [ClusterShape](GrossCrossings/Directional/ClusterShape.lean) handle
+the finite sets of slopes and passage to limits.
+
+Several separate checks support the distribution calculation.
+[PowerSign](GrossCrossings/Directional/PowerSign.lean) treats common
+planes of prime-power index prime to the characteristic.
+[HighSlope](GrossCrossings/Directional/HighSlope.lean) enumerates candidate
+blocks above $1/4$. [UpperMass](GrossCrossings/Directional/UpperMass.lean)
+counts the 256 sign patterns given eight eligibility tests.
+[TailLocal](GrossCrossings/Directional/TailLocal.lean) and
+[TailDivisor](GrossCrossings/Directional/TailDivisor.lean) verify the
+residue and cofactor restrictions at the lower end. The determination
+of the eligibility tests from actual types, the finite certificates and
+the distribution of the primes are outside these Lean proofs.
+
 * [GlueExistence](GrossCrossings/Directional/GlueExistence.lean) constructs
   the two inequivalent completions from a reduced form and verifies agreement
   of their shells below $p/6$.
