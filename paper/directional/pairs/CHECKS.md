@@ -37,7 +37,8 @@ These scripts use explicit failure checks that remain active under
   [growing-modulus argument](delay-growing.md) are on paper.
 * [The exact correction and the fourth coefficient](delay-residue23.md)
   use `python -B -O check_delay_residue23.py` to verify the local tables
-  for 88 residue pairs and both Pocklington certificates. The script
+  for 88 residue pairs, the expansion through the constant term on
+  the sample labels and both Pocklington certificates. The script
   bounds $J(p,L)$ for each pair. It does not assume $U(p)=L$.
   [DelayResidue23](../../../lean/GrossCrossings/Directional/DelayResidue23.lean)
   proves the coefficient bound from the integer identities and the

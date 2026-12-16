@@ -11,16 +11,21 @@ $$
  J_p=\frac{Cp^{3/4}-D_0\sqrt p-(11/6)x^3-U(p)}{x^2}.
 $$
 
-**Unconditional separation.** As $p$ tends to infinity through primes
+**Unconditional separation.** For all sufficiently large primes
 with $23B(p)=8p+121$,
 
 $$
- J_p\ \ge\ \frac{245}{156}-O(1/x).
+ J_p\ \ge\ \frac{245}{156}+\frac{25}{52x}-O(1/x^2)
+ \ >\ \frac{245}{156}.
 $$
+
+The [integer version](#a-strict-threshold-and-an-integer-bound)
+uses only rounding and a prime test at the nearest integer to $x$,
+together with an exact polynomial evaluation.
 
 This is a loss of $4/3$ in the fourth coefficient relative to the
 [unrestricted upper curve](unequal-third.md). Merely attaining
-$\lfloor(8p+121)/23\rfloor$ leaves the first coefficient $37/156$
+$\lfloor(8p+121)/23\rfloor$ leaves the smallest fourth coefficient $37/156$
 locally possible. We give exact pointwise bounds and equality tests
 below. Whether either new bound for $U(p)$ is attained infinitely often remains open.
 
@@ -161,6 +166,81 @@ many simultaneous primes $r,P_i(r)$ with the stated restrictions.
 Indeed bounded $J_p$ leaves only finitely many labels, and (3)
 separates them. This also verifies the two liminf criteria in Section 1.
 
+### A strict threshold and an integer bound
+
+The side of approach matters when the cutoff is exactly $\gamma_i$.
+Write $t=t_i$, $D=D_i$ and
+
+$$
+ \beta_i=\frac{26t-1}{52},\qquad
+ \rho_i=\frac{144t-60D+29}{156}<0 .
+$$
+
+The sign of $\rho_i$ follows from $D\ge8$ for $t=1$ and $D\ge4$
+for $t=-1$. In the setting of (2), including the earlier exclusions,
+put
+
+$$
+ A_i(p)=\frac{13x^6-x^4}{3}
+ -\frac{11}{6}x^3-\gamma_i x^2-\beta_i x-\rho_i,\qquad
+ n=\lfloor x+1/2\rfloor .
+$$
+
+For all sufficiently large such primes,
+
+$$
+ U(p)\le\lfloor A_i(p)+1/2\rfloor .
+$$
+
+The following conditions are equivalent.
+
+1. Equality holds in this integer bound.
+2. $n$ is prime, $n\equiv-t_i\bmod4$ and $P_i(n)=p$.
+3. $U(p)=H_i(p)$.
+4. $J_p\le\gamma_i+\beta_i/x$.
+
+In particular $J_p>\gamma_i$ eventually if $t_i=1$. If $t_i=-1$,
+then $J_p\le\gamma_i$ eventually selects exactly the equality cases,
+and there $J_p<\gamma_i$.
+
+**Proof.** Write $R=R_i(p)$ and $u=t-D$. Comparing powers in
+$169x^8=48P_i(R)$ gives
+
+$$
+ x^2=R^2+\frac1{13}+\frac1{13R}
+ +\frac{13u-20}{169R^2}-\frac1{169R^3}
+ -\left(\frac{u}{169}+\frac{77}{4394}\right)\frac1{R^4}
+ +O_i(R^{-5}).
+$$
+
+Indeed the fourth power of the displayed polynomial in $R,R^{-1}$
+agrees through $R^2$, and division of the $O_i(R)$ remainder by the
+sum of the four products of degree three in the two positive quantities
+costs a factor $O(R^{-6})$. In $(13x^6-x^4)/3$ the linear and constant
+terms in $R$ are $R/39+(26u-313)/1014$. Also
+$x^3=R^3+3R/26+3/26+O_i(1/R)$. Subtracting the terms of (3),
+the coefficient of $R$ left over is
+$1/39+(1+3t)/6-11/52=\beta_i$, and the constant is
+
+$$
+ (26u-313)/1014-(4D-10t-7)/12-11/52-\gamma_i/13=\rho_i.
+$$
+
+As $R=x+O_i(1/x)$ this gives $H_i=A_i+O_i(1/x)$.
+If $R$ is integral then $R=n$ eventually. Conversely $P_i(n)=p$
+forces $n=R$ by eventual monotonicity. Thus (2) gives the equivalence
+of conditions 2 and 3 above. In the equality case $U(p)$ is integral,
+rounding $A_i$ recovers it, and
+
+$$
+ J_p=\gamma_i+\frac{\beta_i}x+\frac{\rho_i}{x^2}+O_i(x^{-3}).
+$$
+
+This gives condition 4 strictly since $\rho_i<0$. Otherwise
+$H_i-U(p)$ grows at least as a positive constant times $x^2$, so
+the rounded bound is strict and condition 4 fails. The final
+assertions follow from the sign of $\beta_i$ and the same gap.
+
 ## 3. What survives without a prime-values conjecture?
 
 For every retained label there are unconditionally
@@ -241,7 +321,10 @@ python -B -O check_delay_residue23.py
 
 It compares direct enumeration modulo $48\cdot552$ over one period
 of $D$ with the local tests for all 88 pairs $(c,\alpha)$, and
-checks the prime examples below. Entries for $J(p,L)$ give lower
+verifies the two additional coefficients by rational power series
+on these representatives. Periodicity applies to the residue tests
+alone. The symbolic expansion above covers every fixed label.
+The same script checks the prime examples below. Entries for $J(p,L)$ give lower
 endpoints, with interval width $10^{-12}$.
 
 | $r$ | $(t,D)$ | $p=P_{t,D}(r)$ | $23B(p)-8p$ | $J(p,L)$ |

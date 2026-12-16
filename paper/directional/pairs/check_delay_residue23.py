@@ -120,6 +120,41 @@ def check(known, D, residue, r, target, correction):
 
 
 
+def check_expansions():
+    # Truncated series in u=1/R through u^6, ascending powers.
+    # Solve y^4 = 48 P(R) u^8 / 169 recursively, with y = (x/R)^2.
+    def mul(a, b):
+        return [sum(a[j]*b[i-j] for j in range(i+1)) for i in range(7)]
+
+    for t in (-1, 1):
+        for D in range(8 if t == 1 else 4, 557, 4):
+            q = [Fraction(v, 12) for v in (13, 0, 2, 0, -3, 0, 0)]
+            b = [0, 0, 0, 1, t-D, 0, 0]
+            # (R+t)^2 u^8 / 4 contributes u^6 / 4 at this precision.
+            target = [48*(3*c+e)/169 for c, e in zip(mul(q, q), mul(q, b))]
+            target[6] -= Fraction(12, 169)
+            y = [Fraction(1)] + [0]*6
+            for i in range(1, 7):
+                sq = mul(y, y)
+                y[i] = (target[i]-mul(sq, sq)[i])/4
+            sq = mul(y, y)
+            require(mul(sq, sq) == target, "series root")
+            sixth = mul(y, sq)
+            # Real L(R)*u^6. The normalized third power (x/R)^3
+            # is needed only through u^3 and the second through u^2.
+            ell = [4*a + Fraction(c, 12) for a, c in zip(
+                q, (0, 0, 0, -10, 22*t-16*D+13, -2-6*t, 4*D-10*t-7))]
+            gamma = Fraction(52*D-130*t-249, 156)
+            third = [0, 0, 0, 1, 0, 3*y[2]/2, 3*y[3]/2]
+            residual = [(13*s-w)/3 - l - Fraction(11, 6)*v - gamma*h
+                        for s, w, l, v, h in zip(sixth, [0, 0]+sq[:5], ell,
+                                                third, [0]*4+y[:3])]
+            rho = Fraction(144*t-60*D+29, 156)
+            require(rho < 0 and residual == [0]*5+[Fraction(26*t-1, 52), rho],
+                    ("expansion", t, D))
+    print("Signed correction and constant term verified on both periods.")
+
+
 def check_table():
     # Full period in r (denominators cleared), and in D for outputs mod 552.
     M = 24*23
@@ -181,6 +216,7 @@ def check_table():
 
 if __name__ == "__main__":
     check_table()
+    check_expansions()
     primes = certify()
     check(primes, 12, 11, 79867, 5, 121)
     check(primes, 8, 5, 3547, 22, 100)
