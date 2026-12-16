@@ -143,6 +143,21 @@ The separate [interval calculation](dyadic.md) uses GRH for real
 characters. These are paper arguments. The finite examples do not
 establish asymptotic estimates.
 
+### Prime patterns
+
+After generating `spectrum.csv`, run
+
+```sh
+python -B -O check_ap_step_four.py --csv spectrum.csv
+python -B -O check_fixed_positions.py --csv spectrum.csv
+```
+
+Both programs also work without input. They recover the short-axis
+maxima and independently compare all 27,316 rows. The second enumerates
+2,997,401 pairs of positions at lengths 5 through 262. See
+[the four-step result](ap-step-four.md) and [prescribed positions](fixed-positions.md).
+The separate [sieve argument](consecutive.md) is on paper.
+
 ## What Lean checks
 
 Use the [pinned build instructions](../../../lean/README.md) and the
@@ -168,6 +183,9 @@ Use the [pinned build instructions](../../../lean/README.md) and the
 | [CountInterval](../../../lean/GrossCrossings/Directional/CountInterval.lean), [GapTransfer](../../../lean/GrossCrossings/Directional/GapTransfer.lean) | Interpolation for the [logarithmic count](all-primes.md) under growth hypotheses and bounds for the real-zero term under stated zero conditions. |
 | [PlanePigeonhole](../../../lean/GrossCrossings/Directional/PlanePigeonhole.lean), [IsometricCounts](../../../lean/GrossCrossings/Directional/IsometricCounts.lean) | Reduced-plane pigeonhole from class-count inputs, invariance of primitive counts under unimodular isometries. |
 | [AxisObstruction](../../../lean/GrossCrossings/Directional/AxisObstruction.lean), [AxisWitnessBridge](../../../lean/GrossCrossings/Directional/AxisWitnessBridge.lean), [OffPlane](../../../lean/GrossCrossings/Directional/OffPlane.lean) | Quadratic obstruction from the polar determinant, passage from primitive counts to axis witnesses and off-plane vectors. [Geometric hypotheses](../limits/README.md#scope-of-verification). |
+| [ProgressionLocal](../../../lean/GrossCrossings/Directional/ProgressionLocal.lean) | Step divisibility, common quadratic signs and sign changes used on prime progressions. |
+| [GeometryShape](../../../lean/GrossCrossings/Directional/GeometryShape.lean) | Combined limit theorem from class and geometric inputs stated [here](../limits/README.md#scope-of-verification). |
+| [PairTail](../../../lean/GrossCrossings/Directional/PairTail.lean) | A delayed excess forces a small common minimum or a common plane with bounded determinant, given the projection data and three-norm rigidity. |
 | [WindowCrossing](../../../lean/GrossCrossings/Directional/WindowCrossing.lean) | The discrete intermediate-value argument for the endpoint ratios given one-sided step bounds, a divergent denominator and values on either side. |
 
 In particular the identification of the arithmetic event list, the

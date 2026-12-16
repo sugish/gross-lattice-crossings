@@ -133,6 +133,21 @@ $\Re\rho\le\theta<1$. At the smaller scale $1/(\log p\log\log p)$ we give
 a separate result assuming GRH for real characters. Its
 [interval counts](dyadic.md) illustrate why the jumps matter.
 
+## Patterns along the primes
+
+Take limits on prime arithmetic progressions of fixed length $k$.
+At positions four places apart, the [largest separation](ap-step-four.md)
+is $25/(6q_k)$, where $q_k$ is the next prime above $k$ congruent to
+23 modulo 24, except on two short ranges. Even [two prescribed
+positions](fixed-positions.md) have a sharp formula. This is a statement
+about the limiting vector, with the primes tending to infinity first.
+
+For [consecutive primes](consecutive.md), bounded-width strings of any
+fixed length can approach $1/6$ together. We can prescribe one common
+scaled deviation above a length-dependent threshold, or select an
+ordered subsequence from a longer list. This does not prescribe every
+entry of an arbitrary list.
+
 ## An exact test for individual primes
 
 For each prime $p\ge3\cdot10^9$, the [threshold test](effective.md)

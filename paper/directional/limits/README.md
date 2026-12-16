@@ -374,7 +374,13 @@ the theorem. [Lean limit argument](../../../lean/GrossCrossings/Directional/Limi
 
 ## Scope of verification
 
-The following checks reduce the geometric assumptions further.
+[shape_of_centered_geometry](../../../lean/GrossCrossings/Directional/GeometryShape.lean)
+combines the reductions. It assumes the class supply below,
+`WeakCovers`, a centered maximum, $2B(p)\le p$, extension of saturated
+pairs and three-norm rigidity, all eventually on the primes. From these
+it proves the lower limit, countable infinity of the cluster set and
+its unique accumulation point, as well as the slope restriction.
+Here is what goes into that implication.
 
 * [IsometricCounts](../../../lean/GrossCrossings/Directional/IsometricCounts.lean)
   proves count invariance under unimodular isometries.

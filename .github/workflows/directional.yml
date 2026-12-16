@@ -39,3 +39,5 @@ jobs:
           python3 -B -O check_correction.py
           python3 -B -O check_samples.py
           python3 -B -O check_effective_examples.py
+          python3 -B -O check_ap_step_four.py --csv "$RUNNER_TEMP/spectrum.csv"
+          python3 -B -O check_fixed_positions.py --csv "$RUNNER_TEMP/spectrum.csv"

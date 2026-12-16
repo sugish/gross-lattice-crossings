@@ -54,3 +54,6 @@ import GrossCrossings.Directional.AxisWitnessBridge
 import GrossCrossings.Directional.AxisObstruction
 import GrossCrossings.Directional.GapTransfer
 import GrossCrossings.Directional.DHNumeric
+import GrossCrossings.Directional.PairTail
+import GrossCrossings.Directional.ProgressionLocal
+import GrossCrossings.Directional.GeometryShape
