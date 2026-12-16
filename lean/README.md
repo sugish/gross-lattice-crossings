@@ -4,6 +4,12 @@ This package verifies the exact first crossings in Proposition 6.1, the local cl
 
 ## Directional first differences
 
+[StripBeyond](GrossCrossings/Directional/StripBeyond.lean) proves
+the finite convolution identity and sign for vectors with middle
+coordinates, a bound for small-coordinate sums, and the exponent
+constraints in [the improved count](../paper/directional/pairs/strip-beyond-primes.md).
+The all-large sign, integrals and analytic transfer are separate.
+
 [StripEdge](GrossCrossings/Directional/StripEdge.lean) checks
 the [23/40 argument](../paper/directional/pairs/strip-edge.md) through
 its exponent comparisons and the deduction from an assumed prime count.

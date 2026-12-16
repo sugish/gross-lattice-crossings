@@ -46,7 +46,17 @@ These scripts use explicit failure checks that remain active under
 
 ## Primes below the transition
 
-Start with [the exponent 23/40](strip-edge.md). The proof needs the
+Start with [the prime count below 23/40](strip-beyond-primes.md).
+The [change of weight](strip-beyond.md) cancels the entire contribution
+with exactly one middle coordinate. Inspect [the comparison and repeated
+factors](strip-beyond-inputs.md) for the new analytic inputs.
+Run `python -B -O check_strip_beyond.py` for the two rational lower
+bounds $53/5000$ and $23/2500$. [StripBeyond](../../../lean/GrossCrossings/Directional/StripBeyond.lean)
+checks both sets of exponent inequalities, the finite convolution
+and the sign with at least one middle coordinate. The all-large sign,
+analytic estimates and prime count are paper proofs.
+
+For the underlying [equal-threshold argument](strip-edge.md), check the
 [long Type I range](strip-mean-sharp.md) or [an independent version](strip-energy.md),
 and the two Type II estimates [for small factors](strip-small.md) and
 [for larger factors](strip-bdh.md). The scale of the larger factor

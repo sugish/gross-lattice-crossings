@@ -26,7 +26,8 @@ $$
 $$
 
 This saves every fixed power less than $1/120$ relative to the
-$7/12$ transition. We do not claim a fixed multiplier at $23/40$.
+$7/12$ transition. A [change to the weight](strip-beyond-primes.md) gives a fixed
+multiplier at $23/40$ and extends (1) below this exponent.
 The fixed-class form gives [joint realization of logarithmic sizes
 and limiting slopes](strip-slope.md). Both the index and the discriminant are prime here.
 
@@ -154,7 +155,7 @@ For the first assertion take
 $23/40<\alpha<\min(23/40+\varepsilon,7/12)$.
 Then $4\alpha-11/8>37/40$ absorbs the logarithm and constant.
 
-## 3. Where this approach stops
+## 3. Where the equal-threshold argument stops
 
 For the small-factor interval to end below $1/2-2t$, start above
 $4t-5/8$ and satisfy $\theta\le\nu$, we need

@@ -68,10 +68,12 @@ and $(Cp^{3/4}-U(p))/p^{7/12}\to0$ simultaneously. At any fixed
 positive multiple of $P^{7/12}$, the count in $(P,2P]$ is of order
 $P^{23/24}/(\log P)^2$ before imposing a slope restriction.
 
-[Two bilinear ranges](paper/directional/pairs/strip-edge.md)
-give $\Delta(p)=Cp^{3/4}-U(p)\ll_\epsilon p^{23/40+\epsilon}$
-in every sufficiently large dyadic block, even in a fixed reduced
-class. The [same primes can approach any compatible slope](paper/directional/pairs/strip-slope.md).
+[A sieve with two bilinear ranges](paper/directional/pairs/strip-beyond-primes.md)
+gives $\Delta(p)=Cp^{3/4}-U(p)\le cP^{0.57499}$ for
+$\gg_{c,Q} P^{0.92496}/(\log P)^3$ distinct primes in every sufficiently
+large block $(P,2P]$, for each fixed $c>0$ and reduced class modulo $Q$.
+The [same primes can approach any compatible slope](paper/directional/pairs/strip-slope.md).
+The optimal coefficient at scale $\sqrt p$ is still open.
 [Verification guide](paper/directional/pairs/CHECKS.md#primes-below-the-transition)
 
 [When the two maxima compete](paper/directional/pairs/delay-residue23.md)
@@ -234,12 +236,7 @@ The manuscripts and checks were developed with AI assistance. Independent expert
 
 **先行する交差論文。** 異なる二つの極大整環型の Gross 格子を比べると、原始ベクトルの個数でそれぞれが相手を初めて上回るノルムは、いずれも $400p$ 以下です。$p=59$ の例では16と19です。Lean は明示的な族の初回ノルム、増幅補題、所定の入力からの最終還元を検証し、共通の重みを用いる解析評価は論文で証明しています。[交差論文・固定版](https://github.com/sugish/gross-lattice-crossings/blob/6027545223c0c3a4541216e01910638a0517a0e0/paper/gross-lattice-crossings.pdf) · [旧 $1369p$ 版](https://github.com/sugish/gross-lattice-crossings/releases/tag/v1.1.0) · [Lean の検証範囲](lean/README.md)
 
-**仮説Hを使わない同時近似。** どの集積値 $s$ に対しても、同じ素数列で $B(p)/p\to s$ と $(Cp^{3/4}-U(p))/p^{7/12}\to0$ を実現できます。ここで $U(p)$ は最小ノルムの異なるペアでの最大値、$C=\sqrt{64/(13\sqrt3)}$ です。$\sqrt p$ の尺度で最良の定数に到達できるかは未解決です。[証明と検証範囲](paper/directional/pairs/delay-amplified.md)
-
-固定した既約剰余類ごとに、十分大きい各区間 $(P,2P]$ で誤差を
-$p^{23/40+\varepsilon}$ の定数倍以下にできます。さらに、同じ素数列で
-$B(p)/p$ をその剰余類で可能な任意の集積値に近づけられます。
-[素数を数える証明](paper/directional/pairs/strip-edge.md) · [同時達成](paper/directional/pairs/strip-slope.md)
+**仮説Hを使わない同時近似。** 最小ノルムの異なるペアでの最大値を $U(p)$、$C=\sqrt{64/(13\sqrt3)}$ とします。固定した既約剰余類ごとに、十分大きい各区間 $(P,2P]$ で $Cp^{3/4}-U(p)\le cP^{0.57499}$ を満たす素数を、任意の固定した $c>0$ に対して見つけられます。同じ素数列で $B(p)/p$ をその剰余類で可能な任意の集積値に近づけられます。$\sqrt p$ の尺度で最良の定数を達成できるかは未解決です。[証明と個数](paper/directional/pairs/strip-beyond-primes.md) · [同時達成](paper/directional/pairs/strip-slope.md)
 
 **二つの極値が近づく頻度。** 全ペアの最大値を $p$ で割った値が $1/6$ に近い素数に絞り、最小ノルムが異なるペアの最大値も上限に近づく頻度を求めました。[同時に起きる頻度](paper/directional/pairs/joint-windows.md) · [区間ごとに基準を固定したときの分布比較](paper/directional/pairs/regular-blocks.md) · [二次元の集積点](paper/directional/pairs/elementary-clusters.md)は境界を含む第1象限全体です。この結論には周期的な合同被覆で足り、[正の相対頻度](paper/directional/pairs/joint-clusters.md)には別の素数間隔定理を使います。
 

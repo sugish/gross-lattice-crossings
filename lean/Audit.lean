@@ -854,6 +854,15 @@ run_cmd
                 ``GrossCrossings.Directional.StripAlmost.sieve_cutoffs,
                 ``GrossCrossings.Directional.StripAlmost.sieve_margin,
                 ``GrossCrossings.Directional.StripAlmost.quadratic_strip,
+                ``GrossCrossings.Directional.StripBeyond.convolution,
+                ``GrossCrossings.Directional.StripBeyond.correction_le,
+                ``GrossCrossings.Directional.StripBeyond.convolution_nonpos,
+                ``GrossCrossings.Directional.StripBeyond.edge_bound,
+                ``GrossCrossings.Directional.StripBeyond.middle_sign,
+                ``GrossCrossings.Directional.StripBeyond.shifted_total,
+                ``GrossCrossings.Directional.StripBeyond.beyond,
+                ``GrossCrossings.Directional.StripBeyond.beyond_endpoint,
+                ``GrossCrossings.Directional.StripBeyond.numerical_parameters,
                 ``GrossCrossings.LocalClassification.all_places] do
     let deps ← collectAxioms decl
     let unexpected := deps.filter fun n => !permitted.contains n

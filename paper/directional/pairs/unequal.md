@@ -210,7 +210,7 @@ $$
 Even $Z_p=B(p)/p\to s$ and $\Delta(p)/p^{7/12}\to0$ can hold
 [along the same primes for every allowed slope](delay-amplified.md#4-every-slope-survives).
 
-For every fixed $23/40<b<7/12$ the [two-interval sieve](strip-edge.md)
+For every fixed $0.5749875\le b<7/12$ the [two-interval sieve](strip-beyond-primes.md)
 counts distinct primes with $\Delta(p)\le P^b$ in any fixed reduced
 class. The count is between constant multiples of
 $P^{4b-11/8}/(\log P)^3$ and $P^{4b-11/8}/(\log P)^2$.
