@@ -836,6 +836,8 @@ run_cmd
                 ``GrossCrossings.Directional.StripWindow.window_exists_iff,
                 ``GrossCrossings.Directional.StripWindow.window_bounds,
                 ``GrossCrossings.Directional.StripPower.strip_powers,
+                ``GrossCrossings.Directional.StripDouble.resonance,
+                ``GrossCrossings.Directional.StripDouble.double_powers,
                 ``GrossCrossings.LocalClassification.all_places] do
     let deps ← collectAxioms decl
     let unexpected := deps.filter fun n => !permitted.contains n

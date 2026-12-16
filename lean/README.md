@@ -4,6 +4,9 @@ This package verifies the exact first crossings in Proposition 6.1, the local cl
 
 ## Directional first differences
 
+[StripDouble](GrossCrossings/Directional/StripDouble.lean) checks
+the exponent comparisons for the [two-interval argument](../paper/directional/pairs/strip-double.md),
+including the choice of cutoff for one and two short vectors.
 [StripWindow](GrossCrossings/Directional/StripWindow.lean) and
 [StripPower](GrossCrossings/Directional/StripPower.lean) verify the
 exponent constraints in the [prime count](../paper/directional/pairs/strip-primes.md)

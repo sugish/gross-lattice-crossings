@@ -24,6 +24,8 @@ This saves any fixed power less than $1/7500$ over $7/12$.
 Neither the endpoint $0.5832$ nor the [square-root correction](unequal-secondary-sieve.md)
 is asserted. No hypothesis on simultaneous prime values is used.
 
+The [two-interval argument](strip-double.md) extends (1) to $1/6<t<9/52$.
+
 The upper bound is (3) of [the upper curve estimate](unequal-sharp.md)
 with $V=cP^{3/4-t}$. The earlier [amplification argument](delay-amplified.md)
 counts primes near the transition by controlling the frequency of failure.

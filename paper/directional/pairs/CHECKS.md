@@ -46,6 +46,15 @@ These scripts use explicit failure checks that remain active under
 
 ## Primes below the transition
 
+For [the two-interval bound](strip-double.md), run
+`python -B -O check_strip_double.py`. The final line should read
+`double-strip integral margin > 0.0486`. Inspect the [five integrals](strip-double-margin.md#1-three-factors-without-overlap)
+for the exact part recovered by [the larger factors](strip-bdh.md).
+[StripDouble](../../../lean/GrossCrossings/Directional/StripDouble.lean)
+checks the new inequalities for exponents, including the common cutoff
+for the two short-vector estimates. The proof that this yields many
+primes with any [permitted limiting slope](strip-slope.md) is on paper.
+
 [The count for distinct primes](strip-primes.md) uses a modified step
 in the Ford–Maynard sieve. In particular the original pointwise hypothesis
 is too strong for the immediate bound on the normalized negative part.

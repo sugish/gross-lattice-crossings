@@ -68,10 +68,11 @@ and $(Cp^{3/4}-U(p))/p^{7/12}\to0$ simultaneously. At any fixed
 positive multiple of $P^{7/12}$, the count in $(P,2P]$ is of order
 $P^{23/24}/(\log P)^2$ before imposing a slope restriction.
 
-[A power saving for prime discriminants](paper/directional/pairs/strip-primes.md)
-reaches $\Delta(p)=Cp^{3/4}-U(p)\ll_\epsilon p^{0.5832+\epsilon}$
-in every sufficiently large dyadic block, even in any fixed reduced
-residue class. [Verification guide](paper/directional/pairs/CHECKS.md#primes-below-the-transition)
+[Two bilinear ranges](paper/directional/pairs/strip-double.md)
+give $\Delta(p)=Cp^{3/4}-U(p)\ll_\epsilon p^{15/26+\epsilon}$
+in every sufficiently large dyadic block, even in a fixed reduced
+class. The [same primes can approach any compatible slope](paper/directional/pairs/strip-slope.md).
+[Verification guide](paper/directional/pairs/CHECKS.md#primes-below-the-transition)
 
 [When the two maxima compete](paper/directional/pairs/delay-residue23.md)
 the exact equality $23B(p)=8p+121$ rules out the first two curves for
@@ -232,8 +233,9 @@ The manuscripts and checks were developed with AI assistance. Independent expert
 **仮説Hを使わない同時近似。** どの集積値 $s$ に対しても、同じ素数列で $B(p)/p\to s$ と $(Cp^{3/4}-U(p))/p^{7/12}\to0$ を実現できます。ここで $U(p)$ は最小ノルムの異なるペアでの最大値、$C=\sqrt{64/(13\sqrt3)}$ です。$\sqrt p$ の尺度で最良の定数に到達できるかは未解決です。[証明と検証範囲](paper/directional/pairs/delay-amplified.md)
 
 固定した既約剰余類ごとに、十分大きい各区間 $(P,2P]$ で誤差を
-$p^{0.5832+\varepsilon}$ の定数倍以下にできることも示しました。
-[素数を数える証明](paper/directional/pairs/strip-primes.md)
+$p^{15/26+\varepsilon}$ の定数倍以下にできます。さらに、同じ素数列で
+$B(p)/p$ をその剰余類で可能な任意の集積値に近づけられます。
+[素数を数える証明](paper/directional/pairs/strip-double.md) · [同時達成](paper/directional/pairs/strip-slope.md)
 
 **二つの極値が近づく頻度。** 全ペアの最大値を $p$ で割った値が $1/6$ に近い素数に絞り、最小ノルムが異なるペアの最大値も上限に近づく頻度を求めました。[同時に起きる頻度](paper/directional/pairs/joint-windows.md) · [区間ごとに基準を固定したときの分布比較](paper/directional/pairs/regular-blocks.md) · [二次元の集積点](paper/directional/pairs/elementary-clusters.md)は境界を含む第1象限全体です。この結論には周期的な合同被覆で足り、[正の相対頻度](paper/directional/pairs/joint-clusters.md)には別の素数間隔定理を使います。
 
