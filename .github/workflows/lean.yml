@@ -27,7 +27,7 @@ jobs:
       - name: Fetch the imported mathlib modules
         working-directory: lean
         run: |
-          mapfile -t modules < <(awk '$1 == "import" && $2 ~ /^Mathlib\./ {print $2}' GrossCrossings/*.lean | sort -u)
+          mapfile -t modules < <(awk '$1 == "import" && $2 ~ /^Mathlib\./ {print $2}' GrossCrossings/*.lean GrossCrossings/Directional/*.lean | sort -u)
           lake exe cache get "${modules[@]}"
       - name: Build the proofs and check their axioms
         working-directory: lean

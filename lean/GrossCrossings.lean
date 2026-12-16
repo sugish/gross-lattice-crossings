@@ -5,3 +5,12 @@ import GrossCrossings.Proposition61
 import GrossCrossings.LinearLowerBound
 import GrossCrossings.Ramification
 import GrossCrossings.LocalClassification
+import GrossCrossings.Directional.PlaneSign
+import GrossCrossings.Directional.ExtendedSign
+import GrossCrossings.Directional.MarkedPlane
+import GrossCrossings.Directional.PlaneBound
+import GrossCrossings.Directional.SharpExample
+import GrossCrossings.Directional.BinaryRigid
+import GrossCrossings.Directional.CommonGlue
+import GrossCrossings.Directional.AxisSix
+import GrossCrossings.Directional.LimitPoints

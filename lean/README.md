@@ -2,6 +2,21 @@
 
 This package verifies the exact first crossings in Proposition 6.1, the local classification of their quaternion algebra, and the amplification of ordinary representation counts in Lemma 5.2. For the $400p$ bound in Theorem 5.3, it verifies the deduction of both signs from the finite, geometric and analytic inputs listed below. The paper constructs the common radial weight and proves the Poisson estimates for each lattice. [Paper, Sections 5–6](../paper/gross-lattice-crossings.pdf)
 
+## Directional first differences
+
+The [directional modules](GrossCrossings/Directional/) use the namespace
+`GrossCrossings.Directional`. The [plane bound](GrossCrossings/Directional/PlaneBound.lean)
+proves the determinant lower bound $24p$ in coordinates extending a common
+plane, and [SharpExample](GrossCrossings/Directional/SharpExample.lean)
+gives equality for every prime congruent to 23 modulo 24. This is equality
+in the plane bound, a separate question from equality in the first-excess bound.
+
+[LimitPoints](GrossCrossings/Directional/LimitPoints.lean) proves the prime
+progression and limit arguments. Its theorem `limits_of_bands` has explicit
+arithmetic hypotheses on a function $B$. Applying these statements to
+Gross lattices requires the lattice constructions and estimates. The full
+directional theorems have not been formalized.
+
 ## Build and check
 
 Run the following commands from the repository root with Git and elan installed.
