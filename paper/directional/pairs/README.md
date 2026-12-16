@@ -61,6 +61,26 @@ These results also apply to the two geometric sampling laws specified
 in [the statement](typical-pairs.md). For the first unequal
 endomorphism degree use $4\lceil\min(h_X,h_Y)/4\rceil/D_p$.
 
+## What do the slowest pair and the average tell us about each other?
+
+[Their covariance is positive](joint-extreme-shift.md). More precisely, take
+the limiting joint law of $B(p)/p$ and the critical moment shift. Every
+atom of the first coordinate still allows the second to range over the
+whole positive half-line. But as the atoms approach $1/6$ the conditional
+laws have **two distinct limits**, separated by a sign at 7.
+The prime limit is taken first. [Exact arithmetic](CHECKS.md#dependence)
+
+The two tails of the shift involve different parts of the same Euler sum.
+
+* [Large shifts](critical-right.md) in a reduced class modulo 24 arise from
+  the family $k=6r^2$. The other terms enter the leading asymptotic
+  through a bounded translation.
+* [Small shifts](critical-left.md) require simultaneous suppression of many
+  terms. At degree $9/2$, $\log_3(1/\Pr(\mathcal S\le x))=x^{-1/6+o(1)}$
+  as $x\downarrow0$, with three iterated logarithms.
+  The [moving lower threshold](critical-left-primes.md) at actual primes
+  concerns the contribution from $\max(h_X,h_Y)>2D_p$ at that degree.
+
 ## How the argument fits together
 
 1. [First differences and the tail estimate](typical-pairs.md).

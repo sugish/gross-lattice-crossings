@@ -47,3 +47,5 @@ jobs:
           python3 -B -O check_plane_layers.py
           python3 -B -O check_completed_pairs.py
           python3 -B -O check_mean.py
+          python3 -B -O check_shift_covariance.py
+          python3 -B -O check_edge_shift.py

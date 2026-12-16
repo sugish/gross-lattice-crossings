@@ -36,6 +36,25 @@ These scripts use explicit failure checks that remain active under
    This evaluates a limiting constant. No convergence rate from a finite
    prime sample is inferred.
 
+## Dependence
+
+From the same directory run
+
+```sh
+python -B -O check_shift_covariance.py
+python -B -O check_edge_shift.py
+```
+
+The [covariance check](check_shift_covariance.py) uses 148 disjoint
+cells from the slope law and treats the remaining terms by bounds.
+It gives $3070<10^9\cdot 8\operatorname{Cov}(Z,\mathcal S)/(9\pi)<3162$.
+The [edge check](check_edge_shift.py) uses rational enclosures through
+$k=256$ and bounds the infinite remainder. It gives
+$1604<10^7\cdot24\pi(\mathbb E Y_+-\mathbb E Y_-)/63<5481$.
+See [the reduction to these intervals](joint-extreme-shift.md). The
+probabilistic and analytic arguments, including the two moving
+threshold results, are on paper.
+
 ## Formal results
 
 Use the [pinned Lean project](../../../lean/README.md) and
