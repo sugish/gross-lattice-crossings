@@ -1,0 +1,112 @@
+# How long can the first excess take when the minima differ?
+
+At $p=883$, one Gross lattice has minimum 71 and the other 67.
+They both represent **71** and **199**, each time with exactly two
+primitive vectors. The first lattice has to wait until **259** to
+lead. The second already led at **67**.
+[Reproduce the pair](unequal-examples.md).
+
+For an ordered pair $X,Y$ of distinct maximal-order types in
+$B_{p,\infty}$, let $d_X,d_Y$ be the least positive squared norms in
+their Gross lattices. Count both signs. Let $h_X$ be the first norm
+where the primitive count of $X$ strictly exceeds that of $Y$.
+Define $U(p)=\max_{d_X\ne d_Y} h_X$, taking zero for an empty set.
+
+## Three scales for one question
+
+| Choice of pairs | Scale of the first excess |
+|---|---|
+| A [uniformly chosen pair](README.md) | $(2p)^{2/3}$, with a limiting distribution |
+| Maximum over pairs with **different minima** | $U(p)\sim C p^{3/4}$ |
+| [Maximum over all pairs](../limits/) | Linear in $p$, with lower and upper limiting ratios $1/6$ and $8/23$ |
+
+**Theorem.** Through the primes,
+
+$$
+ \lim_{p\to\infty}\frac{U(p)}{p^{3/4}}
+ = C=\sqrt{\frac{64}{13\sqrt3}}=1.6859240157\ldots .
+$$
+
+In particular, every pair realizing the unrestricted maximum has
+equal minima once $p$ is sufficiently large. The limit for unequal
+minima uses [an upper bound](unequal-sharp.md) and a
+[matching construction for every sufficiently large prime](unequal-bdh.md).
+Both are unconditional paper arguments.
+
+A [certified example](unequal-bdh.md#4-a-numerical-witness-with-a-short-prime-certificate)
+at $p=35216784231471853689472719518168688018371$ has
+$1.68592401558<h_X/p^{3/4}<C<1.68592401572$.
+It establishes one large value of $h_X$ at this prime. Its construction
+does not require enumerating the other types.
+
+## Why the exponent changes
+
+When $d_Y<d_X$ the first lead for $Y$ occurs at $d_Y$. If $Y$ also
+represents $d_X$, the two corresponding vectors in $Y$ are independent.
+Their Gram determinant is a positive multiple of $4p$. In particular
+$d_X>2\sqrt p$. Reducing perpendicular to an axis of norm $d_X$ in
+$X$ then gives a second primitive norm at most
+$(4/\sqrt6)p^{3/4}+O(p^{2/3})$.
+
+To wait substantially longer, $X$ and $Y$ must share a binary plane.
+The plane transferred from $X$ sits in a larger plane in $Y$ of
+determinant $4p$. Its index $r$ is a prime of order $p^{1/8}$.
+There are now two ways to get the first excess.
+
+* A primitive vector in $X$ becomes divisible in $Y$.
+* A vector in $X$ leaves the plane before this happens.
+
+The smaller of the two thresholds wins. [An exact finite formula](unequal-examples.md)
+also applies to composite indices under the stated shortness conditions.
+Balancing the two thresholds near a hexagonal plane gives $C$.
+The [stability estimate](delay-stability.md) forces an almost optimal
+pair to be close to this configuration. To obtain such a pair at every
+large prime, the [CM point argument](hexagon.md) supplies many planes
+and the [large sieve](unequal-bdh.md#2-varying-the-index-at-a-fixed-prime)
+selects suitable prime indices. A separate
+[mean-square proof](unequal-bdh.md#3-an-independent-construction-with-the-characteristic-varying)
+gives an independent route along a subsequence.
+
+## How many pairs get close?
+
+Let $N_p(c)$ count the ordered pairs with $d_X\ne d_Y$ and
+$h_X>c p^{3/4}$. Put $c_0=4/\sqrt6=1.63299\ldots$.
+For each fixed $c>0$ we get the following [change of exponent](unequal-transition.md).
+
+| Threshold | Number of pairs as $p$ grows |
+|---|---|
+| $0<c<c_0$ | $p^{3/4+o(1)}$ |
+| $c_0\le c<C$ | $p^{5/8+o(1)}$, with [an explicit asymptotic](unequal-integral.md) |
+| $c\ge C$ | Zero for all sufficiently large primes |
+
+The [endpoint calculation](unequal-edge.md) gives more. First let
+$p$ grow, then take a threshold $C-\epsilon$ approaching $C$ from below.
+The normalized count decays as a constant times $\epsilon^4$.
+Of the remaining pairs, **$5/13$** get their first excess through
+loss of primitivity and **$8/13$** through escape from the plane.
+
+[Delays and moments](unequal-delay.md) treats the wider range from
+$p^{2/3}$ to $p^{3/4}$. The critical moment is 15 after conditioning
+on different minima, and 7 after conditioning on $d_Y<d_X<h_X$.
+For [unrestricted pairs](fixed-planes.md) the critical moment is $9/2$.
+
+## The deficit at an individual prime
+
+For $\Delta(p)=Cp^{3/4}-U(p)$ the
+[upper argument](unequal-sharp.md#4-loss-from-the-integer-lift) gives
+$\liminf\Delta(p)/\sqrt p\ge4/(13\sqrt3)$. [A polynomial family](unequal-second.md)
+gives equality **conditional on Schinzel's Hypothesis H** for the two
+specified polynomials. Whether this lower bound is attained infinitely
+often to leading order without a prime-values hypothesis remains open
+here. Independently, [large prime gaps](delay-prime-gaps.md) force long
+runs where the deficit is much larger.
+
+## Verification and scope
+
+[Run the checks](CHECKS.md#unequal-minima) for 6,228,362 ordered pairs,
+the two large examples and the binary forms. The Lean files verify
+several steps, including the index obstruction, the real optimization
+and the linearized endpoint calculation. The arithmetic correspondence,
+the analytic distribution estimates and the full asymptotic theorems
+remain on paper. These research notes have been checked internally.
+They have not been externally refereed.

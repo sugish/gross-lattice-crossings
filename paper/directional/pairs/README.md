@@ -11,6 +11,15 @@ $p$. Here the **typical scale is $(2p)^{2/3}$**. Even after this
 normalization the fifth moment tends to infinity, while the fourth
 moment converges. The transition is at **nine halves**.
 
+## What if the two minima differ?
+
+The [maximum for unequal minima](unequal.md) grows as
+$\sqrt{64/(13\sqrt3)}\,p^{3/4}$, between the typical scale and
+the unrestricted maximum. At $p=883$ the pair with minima 71 and 67
+matches at 71 and 199. The first lead for the left lattice comes at 259.
+[Exact example](unequal-examples.md) · [Counting pairs at the upper end](unequal-integral.md)
+· [Why the two mechanisms occur in the ratio five to eight](unequal-edge.md)
+
 ## An example of the mechanism
 
 In characteristic $133853$ four types have the same short plane.

@@ -55,6 +55,41 @@ See [the reduction to these intervals](joint-extreme-shift.md). The
 probabilistic and analytic arguments, including the two moving
 threshold results, are on paper.
 
+## Unequal minima
+
+The [theorem and proof map](unequal.md) use four finite checks.
+From `paper/directional/pairs` run
+
+```sh
+python -B -O check_unequal.py
+python -B -O check_hexagon.py
+python -B -O check_unequal_limit.py
+python -B -O check_unequal_second.py
+```
+
+* [All pairs below 4096](check_unequal.py). The type representatives
+  come from the [recognition audit](../../recognition/independent-audit/results/type-signatures.csv.gz).
+  The program recomputes the shells and counts for 564 primes, 50,682
+  types and 6,228,362 ordered pairs. It tests the [plane formula](unequal-examples.md)
+  in 8,078 directions with two shared short norms. The largest ratio
+  with unequal minima occurs at 883, types 22 and 18.
+* [Binary forms](check_hexagon.py). At the 563 odd primes below 4096,
+  the negative component contains 17,901 of 35,802 proper classes,
+  exactly half at each prime. This checks the [component convention](hexagon.md).
+* [Large witness](check_unequal_limit.py). A prime certificate and two
+  matrices give $1.68592401558<h_X/p^{3/4}<C<1.68592401572$.
+  [Why the bounded arithmetic suffices](unequal-bdh.md#4-a-numerical-witness-with-a-short-prime-certificate).
+* [Polynomial family](check_unequal_second.py). The example
+  $r=41$, $p=28118980481843$ gives $h_X=20585665523$, with the first
+  vector outside the plane at 20585847044. The program also checks
+  irreducibility and absence of a fixed prime divisor. The assertion
+  about [infinitely many simultaneous prime values](unequal-second.md)
+  requires a separate hypothesis.
+
+The index obstruction and the sharp real inequality are Lean theorems
+with explicit geometric inputs. The CM equidistribution, analytic sieves,
+the counting limit and the endpoint expansion are paper arguments.
+
 ## Formal results
 
 Use the [pinned Lean project](../../../lean/README.md) and
@@ -68,6 +103,10 @@ the following provide several independent entry points.
 | [Rigidity](../../../lean/GrossCrossings/Directional/Rigidity.lean) | `short_basis_rigidity` recovers the isometry from the three represented basis norms under the shortness conditions. See [sign consistency](../../../lean/GrossCrossings/Directional/RigiditySign.lean) and [transport](../../../lean/GrossCrossings/Directional/RigidityTransport.lean). |
 | [SaturatedExtension](../../../lean/GrossCrossings/Directional/SaturatedExtension.lean) | Basis extension and polar transport for saturated pairs, using [the integer minors](../../../lean/GrossCrossings/Directional/SaturatedBasis.lean). |
 | [PairTail](../../../lean/GrossCrossings/Directional/PairTail.lean) | Given projection and basis data, three-norm rigidity and no earlier excess, the geometric alternatives for $H^3\ge27p^2$ and $H<\min(h_X,p)$. |
+| [DelayIndex](../../../lean/GrossCrossings/Directional/DelayIndex.lean) | Given the transferred plane and a shorter vector of norm $e$ in its saturation, the order $m$ of that vector gives $2\le m$, $m\mid r$ and $h_X\le m^2e\le r^2e$ in the stated range. |
+| [DelayOpt](../../../lean/GrossCrossings/Directional/DelayOpt.lean) | The continuous upper bound $C$, its optimizer and [quantitative stability](../../../lean/GrossCrossings/Directional/DelayStability.lean). |
+| [DelayPrimeGap](../../../lean/GrossCrossings/Directional/DelayPrimeGap.lean) | Transfer from an interval without candidate prime indices to a bound on the deficit, under the real constraints. |
+| [EdgeSimplex](../../../lean/GrossCrossings/Directional/EdgeSimplex.lean) | The linear change of variables, coefficient identity and $5/13$ slice in the [endpoint proof](unequal-edge.md). |
 | [EarlySaturation](../../../lean/GrossCrossings/Directional/EarlySaturation.lean) | A saturated transfer is forced if $4kg\le H$ under the stated comparison hypotheses. Here $g$ is the squared norm of a centered projected lift. |
 | [DeepPair](../../../lean/GrossCrossings/Directional/DeepPair.lean) | For $p>2^{30}$, $d>p^{1/6}$ and $h_X>2p^{29/30}$, the projected data and first excess imply a shared saturated plane with $6\le k<p^{1/30}$. The rigidity and extension inputs are proved in the modules above. |
 | [HaarSupport](../../../lean/GrossCrossings/Directional/HaarSupport.lean) | The support bound, equality configuration and quantitative localization under the projected area and shift conditions. |

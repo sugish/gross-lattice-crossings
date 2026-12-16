@@ -43,6 +43,12 @@ a normalized first excess converges and the fifth grows as $p^{1/6+o(1)}$.
 sharing a plane](paper/directional/pairs/many-completions.md)
 · [Lean and numerical verification](paper/directional/pairs/CHECKS.md)
 
+When the two minima differ, the **largest** first excess has a third
+scale. It is asymptotic to $\sqrt{64/(13\sqrt3)}\,p^{3/4}$ through the
+primes. [The unequal-minimum theorem](paper/directional/pairs/unequal.md)
+· [A pair with minima 71 and 67](paper/directional/pairs/unequal-examples.md)
+· [Verification](paper/directional/pairs/CHECKS.md#unequal-minima)
+
 ## The general upper bound
 
 ### What happens at the other end of the range?
@@ -143,6 +149,8 @@ The manuscripts and checks were developed with AI assistance. Independent expert
 <a name="日本語の概要"></a>
 
 ## Japanese summary
+
+**最小ノルムが異なる場合**　初回差の最大値は $\sqrt{64/(13\sqrt3)}\,p^{3/4}$ に漸近します。したがって、十分大きい素数で全体の最大値を達成するペアは、必ず最小ノルムが一致します。[定理と証明](paper/directional/pairs/unequal.md) · [有限例とLeanの範囲](paper/directional/pairs/CHECKS.md#unequal-minima)
 
 **下極限と集積点**　方向を指定した初回差の最大値 $B(p)$ について、$B(p)/p$ の下極限は $1/6$ です。それより大きな集積値は、$7/40$ 以上の39個と、それ未満の5つの無限系列に分類できます。$B(p)>p/4$ となる素数の割合は $247/256$ に収束します。任意の定数 $C>0$ に対し、$B(p)/p-1/6<C/\log p$ となる素数は、区間 $(X,2X]$ に $X^{1-o(1)}$ 個あり、その逆数和は収束します。[全区間での評価](paper/directional/spectrum/all-primes.md)[研究ノート](paper/directional/spectrum/) · [個数の評価](paper/directional/spectrum/windows.md) · [Leanと有限検算の範囲](paper/directional/spectrum/CHECKS.md)
 

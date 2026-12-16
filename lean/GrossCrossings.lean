@@ -98,3 +98,8 @@ import GrossCrossings.Directional.SharpResidue
 import GrossCrossings.Directional.MatrixSharp
 import GrossCrossings.Directional.TopCriterion
 import GrossCrossings.Directional.MatrixTop
+import GrossCrossings.Directional.DelayIndex
+import GrossCrossings.Directional.DelayOpt
+import GrossCrossings.Directional.DelayStability
+import GrossCrossings.Directional.DelayPrimeGap
+import GrossCrossings.Directional.EdgeSimplex

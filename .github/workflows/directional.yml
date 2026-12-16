@@ -49,3 +49,10 @@ jobs:
           python3 -B -O check_mean.py
           python3 -B -O check_shift_covariance.py
           python3 -B -O check_edge_shift.py
+      - name: Check unequal minima, CM components and near-extreme pairs
+        working-directory: paper/directional/pairs
+        run: |
+          python3 -B -O check_unequal.py
+          python3 -B -O check_hexagon.py
+          python3 -B -O check_unequal_limit.py
+          python3 -B -O check_unequal_second.py

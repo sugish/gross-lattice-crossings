@@ -6,8 +6,7 @@ interval of positive shifts. As the atoms approach $1/6$, their conditional
 laws have **exactly two distinct limits**. The choice between the two is
 determined by a single sign at 7.
 
-These statements concern the joint law obtained by first taking a prime
-limit. The limiting joint law is formed before taking a sequence of atoms toward the edge.
+We take the prime limit first, then let the atoms approach the edge.
 
 ## 1. Joint convergence and support
 
