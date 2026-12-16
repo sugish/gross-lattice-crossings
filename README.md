@@ -33,6 +33,16 @@ Endomorphisms over $\overline{\mathbb F}_p$ are counted individually in each pos
 
 The proof links the two papers. If $h$ is the first norm where the primitive counts of two Gross lattices differ, the first differing endomorphism degree is exactly $\lceil h/4\rceil$. For the pair above, $h=16$. The large-prime proof uses a classification of common short vectors. At the primes below 4096 the finite certificate compares all 3,114,181 unordered pairs of types. [Proof of the degree bound](paper/recognition/sharp-recognition.tex) · [Per-prime data](paper/recognition/primes.csv)
 
+## Typical pairs and rare large delays
+
+What if the two types are chosen uniformly at random? The characteristic
+scale for the two first excesses is $(2p)^{2/3}$. Rare pairs sharing a
+plane change the behavior at moment order $9/2$. The fourth moment of
+a normalized first excess converges and the fifth grows as $p^{1/6+o(1)}$.
+[Statement and proofs](paper/directional/pairs/) · [Four and eight types
+sharing a plane](paper/directional/pairs/many-completions.md)
+· [Lean and numerical verification](paper/directional/pairs/CHECKS.md)
+
 ## The general upper bound
 
 ### What happens at the other end of the range?
@@ -142,6 +152,8 @@ The manuscripts and checks were developed with AI assistance. Independent expert
 専門家の方に特にご検討いただきたいのは補題3.1です。$p>5$ のとき、異なる二つの極大整環型に共通する飽和平面のグラム行列式は $24p$ 以上になります。指数2から5を排除する局所的な議論へのご指摘、または次数別の自己準同型数について同じ漸近係数 $1/15$ を与える先行文献を歓迎します。[補題3.1と証明](https://github.com/sugish/gross-lattice-crossings/blob/914f6a12cacd709e932bd2a7d80826f69b2f6351/paper/recognition/sharp-recognition.tex#L225-L322)
 
 **先行する交差論文。** 異なる二つの極大整環型の Gross 格子を比べると、原始ベクトルの個数でそれぞれが相手を初めて上回るノルムは、いずれも $400p$ 以下です。$p=59$ の例では16と19です。Lean は明示的な族の初回ノルム、増幅補題、所定の入力からの最終還元を検証し、共通の重みを用いる解析評価は論文で証明しています。[交差論文・固定版](https://github.com/sugish/gross-lattice-crossings/blob/6027545223c0c3a4541216e01910638a0517a0e0/paper/gross-lattice-crossings.pdf) · [旧 $1369p$ 版](https://github.com/sugish/gross-lattice-crossings/releases/tag/v1.1.0) · [Lean の検証範囲](lean/README.md)
+
+**典型的なペアと例外。** 異なる2型を一様に選ぶと、初回差の通常の大きさは $p^{2/3}$ 程度です。遅いペアは少数でも、正規化したモーメントの次数が $9/2$ になると平均に影響が残ります。[研究ノート](paper/directional/pairs/) · [同じ平面を持つ無限族](paper/directional/pairs/many-completions.md) · [検証範囲](paper/directional/pairs/CHECKS.md)
 
 **最初の CM 持ち上げ。** 各曲線について、虚二次体の整数環全体による CM 持ち上げのうち、判別式の絶対値が最小のものを考えます。その最小値を標数 $p$ の全曲線で最大化した $M(p)$ について、$M(p)/p$ の上極限は $3/8$、下極限は $0$ です。[証明草稿・固定版](https://github.com/sugish/gross-lattice-crossings/blob/914f6a12cacd709e932bd2a7d80826f69b2f6351/paper/fundamental-cm/draft.md) · [検算手順](paper/fundamental-cm/draft.md#finite-verification-and-review)
 

@@ -57,3 +57,13 @@ import GrossCrossings.Directional.DHNumeric
 import GrossCrossings.Directional.PairTail
 import GrossCrossings.Directional.ProgressionLocal
 import GrossCrossings.Directional.GeometryShape
+import GrossCrossings.Directional.EarlySaturation
+import GrossCrossings.Directional.HaarSupport
+import GrossCrossings.Directional.DeepPair
+import GrossCrossings.Directional.WalshPhase
+import GrossCrossings.Directional.RigiditySign
+import GrossCrossings.Directional.RigidityTransport
+import GrossCrossings.Directional.Rigidity
+import GrossCrossings.Directional.SaturatedBasis
+import GrossCrossings.Directional.SaturatedExtension
+import GrossCrossings.Directional.ManyCompletions

@@ -41,6 +41,9 @@ power-sum argument under the analytic bounds. [GapTransfer](GrossCrossings/Direc
 takes the external zero statements as inputs. [CountInterval](GrossCrossings/Directional/CountInterval.lean)
 checks interpolation. See the [geometry checks](../paper/directional/limits/README.md#scope-of-verification)
 and the [full list of inputs](../paper/directional/spectrum/CHECKS.md).
+The [typical-pair checks](../paper/directional/pairs/CHECKS.md) include
+the exact first excesses of a family with many completions, three-norm
+rigidity, saturation, the support calculation and a finite Fourier estimate.
 The analytic character sums, estimates on zeros and counts of primes
 remain paper proofs. [LargePrimes](GrossCrossings/Directional/LargePrimes.lean)
 verifies primality for the [two exact examples](../paper/directional/spectrum/effective.md).

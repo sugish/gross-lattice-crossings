@@ -41,3 +41,9 @@ jobs:
           python3 -B -O check_effective_examples.py
           python3 -B -O check_ap_step_four.py --csv "$RUNNER_TEMP/spectrum.csv"
           python3 -B -O check_fixed_positions.py --csv "$RUNNER_TEMP/spectrum.csv"
+      - name: Check plane labels, completed pairs and the critical shift
+        working-directory: paper/directional/pairs
+        run: |
+          python3 -B -O check_plane_layers.py
+          python3 -B -O check_completed_pairs.py
+          python3 -B -O check_mean.py

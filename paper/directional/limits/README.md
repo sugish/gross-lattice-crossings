@@ -380,6 +380,9 @@ combines the reductions. It assumes the class supply below,
 pairs and three-norm rigidity, all eventually on the primes. From these
 it proves the lower limit, countable infinity of the cluster set and
 its unique accumulation point, as well as the slope restriction.
+The [rigidity theorem](../../../lean/GrossCrossings/Directional/Rigidity.lean)
+and [basis extension](../../../lean/GrossCrossings/Directional/SaturatedExtension.lean)
+now discharge `ShortBasisRigidity` and `SaturatedExtension`.
 Here is what goes into that implication.
 
 * [IsometricCounts](../../../lean/GrossCrossings/Directional/IsometricCounts.lean)

@@ -156,6 +156,10 @@ returns the **exact** $B(p)$ and a pair of witnesses. For example
 $B(3000000109)=872727308$. Two 48-digit primes on opposite sides of
 the threshold have independent primality proofs in Python and Lean.
 
+For a random pair at a single prime, see the [typical-pair
+notes](../pairs/). These study a different distribution, including
+the influence of rare pairs on high moments.
+
 ## A separate counting result
 
 How many unordered pairs agree at every primitive norm below $p/6$?
