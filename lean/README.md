@@ -4,6 +4,12 @@ This package verifies the exact first crossings in Proposition 6.1, the local cl
 
 ## Directional first differences
 
+[StripWindow](GrossCrossings/Directional/StripWindow.lean) and
+[StripPower](GrossCrossings/Directional/StripPower.lean) verify the
+exponent constraints in the [prime count](../paper/directional/pairs/strip-primes.md)
+and the logarithmic limit used to discard multiple witnesses. The sieve
+and bilinear estimates are proved on paper.
+
 The [directional modules](GrossCrossings/Directional/) use the namespace
 `GrossCrossings.Directional`. The [plane bound](GrossCrossings/Directional/PlaneBound.lean)
 proves the determinant lower bound $24p$ in coordinates extending a common

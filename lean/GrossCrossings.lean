@@ -193,3 +193,5 @@ import GrossCrossings.Directional.DelaySieveBound
 import GrossCrossings.Directional.DelayCubicCollision
 import GrossCrossings.Directional.DelayProgression
 import GrossCrossings.Directional.DelayResidue23
+import GrossCrossings.Directional.StripWindow
+import GrossCrossings.Directional.StripPower

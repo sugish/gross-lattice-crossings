@@ -830,6 +830,12 @@ run_cmd
                 ``GrossCrossings.Directional.DelayResidue23.sharp_exclusions,
                 ``GrossCrossings.Directional.DelayResidue23.sharp_quartic,
                 ``GrossCrossings.Directional.DelayResidue23.sharp_quartic_residue,
+                ``GrossCrossings.Directional.StripWindow.margin_iff,
+                ``GrossCrossings.Directional.StripWindow.margin_exists_iff,
+                ``GrossCrossings.Directional.StripWindow.window_iff,
+                ``GrossCrossings.Directional.StripWindow.window_exists_iff,
+                ``GrossCrossings.Directional.StripWindow.window_bounds,
+                ``GrossCrossings.Directional.StripPower.strip_powers,
                 ``GrossCrossings.LocalClassification.all_places] do
     let deps ← collectAxioms decl
     let unexpected := deps.filter fun n => !permitted.contains n

@@ -44,6 +44,21 @@ These scripts use explicit failure checks that remain active under
   proves the coefficient bound from the integer identities and the
   allowed-label constraints. The exhaustion argument is on paper.
 
+## Primes below the transition
+
+[The count for distinct primes](strip-primes.md) uses a modified step
+in the Ford–Maynard sieve. In particular the original pointwise hypothesis
+is too strong for the immediate bound on the normalized negative part.
+See [the boundary estimate](strip-mean.md#6-the-pointwise-hypothesis-in-the-polytope-argument)
+and [the treatment of repeated large factors](strip-primes.md#2-applying-the-sieve).
+Run `python -B -O check_strip_margin.py` for the rational bounds in
+[the integral calculation](strip-transfer.md#4-a-rational-margin).
+It should print `strip margin > 0.0013`. The script checks upper sums
+and tails. The reduction to the integrals and the prime estimates are
+paper proofs. [StripWindow](../../../lean/GrossCrossings/Directional/StripWindow.lean)
+and [StripPower](../../../lean/GrossCrossings/Directional/StripPower.lean)
+verify the exponent inequalities and the logarithmic limit.
+
 ## The critical scale for unequal minima
 
 [Going below the transition](delay-amplified.md) and

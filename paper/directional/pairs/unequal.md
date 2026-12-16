@@ -209,6 +209,11 @@ $$
 
 Even $Z_p=B(p)/p\to s$ and $\Delta(p)/p^{7/12}\to0$ can hold
 [along the same primes for every allowed slope](delay-amplified.md#4-every-slope-survives).
+
+For every fixed $0.5832<b<7/12$ the [thin-strip sieve](strip-primes.md)
+counts distinct primes with $\Delta(p)\le P^b$ in any fixed reduced
+class. The count is between constant multiples of
+$P^{4b-11/8}/(\log P)^3$ and $P^{4b-11/8}/(\log P)^2$.
 For sufficiently large fixed $c$, see also [the relative cost](delay-sparse-critical.md)
 of requiring $(Z_p-1/6)\log p<c$.
 
