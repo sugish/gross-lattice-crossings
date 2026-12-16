@@ -863,6 +863,9 @@ run_cmd
                 ``GrossCrossings.Directional.StripBeyond.beyond,
                 ``GrossCrossings.Directional.StripBeyond.beyond_endpoint,
                 ``GrossCrossings.Directional.StripBeyond.numerical_parameters,
+                ``GrossCrossings.Directional.StripBalanced.triangle_product,
+                ``GrossCrossings.Directional.StripBalanced.classify,
+                ``GrossCrossings.Directional.StripBalanced.numerical_bound,
                 ``GrossCrossings.LocalClassification.all_places] do
     let deps ← collectAxioms decl
     let unexpected := deps.filter fun n => !permitted.contains n

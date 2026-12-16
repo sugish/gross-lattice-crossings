@@ -217,6 +217,13 @@ $P^{4b-11/8}/(\log P)^3$ and $P^{4b-11/8}/(\log P)^2$.
 For sufficiently large fixed $c$, see also [the relative cost](delay-sparse-critical.md)
 of requiring $(Z_p-1/6)\log p<c$.
 
+For the optimal square-root coefficient, a
+[direct reduction](strip-balanced.md) isolates a signed Möbius average
+and a bilinear estimate on balanced products. Neither estimate is
+assumed in the prime counts above. See also the exact [lower](strip-balanced-transfer.md#5-the-optimal-constant-under-the-original-fm-hypotheses)
+and [upper](strip-balanced-upper.md) constants for the corresponding
+general sieve under the Ford–Maynard hypotheses.
+
 There are three distinct questions. Write $D_0=4/(13\sqrt3)$ and
 $E_p=\Delta(p)-D_0\sqrt p$.
 

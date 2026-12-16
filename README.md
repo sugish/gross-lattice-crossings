@@ -74,6 +74,10 @@ $\gg_{c,Q} P^{0.92496}/(\log P)^3$ distinct primes in every sufficiently
 large block $(P,2P]$, for each fixed $c>0$ and reduced class modulo $Q$.
 The [same primes can approach any compatible slope](paper/directional/pairs/strip-slope.md).
 The optimal coefficient at scale $\sqrt p$ is still open.
+[A reduction to two estimates](paper/directional/pairs/strip-balanced.md)
+explains what is missing. We also determine the [lower](paper/directional/pairs/strip-balanced-transfer.md#5-the-optimal-constant-under-the-original-fm-hypotheses)
+and [upper](paper/directional/pairs/strip-balanced-upper.md) constants
+in a region of the Ford–Maynard sieve problem.
 [Verification guide](paper/directional/pairs/CHECKS.md#primes-below-the-transition)
 
 [When the two maxima compete](paper/directional/pairs/delay-residue23.md)

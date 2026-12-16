@@ -44,6 +44,31 @@ These scripts use explicit failure checks that remain active under
   proves the coefficient bound from the integer identities and the
   allowed-label constraints. The exhaustion argument is on paper.
 
+## The square-root scale
+
+The [reduction](strip-balanced.md) proves that two estimates would
+suffice for the optimal square-root coefficient. They are marked
+(R) and (B). The [row supply](strip-balanced-supply.md),
+[comparison](strip-balanced-model.md), [low range](strip-balanced-i.md)
+and [constant rounding mode](strip-typei-zero.md) are paper proofs.
+The [lower](strip-balanced-transfer.md#5-the-optimal-constant-under-the-original-fm-hypotheses)
+and [upper](strip-balanced-upper.md) constants under the standard
+Ford–Maynard hypotheses are separate from establishing those hypotheses
+for an arithmetic sequence.
+
+In this directory run `python -B -O check_strip_balanced.py`. It checks
+all 18 unit classes modulo 27, the [rational integral enclosures](strip-balanced-upper.md#5-rational-enclosures-at-1950),
+and the [greedy divisor test](strip-balanced-transfer.md#3-detecting-a-central-divisor-by-blocks)
+on $2\le n\le 50000$ at $\theta=19/50,2/5,7/20$.
+For every squarefree $d\mid n$ up to $n^\theta$ it compares the
+subset test with the actual divisors. It also checks the Möbius sum
+on noncentral integers, including repeated primes. The final line
+is `all central-divisor tests passed: 493851`.
+[StripBalanced](../../../lean/GrossCrossings/Directional/StripBalanced.lean)
+checks the two- and three-coordinate cases, excludes longer lists,
+bounds the product on the triangle and checks the rational margin.
+The integral and the sieve transfer use separate proofs.
+
 ## Primes below the transition
 
 Start with [the prime count below 23/40](strip-beyond-primes.md).

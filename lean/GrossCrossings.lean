@@ -199,3 +199,4 @@ import GrossCrossings.Directional.StripDouble
 import GrossCrossings.Directional.StripEdge
 import GrossCrossings.Directional.StripAlmost
 import GrossCrossings.Directional.StripBeyond
+import GrossCrossings.Directional.StripBalanced

@@ -4,6 +4,12 @@ This package verifies the exact first crossings in Proposition 6.1, the local cl
 
 ## Directional first differences
 
+[StripBalanced](GrossCrossings/Directional/StripBalanced.lean) classifies
+the normalized factor lists in the [balanced sieve](../paper/directional/pairs/strip-balanced-transfer.md)
+after the small factors have been removed. It also checks the product
+bound on the triangle and the numerical inequality at $\theta=19/50$.
+The transfer to primes and its analytic inputs are outside this file.
+
 [StripBeyond](GrossCrossings/Directional/StripBeyond.lean) proves
 the finite convolution identity and sign for vectors with middle
 coordinates, a bound for small-coordinate sums, and the exponent
