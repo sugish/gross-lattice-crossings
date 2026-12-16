@@ -25,3 +25,16 @@ jobs:
           python3 -B -O check_glue.py
           python3 -B -O check_progressions.py
           python3 -B -O check_counts.py
+      - name: Reproduce all directional weights and the pair correction
+        working-directory: paper/directional/spectrum
+        run: |
+          python3 -B -O check_spectrum.py --all-pairs --csv "$RUNNER_TEMP/spectrum.csv"
+          python3 -B -O check_law.py --csv "$RUNNER_TEMP/head.csv"
+          diff -u atoms.csv "$RUNNER_TEMP/head.csv"
+          python3 -B -O check_law.py --all --csv "$RUNNER_TEMP/weights.csv"
+          python3 -B -O check_weights.py --input "$RUNNER_TEMP/spectrum.csv" --csv "$RUNNER_TEMP/independent.csv"
+          diff -u "$RUNNER_TEMP/weights.csv" "$RUNNER_TEMP/independent.csv"
+          python3 -B -O check_tail20.py --csv "$RUNNER_TEMP/spectrum.csv"
+          python3 -B -O check_upper_atoms.py
+          python3 -B -O check_correction.py
+          python3 -B -O check_samples.py

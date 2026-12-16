@@ -30,6 +30,10 @@ The separate [limit notes](limits/) prove a lower limit of $1/6$ and
 construct infinitely many cluster values. The [verification guide](limits/CHECKS.md)
 explains which parts are in Lean. These results are separate from the six-page PDF.
 
+The [full distribution](spectrum/) has 39 atoms at or above $7/40$
+and five prime-indexed families below. Its only accumulation point
+is $1/6$. [Proof](spectrum/proof.md) · [Replay and Lean scope](spectrum/CHECKS.md)
+
 ## Reading and checking the argument
 
 1. **Sections 2–3.** If the other lattice represents two of the chosen norms, the two inner products agree up to sign under the product bound. The marked order of index 1, 2 or 3 determines the type. A short projected basis then suffices for all first minima at least 47. In Lemma 2.1 it matters that the hypothesis is on the product of the norms, even when one norm exceeds $p$.

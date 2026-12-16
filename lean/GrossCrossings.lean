@@ -32,3 +32,8 @@ import GrossCrossings.Directional.PowerSign
 import GrossCrossings.Directional.SlopeConnection
 import GrossCrossings.Directional.TailDivisor
 import GrossCrossings.Directional.TailLocal
+import GrossCrossings.Directional.CorrectionMass
+import GrossCrossings.Directional.TailJumps
+import GrossCrossings.Directional.HeadMass
+import GrossCrossings.Directional.LongAxis
+import GrossCrossings.Directional.EffectiveHead

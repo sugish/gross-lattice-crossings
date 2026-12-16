@@ -7,6 +7,10 @@ has three explicit inputs. Sections 1–4 below explain them.
 The arguments here have been checked internally, with assistance from OpenAI Codex.
 They have not been externally refereed.
 
+**Further results.** The [spectrum notes](../spectrum/) classify all
+cluster values and their weights. The [counting refinement](../spectrum/correction.md)
+gives an exact correction to the pair count for every prime above 953.
+
 For a Gross lattice $X$ write $r_X^*(n)$ for the number of primitive vectors
 of squared norm $n$, counting both signs. For distinct maximal-order types in
 the rational quaternion algebra ramified at $p$ and infinity, put
