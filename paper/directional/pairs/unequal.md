@@ -192,6 +192,34 @@ simultaneous prime values each candidate needs. Every admissible
 remainder stays below any fixed threshold is $O(P^{1/8}/(\log P)^2)$
 with a threshold-dependent constant.
 
+## How close can we get without a prime-values hypothesis?
+
+There are three distinct questions. Write $D_0=4/(13\sqrt3)$ and
+$E_p=\Delta(p)-D_0\sqrt p$.
+
+| Target | What follows unconditionally | Remaining prime input |
+|---|---|---|
+| $\liminf\Delta(p)/\sqrt p=D_0$ | [An exact criterion with two parameters](unequal-secondary-sieve.md#1-a-criterion-using-two-varying-parameters) and a squarefree construction with at most three prime factors | Prime values with both the size and rounding constraints |
+| $\liminf E_p/x^3=11/6$ | [Equivalence with $\liminf g_r/r=0$](unequal-prime-routes.md#1-one-progression-for-the-third-coefficient), where $g_r$ is the first positive step to a prime in one specified progression for each prime $r$ | A prime within $o(r)$ steps along an unbounded sequence of prime indices |
+| The $29/8$ penalty and the next coefficient $23/16$ for $p\equiv1\bmod4$ | [A second criterion and constructions](unequal-parity-almost.md) with at most three and nine prime factors respectively | Infinitely many prime discriminants satisfying the respective constraints |
+
+The almost-prime results count actual pairs of orders in a common
+definite rational algebra. At composite reduced discriminant $N$
+the statistic is the first excess $h_X$ of the constructed pair.
+No assertion about $U(N)$ or maximality is made. The
+[conditional counts](unequal-prime-routes.md#2-conditional-counts)
+use Martin's uniform hypothesis for arithmetic progressions.
+The [obstruction to one approach](unequal-prime-routes.md#a-support-obstruction-to-a-dense-type-ii-comparison)
+explains why even replacing a thin sequence by a dense model
+requires care.
+
+[Six full shell enumerations](sieve-shells.md) compare primes and
+composites at the same index. The [prime index 63703](small-fourth-example.md)
+gives a fourth normalized coefficient between $0.23718703373677$
+and $0.23718703373678$ for a single pair, close to $37/156$.
+These finite certificates establish lower bounds on $U(p)$ at
+the prime examples.
+
 ## How neighboring primes enter
 
 Let $q_-,q_+$ bracket $x$ among primes. On a set of primes $p$ of

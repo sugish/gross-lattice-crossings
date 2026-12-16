@@ -690,6 +690,9 @@ run_cmd
                 ``GrossCrossings.Directional.OptimalWindow.saving,
                 ``GrossCrossings.Directional.OptimalWindow.endpoint,
                 ``GrossCrossings.Directional.OptimalWindow.barrier,
+                ``GrossCrossings.Directional.DelayCorrection.parity_nonsquare,
+                ``GrossCrossings.Directional.DelayCorrection.parity_parameter_unique,
+                ``GrossCrossings.Directional.DelayCorrection.parity_plane_norm,
                 ``GrossCrossings.LocalClassification.all_places] do
     let deps ← collectAxioms decl
     let unexpected := deps.filter fun n => !permitted.contains n

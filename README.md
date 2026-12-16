@@ -61,6 +61,12 @@ increases by a factor of $29/8$. [The two limits at the same primes](paper/direc
 · [Classification by slope](paper/directional/pairs/slope-fibres.md)
 · [The exact upper curve and its equality condition](paper/directional/pairs/unequal-third.md)
 
+[What survives without Hypothesis H?](paper/directional/pairs/unequal.md#how-close-can-we-get-without-a-prime-values-hypothesis)
+Reaching the cubic coefficient $11/6$ is equivalent to finding primes
+early in a specific family of progressions. This infinitude remains open.
+[Six complete shell counts](paper/directional/pairs/sieve-shells.md)
+illustrate the difference between prime and composite discriminants.
+
 How often do both extremes occur together? The [relative count](paper/directional/pairs/joint-windows.md)
 holds in every sufficiently large dyadic block. With a cutoff fixed
 within each block, even the [full distribution comparison](paper/directional/pairs/regular-blocks.md)
@@ -184,7 +190,7 @@ The manuscripts and checks were developed with AI assistance. Independent expert
 
 この最大値と主項の差を正規化すると、指数分布に従うという予想が、隣り合う素数の間隔についての予想と同値になります。[同値性の証明](paper/directional/pairs/gap-inversion.md)では、どちらの予想も仮定していません。
 
-全ペアの最大値を $p$ で割った比が $1/6$ に近づくと、最小ノルムが異なるペアの最大値と主項の差を $\sqrt p$ で割った量の下極限には、通常の $29/8$ 倍の下界が成り立ちます。[下界は無条件](paper/directional/pairs/unequal-parity.md)で、両方の限界への同時到達にはシンツェルの仮説Hを用います。
+全ペアの最大値を $p$ で割った比が $1/6$ に近づくと、最小ノルムが異なるペアの最大値と主項の差を $\sqrt p$ で割った量の下極限には、通常の $29/8$ 倍の下界が成り立ちます。[下界は無条件](paper/directional/pairs/unequal-parity.md)で、両方の限界への同時到達にはシンツェルの仮説Hを用います。[仮説を外した場合](paper/directional/pairs/unequal.md#how-close-can-we-get-without-a-prime-values-hypothesis)についても、素数が必要になる条件と、素因数の個数を制限して達成できる範囲を示しました。
 
 **下極限と集積点**　方向を指定した初回差の最大値 $B(p)$ について、$B(p)/p$ の下極限は $1/6$ です。それより大きな集積値は、$7/40$ 以上の39個と、それ未満の5つの無限系列に分類できます。$B(p)>p/4$ となる素数の割合は $247/256$ に収束します。任意の定数 $C>0$ に対し、$B(p)/p-1/6<C/\log p$ となる素数は、区間 $(X,2X]$ に $X^{1-o(1)}$ 個あり、その逆数和は収束します。[全区間での評価](paper/directional/spectrum/all-primes.md)[研究ノート](paper/directional/spectrum/) · [個数の評価](paper/directional/spectrum/windows.md) · [Leanと有限検算の範囲](paper/directional/spectrum/CHECKS.md)
 

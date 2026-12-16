@@ -125,6 +125,31 @@ The index obstruction and the sharp real inequality are Lean theorems
 with explicit geometric inputs. The CM equidistribution, analytic sieves,
 the counting limit and the endpoint expansion are paper arguments.
 
+## Prime and almost-prime discriminants
+
+From this directory use the standard library only.
+
+~~~sh
+python -B -O check_parity_almost.py
+python -B -O check_sieve_shells.py
+python -B -O check_small_fourth_example.py
+~~~
+
+* The [label and plane checks](unequal-parity-almost.md#6-exact-examples)
+  use the earlier parity helpers. The [independent enumerator](sieve-shells.md)
+  constructs both ternary Gram matrices for six cases and visits every
+  primitive vector through $2ke$. In all six the first excess has counts
+  $(2,0)$ and the cumulative counts through that norm are $(328,58588)$.
+* The [larger prime example](small-fourth-example.md) checks the primality
+  chain, the first excess and three rational enclosures. Each finite prime
+  example concerns an ordered pair. No full enumeration of order types
+  at those primes is needed or asserted.
+* [DelayParityAlmost](../../../lean/GrossCrossings/Directional/DelayParityAlmost.lean)
+  verifies the nonsquare, uniqueness and norm identities used in the
+  collision analysis. The sieve, asymptotic estimates and the
+  [progression criterion](unequal-prime-routes.md) are paper arguments.
+  The uniform prime estimate in that note is a hypothesis.
+
 ## The joint cluster set
 
 The [quadrant proof](elementary-clusters.md) uses
