@@ -11,11 +11,25 @@ plane, and [SharpExample](GrossCrossings/Directional/SharpExample.lean)
 gives equality for every prime congruent to 23 modulo 24. This is equality
 in the plane bound, a separate question from equality in the first-excess bound.
 
-[LimitPoints](GrossCrossings/Directional/LimitPoints.lean) proves the prime
-progression and limit arguments. Its theorem `limits_of_bands` has explicit
-arithmetic hypotheses on a function $B$. Applying these statements to
-Gross lattices requires the lattice constructions and estimates. The full
-directional theorems have not been formalized.
+[Limits](GrossCrossings/Directional/Limits.lean) proves the exact progression
+formula and deduces a lower limit of $1/6$ and infinitely many cluster
+values from **three inputs**. `PlaneSupply` requires suitable reduced binary
+forms for all large primes. `Covers` connects even polar matrices to the
+maximum of the first excesses. `ExtremalData` records the local symbol and
+the geometric alternatives for a maximizing direction. These inputs for
+actual maximal orders remain on paper. There is no hypothesis about the
+limiting values themselves.
+
+* [GlueExistence](GrossCrossings/Directional/GlueExistence.lean) constructs
+  the two inequivalent completions from a reduced form and verifies agreement
+  of their shells below $p/6$.
+* [AxisCounts](GrossCrossings/Directional/AxisCounts.lean) proves a first
+  excess of exactly two for the explicit pair, including shell finiteness.
+* [LocalSieve](GrossCrossings/Directional/LocalSieve.lean) proves the local
+  obstruction and isolates the possible short minimum. [ExactAxis](GrossCrossings/Directional/ExactAxis.lean)
+  bounds all the alternatives given the reduced data.
+* [LimitPoints](GrossCrossings/Directional/LimitPoints.lean) proves the
+  prime progression and limit arguments, using Dirichlet's theorem from mathlib.
 
 ## Build and check
 

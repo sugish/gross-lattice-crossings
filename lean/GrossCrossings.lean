@@ -14,3 +14,10 @@ import GrossCrossings.Directional.BinaryRigid
 import GrossCrossings.Directional.CommonGlue
 import GrossCrossings.Directional.AxisSix
 import GrossCrossings.Directional.LimitPoints
+import GrossCrossings.Directional.AxisBound
+import GrossCrossings.Directional.AxisCounts
+import GrossCrossings.Directional.LocalSieve
+import GrossCrossings.Directional.ExactAxis
+import GrossCrossings.Directional.GlueBridge
+import GrossCrossings.Directional.GlueExistence
+import GrossCrossings.Directional.Limits
