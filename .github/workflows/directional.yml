@@ -61,3 +61,6 @@ jobs:
           python3 -B -O check_unequal_fourth.py
           python3 -B -O check_unequal_irreducible.py
           python3 -B -O check_degree_intersections.py
+          python3 -B -O check_unequal_parity.py
+          python3 -B -O check_parity_cubic.py
+          python3 -B -O check_slope_fibres.py

@@ -70,6 +70,9 @@ python -B -O check_unequal_third.py
 python -B -O check_unequal_fourth.py
 python -B -O check_unequal_irreducible.py
 python -B -O check_degree_intersections.py
+python -B -O check_unequal_parity.py
+python -B -O check_parity_cubic.py
+python -B -O check_slope_fibres.py
 ```
 
 * [All pairs below 4096](check_unequal.py). The type representatives
@@ -109,6 +112,15 @@ python -B -O check_degree_intersections.py
   uses a resultant. None of these checks proves infinitely many
   simultaneous prime values.
 
+* [Four residue classes](check_unequal_parity.py) and
+  [the next coefficient](check_parity_cubic.py). These test
+  primality certificates, labels, primitive shells, polynomial
+  identities and local conditions at $r=16361$ and $111043$.
+* [Slope table](check_slope_fibres.py). The arithmetic tests give
+  [119 possible combinations](slope-fibres.md) of a residue modulo
+  24 and a slope at least $7/40$. The table also accounts for
+  the tail below $7/40$.
+
 The index obstruction and the sharp real inequality are Lean theorems
 with explicit geometric inputs. The CM equidistribution, analytic sieves,
 the counting limit and the endpoint expansion are paper arguments.
@@ -139,6 +151,8 @@ the following provide several independent entry points.
 | [DelayFourth](../../../lean/GrossCrossings/Directional/DelayFourth.lean) | The [two candidate progressions](unequal-fourth.md), general rounded identity and absence of a fixed prime divisor. |
 | [ResultantGap](../../../lean/GrossCrossings/Directional/ResultantGap.lean) | The rational root bounds and separation of 637 possible divisors from the [limiting centers](unequal-irreducible.md). |
 | [DelayParity](../../../lean/GrossCrossings/Directional/DelayParity.lean) | For $p\equiv1\bmod4$, a determinant congruence restricts the integer shift. The corresponding two linear constraints have minimum $29/24$. |
+| [DelayParityCubic](../../../lean/GrossCrossings/Directional/DelayParityCubic.lean) | The discrete minimum $23/16$ for the [next coefficient](unequal-parity-cubic.md), given the two inequalities. |
+| [SlopeFibres](../../../lean/GrossCrossings/Directional/SlopeFibres.lean) | [Which residues support each slope](slope-fibres.md), the 23 and 16 counts, and their mass calculation, starting from the finite sign tests in HeadMass. |
 | [EarlySaturation](../../../lean/GrossCrossings/Directional/EarlySaturation.lean) | A saturated transfer is forced if $4kg\le H$ under the stated comparison hypotheses. Here $g$ is the squared norm of a centered projected lift. |
 | [DeepPair](../../../lean/GrossCrossings/Directional/DeepPair.lean) | For $p>2^{30}$, $d>p^{1/6}$ and $h_X>2p^{29/30}$, the projected data and first excess imply a shared saturated plane with $6\le k<p^{1/30}$. The rigidity and extension inputs are proved in the modules above. |
 | [HaarSupport](../../../lean/GrossCrossings/Directional/HaarSupport.lean) | The support bound, equality configuration and quantitative localization under the projected area and shift conditions. |

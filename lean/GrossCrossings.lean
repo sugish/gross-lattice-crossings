@@ -112,3 +112,5 @@ import GrossCrossings.Directional.DelayCorrection
 import GrossCrossings.Directional.ResultantGap
 import GrossCrossings.Directional.DelayFourth
 import GrossCrossings.Directional.DelayParity
+import GrossCrossings.Directional.SlopeFibres
+import GrossCrossings.Directional.DelayParityCubic

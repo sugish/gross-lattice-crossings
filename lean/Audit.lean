@@ -530,6 +530,13 @@ run_cmd
                 ``GrossCrossings.Directional.DelayCorrection.parity_stability,
                 ``GrossCrossings.Directional.DelayCorrection.parity_envelope,
                 ``GrossCrossings.Directional.DelayCorrection.parity_minimum,
+                ``GrossCrossings.Directional.HeadMass.fibre_support,
+                ``GrossCrossings.Directional.HeadMass.fibre_alignment,
+                ``GrossCrossings.Directional.HeadMass.fibre_counts,
+                ``GrossCrossings.Directional.HeadMass.restricted_mass,
+                ``GrossCrossings.Directional.DelayCorrection.parity_cubic_near,
+                ``GrossCrossings.Directional.DelayCorrection.parity_cubic_minimum,
+                ``GrossCrossings.Directional.DelayCorrection.parity_cubic_envelope,
                 ``GrossCrossings.LocalClassification.all_places] do
     let deps ← collectAxioms decl
     let unexpected := deps.filter fun n => !permitted.contains n

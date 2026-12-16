@@ -127,6 +127,21 @@ within $(4/(13\sqrt3)+\epsilon)\sqrt p$ of $Cp^{3/4}$ at a
 sufficiently large prime. The assertion of uniqueness **if such a
 pair exists** needs no prime-values conjecture.
 
+## What if the unrestricted slope approaches one sixth?
+
+Along every sequence of primes where $B(p)/p\to1/6$, the lower bound
+for the lower limit of $\Delta(p)/\sqrt p$ increases by a
+factor of $29/8$. Indeed such primes must eventually be one modulo
+four. [The parity proof](unequal-parity.md) gives the stronger
+bound on that whole class. Under Hypothesis H one sequence attains
+both limits, even with [the next coefficient](unequal-parity-cubic.md)
+prescribed at its smallest possible value.
+
+The [full table](slope-fibres.md) identifies which other slopes force
+the stronger bound. The residue classification and both bounds are
+unconditional. The question of attainment in infinitely many
+characteristics is where the hypothesis enters.
+
 ## The exact upper curve
 
 Put $M=4/\sqrt3$, $\lambda=\sqrt{C/M}$ and $x=\lambda p^{1/8}$.
