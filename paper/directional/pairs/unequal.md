@@ -85,6 +85,15 @@ The normalized count decays as a constant times $\epsilon^4$.
 Of the remaining pairs, **$5/13$** get their first excess through
 loss of primitivity and **$8/13$** through escape from the plane.
 
+The [moving threshold theorem](unequal-moving.md) holds for
+$p^{-\delta}\le\epsilon=o(1)$ with [any fixed $0<\delta<1/24$](unequal-sieve.md).
+In the same sample, the minimum
+of $X$ is the **second** primitive norm of $Y$ in a limiting fraction
+$16/23$ of cases, and the **third** in $7/23$. This distinction,
+the mechanism of the first excess and its normalized distance from
+the endpoint are independent in the limit. For an order-of-magnitude
+estimate alone there is a [shorter proof](unequal-rate.md).
+
 [Delays and moments](unequal-delay.md) treats the wider range from
 $p^{2/3}$ to $p^{3/4}$. The critical moment is 15 after conditioning
 on different minima, and 7 after conditioning on $d_Y<d_X<h_X$.
@@ -92,7 +101,18 @@ For [unrestricted pairs](fixed-planes.md) the critical moment is $9/2$.
 
 ## The deficit at an individual prime
 
-For $\Delta(p)=Cp^{3/4}-U(p)$ the
+Put $\Delta(p)=Cp^{3/4}-U(p)$. For every $\epsilon>0$ and all
+sufficiently large primes,
+
+$$
+ 0<\Delta(p)\ll_\epsilon p^{17/24+\epsilon}.
+$$
+
+This combines a [spectral moment estimate](cm-hybrid.md) with
+[an arithmetic second moment](unequal-sieve.md). The threshold can
+be ineffective because of the class number lower bound.
+
+In the other direction, the
 [upper argument](unequal-sharp.md#4-loss-from-the-integer-lift) gives
 $\liminf\Delta(p)/\sqrt p\ge4/(13\sqrt3)$. [A polynomial family](unequal-second.md)
 gives equality **conditional on Schinzel's Hypothesis H** for the two
@@ -100,6 +120,39 @@ specified polynomials. Whether this lower bound is attained infinitely
 often to leading order without a prime-values hypothesis remains open
 here. Independently, [large prime gaps](delay-prime-gaps.md) force long
 runs where the deficit is much larger.
+
+[Isolation at the square-root scale](unequal-isolation.md) shows
+that for some fixed $\epsilon>0$, at most one ordered pair comes
+within $(4/(13\sqrt3)+\epsilon)\sqrt p$ of $Cp^{3/4}$ at a
+sufficiently large prime. The assertion of uniqueness **if such a
+pair exists** needs no prime-values conjecture.
+
+## How neighboring primes enter
+
+Put $M=4/\sqrt3$, $\lambda=\sqrt{C/M}$ and $x=\lambda p^{1/8}$.
+Let $q_-,q_+$ bracket $x$ among primes. On a set of primes $p$ of
+relative density one,
+
+$$
+ \Delta(p)=(2M\lambda+o(1))p^{5/8}
+ \min\{x-q_-,\,\tfrac7{19}(q_+-x)\}.
+$$
+
+The right neighbor can win even when it is farther away.
+[Optimizing at a fixed prime index](delay-window.md) explains
+the two slopes. [Counting small deficits](delay-smoothing.md)
+requires a separate estimate because the density-one conclusion
+alone gives no control on a shrinking target.
+
+The formula can be [inverted](gap-inversion.md). Over the primes,
+$\frac{26}7\Delta(p)/(2M\lambda p^{5/8}\log x)$ has a limiting
+exponential law of mean one **if and only if** normalized gaps
+between consecutive primes do. Whether either law holds remains open.
+
+This deficit is also [asymptotically independent](delay-independence.md)
+of the unrestricted slope $B(p)/p$ and the critical shift taken together.
+This includes a joint law conditional on a small deficit, with the
+window restrictions specified there.
 
 ## Verification and scope
 

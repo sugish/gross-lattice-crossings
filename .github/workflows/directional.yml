@@ -56,3 +56,4 @@ jobs:
           python3 -B -O check_hexagon.py
           python3 -B -O check_unequal_limit.py
           python3 -B -O check_unequal_second.py
+          python3 -B -O check_unequal_sieve.py

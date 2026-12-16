@@ -103,3 +103,7 @@ import GrossCrossings.Directional.DelayOpt
 import GrossCrossings.Directional.DelayStability
 import GrossCrossings.Directional.DelayPrimeGap
 import GrossCrossings.Directional.EdgeSimplex
+import GrossCrossings.Directional.EdgeVolume
+import GrossCrossings.Directional.GapTransform
+import GrossCrossings.Directional.DelayProfile
+import GrossCrossings.Directional.EdgeMarks

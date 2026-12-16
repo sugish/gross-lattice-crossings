@@ -127,5 +127,7 @@ ratios, both overall and after either restriction.
 
 [EdgeSimplex.lean](../../../lean/GrossCrossings/Directional/EdgeSimplex.lean)
 checks the change of variables, the linear inequalities, the coefficient
-identity and the slice fraction. The passage to the integral and the
+identity and the slice fraction.
+[EdgeVolume.lean](../../../lean/GrossCrossings/Directional/EdgeVolume.lean)
+evaluates the linearized iterated integrals. The passage to the integral and the
 Taylor estimates above are on paper.

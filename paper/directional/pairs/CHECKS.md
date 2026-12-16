@@ -57,7 +57,7 @@ threshold results, are on paper.
 
 ## Unequal minima
 
-The [theorem and proof map](unequal.md) use four finite checks.
+The [theorem and proof map](unequal.md) use the following finite checks.
 From `paper/directional/pairs` run
 
 ```sh
@@ -65,6 +65,7 @@ python -B -O check_unequal.py
 python -B -O check_hexagon.py
 python -B -O check_unequal_limit.py
 python -B -O check_unequal_second.py
+python -B -O check_unequal_sieve.py
 ```
 
 * [All pairs below 4096](check_unequal.py). The type representatives
@@ -85,6 +86,11 @@ python -B -O check_unequal_second.py
   irreducibility and absence of a fixed prime divisor. The assertion
   about [infinitely many simultaneous prime values](unequal-second.md)
   requires a separate hypothesis.
+
+* [Short root intervals](check_unequal_sieve.py). At all odd primes
+  through 19, 6,138 residue checks and 387,072 differences of
+  frequencies are exact. The 6,096 nonconstant Fourier checks use
+  a tolerance of $10^{-9}$. See [the estimate and scope](unequal-sieve.md#4-small-arithmetic-checks).
 
 The index obstruction and the sharp real inequality are Lean theorems
 with explicit geometric inputs. The CM equidistribution, analytic sieves,
@@ -107,6 +113,10 @@ the following provide several independent entry points.
 | [DelayOpt](../../../lean/GrossCrossings/Directional/DelayOpt.lean) | The continuous upper bound $C$, its optimizer and [quantitative stability](../../../lean/GrossCrossings/Directional/DelayStability.lean). |
 | [DelayPrimeGap](../../../lean/GrossCrossings/Directional/DelayPrimeGap.lean) | Transfer from an interval without candidate prime indices to a bound on the deficit, under the real constraints. |
 | [EdgeSimplex](../../../lean/GrossCrossings/Directional/EdgeSimplex.lean) | The linear change of variables, coefficient identity and $5/13$ slice in the [endpoint proof](unequal-edge.md). |
+| [EdgeVolume](../../../lean/GrossCrossings/Directional/EdgeVolume.lean) | The fourfold linearized volume and the two mechanisms in the [endpoint integral](unequal-edge.md). |
+| [EdgeMarks](../../../lean/GrossCrossings/Directional/EdgeMarks.lean) | The four joint volume fractions with a gap cutoff in the [marked endpoint calculation](unequal-moving.md#the-four-cells). |
+| [DelayProfile](../../../lean/GrossCrossings/Directional/DelayProfile.lean) | The fixed-index real optimum near the maximum and the ratio $7/19$ of the absolute slopes in the [neighboring prime calculation](delay-window.md). |
+| [GapTransform](../../../lean/GrossCrossings/Directional/GapTransform.lean) | The right derivative of the truncated mean and its [exponential characterization](gap-inversion.md). No prime-gap law is assumed or proved in this module. |
 | [EarlySaturation](../../../lean/GrossCrossings/Directional/EarlySaturation.lean) | A saturated transfer is forced if $4kg\le H$ under the stated comparison hypotheses. Here $g$ is the squared norm of a centered projected lift. |
 | [DeepPair](../../../lean/GrossCrossings/Directional/DeepPair.lean) | For $p>2^{30}$, $d>p^{1/6}$ and $h_X>2p^{29/30}$, the projected data and first excess imply a shared saturated plane with $6\le k<p^{1/30}$. The rigidity and extension inputs are proved in the modules above. |
 | [HaarSupport](../../../lean/GrossCrossings/Directional/HaarSupport.lean) | The support bound, equality configuration and quantitative localization under the projected area and shift conditions. |

@@ -20,6 +20,10 @@ matches at 71 and 199. The first lead for the left lattice comes at 259.
 [Exact example](unequal-examples.md) · [Counting pairs at the upper end](unequal-integral.md)
 · [Why the two mechanisms occur in the ratio five to eight](unequal-edge.md)
 
+The distance from this upper endpoint is governed, for almost all
+primes, by the primes on either side of a multiple of $p^{1/8}$.
+[Neighboring primes](delay-window.md) · [Recovering a prime gap distribution](gap-inversion.md)
+
 ## An example of the mechanism
 
 In characteristic $133853$ four types have the same short plane.
