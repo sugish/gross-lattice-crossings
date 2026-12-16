@@ -1,0 +1,21 @@
+name: Verify directional first differences
+on:
+  push:
+    paths: ['paper/directional/**', 'paper/recognition/verify.py', 'paper/recognition/independent-audit/results/type-signatures.csv.gz', '.github/workflows/directional.yml']
+  pull_request:
+    paths: ['paper/directional/**', 'paper/recognition/verify.py', 'paper/recognition/independent-audit/results/type-signatures.csv.gz', '.github/workflows/directional.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Compare all small primes and all short axes
+        working-directory: paper/directional
+        run: |
+          python3 -B -O check_small.py --by-prime > "$RUNNER_TEMP/directed.csv"
+          diff -u by-prime.csv "$RUNNER_TEMP/directed.csv"
+          python3 -B -O rebuild.py
+          python3 -B -O check_short.py
