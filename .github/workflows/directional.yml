@@ -19,3 +19,9 @@ jobs:
           diff -u by-prime.csv "$RUNNER_TEMP/directed.csv"
           python3 -B -O rebuild.py
           python3 -B -O check_short.py
+      - name: Check the common planes, prime progression witnesses and pair counts
+        working-directory: paper/directional/limits
+        run: |
+          python3 -B -O check_glue.py
+          python3 -B -O check_progressions.py
+          python3 -B -O check_counts.py

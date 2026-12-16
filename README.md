@@ -35,6 +35,15 @@ The proof links the two papers. If $h$ is the first norm where the primitive cou
 
 ## The general upper bound
 
+### What happens at the other end of the range?
+
+The [limit notes](paper/directional/limits/) give $\liminf B(p)/p=1/6$ and
+infinitely many distinct cluster values $1/6+25/(6D)$, one for each prime
+$D>300$ congruent to 23 modulo 24. An explicit progression realizes each
+value. For instance $D=311$ gives a sequence with $B(p)=(56p+25)/311$.
+The [Lean reduction](lean/GrossCrossings/Directional/Limits.lean) records
+three inputs proved in the notes. [Reproduce the checks](paper/directional/limits/CHECKS.md)
+
 ### Sharp directional bound
 
 For each ordered pair of distinct maximal-order types take the first norm at which the left Gross lattice has more primitive vectors. Write $B(p)$ for the largest of these norms, or zero if there is only one type. The [new draft](paper/directional/) gives
@@ -108,6 +117,8 @@ The manuscripts and checks were developed with AI assistance. Independent expert
 <a name="日本語の概要"></a>
 
 ## Japanese summary
+
+**下極限と集積点**　方向を指定した初回差の最大値 $B(p)$ について、$B(p)/p$ の下極限は $1/6$ です。さらに、$1/6$ に近づく異なる集積点を無限個構成しました。[研究ノート](paper/directional/limits/) · [Leanで検証した範囲と残る仮定](paper/directional/limits/CHECKS.md)
 
 **新しい方向別上界**　各順序対で左の格子が原始表現数で初めて上回るノルムの最大値を $B(p)$ とすると、$B(p)\le\lfloor(8p+121)/23\rfloor$ で、$B(p)/p$ の上極限は $8/23$ です。上極限は紙上の議論で導き、全素数の上界には有限検算も使います。[続編の原稿](paper/directional/directional.pdf) · [再現手順](paper/directional/CHECKS.md)
 

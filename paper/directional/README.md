@@ -24,6 +24,12 @@ For every prime $p$ the draft proves $23B(p)\le8p+121$. Equality holds exactly a
 * For $p>7$ square modulo 23 the answer is strictly below $8p/23$ except for $B(29)=11$. At the ramified prime, $B(23)=8$.
 * The proof for $p\ge4096$ alone gives $\limsup B(p)/p=8/23$ over the primes. It does not determine the lower limit.
 
+## Related work on the lower limit
+
+The separate [limit notes](limits/) prove a lower limit of $1/6$ and
+construct infinitely many cluster values. The [verification guide](limits/CHECKS.md)
+explains which parts are in Lean. These results are separate from the six-page PDF.
+
 ## Reading and checking the argument
 
 1. **Sections 2–3.** If the other lattice represents two of the chosen norms, the two inner products agree up to sign under the product bound. The marked order of index 1, 2 or 3 determines the type. A short projected basis then suffices for all first minima at least 47. In Lemma 2.1 it matters that the hypothesis is on the product of the norms, even when one norm exceeds $p$.
