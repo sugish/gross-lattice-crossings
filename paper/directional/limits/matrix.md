@@ -242,11 +242,11 @@ $\mathbb Q[S]$, then $\mathbb Q[T]=\mathbb Q[S]$. In that case
 **rational** unit. The [conjugator argument](../../../lean/GrossCrossings/Directional/GrossRationalConjugacy.lean)
 works in any common finite-dimensional rational subalgebra.
 
-The arithmetic identification with types of maximal orders in
-the fixed rational algebra $B_{p,\infty}$ uses the
-[quaternionic dictionary](README.md#1-matrices-short-norms-and-a-common-plane)
-on paper. In particular these declarations do not invoke a formal
-local-to-global classification of rational quaternion algebras.
+The [all-maximal-orders proof](ramified.md) now gives the lower limit
+inside one rational algebra of certified ramification per large prime.
+Equality at **every cutoff** with a separately prescribed copy of
+$B_{p,\infty}$ still uses the [quaternionic dictionary](README.md#1-matrices-short-norms-and-a-common-plane)
+on paper. See the [classification roadmap](tau-ceti.md).
 
 ## Scope and replay
 

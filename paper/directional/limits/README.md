@@ -374,7 +374,8 @@ the theorem. [Lean limit argument](../../../lean/GrossCrossings/Directional/Limi
 
 ## Scope of verification
 
-[The matrix verification guide](matrix.md) gives the strongest formal results.
+For the lower limit, start with the [theorem on all maximal orders](ramified.md).
+For the full spectrum in the trace-basis model, see the [matrix verification guide](matrix.md).
 `matrixMaximum` is defined from the ordered pairs. The formalization
 constructs the centered maximizer when the cutoff is positive, derives
 the half-prime bound and discharges the remaining geometric hypotheses.

@@ -22,14 +22,22 @@ listed results, including the final implications. It allows only
 `propext`, `Classical.choice` and `Quot.sound`.
 [Lean workflow](../../../.github/workflows/lean.yml)
 
-Start with the [proof map](matrix.md). Inspect
+Start with the [maximal-order proof](ramified.md).
+Inspect [RamifiedLimit](../../../lean/GrossCrossings/Directional/RamifiedLimit.lean)
+for `GrossBridge.maximal_order_liminf`, `chosen_ramification` and `exact_max_min`.
+The names are checked by [Audit](../../../lean/Audit.lean). The limit uses
+no global classification input. The [equality for a prescribed model](tau-ceti.md)
+has a separate hypothesis.
+
+In the [matrix proof](matrix.md), inspect
 [MatrixLower](../../../lean/GrossCrossings/Directional/MatrixLower.lean)
 for the two branches at 31 and
 [GrossLimits](../../../lean/GrossCrossings/Directional/GrossLimits.lean)
 for `GrossBridge.gross_liminf` and its exact domain.
 Both proofs are unconditional in their stated models.
 Neither uses a class count, a finite search or an analytic hypothesis.
- The table below explains the inputs
+
+The table below explains the inputs
 of the earlier abstract reduction. The new proof supplies `Covers` and
 `ExtremalData` in the range needed for the exact progression and uses a
 direct congruence obstruction in place of the local division argument.

@@ -26,6 +26,13 @@ admitting a trace basis of determinant $p^2$.
 nonconjugate subrings and [OrderMaximal](GrossCrossings/Directional/OrderMaximal.lean)
 proves their maximality in their rational span for prime $p$.
 
+[RamifiedLimit](GrossCrossings/Directional/RamifiedLimit.lean) proves
+`GrossBridge.maximal_order_liminf`. It constructs a family of rational
+algebras with the required ramification, verifies the exact maximum over
+all ordered nonconjugate pairs of maximal orders, and proves its normalized
+lower limit $1/6$. The [proof map](../paper/directional/limits/ramified.md)
+explains why one marked pair suffices without a global classification theorem.
+
 The earlier reduction in [Limits](GrossCrossings/Directional/Limits.lean) proves the exact progression
 formula and deduces a lower limit of $1/6$ and infinitely many cluster
 values from **three inputs**. `PlaneSupply` requires suitable reduced binary
