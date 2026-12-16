@@ -73,3 +73,5 @@ jobs:
           python3 -B -O check_slope_fibres.py
           python3 -B -O check_strip_margin.py
           python3 -B -O check_strip_double.py
+          python3 -B -O check_strip_edge.py
+          python3 -B -O check_strip_cubic.py

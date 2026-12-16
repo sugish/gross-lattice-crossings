@@ -210,7 +210,7 @@ $$
 Even $Z_p=B(p)/p\to s$ and $\Delta(p)/p^{7/12}\to0$ can hold
 [along the same primes for every allowed slope](delay-amplified.md#4-every-slope-survives).
 
-For every fixed $15/26<b<7/12$ the [two-interval sieve](strip-double.md)
+For every fixed $23/40<b<7/12$ the [two-interval sieve](strip-edge.md)
 counts distinct primes with $\Delta(p)\le P^b$ in any fixed reduced
 class. The count is between constant multiples of
 $P^{4b-11/8}/(\log P)^3$ and $P^{4b-11/8}/(\log P)^2$.
@@ -225,6 +225,13 @@ $E_p=\Delta(p)-D_0\sqrt p$.
 | $\liminf\Delta(p)/\sqrt p=D_0$ | [An exact criterion with two parameters](unequal-secondary-sieve.md#1-a-criterion-using-two-varying-parameters) and a squarefree construction with at most three prime factors | Prime values with both the size and rounding constraints |
 | $\liminf E_p/x^3=11/6$ | [Equivalence with $\liminf g_r/r=0$](unequal-prime-routes.md#1-one-progression-for-the-third-coefficient), where $g_r$ is the first positive step to a prime in one specified progression for each prime $r$ | A prime within $o(r)$ steps along an unbounded sequence of prime indices |
 | The $29/8$ penalty and the next coefficient $23/16$ for $p\equiv1\bmod4$ | [A second criterion and constructions](unequal-parity-almost.md) with at most three and nine prime factors respectively | Infinitely many prime discriminants satisfying the respective constraints |
+
+In both classes modulo four the [thinner squarefree construction](strip-quadratic.md)
+gives at most three prime factors and error $O(r^{-1/10})$ after
+normalization by $\sqrt N$. [Averaging over prime indices](strip-cubic.md)
+gives the cubic coefficient $11/6$ with at most **eight** prime factors,
+counted with multiplicity. The per-index conclusion below has different
+quantifiers.
 
 At the next two scales, [orders with almost-prime discriminant](delay-cubic-attainment.md)
 realize the cubic coefficient $11/6$ with at most **nine** prime factors

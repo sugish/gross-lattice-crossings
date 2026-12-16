@@ -68,8 +68,8 @@ and $(Cp^{3/4}-U(p))/p^{7/12}\to0$ simultaneously. At any fixed
 positive multiple of $P^{7/12}$, the count in $(P,2P]$ is of order
 $P^{23/24}/(\log P)^2$ before imposing a slope restriction.
 
-[Two bilinear ranges](paper/directional/pairs/strip-double.md)
-give $\Delta(p)=Cp^{3/4}-U(p)\ll_\epsilon p^{15/26+\epsilon}$
+[Two bilinear ranges](paper/directional/pairs/strip-edge.md)
+give $\Delta(p)=Cp^{3/4}-U(p)\ll_\epsilon p^{23/40+\epsilon}$
 in every sufficiently large dyadic block, even in a fixed reduced
 class. The [same primes can approach any compatible slope](paper/directional/pairs/strip-slope.md).
 [Verification guide](paper/directional/pairs/CHECKS.md#primes-below-the-transition)
@@ -87,6 +87,10 @@ early in a specific family of progressions. This infinitude remains open.
 [Allowing almost-prime discriminants](paper/directional/pairs/delay-cubic-attainment.md)
 gives actual pairs with a prime index, at most nine prime factors for the
 cubic coefficient and at most twelve for each fourth coefficient.
+[Averaging over prime indices](paper/directional/pairs/strip-cubic.md)
+lowers nine to eight for the cubic coefficient. The [square-root
+construction](paper/directional/pairs/strip-quadratic.md) gives at most
+three factors with a smaller error in either class modulo four.
 [A quadratic bias](paper/directional/pairs/delay-signs.md) distinguishes
 two opposite sign patterns among the constructed almost primes.
 For prime discriminants the sign count is an upper bound.
@@ -233,9 +237,9 @@ The manuscripts and checks were developed with AI assistance. Independent expert
 **仮説Hを使わない同時近似。** どの集積値 $s$ に対しても、同じ素数列で $B(p)/p\to s$ と $(Cp^{3/4}-U(p))/p^{7/12}\to0$ を実現できます。ここで $U(p)$ は最小ノルムの異なるペアでの最大値、$C=\sqrt{64/(13\sqrt3)}$ です。$\sqrt p$ の尺度で最良の定数に到達できるかは未解決です。[証明と検証範囲](paper/directional/pairs/delay-amplified.md)
 
 固定した既約剰余類ごとに、十分大きい各区間 $(P,2P]$ で誤差を
-$p^{15/26+\varepsilon}$ の定数倍以下にできます。さらに、同じ素数列で
+$p^{23/40+\varepsilon}$ の定数倍以下にできます。さらに、同じ素数列で
 $B(p)/p$ をその剰余類で可能な任意の集積値に近づけられます。
-[素数を数える証明](paper/directional/pairs/strip-double.md) · [同時達成](paper/directional/pairs/strip-slope.md)
+[素数を数える証明](paper/directional/pairs/strip-edge.md) · [同時達成](paper/directional/pairs/strip-slope.md)
 
 **二つの極値が近づく頻度。** 全ペアの最大値を $p$ で割った値が $1/6$ に近い素数に絞り、最小ノルムが異なるペアの最大値も上限に近づく頻度を求めました。[同時に起きる頻度](paper/directional/pairs/joint-windows.md) · [区間ごとに基準を固定したときの分布比較](paper/directional/pairs/regular-blocks.md) · [二次元の集積点](paper/directional/pairs/elementary-clusters.md)は境界を含む第1象限全体です。この結論には周期的な合同被覆で足り、[正の相対頻度](paper/directional/pairs/joint-clusters.md)には別の素数間隔定理を使います。
 

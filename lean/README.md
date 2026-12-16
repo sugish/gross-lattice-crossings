@@ -4,6 +4,13 @@ This package verifies the exact first crossings in Proposition 6.1, the local cl
 
 ## Directional first differences
 
+[StripEdge](GrossCrossings/Directional/StripEdge.lean) checks
+the [23/40 argument](../paper/directional/pairs/strip-edge.md) through
+its exponent comparisons and the deduction from an assumed prime count.
+[StripAlmost](GrossCrossings/Directional/StripAlmost.lean) verifies the
+row arithmetic and numerical implications in the separate [almost-prime construction](../paper/directional/pairs/strip-cubic.md).
+The analytic estimates are outside both modules.
+
 [StripDouble](GrossCrossings/Directional/StripDouble.lean) checks
 the exponent comparisons for the [two-interval argument](../paper/directional/pairs/strip-double.md),
 including the choice of cutoff for one and two short vectors.

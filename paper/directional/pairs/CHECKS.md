@@ -46,6 +46,20 @@ These scripts use explicit failure checks that remain active under
 
 ## Primes below the transition
 
+Start with [the exponent 23/40](strip-edge.md). The proof needs the
+[long Type I range](strip-mean-sharp.md) or [an independent version](strip-energy.md),
+and the two Type II estimates [for small factors](strip-small.md) and
+[for larger factors](strip-bdh.md). The scale of the larger factor
+is used to recover individual terms in the [three- and four-prime losses](strip-edge-margin.md).
+Run `python -B -O check_strip_edge.py`. The last line is
+`edge integral margin > 0.0156`. The method stops at $t=7/40$
+under its stated interval constraints. [StripEdge](../../../lean/GrossCrossings/Directional/StripEdge.lean)
+proves these constraints, the small-coordinate argument and the
+implication from the counting lower bound to the theorem with
+$\varepsilon$. The count itself is an analytic input.
+
+The earlier bounds below give the steps of the argument separately.
+
 For [the two-interval bound](strip-double.md), run
 `python -B -O check_strip_double.py`. The final line should read
 `double-strip integral margin > 0.0486`. Inspect the [five integrals](strip-double-margin.md#1-three-factors-without-overlap)
@@ -199,6 +213,15 @@ with explicit geometric inputs. The CM equidistribution, analytic sieves,
 the counting limit and the endpoint expansion are paper arguments.
 
 ## Prime and almost-prime discriminants
+
+For [the three-factor strips](strip-quadratic.md) and
+[the averaged eight-factor result](strip-cubic.md), the integer
+$N$ can be composite. These do not establish a prime value.
+Run `python -B -O check_strip_cubic.py` for the rational enclosures
+giving $7.9971<8$. [StripAlmost](../../../lean/GrossCrossings/Directional/StripAlmost.lean)
+checks the polynomial, residue and coprimality identities for the
+two rows and the exponent and threshold arithmetic. The trace bound
+is quoted from Löffel's doctoral thesis, Theorem 2.6.3.
 
 From this directory use the standard library only.
 

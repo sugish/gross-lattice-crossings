@@ -26,6 +26,8 @@ $\epsilon>0$. This saves any fixed power below $1/156$ over $7/12$.
 The fixed multiplier at $15/26$ and the square-root correction remain outside
 this argument. We make no claim of optimality for the sieve.
 
+The [extended count](strip-edge.md) reaches $1/6<t<7/40$ by also treating four-factor terms.
+
 ## 1. Analytic inputs
 
 Use [the same moduli, windows and normalization](strip-primes.md#1-positive-weights-on-witnesses)

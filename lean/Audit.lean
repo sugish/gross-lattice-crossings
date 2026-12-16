@@ -838,6 +838,22 @@ run_cmd
                 ``GrossCrossings.Directional.StripPower.strip_powers,
                 ``GrossCrossings.Directional.StripDouble.resonance,
                 ``GrossCrossings.Directional.StripDouble.double_powers,
+                ``GrossCrossings.Directional.StripEdge.resonance_of_exponents,
+                ``GrossCrossings.Directional.StripEdge.common_margin,
+                ``GrossCrossings.Directional.StripEdge.tiny_total,
+                ``GrossCrossings.Directional.StripEdge.supporting_bounds,
+                ``GrossCrossings.Directional.StripEdge.deficit_transfer,
+                ``GrossCrossings.Directional.StripEdge.energy,
+                ``GrossCrossings.Directional.StripEdge.typeI_sharp,
+                ``GrossCrossings.Directional.StripEdge.ceilings,
+                ``GrossCrossings.Directional.StripAlmost.row_quotient,
+                ``GrossCrossings.Directional.StripAlmost.row_discriminant,
+                ``GrossCrossings.Directional.StripAlmost.row_identity,
+                ``GrossCrossings.Directional.StripAlmost.row_coprime,
+                ``GrossCrossings.Directional.StripAlmost.trace_margins,
+                ``GrossCrossings.Directional.StripAlmost.sieve_cutoffs,
+                ``GrossCrossings.Directional.StripAlmost.sieve_margin,
+                ``GrossCrossings.Directional.StripAlmost.quadratic_strip,
                 ``GrossCrossings.LocalClassification.all_places] do
     let deps ← collectAxioms decl
     let unexpected := deps.filter fun n => !permitted.contains n
