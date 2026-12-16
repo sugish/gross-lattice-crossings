@@ -43,3 +43,14 @@ import GrossCrossings.Directional.Reciprocal
 import GrossCrossings.Directional.WindowCrossing
 import GrossCrossings.Directional.DensityGram
 import GrossCrossings.Directional.Doubling
+import GrossCrossings.Directional.FejerPower
+import GrossCrossings.Directional.FejerBound
+import GrossCrossings.Directional.FejerInfinite
+import GrossCrossings.Directional.CountInterval
+import GrossCrossings.Directional.PlanePigeonhole
+import GrossCrossings.Directional.IsometricCounts
+import GrossCrossings.Directional.OffPlane
+import GrossCrossings.Directional.AxisWitnessBridge
+import GrossCrossings.Directional.AxisObstruction
+import GrossCrossings.Directional.GapTransfer
+import GrossCrossings.Directional.DHNumeric

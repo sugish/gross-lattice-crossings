@@ -35,6 +35,12 @@ Lean checks a finite [Gram estimate](GrossCrossings/Directional/DensityGram.lean
 a [cutoff](GrossCrossings/Directional/RateCutoff.lean), a
 [series criterion](GrossCrossings/Directional/Reciprocal.lean) and the
 [discrete crossing lemma](GrossCrossings/Directional/WindowCrossing.lean).
+[FejerInfinite](GrossCrossings/Directional/FejerInfinite.lean) and
+[DHNumeric](GrossCrossings/Directional/DHNumeric.lean) check the
+power-sum argument under the analytic bounds. [GapTransfer](GrossCrossings/Directional/GapTransfer.lean)
+takes the external zero statements as inputs. [CountInterval](GrossCrossings/Directional/CountInterval.lean)
+checks interpolation. See the [geometry checks](../paper/directional/limits/README.md#scope-of-verification)
+and the [full list of inputs](../paper/directional/spectrum/CHECKS.md).
 The analytic character sums, estimates on zeros and counts of primes
 remain paper proofs. [LargePrimes](GrossCrossings/Directional/LargePrimes.lean)
 verifies primality for the [two exact examples](../paper/directional/spectrum/effective.md).

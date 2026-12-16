@@ -124,7 +124,12 @@ The [uniform cutoff](rate.md) transfers the local tests to a moving
 threshold. The [character and zero estimates](smooth.md) count the
 resulting sets of residue classes even when the modulus exceeds $X$.
 The [counting theorem](windows.md) explains why only a subsequence of
-moduli is needed. At the smaller scale $1/(\log p\log\log p)$ we give
+moduli is needed. In fact [every interval $(X,2X]$ contains
+$X^{1-o(1)}$ such primes](all-primes.md) as $X$ tends to infinity.
+[Zero repulsion](repulsion.md) isolates the effect of an exceptional
+real zero. The [fixed half-plane argument](half-planes.md) gives
+a relative asymptotic for all large $X$ under a uniform bound
+$\Re\rho\le\theta<1$. At the smaller scale $1/(\log p\log\log p)$ we give
 a separate result assuming GRH for real characters. Its
 [interval counts](dyadic.md) illustrate why the jumps matter.
 

@@ -46,8 +46,10 @@ $$
 $$
 
 The argument for the equality gives a relative asymptotic along a
-subsequence. Whether the liminf for the logarithmic **count** is a
-limit remains open here. No GRH or independence conjecture is used in Section 1.
+subsequence. The [all-interval refinement](all-primes.md)
+strengthens both lower bounds to $X^{1-o(1)}$ for every $C>0$.
+It gives an exact expression for the upper limit and recovers a
+limit using a uniform real-zero gap. No GRH or independence conjecture is used in Section 1.
 
 ### Uniform residue criterion
 

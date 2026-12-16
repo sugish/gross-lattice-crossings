@@ -374,6 +374,26 @@ the theorem. [Lean limit argument](../../../lean/GrossCrossings/Directional/Limi
 
 ## Scope of verification
 
+The following checks reduce the geometric assumptions further.
+
+* [IsometricCounts](../../../lean/GrossCrossings/Directional/IsometricCounts.lean)
+  proves count invariance under unimodular isometries.
+  [PlanePigeonhole](../../../lean/GrossCrossings/Directional/PlanePigeonhole.lean)
+  supplies the large-minimum choice given a reduced genus set with
+  cardinality at least $h/8$ and $h\ge15488$. The class-number
+  estimate and the genus count are paper inputs.
+* [AxisWitnessBridge](../../../lean/GrossCrossings/Directional/AxisWitnessBridge.lean)
+  starts with admissible matrices, short basis data, the bound $2H\le p$
+  and the comparison of primitive counts below $H$. It uses saturation
+  and basis extension data and three-norm rigidity. It derives the
+  alternatives, including the index-two case at $k=4$.
+  [OffPlane](../../../lean/GrossCrossings/Directional/OffPlane.lean)
+  uses the strict excess at $H$ and shared-plane data for the exit bounds.
+* [AxisObstruction](../../../lean/GrossCrossings/Directional/AxisObstruction.lean)
+  derives $(-d/p)=-1$ for $0<d=4kb-W^2<p$ from the admissible polar
+  matrix itself. This part no longer needs a local quaternionic input.
+
+
 The three inputs in [Limits.lean](../../../lean/GrossCrossings/Directional/Limits.lean)
 are satisfied by the arguments above. The formal implication
 **limits_of_geometry** uses their eventual versions. The finite-threshold
