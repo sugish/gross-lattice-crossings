@@ -374,6 +374,13 @@ the theorem. [Lean limit argument](../../../lean/GrossCrossings/Directional/Limi
 
 ## Scope of verification
 
+[The matrix verification guide](matrix.md) gives the strongest formal results.
+`matrixMaximum` is defined from the ordered pairs. The formalization
+constructs the centered maximizer when the cutoff is positive, derives
+the half-prime bound and discharges the remaining geometric hypotheses.
+Only the reverse liminf inequality needs eventual plane supply. The
+earlier reductions below describe the intermediate steps.
+
 [shape_of_centered_geometry](../../../lean/GrossCrossings/Directional/GeometryShape.lean)
 combines the reductions. It assumes the class supply below,
 `WeakCovers`, a centered maximum, $2B(p)\le p$, extension of saturated

@@ -10,6 +10,10 @@ python -B -O paper/directional/rebuild.py
 python -B -O paper/directional/check_short.py
 ~~~
 
+[The Lean proof map](limits/matrix.md) covers the matrix upper bound for
+$p\ge138240$ and the limit. The threshold $4096$ in this guide belongs
+to the paper proof.
+
 ## All primes below 4096
 
 [The table](by-prime.csv) records the number of types, the number of ordered pairs, $B$, the number of maximizing directions, one maximizing pair with its two first differences, the Legendre symbol $(p/23)$, the centered root $t$ for inert $p>7$, and the number of types of minimum 23. Empty witness fields denote a single type. IDs use the [recognition audit](../recognition/independent-audit/README.md). To regenerate the table, run the first command with the additional flag **--by-prime** and save standard output as CSV.

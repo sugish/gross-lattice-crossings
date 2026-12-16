@@ -51,8 +51,9 @@ The [limit notes](paper/directional/limits/) give $\liminf B(p)/p=1/6$ and
 infinitely many distinct cluster values $1/6+25/(6D)$, one for each prime
 $D>300$ congruent to 23 modulo 24. An explicit progression realizes each
 value. For instance $D=311$ gives a sequence with $B(p)=(56p+25)/311$.
-The [Lean reduction](lean/GrossCrossings/Directional/Limits.lean) records
-three inputs proved in the notes. [Reproduce the checks](paper/directional/limits/CHECKS.md)
+[Lean now proves the progression formula and the infinite upper spectrum](paper/directional/limits/matrix.md)
+for the maximum over integral matrices. The reverse liminf inequality uses an
+eventual supply of binary planes, proved on paper. [Reproduce the checks](paper/directional/limits/CHECKS.md)
 
 The [full distribution](paper/directional/spectrum/) has **39 values at
 or above $7/40$ and five infinite families below**. Its only accumulation
@@ -78,7 +79,7 @@ B(p)\le\left\lfloor\frac{8p+121}{23}\right\rfloor,\qquad
 \limsup_{p\to\infty} B(p)/p=8/23 .
 $$
 
-Equality in the rounded bound holds precisely for primes $p>5$ congruent to 5 or 22 modulo 23. The large-prime argument compares three basis norms and classifies the short axes. It gives the limsup without computation. The all-prime bound also uses a finite certificate for 6,228,362 ordered pairs. This draft is separate from the recognition paper and the earlier $400p$ paper. The new argument has no Lean formalization.
+Equality in the rounded bound holds precisely for primes $p>5$ congruent to 5 or 22 modulo 23. The large-prime argument compares three basis norms and classifies the short axes. It gives the limsup without computation. The all-prime bound also uses a finite certificate for 6,228,362 ordered pairs. This draft is separate from the recognition paper and the earlier $400p$ paper. For primes $p\ge138240$, [Lean verifies the sharp bound, both equality classes and the upper limit](paper/directional/limits/matrix.md#two-unconditional-conclusions-in-the-matrix-model) in the matrix model. The identification with maximal orders is on paper.
 
 [Theorem and geometric argument](paper/directional/directional.tex) · [Short axes](paper/directional/short.tex) · [Per-prime results](paper/directional/by-prime.csv) · [Reproduce](paper/directional/CHECKS.md)
 
@@ -145,7 +146,7 @@ The manuscripts and checks were developed with AI assistance. Independent expert
 
 **下極限と集積点**　方向を指定した初回差の最大値 $B(p)$ について、$B(p)/p$ の下極限は $1/6$ です。それより大きな集積値は、$7/40$ 以上の39個と、それ未満の5つの無限系列に分類できます。$B(p)>p/4$ となる素数の割合は $247/256$ に収束します。任意の定数 $C>0$ に対し、$B(p)/p-1/6<C/\log p$ となる素数は、区間 $(X,2X]$ に $X^{1-o(1)}$ 個あり、その逆数和は収束します。[全区間での評価](paper/directional/spectrum/all-primes.md)[研究ノート](paper/directional/spectrum/) · [個数の評価](paper/directional/spectrum/windows.md) · [Leanと有限検算の範囲](paper/directional/spectrum/CHECKS.md)
 
-**新しい方向別上界**　各順序対で左の格子が原始表現数で初めて上回るノルムの最大値を $B(p)$ とすると、$B(p)\le\lfloor(8p+121)/23\rfloor$ で、$B(p)/p$ の上極限は $8/23$ です。上極限は紙上の議論で導き、全素数の上界には有限検算も使います。[続編の原稿](paper/directional/directional.pdf) · [再現手順](paper/directional/CHECKS.md)
+**新しい方向別上界**　各順序対で左の格子が原始表現数で初めて上回るノルムの最大値を $B(p)$ とすると、$B(p)\le\lfloor(8p+121)/23\rfloor$ で、$B(p)/p$ の上極限は $8/23$ です。[行列版のLean証明](paper/directional/limits/matrix.md)では、$p\ge138240$ での鋭い上界と等号条件、上極限、無限個の集積値を検証しました。極大整環との対応と下極限に必要な類数評価は紙上で示し、小さい素数には有限検算も使います。[続編の原稿](paper/directional/directional.pdf) · [再現手順](paper/directional/CHECKS.md)
 
 **曲線の識別。** 超特異楕円曲線の代数閉包上の自己準同型を次数ごとに数え、その $j$ 不変量のフロベニウス軌道を識別します。Ogg の定理を使う一般の上界は $g(X_0(p))=p/12+O(1)$ です。この原稿では一様上界を $\lfloor(p+4)/15\rfloor$ とし、これ以上漸近係数を小さくできないことを示します。実際、素数の相対密度で $1/4$ を占める二つの剰余類 $p\equiv11,14\pmod{15}$ では常に最後の次数が必要です。$p=59$ では $j=48,28$ の個数が次数1〜3で一致し、次数4で8個と6個に分かれます。[識別論文PDF・1頁の定理1.1](https://github.com/sugish/gross-lattice-crossings/blob/914f6a12cacd709e932bd2a7d80826f69b2f6351/paper/recognition/sharp-recognition.pdf) · [有限部分の証明と検算](paper/recognition/README.md)
 

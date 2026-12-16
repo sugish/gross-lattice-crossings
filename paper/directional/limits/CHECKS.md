@@ -22,7 +22,13 @@ listed results, including the final implications. It allows only
 `propext`, `Classical.choice` and `Quot.sound`.
 [Lean workflow](../../../.github/workflows/lean.yml)
 
-| Input to the reduction | Argument outside Lean | Verified downstream |
+For the endpoint theorems on the actual **matrix maximum**, start with
+[the current proof map](matrix.md). The table below explains the inputs
+of the earlier abstract reduction. The new proof supplies `Covers` and
+`ExtremalData` in the range needed for the exact progression and uses a
+direct congruence obstruction in place of the local division argument.
+
+| Input to the reduction | Interpretation for maximal orders | Verified downstream |
 |---|---|---|
 | `PlaneSupply` | Class number growth, Dirichlet composition and binary reduction produce a reduced plane with large minimum in the required residue class. | [Change of basis and two inequivalent completions](../../../lean/GrossCrossings/Directional/GlueExistence.lean), then agreement of the primitive counts below $p/6$. |
 | `Covers` | The even Clifford correspondence and the definition of the maximum relate all admissible matrices to the race. | [Exact first positive difference](../../../lean/GrossCrossings/Directional/AxisCounts.lean), including finite primitive shells and an excess of two. Together with the previous row this also gives the global lower estimate. |

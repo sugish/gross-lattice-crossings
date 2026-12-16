@@ -11,7 +11,16 @@ plane, and [SharpExample](GrossCrossings/Directional/SharpExample.lean)
 gives equality for every prime congruent to 23 modulo 24. This is equality
 in the plane bound, a separate question from equality in the first-excess bound.
 
-[Limits](GrossCrossings/Directional/Limits.lean) proves the exact progression
+Start with the [matrix verification guide](../paper/directional/limits/matrix.md).
+[MatrixSpectrum](GrossCrossings/Directional/MatrixSpectrum.lean) defines the least
+common cutoff and derives the maximizing pair, the exact progressions and
+the infinite upper spectrum. [MatrixSharp](GrossCrossings/Directional/MatrixSharp.lean)
+proves the sharp upper limit and
+[MatrixTop](GrossCrossings/Directional/MatrixTop.lean) the eleven corrections.
+For the reverse liminf bound the arithmetic input can be given as eventual
+plane supply, reduced-class counts or a least-prime inequality.
+
+The earlier reduction in [Limits](GrossCrossings/Directional/Limits.lean) proves the exact progression
 formula and deduces a lower limit of $1/6$ and infinitely many cluster
 values from **three inputs**. `PlaneSupply` requires suitable reduced binary
 forms for all large primes. `Covers` connects even polar matrices to the

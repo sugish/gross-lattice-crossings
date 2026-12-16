@@ -45,6 +45,7 @@ the following provide several independent entry points.
 | Module | Checked implication |
 |---|---|
 | [ManyCompletions](../../../lean/GrossCrossings/Directional/ManyCompletions.lean) | `Many.first_excess` gives the least norm and both counts, `Many.inequivalent` excludes an integral isometry, and `Many.infinitely_many` uses Dirichlet's theorem for fixed $6\le k<a$. The prime examples 1663 and 133853 include every direction between the displayed labels. |
+| [CompletionLabels](../../../lean/GrossCrossings/Directional/CompletionLabels.lean) | `Many.label_card` counts the labels as $2^{\omega(k)-1}$, including even and nonsquarefree $k>1$, by counting idempotents modulo $k$. |
 | [Rigidity](../../../lean/GrossCrossings/Directional/Rigidity.lean) | `short_basis_rigidity` recovers the isometry from the three represented basis norms under the shortness conditions. See [sign consistency](../../../lean/GrossCrossings/Directional/RigiditySign.lean) and [transport](../../../lean/GrossCrossings/Directional/RigidityTransport.lean). |
 | [SaturatedExtension](../../../lean/GrossCrossings/Directional/SaturatedExtension.lean) | Basis extension and polar transport for saturated pairs, using [the integer minors](../../../lean/GrossCrossings/Directional/SaturatedBasis.lean). |
 | [PairTail](../../../lean/GrossCrossings/Directional/PairTail.lean) | Given projection and basis data, three-norm rigidity and no earlier excess, the geometric alternatives for $H^3\ge27p^2$ and $H<\min(h_X,p)$. |

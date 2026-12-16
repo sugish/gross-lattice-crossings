@@ -167,6 +167,7 @@ Use the [pinned build instructions](../../../lean/README.md) and the
 
 | Declaration or file | Scope |
 |---|---|
+| [MatrixSpectrum](../../../lean/GrossCrossings/Directional/MatrixSpectrum.lean) | The exact progression formula and infinite upper spectrum for the matrix maximum. The full liminf equality takes eventual plane supply. [Scope](../limits/matrix.md) |
 | [shape_of_geometry](../../../lean/GrossCrossings/Directional/SlopeConnection.lean) | Under `PlaneSupply`, `Covers` and `RefinedExtremal`, the lower limit, infinitely many cluster values, local finiteness above it and the unique accumulation point. See [geometric inputs](proof.md#5-boundaries-and-the-geometric-inputs-in-lean). |
 | [LongAxis](../../../lean/GrossCrossings/Directional/LongAxis.lean) | The two adjugates in the general construction are inequivalent. The least off-plane norm is realized in one of the stated directions. Three-norm rigidity and the correspondence with orders remain on paper. |
 | [HighSlope](../../../lean/GrossCrossings/Directional/HighSlope.lean), [Axis39](../../../lean/GrossCrossings/Directional/Axis39.lean), [UpperMass](../../../lean/GrossCrossings/Directional/UpperMass.lean) | Candidate bounds, local lifts for minimum 39 and first matches among 256 sign assignments given the eight tests. |
