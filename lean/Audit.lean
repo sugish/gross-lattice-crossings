@@ -655,6 +655,17 @@ run_cmd
                 ``GrossCrossings.Directional.GrossBridge.maximal_of_rank_four,
                 ``GrossCrossings.Directional.GrossBridge.overorder_rank,
                 ``GrossCrossings.Directional.GrossBridge.maximal_in_rational_span,
+                ``GrossCrossings.Directional.WindowExponents.classical,
+                ``GrossCrossings.Directional.WindowExponents.three_groups,
+                ``GrossCrossings.Directional.WindowExponents.eighth_moment,
+                ``GrossCrossings.Directional.WindowExponents.eighth_saving,
+                ``GrossCrossings.Directional.WindowExponents.boundary_examples,
+                ``GrossCrossings.Directional.WindowExponents.limiting_obstruction,
+                ``GrossCrossings.Directional.WindowExponents.Factor.shift,
+                ``GrossCrossings.Directional.WindowExponents.interpolated,
+                ``GrossCrossings.Directional.SpacedCenters.exponent_margin,
+                ``GrossCrossings.Directional.SpacedCenters.uniform_saving,
+                ``GrossCrossings.Directional.SpacedCenters.endpoint_example,
                 ``GrossCrossings.LocalClassification.all_places] do
     let deps ← collectAxioms decl
     let unexpected := deps.filter fun n => !permitted.contains n

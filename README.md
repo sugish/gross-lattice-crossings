@@ -69,6 +69,12 @@ survives selection near $1/6$. For moving cutoffs,
 The [joint cluster set](paper/directional/pairs/joint-clusters.md)
 uses a separate large-gap result for its full range.
 
+The [short-interval estimate](paper/directional/pairs/simultaneous-all.md#extensions-beyond-eighth-powers)
+also applies outside the lattice problem. Averaging prime counts in a
+quadratic coset of a smooth modulus allows lengths $P^{11/21+\epsilon}$
+at eighth powers of primes and $P^{1/5+\epsilon}$ for sufficiently
+dispersed real centers. [Scope of the Lean checks](paper/directional/pairs/CHECKS.md#short-intervals)
+
 ## The general upper bound
 
 ### What happens at the other end of the range?

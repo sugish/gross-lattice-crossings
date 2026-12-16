@@ -8,6 +8,26 @@ The main point is to apply the explicit formula only on a set of
 small measure in the frequency variable. This avoids a density
 estimate away from one for a family of large conductor.
 
+## Extensions beyond eighth powers
+
+Below we use relative width $b=P^{-u}$ with $u<1/4$. Two extensions
+retain the smooth modulus, the quadratic coset and the possible
+exceptional-zero term. The conclusions are averages over centers.
+
+| Centers in a fixed multiple of $[P,2P]$ | Sufficient absolute length | Proof |
+|---|---|---|
+| $(r/\lambda)^d$ for fixed $d>0$, $r$ in a sufficiently large subset of the integers near $P^{1/d}$ | $P^{17/30+\epsilon}$ | [Moments of the centers](general-windows.md#2-which-powers-and-how-many-centers) and [interpolation](general-windows.md#9-interpolation-for-all-fixed-powers) |
+| The same with $0<d\le8$, including eighth powers of prime indices | $P^{11/21+\epsilon}$ | [Eighth moment](general-windows.md#7-a-gain-from-an-eighth-moment) |
+| $K$ real centers, at most $bK P^{o(1)}$ per interval of length $bP$ | $P^{1/5+\epsilon}$ | [Weighted second moment and large values](spaced-centers.md#6-lengths-above-the-one-fifth-power) |
+
+Here $\epsilon>0$ is fixed and the length is less than $P$ by a fixed
+power. The first two rows allow **every** subset of size at least
+$P^{1/d-\delta}$ for some sufficiently small fixed $\delta>0$ depending
+on the parameters. For example the third row cannot justify the same
+length at eighth powers, since $K\ll P^{1/8}$ there. The error in the
+last row is uniform over the scaled endpoints after averaging. No row
+requires a conjecture on prime gaps.
+
 ## 1. The prime estimate
 
 Fix $a,c,\lambda>0$, $0<u_-\le u_+<1/4$ and an interval $J$ of positive

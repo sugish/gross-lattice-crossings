@@ -125,6 +125,20 @@ The index obstruction and the sharp real inequality are Lean theorems
 with explicit geometric inputs. The CM equidistribution, analytic sieves,
 the counting limit and the endpoint expansion are paper arguments.
 
+## Short intervals
+
+The [comparison of hypotheses and lengths](simultaneous-all.md#extensions-beyond-eighth-powers)
+distinguishes sparse powers from well distributed centers.
+For the analytic argument check [the possible real zero](near-one.md),
+then the [three groups](general-windows.md#6-three-groups-up-to-the-exponent-1330)
+or [the two polynomials](spaced-centers.md#two-polynomials).
+The [Lean audit](../limits/CHECKS.md#lean) includes
+[WindowExponents](../../../lean/GrossCrossings/Directional/WindowExponents.lean)
+and [SpacedCenters](../../../lean/GrossCrossings/Directional/SpacedCenters.lean).
+They prove inequalities for real exponents from moment and large-value
+bounds and check the endpoint examples. The character estimates,
+large-value theorems and passage to prime sums are paper arguments.
+
 ## Formal results
 
 Use the [pinned Lean project](../../../lean/README.md) and

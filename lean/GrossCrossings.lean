@@ -144,3 +144,5 @@ import GrossCrossings.Directional.OrderUnitBasis
 import GrossCrossings.Directional.OrderInclusion
 import GrossCrossings.Directional.OrderTraceIntegral
 import GrossCrossings.Directional.OrderMaximal
+import GrossCrossings.Directional.WindowExponents
+import GrossCrossings.Directional.SpacedCenters

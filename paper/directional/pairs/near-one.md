@@ -2,11 +2,12 @@
 
 Let $P\to\infty$, $Q=P^{a+o(1)}$ with any fixed $a>0$. Assume that
 $Q$ is eight times an odd squarefree number and that $P^+(Q)\ll\log Q$.
-Write $L=\log Q$, $T=P^\tau$ with $0<\tau<1/4$. We allow $T\ge Q$.
+Write $L=\log Q$, $T=P^\tau$ with any fixed $\tau>0$. We allow $T\ge Q$.
+Only the fourth moment in Section 2 requires $\tau<1/4$.
 
 ## 1. The density near one and the exceptional zero
 
-For each fixed $4\tau<d<1$ there exists $v_0>0$ such that, for $0\le v\le v_0$,
+For each fixed $0<d<1$ there exists $v_0>0$ such that, for $0\le v\le v_0$,
 
 $$
  J(v)=\sum_{\substack{\chi\bmod Q\\\chi\ \mathrm{real}}}
@@ -39,12 +40,14 @@ Its proof also works for imprimitive characters modulo $Q$ by factoring
 the full modulus, since the periodic factors can include the
 coprimality indicators.
 
-The principal zeros satisfy (1) by
+Choose $\xi$ small enough that $4a\xi<d$. The principal zeros
+with $|\Im\rho|<Q^\xi$ satisfy (1) by
 [Pintz, Corollary 1, (2.10)](https://www.impan.pl/shop/en/publication/transaction/download/product/113108#page=3),
-which gives $O(T^{4v})$ for $v\le1/8$. Even if counted first
+which gives $O(Q^{4\xi v})$ for $v\le1/8$. Even if counted first
 without multiplicity, the local bound $O_A(1+vL)$ below costs
-less than the slack $P^{(d-4\tau)v}$ up to a constant. We treat
-the remaining list of pairs $(\chi,\rho)$ together.
+less than the slack $P^{dv}Q^{-4\xi v}$ up to a constant. We treat
+the remaining list of pairs $(\chi,\rho)$ together, including the
+principal zeros at greater heights.
 
 ### A common detector
 
@@ -66,8 +69,20 @@ with the induced character modulo $Q$, whose extra Euler factors
 do not affect the vanishing. Fix $B>A+4$. From $X/\ell$ up to
 $Y=Q^B$ the sum costs $O(LQ^{-c+Bv})$ before this factor, by (2)
 on dyadic intervals and partial summation against the real power.
-Beyond $Y$ periodicity and partial summation give
-$O(Q^{1+A-B+Bv})$ since each nonprincipal character has mean zero.
+For the last step write $m_\chi$ for the mean of the periodic
+character. Partial summation from
+$\sum_{n\le y}\chi(n)=m_\chi y+O(Q)$, first to the right of one
+and then by analytic continuation, gives
+
+$$
+ L(\rho,\chi)-\sum_{n\le Y}\chi(n)n^{-\rho}
+ =m_\chi\frac{Y^{1-\rho}}{\rho-1}
+ +O((1+|\rho|)QY^{-\Re\rho}).
+$$
+
+The mean vanishes unless $\chi$ is principal, and then our list
+has $|\Im\rho|\ge Q^\xi$. These terms therefore cost at most
+$O(Q^{Bv-\xi}+Q^{1+A-B+Bv})$.
 Summation over the divisor weights
 costs $O(L^3 W^{7v})$ since $\sum_{i,j\le V}1/[i,j]\ll L^3$ by
 separating the gcd. All errors are $o(1)$ on reducing $v_0$.
@@ -135,7 +150,7 @@ $\omega\gg\exp(-\nu z_*L/\log P)$. This proves (4).
 
 ## 2. Fourth moment of the prime centers
 
-Let $R=P^{1/8}$ and let $r$ run over any subset of the primes
+In this section take $0<\tau<1/4$. Let $R=P^{1/8}$ and let $r$ run over any subset of the primes
 in a fixed interval $cR\le r\le CR$ with $0<c<C$. Put
 $x_r=(r/\lambda)^8$ for fixed $\lambda>0$ and take complex coefficients
 $|a_r|\le P^{o(1)}$. Uniformly for $\sigma$ in a fixed bounded interval,
