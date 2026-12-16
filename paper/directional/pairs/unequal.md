@@ -127,9 +127,38 @@ within $(4/(13\sqrt3)+\epsilon)\sqrt p$ of $Cp^{3/4}$ at a
 sufficiently large prime. The assertion of uniqueness **if such a
 pair exists** needs no prime-values conjecture.
 
-## How neighboring primes enter
+## The exact upper curve
 
 Put $M=4/\sqrt3$, $\lambda=\sqrt{C/M}$ and $x=\lambda p^{1/8}$.
+There is an [explicit upper bound](unequal-third.md) on $U(p)$
+defined by a polynomial of degree eight. For every sufficiently
+large prime, it is attained exactly when the large positive root
+$R(p)$ of the specified equation is a prime congruent to three
+modulo four. Equivalently the deficit is bounded below by the
+difference between the main term and that curve, whose expansion is
+
+$$
+ \frac{4}{13\sqrt3}\sqrt p+\frac{11}{6}x^3+\frac{37}{156}x^2+O(x).
+$$
+
+Subtract the first two displayed terms from $\Delta(p)$ and divide
+by $x^2$. Its only possible finite cluster values are
+
+$$
+ \frac{37}{156}+\frac{4j}3,\qquad
+ \frac{89}{156}+\frac{4j}3,\qquad j=0,1,2,\ldots .
+$$
+
+The [classification](unequal-fourth.md) identifies exactly which
+simultaneous prime values each candidate needs. Every admissible
+[degree-eight polynomial is irreducible](unequal-irreducible.md).
+**Under Schinzel's Hypothesis H** all candidates occur. Unconditionally
+[the count](unequal-rare.md) of primes up to $P$ where this normalized
+remainder stays below any fixed threshold is $O(P^{1/8}/(\log P)^2)$
+with a threshold-dependent constant.
+
+## How neighboring primes enter
+
 Let $q_-,q_+$ bracket $x$ among primes. On a set of primes $p$ of
 relative density one,
 
@@ -149,6 +178,12 @@ $\frac{26}7\Delta(p)/(2M\lambda p^{5/8}\log x)$ has a limiting
 exponential law of mean one **if and only if** normalized gaps
 between consecutive primes do. Whether either law holds remains open.
 
+[Frequencies in fixed intervals](gap-frequency.md) give information
+even without knowing that the distribution has a limit. Multiple
+observations of the deficit give a
+[criterion for Poisson counts in disjoint intervals](gap-process.md).
+The criterion is proved on paper. The Poisson prediction remains open.
+
 This deficit is also [asymptotically independent](delay-independence.md)
 of the unrestricted slope $B(p)/p$ and the critical shift taken together.
 This includes a joint law conditional on a small deficit, with the
@@ -157,7 +192,7 @@ window restrictions specified there.
 ## Verification and scope
 
 [Run the checks](CHECKS.md#unequal-minima) for 6,228,362 ordered pairs,
-the two large examples and the binary forms. The Lean files verify
+the large examples, the binary forms and the irreducibility tests. The Lean files verify
 several steps, including the index obstruction, the real optimization
 and the linearized endpoint calculation. The arithmetic correspondence,
 the analytic distribution estimates and the full asymptotic theorems

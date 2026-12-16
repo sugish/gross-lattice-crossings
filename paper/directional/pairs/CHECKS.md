@@ -66,6 +66,10 @@ python -B -O check_hexagon.py
 python -B -O check_unequal_limit.py
 python -B -O check_unequal_second.py
 python -B -O check_unequal_sieve.py
+python -B -O check_unequal_third.py
+python -B -O check_unequal_fourth.py
+python -B -O check_unequal_irreducible.py
+python -B -O check_degree_intersections.py
 ```
 
 * [All pairs below 4096](check_unequal.py). The type representatives
@@ -92,6 +96,19 @@ python -B -O check_unequal_sieve.py
   frequencies are exact. The 6,096 nonconstant Fourier checks use
   a tolerance of $10^{-9}$. See [the estimate and scope](unequal-sieve.md#4-small-arithmetic-checks).
 
+* [Upper curve](check_unequal_third.py) and [next family](check_unequal_fourth.py).
+  The pairs at $p=20420627$ and $24587585807$ first lead at
+  510695 and 104645679. Neither finite calculation asserts a
+  maximum over all types at that prime.
+* [Irreducibility](check_unequal_irreducible.py). Of 14,998 branches
+  below $D=30000$, 14,997 have irreducible reductions at some prime
+  through 421. A [second test](check_degree_intersections.py) includes
+  $D=30000$ and intersects possible factor degrees at primes through
+  83. The exceptional polynomial has the factor $T-1$.
+  [The argument for all larger parameters](unequal-irreducible.md)
+  uses a resultant. None of these checks proves infinitely many
+  simultaneous prime values.
+
 The index obstruction and the sharp real inequality are Lean theorems
 with explicit geometric inputs. The CM equidistribution, analytic sieves,
 the counting limit and the endpoint expansion are paper arguments.
@@ -117,6 +134,11 @@ the following provide several independent entry points.
 | [EdgeMarks](../../../lean/GrossCrossings/Directional/EdgeMarks.lean) | The four joint volume fractions with a gap cutoff in the [marked endpoint calculation](unequal-moving.md#the-four-cells). |
 | [DelayProfile](../../../lean/GrossCrossings/Directional/DelayProfile.lean) | The fixed-index real optimum near the maximum and the ratio $7/19$ of the absolute slopes in the [neighboring prime calculation](delay-window.md). |
 | [GapTransform](../../../lean/GrossCrossings/Directional/GapTransform.lean) | The right derivative of the truncated mean and its [exponential characterization](gap-inversion.md). No prime-gap law is assumed or proved in this module. |
+| [PrimeWindow](../../../lean/GrossCrossings/Directional/PrimeWindow.lean) | Finite asymmetric distance tests and emptiness of a union of intervals in the [Poisson criterion](gap-process.md). |
+| [DelayCorrection](../../../lean/GrossCrossings/Directional/DelayCorrection.lean) | Arithmetic optimization, forced polynomial and [rounded norm](unequal-third.md) under explicit constraints. |
+| [DelayFourth](../../../lean/GrossCrossings/Directional/DelayFourth.lean) | The [two candidate progressions](unequal-fourth.md), general rounded identity and absence of a fixed prime divisor. |
+| [ResultantGap](../../../lean/GrossCrossings/Directional/ResultantGap.lean) | The rational root bounds and separation of 637 possible divisors from the [limiting centers](unequal-irreducible.md). |
+| [DelayParity](../../../lean/GrossCrossings/Directional/DelayParity.lean) | For $p\equiv1\bmod4$, a determinant congruence restricts the integer shift. The corresponding two linear constraints have minimum $29/24$. |
 | [EarlySaturation](../../../lean/GrossCrossings/Directional/EarlySaturation.lean) | A saturated transfer is forced if $4kg\le H$ under the stated comparison hypotheses. Here $g$ is the squared norm of a centered projected lift. |
 | [DeepPair](../../../lean/GrossCrossings/Directional/DeepPair.lean) | For $p>2^{30}$, $d>p^{1/6}$ and $h_X>2p^{29/30}$, the projected data and first excess imply a shared saturated plane with $6\le k<p^{1/30}$. The rigidity and extension inputs are proved in the modules above. |
 | [HaarSupport](../../../lean/GrossCrossings/Directional/HaarSupport.lean) | The support bound, equality configuration and quantitative localization under the projected area and shift conditions. |

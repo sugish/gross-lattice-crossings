@@ -57,3 +57,7 @@ jobs:
           python3 -B -O check_unequal_limit.py
           python3 -B -O check_unequal_second.py
           python3 -B -O check_unequal_sieve.py
+          python3 -B -O check_unequal_third.py
+          python3 -B -O check_unequal_fourth.py
+          python3 -B -O check_unequal_irreducible.py
+          python3 -B -O check_degree_intersections.py
