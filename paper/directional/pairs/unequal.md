@@ -55,6 +55,8 @@ on the gap divided by $\sqrt p$ by a factor of $29/8$.
 | How does the lower bound depend on the slope? | [The residues for each slope](slope-fibres.md) and [the next term](unequal-parity-cubic.md) |
 | How can we count two rare events simultaneously? | [Short intervals around eighth powers](simultaneous-all.md) and [the joint count](joint-windows.md) |
 | Does the distribution survive sparse sampling? | [Comparison over all thresholds](regular-blocks.md) and [large windows](large-window.md) |
+| Which pairs of values occur as limits after rescaling? | [The two-dimensional cluster set and its external input](joint-clusters.md) |
+| Can two sparse samples recover a gap law? | [The moving-cutoff theorem](moving-law.md) |
 | Which predictions about prime gaps are equivalent? | [One observation](gap-inversion.md) and [several observations](gap-process.md) |
 
 ## Why the exponent changes

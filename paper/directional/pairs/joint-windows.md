@@ -231,6 +231,13 @@ the ordinary coefficient is
 $K\int_1^2 y^{-5/8}\,dy=(832\lambda/(21C))(2^{3/8}-1)$,
 agreeing with [the unrestricted count](delay-smoothing.md).
 
+## Further consequences
+
+* [The full distribution on sparse samples](regular-blocks.md).
+* [Two moving cutoffs and the prime gap prediction](moving-law.md).
+* [Joint cluster points at the lower endpoint](joint-clusters.md), including
+  the external input needed for the full vertical range.
+
 ## What is formalized?
 
 [JointWindow](../../../lean/GrossCrossings/Directional/JointWindow.lean)

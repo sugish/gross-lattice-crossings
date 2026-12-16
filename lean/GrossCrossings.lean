@@ -116,3 +116,5 @@ import GrossCrossings.Directional.SlopeFibres
 import GrossCrossings.Directional.DelayParityCubic
 import GrossCrossings.Directional.JointWindow
 import GrossCrossings.Directional.ShiftCore
+import GrossCrossings.Directional.MovingTransfer
+import GrossCrossings.Directional.WeightedPrefix

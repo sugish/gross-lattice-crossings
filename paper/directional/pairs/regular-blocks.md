@@ -241,3 +241,8 @@ The gap prediction likewise implies exponential convergence on
 $\mathcal A$ along the retained dyadic blocks. The reverse argument
 above uses all real blocks. Neither exponential prediction is assumed
 in (1) or proved here.
+
+For a moving cutoff the [two-sample theorem](moving-law.md) recovers
+the equivalence on initial segments without omitting any scales.
+[Short prime intervals](regular-short.md) give further bounds even
+without a prediction for prime gaps.

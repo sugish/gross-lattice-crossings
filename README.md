@@ -64,7 +64,10 @@ increases by a factor of $29/8$. [The two limits at the same primes](paper/direc
 How often do both extremes occur together? The [relative count](paper/directional/pairs/joint-windows.md)
 holds in every sufficiently large dyadic block. With a cutoff fixed
 within each block, even the [full distribution comparison](paper/directional/pairs/regular-blocks.md)
-survives selection near $1/6$.
+survives selection near $1/6$. For moving cutoffs,
+[two sparse samples recover the gap question](paper/directional/pairs/moving-law.md).
+The [joint cluster set](paper/directional/pairs/joint-clusters.md)
+uses a separate large-gap result for its full range.
 
 ## The general upper bound
 
@@ -183,7 +186,7 @@ The manuscripts and checks were developed with AI assistance. Independent expert
 
 **先行する交差論文。** 異なる二つの極大整環型の Gross 格子を比べると、原始ベクトルの個数でそれぞれが相手を初めて上回るノルムは、いずれも $400p$ 以下です。$p=59$ の例では16と19です。Lean は明示的な族の初回ノルム、増幅補題、所定の入力からの最終還元を検証し、共通の重みを用いる解析評価は論文で証明しています。[交差論文・固定版](https://github.com/sugish/gross-lattice-crossings/blob/6027545223c0c3a4541216e01910638a0517a0e0/paper/gross-lattice-crossings.pdf) · [旧 $1369p$ 版](https://github.com/sugish/gross-lattice-crossings/releases/tag/v1.1.0) · [Lean の検証範囲](lean/README.md)
 
-**二つの極値が近づく頻度。** 全ペアの最大値を $p$ で割った値が $1/6$ に近い素数に絞り、最小ノルムが異なるペアの最大値も上限に近づく頻度を求めました。[同時に起きる頻度](paper/directional/pairs/joint-windows.md) · [区間ごとに基準を固定したときの分布比較](paper/directional/pairs/regular-blocks.md)
+**二つの極値が近づく頻度。** 全ペアの最大値を $p$ で割った値が $1/6$ に近い素数に絞り、最小ノルムが異なるペアの最大値も上限に近づく頻度を求めました。[同時に起きる頻度](paper/directional/pairs/joint-windows.md) · [区間ごとに基準を固定したときの分布比較](paper/directional/pairs/regular-blocks.md) · [二つの量を同時に見た集積点と外部定理の役割](paper/directional/pairs/joint-clusters.md)
 
 **典型的なペアと例外。** 異なる2型を一様に選ぶと、初回差の通常の大きさは $p^{2/3}$ 程度です。遅いペアは少数でも、正規化したモーメントの次数が $9/2$ になると平均に影響が残ります。[研究ノート](paper/directional/pairs/) · [同じ平面を持つ無限族](paper/directional/pairs/many-completions.md) · [検証範囲](paper/directional/pairs/CHECKS.md)
 
