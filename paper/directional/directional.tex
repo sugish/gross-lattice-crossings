@@ -1,0 +1,325 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[a4paper,hmargin=26mm,vmargin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\title[The first excess in a Gross lattice]{The first excess in a Gross lattice\\and the sharp constant $8/23$}
+\author{Hiroki Sugishita}
+\date{Research draft, 16 December 2026}
+\keywords{Gross lattices, maximal orders, primitive representations, supersingular elliptic curves}
+\hypersetup{pdftitle={The first excess in a Gross lattice and the sharp constant 8/23},pdfauthor={Hiroki Sugishita}}
+\begin{document}
+\begin{abstract}
+For two distinct maximal-order types in the rational quaternion algebra
+ramified at $p$ and infinity, how long can the first Gross lattice
+have at most as many primitive representations as the second at every norm?
+The worst first excess is at most $\lfloor(8p+121)/23\rfloor$.
+Equality holds exactly for primes $p>5$ congruent to $5$ or $22$ modulo $23$.
+For every prime $p>7$ that is a nonsquare modulo $23$ we give the
+exact maximum. For large such primes the unique maximizing direction
+comes from two types of minimum $23$. The asymptotic upper coefficient
+$8/23$ follows by a geometric and congruence argument alone.
+An integer calculation extends the sharp bound to all primes.
+\end{abstract}
+\maketitle
+
+\section{A prescribed direction}
+Let $R$ be a maximal order in $B_{p,\infty}$ and write
+$X=\{2a-\operatorname{trd}(a): a\in R\}$ for its Gross lattice.
+We use the squared norm $N(v)=\operatorname{nrd}(v)$ and
+$(v,w)=\operatorname{trd}(v\bar w)/2$. Count both signs in
+$r_X^*(n)$, the number of vectors of norm $n$ that are not divisible
+by any integer greater than one in $X$.
+Throughout, distinct types mean nonconjugate orders. Define
+\[
+ h^+(X,Y)=\min\{n\ge1:r_X^*(n)>r_Y^*(n)\},\qquad
+ B(p)=\max_{X,Y} h^+(X,Y),
+\]
+where the maximum runs over ordered pairs of distinct types and is
+zero if there is only one type.
+
+Chevyrev and Galbraith asked whether optimal domination can persist
+past a constant multiple of $p$ \cite[Conjecture~2, extended version]{CG}.
+Their optimal multiplicity is $r_X^*(n)/2$. Thus $Y$ optimally
+dominates $X$ through $b$ exactly when $h^+(X,Y)>b$, with the
+minimum of an empty set understood as infinity.
+Fung and Kane proved finiteness \cite[Theorem~1.2]{FK}.
+A Fourier argument gives the uniform cutoff $400p$ \cite[Theorem~5.3]{cross}.
+The first disagreement in either direction controls recognition
+from endomorphism counts \cite{recognition}. Here the other direction
+can take longer. In characteristic $4099$ the two types of minimum
+$23$ first separate at norm $715$ in one direction and $1431$ in the
+other, as the formulas below show.
+
+\begin{theorem}\label{thm:main}
+For every prime $p$,
+\[
+ B(p)\le\left\lfloor\frac{8p+121}{23}\right\rfloor .
+\]
+The bound is attained precisely for $p>5$ with
+$p\equiv5,22\pmod{23}$. Equality before rounding occurs precisely
+for $p>5$ with $p\equiv5\pmod{23}$. The following refinements
+hold for $p>7$.
+\begin{enumerate}
+\item If $\left(\frac p{23}\right)=-1$, then
+\[
+ B(p)=\frac{8p+t^2}{23},\qquad
+ t\in\{1,\ldots,11\},\quad t^2\equiv-8p\pmod{23}.
+\]
+For $p\ge4096$ the unique maximizing direction goes from the type
+of minimum $23$ with larger second minimum to the one with smaller
+second minimum.
+\item If $\left(\frac p{23}\right)=1$, then $B(p)<8p/23$
+except for $B(29)=11$. Also $B(23)=8$.
+\end{enumerate}
+In particular $\limsup_{p\to\infty} B(p)/p=8/23$ over primes.
+\end{theorem}
+
+The large-prime proof occupies Sections~\ref{sec:plane}--\ref{sec:short}.
+We give a short version of the common-plane argument that needs
+only indices $1,2,3$. It avoids the classification of larger indices.
+The finite verification in Section~\ref{sec:end} is used only to
+obtain the statements at small primes.
+
+\section{Transferring norms from one lattice}\label{sec:plane}
+The determinant identities apply to every prime.
+The map $a\mapsto 2a-\operatorname{trd}(a)$
+identifies $R/\mathbb Z$ with $X$. The reduced discriminant of $R$
+is $p$. Thus the Gram determinant of $R$ for our half-trace pairing
+is $p^2/16$. Projecting off $1$ and doubling the other three vectors
+of a basis gives $\det X=4p^2$. The parity of a lift's trace is
+the parity of its Gross norm, since
+$N(2a-\operatorname{trd}(a))=4N(a)-\operatorname{trd}(a)^2$.
+Consequently if $v\in X$ has norm $d$, then
+$a=(\epsilon+v)/2\in R$ for $\epsilon\in\{0,1\}$ congruent to $d$ modulo 2.
+
+For $v,w$ of norms $d,e$, use lifts $a,b$ of this form
+with parities $\epsilon,\eta$. Then $u=(v,w)=\epsilon\eta-2\operatorname{trd}(ab)$
+is integral. Suppose now that $v,w$ are independent.
+The quadratic equations for $a,b$ and
+$ab+ba=\eta a+\epsilon b-(u+\epsilon\eta)/2$ give a basis
+$1,a,b,ab$ for $S=\mathbb Z[a,b]$. Indeed, the relations give
+spanning, and $1,v,w,vw+u$ have Gram determinant $(de-u^2)^2$,
+since $vw+u$ is perpendicular to the other three and has norm
+$de-u^2$. The basis change has determinant $1/16$. Hence
+\begin{equation}\label{eq:index}
+ de-u^2=4p[R:S].
+\end{equation}
+This is the plane determinant formula used in \cite{GL,recognition}.
+
+\begin{lemma}\label{lem:transfer}
+Suppose two vectors in each of two Gross lattices have corresponding
+norms $d,e$ with $de<p^2$. Then the absolute inner products coincide,
+even if independence is known on only one side.
+\end{lemma}
+\begin{proof}
+For the two absolute inner products $a,b$, both squares are congruent
+to $de$ modulo $4p$ by \eqref{eq:index}, with determinant zero allowed.
+Thus $a,b$ have the same parity and are less than $p$. If distinct,
+the two positive integers $|a-b|/2$ and $(a+b)/2$ are less than $p$
+but their product is divisible by $p$.
+\end{proof}
+
+\begin{lemma}\label{lem:plane}
+Let $p>5$. Suppose $X$ contains independent vectors of norms $d,e$ with
+$de<p^2$, and $Y$ of a distinct type represents both norms.
+Then the determinant of that plane in $X$ is $4kp$ with $k\ge4$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:transfer} a sign choice gives the same Gram matrix
+in $Y$. Corresponding pure vectors have the same squares and
+anticommutator, so the bases $1,v,w,vw$ determine an algebra
+isomorphism matching the two pairs. By Skolem--Noether we can
+conjugate so that the two overorders contain the same $S$.
+By \eqref{eq:index} both indices are $k$.
+
+For clarity we give the prime-index case of the stronger argument
+in \cite[Lemma~3.1]{recognition}. Index one is immediate. If
+$k=\ell\in\{2,3\}$, at every prime other than $\ell$ the two
+orders agree with $S$ locally. At $\ell$ choose a maximal overorder
+$M_2(A)$, $A=\mathbb Z_\ell$. Since the index is $\ell$,
+$S_\ell$ is the full inverse image of a three-dimensional subalgebra
+$D\subset M_2(\mathbb F_\ell)$. The orthogonal line to $D$ for the
+trace pairing is stable under left multiplication by $D$, by cyclicity
+of trace. A nonzero matrix on that line is singular, since multiplying
+an invertible matrix by $D$ gives dimension three. Its image is an
+invariant line. Consequently $D$ is the full triangular algebra in
+a suitable basis.
+
+Thus $S_\ell=\left(\begin{smallmatrix}A&A\\\ell A&A\end{smallmatrix}\right)$.
+The maximal overorders are the endomorphism rings of the
+$S_\ell$-stable lattices up to homothety \cite[\S\S23.4--23.5]{voight}.
+The diagonal idempotents split such a lattice, and the two off-diagonal
+ideals leave exactly $Ae_1+Ae_2$ and $Ae_1+\ell Ae_2$ up to scaling.
+Now $c=ab-ba=(vw+u)/2$ has norm $\ell p$ and anticommutes
+with $v,w$, so conjugation by $c$ normalizes $S$. It cannot stabilize
+either local maximal order, as a matrix stabilizing a homothety class
+has even determinant valuation. It therefore swaps them, and preserves
+all the other prescribed completions. Orders are determined by their
+finite completions, so the two global types coincide, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:three}
+If $X$ has a basis of norms all below $p$ and $Y$ represents each of
+the three norms, the two orders have the same type.
+\end{lemma}
+\begin{proof}
+Choose any three representatives in $Y$. By Lemma~\ref{lem:transfer}
+all absolute pairings agree. Both Gram determinants are divisible by
+$4p^2$, also for a dependent triple. If the three off-diagonal entries
+are nonzero, changing the sign of their product changes the determinant
+by four times that product, nonzero modulo $p$. Thus the product has
+the same sign. We may match two signs by changing vector signs, and
+the third then agrees. If an entry vanishes the graph of nonzero
+pairings is a forest, and signs can be matched along its edges.
+The identical Gram determinant $4p^2$ forces a basis of $Y$.
+
+After a possible overall negation the isometry on pure quaternions
+preserves orientation. It preserves the product because the scalar
+part of the product of pure vectors is minus their pairing and the
+alternating form $(uv,w)$ on pure vectors is a volume form.
+It extends by fixing $1$ to an inner automorphism. The lift parity
+rule then recovers the orders. This is the one-sided variant of
+the rigidity argument in \cite[Theorem~1.4]{GL}.
+\end{proof}
+
+\section{Long first vectors}\label{sec:long}
+Write $d\le e\le f$ for the successive squared minima of $X$.
+
+\begin{proposition}\label{prop:long}
+If $p\ge4096$ and $d\ge47$, then $h^+(X,Y)<8p/23$ for every
+distinct type $Y$.
+\end{proposition}
+\begin{proof}
+Let $v$ be a shortest vector. The projection of $X$ perpendicular
+to $v$ is a binary lattice of area $2p/\sqrt d$ since $v$ is primitive.
+A reduced binary basis gives the shortest projected squared length
+at most $4p/\sqrt{3d}$ (the angle has sine at least $\sqrt3/2$).
+Lift a shortest projection to $w$ by centering along $v$.
+Writing $g=N(w)$ gives
+\[
+ d\le e\le g\le\frac{4p}{\sqrt{3d}}+\frac d4,\qquad
+ d\le (16/(3\sqrt3))^{2/3}p^{2/3}<\frac94p^{2/3}.
+\]
+The pair $v,w$ extends to a basis because its projected generator is
+primitive. We need only the upper bound on $g$, without identifying it
+with $e$.
+
+If either $d$ or $g$ is missing from $Y$, that norm gives a
+positive primitive difference. Otherwise $dg<p^2$ by the estimates
+below. By Lemma~\ref{lem:plane} the plane has determinant $4kp$
+with $k\ge4$. A completing basis vector has squared perpendicular
+height $\det X/(4kp)=p/k$. First center its coefficient along
+$w-(v,w)v/d$ by subtracting multiples of $w$, then center along
+$v$. This gives a basis with third squared norm $l$ satisfying
+\[
+ l\le p/k+(d+g)/4 .
+\]
+For the two bounds we have
+\[
+ \frac gp\le\frac4{\sqrt{3d}}+\frac d{4p},
+ \qquad
+ \frac lp\le\frac14+\frac1{\sqrt{3d}}+\frac{5d}{16p}.
+\]
+Both right sides are convex in $d$. At $47$ and $\frac94p^{2/3}$
+they are largest when $p=4096$. The two endpoints then give,
+respectively, upper bounds $0.340,0.134$ for $g/p$ and
+$0.338,0.319$ for $l/p$, all strictly below $8/23$.
+Lemma~\ref{lem:three} forces a missing norm among our three basis
+vectors. Each is primitive, proving the claim.
+\end{proof}
+
+\input{short}
+
+\section{The cutoff and its sharpness}\label{sec:end}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Propositions~\ref{prop:long} and \ref{prop:short} give the two
+cases for $p\ge4096$. For a nonsquare modulo $23$ the nonzero root
+$t$ exists uniquely up to sign because $-8$ is a nonsquare.
+The gap from the real upper bound is $(121-t^2)/23$.
+It is less than one precisely for $t=10,11$, corresponding to
+$p\equiv22,5\pmod{23}$ respectively. In the square case the
+rounded bound is strictly greater than $8p/23$. Dirichlet's theorem
+on primes in arithmetic progressions gives infinitely many examples
+with $t=11$. Thus the limsup follows without any small-prime computation.
+
+For the exact finite statement we enumerate the types for $p<4096$.
+For $p\ge5$ the number of types is
+\[
+ T_p=\frac{2h_p+h(-4p)+\mathbf1_{p\equiv3\bmod4}h(-p)}4,\qquad
+ h_p=\lfloor p/12\rfloor+
+ \begin{cases}0&p\equiv1,\\1&p\equiv5,7,\\2&p\equiv11\pmod{12},\end{cases}
+\]
+where $h(D)$ counts primitive proper form classes of discriminant $D$
+and the cases for $h_p$ are modulo $12$ \cite[Section~6]{recognition}.
+At $2,3$ there is one type.
+For each even positive definite integral matrix $M$ of determinant
+$2p$ used as a witness, we count primitive vectors for
+$G=\operatorname{adj}(M)$ up to $C=\min(p,\lfloor(8p+121)/23\rfloor)$.
+The box $x_i^2\le C M_{ii}/(2p)$ is exhaustive by Cauchy--Schwarz.
+Two independent vectors of the same norm $n\le p$ would give a
+product $(n-u)(n+u)/4$ divisible by $p$, with both half-factors
+positive integers less than $p$, by \eqref{eq:index}. Thus each
+nonempty primitive shell has one sign pair. Distinct supports give
+distinct types. Obtaining $T_p$ different supports certifies coverage.
+
+For each ordered pair of supports $A,B$, take $\min(A\setminus B)$,
+checking nonemptiness. With only one type there is no comparison.
+The two independent enumerations described in the supplement give
+the following results, with all comparisons agreeing.
+\[
+\begin{array}{lrrr}
+\toprule
+ \text{primes} &\text{number}&\text{test}&\text{failures}\\
+\midrule
+p\le7&4&B=0&0\\
+p>7,\ (p/23)=-1&281&23B=8p+t^2&0\\
+p>7,\ (p/23)=1,\ p\ne29&277&23B<8p&0\\
+p=23,29&2&B=8,11\ \text{respectively}&0\\
+\bottomrule
+\end{array}
+\]
+The $564$ primes account for $50\,682$ types and $6\,228\,362$
+directions. The rounded bound is reached at $48$ primes and the
+real bound at $24$, with exactly the residues in the theorem.
+This completes the finite step.
+\end{proof}
+
+\paragraph{Reproducibility and scope.}
+The \href{https://github.com/sugish/gross-lattice-crossings/tree/649ec8b/paper/directional}{finite certificate}
+gives both programs, the type data reference, a prime-by-prime table
+and a separate check of the short-axis calculation. The two checks
+share the Clifford correspondence and type-number formula.
+The proofs for large primes are on paper.
+\paragraph{Preparation.}
+OpenAI Codex assisted with the arguments, literature checks, calculations,
+code and writing. This research draft has not been externally refereed.
+
+\begin{thebibliography}{9}
+\bibitem{CG} I.~Chevyrev and S.~D.~Galbraith,
+\href{https://doi.org/10.1112/S1461157014000254}{Constructing supersingular elliptic curves with a given endomorphism ring},
+\emph{LMS J. Comput. Math.} \textbf{17} (2014), suppl.~A, 71--91.
+\href{https://arxiv.org/abs/1301.6875}{Extended version}.
+\bibitem{FK} K.~C.~Fung and B.~Kane,
+\href{https://doi.org/10.1090/mcom/3206}{On sign changes of cusp forms and the halting of an algorithm to construct a supersingular elliptic curve with a given endomorphism ring},
+\emph{Math. Comp.} \textbf{87} (2018), 501--514.
+\bibitem{GL} E.~Z.~Goren and J.~R.~Love,
+\href{https://doi.org/10.4153/S0008414X24000592}{On elements of prescribed norm in maximal orders of a quaternion algebra},
+\emph{Canad. J. Math.} \textbf{77} (2025), 1938--1965.
+\bibitem{cross} H.~Sugishita,
+\href{https://github.com/sugish/gross-lattice-crossings/blob/4d74a3a/paper/gross-lattice-crossings.pdf}{Primitive representation counts of Gross lattices cross at linear norm},
+research preprint, revised version.
+\bibitem{recognition} H.~Sugishita,
+\href{https://github.com/sugish/gross-lattice-crossings/blob/4d74a3a/paper/recognition/sharp-recognition.pdf}{A sharp degree bound for recognizing supersingular elliptic curves from endomorphism counts},
+research preprint, 2026.
+\bibitem{voight} J.~Voight,
+\emph{\href{https://doi.org/10.1007/978-3-030-56694-4}{Quaternion Algebras}},
+Graduate Texts in Mathematics \textbf{288}, Springer, Cham, 2021.
+\end{thebibliography}
+\end{document}

@@ -6,12 +6,13 @@ Through what degree must we count geometric endomorphisms to identify a supersin
 
 In characteristic 59 the curves with $j=48$ and $j=28$ have identical counts through degree 3. Degree 4 separates them with **eight** endomorphisms on the first curve and **six** on the second. [The two degree sequences](#recognition-from-endomorphism-counts)
 
-[日本語の概要](#japanese-summary)
+**How long can one Gross lattice wait to pull ahead?** In characteristic 4099 the two types of minimum 23 first lead at norms **715** and **1431**. The second value attains the sharp bound in the [new directional draft](paper/directional/directional.pdf).
 
 ## Research questions
 
 | Question | Result in the manuscript | Reproduce | Version to cite |
 |---|---|---|---|
+| What is the worst first excess in a prescribed direction? | Both signs occur by $\lfloor(8p+121)/23\rfloor$. The optimal asymptotic upper coefficient is $8/23$. | [Two finite checks and the nine short-axis candidates](paper/directional/CHECKS.md) | [Directional draft, 16 December 2026](paper/directional/directional.pdf) |
 | How many degrees identify a curve up to Frobenius? | The sharp uniform cutoff is $\lfloor(p+4)/15\rfloor$. [Theorem 1.1 (PDF, p. 1)](https://github.com/sugish/gross-lattice-crossings/blob/914f6a12cacd709e932bd2a7d80826f69b2f6351/paper/recognition/sharp-recognition.pdf) | [Independent checks of the $24p$ lemma, the 16 forms and all finite pairs](paper/recognition/independent-audit/README.md) · [Original certificate](paper/recognition/README.md#reproduce-the-numerical-proof) | [Zenodo DOI 10.5281/zenodo.24745055](https://doi.org/10.5281/zenodo.24745055) · [Fixed manuscript, theorem statement (TeX)](https://github.com/sugish/gross-lattice-crossings/blob/914f6a12cacd709e932bd2a7d80826f69b2f6351/paper/recognition/sharp-recognition.tex#L52-L68) |
 | When does each of two distinct maximal-order types first have more primitive Gross vectors than the other? | Both directions occur by norm $400p$. [Theorem 5.3](https://github.com/sugish/gross-lattice-crossings/blob/f144e1d83e03f86ba32c806b60e789fe2c42932b/paper/linear.tex#L149-L157) | [Crossing examples](examples/README.md) · [Lean scope](lean/README.md) | [Zenodo DOI 10.5281/zenodo.24745122](https://doi.org/10.5281/zenodo.24745122) · [Revised crossing paper](https://github.com/sugish/gross-lattice-crossings/blob/6027545223c0c3a4541216e01910638a0517a0e0/paper/gross-lattice-crossings.pdf) |
 | How large can the least absolute discriminant of a CM lift with maximal quadratic order be? | For the worst such minimum $M(p)$ in characteristic $p$, the upper and lower limits of $M(p)/p$ over primes are $3/8$ and $0$. | [Two finite checks](paper/fundamental-cm/draft.md#finite-verification-and-review) | [Least-discriminant draft](https://github.com/sugish/gross-lattice-crossings/blob/914f6a12cacd709e932bd2a7d80826f69b2f6351/paper/fundamental-cm/draft.md) |
@@ -34,7 +35,20 @@ The proof links the two papers. If $h$ is the first norm where the primitive cou
 
 ## The general upper bound
 
-### Contribution and relation to earlier work
+### Sharp directional bound
+
+For each ordered pair of distinct maximal-order types take the first norm at which the left Gross lattice has more primitive vectors. Write $B(p)$ for the largest of these norms, or zero if there is only one type. The [new draft](paper/directional/) gives
+
+$$
+B(p)\le\left\lfloor\frac{8p+121}{23}\right\rfloor,\qquad
+\limsup_{p\to\infty} B(p)/p=8/23 .
+$$
+
+Equality in the rounded bound holds precisely for primes $p>5$ congruent to 5 or 22 modulo 23. The large-prime argument compares three basis norms and classifies the short axes. It gives the limsup without computation. The all-prime bound also uses a finite certificate for 6,228,362 ordered pairs. This draft is separate from the recognition paper and the earlier $400p$ paper. The new argument has no Lean formalization.
+
+[Theorem and geometric argument](paper/directional/directional.tex) · [Short axes](paper/directional/short.tex) · [Per-prime results](paper/directional/by-prime.csv) · [Reproduce](paper/directional/CHECKS.md)
+
+### Earlier Fourier bound and relation to earlier work
 
 Chevyrev and Galbraith gave a linear bound for a prescribed direction under a successive-minima hypothesis. Fung and Kane proved eventual occurrence of both signs for every pair. The crossing paper gives an explicit uniform bound of $400p$ for all pairs. It also constructs infinitely many pairs with equal counts at every norm below $4p/15$, showing that a linear search range is necessary. [Chevyrev–Galbraith, §5](https://arxiv.org/html/1301.6875#S5) · [Fung–Kane, §3](https://arxiv.org/html/1511.02082#S3) · [Comparison with general sign-change bounds](paper/prior.tex)
 
@@ -51,7 +65,9 @@ For $p\ge59$, Proposition 6.1 constructs a pair with common minimum 15 in each p
 | 14 | $(4p+4)/15$ | $(4p+49)/15$ |
 | 11 | $(4p+1)/15$ | $(4p+16)/15$ |
 
-### How the proof works
+<a name="how-the-proof-works"></a>
+
+### How the earlier Fourier proof works
 
 The proof applies the same radial weight to both lattices. Its Fourier transform vanishes along a shortest line in each dual lattice. Lemma 5.1 bounds the contribution from the remaining dual points. The construction of the weight and the uniform Fourier estimate are proved on paper. [Linear bound](paper/linear.tex) · [Second derivation of the dual estimate](paper/proof-review.md)
 
@@ -93,11 +109,13 @@ The manuscripts and checks were developed with AI assistance. Independent expert
 
 ## Japanese summary
 
+**新しい方向別上界**　各順序対で左の格子が原始表現数で初めて上回るノルムの最大値を $B(p)$ とすると、$B(p)\le\lfloor(8p+121)/23\rfloor$ で、$B(p)/p$ の上極限は $8/23$ です。上極限は紙上の議論で導き、全素数の上界には有限検算も使います。[続編の原稿](paper/directional/directional.pdf) · [再現手順](paper/directional/CHECKS.md)
+
 **曲線の識別。** 超特異楕円曲線の代数閉包上の自己準同型を次数ごとに数え、その $j$ 不変量のフロベニウス軌道を識別します。Ogg の定理を使う一般の上界は $g(X_0(p))=p/12+O(1)$ です。この原稿では一様上界を $\lfloor(p+4)/15\rfloor$ とし、これ以上漸近係数を小さくできないことを示します。実際、素数の相対密度で $1/4$ を占める二つの剰余類 $p\equiv11,14\pmod{15}$ では常に最後の次数が必要です。$p=59$ では $j=48,28$ の個数が次数1〜3で一致し、次数4で8個と6個に分かれます。[識別論文PDF・1頁の定理1.1](https://github.com/sugish/gross-lattice-crossings/blob/914f6a12cacd709e932bd2a7d80826f69b2f6351/paper/recognition/sharp-recognition.pdf) · [有限部分の証明と検算](paper/recognition/README.md)
 
 専門家の方に特にご検討いただきたいのは補題3.1です。$p>5$ のとき、異なる二つの極大整環型に共通する飽和平面のグラム行列式は $24p$ 以上になります。指数2から5を排除する局所的な議論へのご指摘、または次数別の自己準同型数について同じ漸近係数 $1/15$ を与える先行文献を歓迎します。[補題3.1と証明](https://github.com/sugish/gross-lattice-crossings/blob/914f6a12cacd709e932bd2a7d80826f69b2f6351/paper/recognition/sharp-recognition.tex#L225-L322)
 
-**格子の交差。** 異なる二つの極大整環型の Gross 格子を比べると、原始ベクトルの個数でそれぞれが相手を初めて上回るノルムは、いずれも $400p$ 以下です。$p=59$ の例では16と19です。Lean は明示的な族の初回ノルム、増幅補題、所定の入力からの最終還元を検証し、共通の重みを用いる解析評価は論文で証明しています。[現行の交差論文・固定版](https://github.com/sugish/gross-lattice-crossings/blob/6027545223c0c3a4541216e01910638a0517a0e0/paper/gross-lattice-crossings.pdf) · [旧 $1369p$ 版](https://github.com/sugish/gross-lattice-crossings/releases/tag/v1.1.0) · [Lean の検証範囲](lean/README.md)
+**先行する交差論文。** 異なる二つの極大整環型の Gross 格子を比べると、原始ベクトルの個数でそれぞれが相手を初めて上回るノルムは、いずれも $400p$ 以下です。$p=59$ の例では16と19です。Lean は明示的な族の初回ノルム、増幅補題、所定の入力からの最終還元を検証し、共通の重みを用いる解析評価は論文で証明しています。[交差論文・固定版](https://github.com/sugish/gross-lattice-crossings/blob/6027545223c0c3a4541216e01910638a0517a0e0/paper/gross-lattice-crossings.pdf) · [旧 $1369p$ 版](https://github.com/sugish/gross-lattice-crossings/releases/tag/v1.1.0) · [Lean の検証範囲](lean/README.md)
 
 **最初の CM 持ち上げ。** 各曲線について、虚二次体の整数環全体による CM 持ち上げのうち、判別式の絶対値が最小のものを考えます。その最小値を標数 $p$ の全曲線で最大化した $M(p)$ について、$M(p)/p$ の上極限は $3/8$、下極限は $0$ です。[証明草稿・固定版](https://github.com/sugish/gross-lattice-crossings/blob/914f6a12cacd709e932bd2a7d80826f69b2f6351/paper/fundamental-cm/draft.md) · [検算手順](paper/fundamental-cm/draft.md#finite-verification-and-review)
 

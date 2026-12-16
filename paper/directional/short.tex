@@ -1,0 +1,172 @@
+\section{The short axes}\label{sec:short}
+
+\begin{proposition}\label{prop:short}
+Let \(p\ge4096\) be prime, and let \(X,Y\) be Gross lattices of
+distinct maximal-order types with \(d<47\) for \(X\).
+Then \(h^+(X,Y)<8p/23\) except for the following ordered pair.
+If \(\left(\frac{p}{23}\right)=-1\), there are exactly two types
+with first minimum \(23\). Take \(X\) to be the one with the larger
+second minimum and \(Y\) the other. Then
+\[
+ h^+(X,Y)=\frac{8p+t^2}{23},\qquad
+ 1\le t\le11,\qquad t^2\equiv-8p\pmod{23}.
+\]
+At this norm the primitive counts in \(X,Y\), including both signs,
+are \(2,0\), respectively. If \(\left(\frac{p}{23}\right)=1\), no type has
+first minimum \(23\).
+\end{proposition}
+
+\begin{proof}
+If \(Y\) has no primitive representation of \(d\), then
+\(h^+(X,Y)\le d<8p/23\). Otherwise let \(v_0\) be such a primitive
+vector in \(Y\). Since \(d^2<4p\), the plane determinant bound
+excludes any vector of norm at most \(d\) independent of \(v_0\).
+Thus the first minimum in \(Y\) is also \(d\), and in each lattice
+the shortest vectors form a single sign pair.
+
+\paragraph{The second minimum detects the direction.}
+We recall the parametrization in \cite[Section~5.1]{recognition}.
+For a Gross Gram matrix \(G\), the matrix \(M=2pG^{-1}\) is even
+integral and positive definite with determinant \(2p\), and
+\(G=\operatorname{adj}(M)\). Conversely every such \(M\) gives
+a Gross lattice. Indeed, the even Clifford correspondence gives an
+order of reduced discriminant \(p\) and the adjugate norm formula
+\cite[Main Theorem~22.1.1, (22.3.18), Lemma~22.3.19]{voight}.
+The algebra is definite and must ramify at a finite prime, which
+can only be \(p\). Since the reduced discriminant of the order
+equals the algebra discriminant, the order is maximal
+\cite[Main Theorem~14.6.1 and Theorem~15.5.5]{voight}.
+
+Extend a shortest vector to a basis, placing it last. Reduction of
+the leading binary block of \(M\), whose determinant is \(G_{33}=d\),
+gives
+\[
+ M=\begin{pmatrix}2a&w&v\\w&2b&u\\v&u&2c\end{pmatrix},
+ \qquad 0\le w\le a\le b,\qquad
+ d=4ab-w^2,\qquad dc=p+au^2-wuv+bv^2 .
+\]
+Here \(\gcd(a,b,w)=1\), since a common prime divisor would divide
+both \(d\) and \(p\). Conversely, for such a block and integral
+\(u,v,c\) satisfying the last equation the leading principal minors
+are \(2a,d,2p>0\), so the construction applies. Write
+\[
+ F(x,y)=bx^2-wxy+ay^2,\qquad
+ \lambda(x,y)=(wu-2bv)x+(wv-2au)y .
+\]
+Expanding the adjugate gives the norm \(N\) in this basis as
+\[
+ dN(x,y,z)=4pF(x,y)+(dz+\lambda(x,y))^2 .
+\]
+In particular every vector off the last axis has norm at least
+\(4p/d>d\), also in the converse construction.
+The minimum of \(F\) away from zero is \(a\), since
+\(F(x,y)\ge a(x^2-|xy|+y^2)\).
+If \(b>a\), the inequality is strict for \(x\ne0\).
+If \(w<a\), it is strict for \(xy\ne0\), so the only
+minimizers are \((0,\pm1)\) and, when \(a=b\), also \((\pm1,0)\).
+Define \(t\) to be the least absolute residue modulo \(d\) of
+\(\lambda(x,y)\), minimized over \(F(x,y)=a\). The next layer
+costs at least \(4p(a+1)/d\). Since \(t^2\le d^2/4<4p\), the second minimum is
+\[
+ e=\frac{4pa+t^2}{d},\qquad 0\le t\le d/2 .
+\]
+Its realizing lift is primitive because the minimizing projected
+vector is primitive. Its absolute inner product with the last basis
+vector is \(t\), so the associated plane has determinant \(4pa\).
+
+Now \(3a^2\le d<47\) gives \(a\le3\) and
+\(de\le12p+46^2/4<p^2\). If \(Y\) represented \(e\),
+Lemma~\ref{lem:plane} would give \(a\ge4\). Thus \(Y\) misses \(e\).
+Below \(e\) the only primitive vectors in \(X\) are the shortest
+sign pair, matched in \(Y\). Hence \(h^+(X,Y)=e\). In particular,
+for a fixed \(p,d\) each possible second minimum occurs in at most
+one type.
+
+\paragraph{Nine candidate blocks.}
+If \(2d>23a\), then
+\(16p(2d-23a)\ge16p>23d^2\), whence
+\(23(4pa+t^2)<8pd\). To have \(e\ge8p/23\) we need only consider
+\(2d\le23a\). For \(1\le a\le3\) and \(0\le w\le a\), take
+\(a\le b\le(23a+2w^2)/(8a)\) and discard nonprimitive triples.
+The resulting list is
+\[
+\begin{array}{c|r|r|r|r|r|r|r|r|r}
+ d&3&4&7&8&11&15&20&23&32\\ \hline
+ a&1&1&1&1&1&2&2&2&3\\
+ b&1&1&2&2&3&2&3&3&3\\
+ w&1&0&1&0&1&1&2&1&2
+\end{array}
+\]
+For \(3,4,7,8,11\) the displayed block is the only reduced primitive
+block of determinant \(d\), even without the candidate restriction.
+For \(15,20,23,32\) the only additional blocks are respectively
+\((a,b,w)=(1,4,1),(1,5,0),(1,6,1),(1,8,0)\).
+Both assertions follow by testing \(a\le\sqrt{d/3}\) and
+\(b=(d+w^2)/(4a)\).
+
+We show that except at \(23\), a candidate block leaves at most one
+possible second minimum among \emph{all} types with first minimum
+\(d\). This contradicts the existence of the distinct \(X,Y\).
+For \(d=3,7,11\), the congruence \(t^2\equiv-4pa\pmod d\)
+fixes \(t\) in the prescribed interval. For \(d=4\), the congruence
+\(p\equiv-u^2-v^2\pmod4\) forces opposite parities, so one of the
+two coordinate vectors has \(\lambda\equiv0\pmod4\) and \(t=0\).
+For \(d=8\), \(u\) is odd and the shortest projected vectors
+\((0,\pm1)\) give \(t=2\).
+
+\paragraph{Determinants \(15,20,32\).}
+The congruence \(p\equiv-au^2+wuv-bv^2\pmod d\) first excludes
+the additional block in each of these cases.
+\begin{itemize}
+\item For \(d=15\) the candidate gives \(p\equiv(u-v)^2\equiv1
+\pmod3\), while the additional block gives
+\(p\equiv-(u+v)^2\equiv-1\pmod3\).
+The shortest projected vectors of the candidate are the two
+coordinate sign pairs. Their residues up to sign are \(A=u-4v\)
+and \(v-4u\equiv-4A\pmod{15}\).
+Here \(A^2\equiv-8p\pmod{15}\), so \(A\) is a unit.
+Multiplication by \(-4\) interchanges the absolute residues
+\(1,4\) and interchanges \(2,7\). These two sets have different
+squares modulo \(15\), so \(p\) fixes which set occurs and hence
+its minimum \(t\).
+\item For \(d=20\) the candidate forces \(v\) odd and gives
+\(p\equiv-2u(u-v)-3v^2\equiv1\pmod4\), while the additional
+block gives \(p\equiv-u^2-5v^2\equiv3\pmod4\).
+The shortest projected vectors are \((0,\pm1)\).
+Their absolute residue \(t\) comes from \(2v-4u\), so
+\(t\in\{2,6,10\}\). The congruence \(t^2\equiv-8p\pmod5\)
+excludes \(10\) and distinguishes the other two.
+\item For \(d=32\) the candidate forces \(u,v\) to have opposite
+parities. By symmetry take \(v\) even. Put \(L=u-3v\). Then
+\[
+ p\equiv-3u^2+2uv-3v^2\equiv-3L^2\pmod{32},
+\]
+since the difference is \(8v(3v-2u)\), divisible by \(32\).
+Thus \(p\equiv5\pmod8\), whereas the additional block gives
+\(p\equiv-u^2-8v^2\equiv7\pmod8\).
+The shortest projected vectors are the two coordinate sign pairs,
+with residues up to sign \(2L\) and \(2v-6u\equiv-6L\pmod{32}\).
+The absolute residue of \(L\) modulo \(16\) is one of \(1,3,5,7\).
+Their squares are distinct modulo \(32\), so \(p\) determines
+both absolute residues and hence \(t\).
+\end{itemize}
+
+\paragraph{The two types at \(23\).}
+Here \(a=1\) or \(2\). In either case the congruence
+\(t^2\equiv-4pa\pmod{23}\) requires
+\(\left(\frac{p}{23}\right)=-1\), since \(2\) is a square
+and \(-1\) is a nonsquare modulo \(23\). It also fixes \(t\)
+in \([1,11]\), so each block gives at most one type.
+Conversely, for such a prime choose \(u\) with
+\(u^2\equiv-p/a\pmod{23}\) for each \(a\), and take
+\[
+ b=6/a,\quad w=1,\quad v=0,\quad c=(p+au^2)/23 .
+\]
+The construction gives both types, distinct since their second
+minima differ by at least \((4p-121)/23>0\).
+Only \(a=2\) gives a second minimum above \(8p/23\).
+For this block \(F=3x^2-xy+2y^2\) has only \((0,\pm1)\) at its
+minimum, and the nearest lift is unique for each sign since \(23\)
+is odd. These lifts give exactly two primitive vectors. The other
+type misses that norm by the plane argument above.
+\end{proof}
