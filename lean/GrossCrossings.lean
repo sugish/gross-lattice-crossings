@@ -114,3 +114,5 @@ import GrossCrossings.Directional.DelayFourth
 import GrossCrossings.Directional.DelayParity
 import GrossCrossings.Directional.SlopeFibres
 import GrossCrossings.Directional.DelayParityCubic
+import GrossCrossings.Directional.JointWindow
+import GrossCrossings.Directional.ShiftCore

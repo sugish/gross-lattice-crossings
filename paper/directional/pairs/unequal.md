@@ -39,6 +39,24 @@ $1.68592401558<h_X/p^{3/4}<C<1.68592401572$.
 It establishes one large value of $h_X$ at this prime. Its construction
 does not require enumerating the other types.
 
+## Can the two extremes occur at the same prime?
+
+Restrict to $(B(p)/p-1/6)\log p<c$ for **any** fixed $c>0$.
+Within this sparse set the gap $\Delta(p)=Cp^{3/4}-U(p)$ can still
+be small. In every large block $(P,2P]$ the number with
+$\Delta(p)\le P^\theta$ is $P^{\theta+3/8-o(1)}$ for
+$7/12<\theta<5/8$. The [joint count](joint-windows.md) gives the
+leading factor relative to the selected primes. At a finer scale,
+[the residue obstruction](unequal-parity.md) raises the lower bound
+on the gap divided by $\sqrt p$ by a factor of $29/8$.
+
+| Question | Argument |
+|---|---|
+| How does the lower bound depend on the slope? | [The residues for each slope](slope-fibres.md) and [the next term](unequal-parity-cubic.md) |
+| How can we count two rare events simultaneously? | [Short intervals around eighth powers](simultaneous-all.md) and [the joint count](joint-windows.md) |
+| Does the distribution survive sparse sampling? | [Comparison over all thresholds](regular-blocks.md) and [large windows](large-window.md) |
+| Which predictions about prime gaps are equivalent? | [One observation](gap-inversion.md) and [several observations](gap-process.md) |
+
 ## Why the exponent changes
 
 When $d_Y<d_X$ the first lead for $Y$ occurs at $d_Y$. If $Y$ also

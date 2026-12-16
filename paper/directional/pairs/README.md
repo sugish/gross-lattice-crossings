@@ -24,6 +24,11 @@ The distance from this upper endpoint is governed, for almost all
 primes, by the primes on either side of a multiple of $p^{1/8}$.
 [Neighboring primes](delay-window.md) · [Recovering a prime gap distribution](gap-inversion.md)
 
+The [two maxima near opposite endpoints](joint-windows.md) can occur
+at the same prime. After selecting primes close to the lower limit
+$1/6$, the [distribution comparison](regular-blocks.md) still recovers
+the prime-gap question for a cutoff fixed within each block.
+
 ## An example of the mechanism
 
 In characteristic $133853$ four types have the same short plane.
