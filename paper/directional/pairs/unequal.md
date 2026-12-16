@@ -192,6 +192,11 @@ simultaneous prime values each candidate needs. Every admissible
 remainder stays below any fixed threshold is $O(P^{1/8}/(\log P)^2)$
 with a threshold-dependent constant.
 
+[Exact equality in the directional bound](delay-residue23.md)
+forces the fourth coefficient for unequal minima up from $37/156$
+to at least $245/156$ in the limit. A finite test gives upper curves
+and equality criteria in any fixed residue class with $p\equiv3\bmod4$.
+
 ## How close can we get without a prime-values hypothesis?
 
 At the transition, [a sieve on a squared error](delay-prime-sieve.md)

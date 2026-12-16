@@ -64,6 +64,8 @@ $p\equiv51\bmod92$, which also suffices for equality at large primes.
 Thus the count with nine factors applies with modulus parameter
 $B=23$ and $c=51$ (take $w\ge1$ and $\tau>0$). For a composite input
 this prescribes the residue alone and does not give an equality of maxima.
+[Fixing the fourth coefficient](delay-residue23.md) reveals a further
+restriction at this residue, excluding both $37/156$ and $89/156$.
 
 The [quadratic sign count](delay-signs.md) handles an unbounded
 number of prescribed local signs.

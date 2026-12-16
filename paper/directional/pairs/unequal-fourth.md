@@ -60,6 +60,10 @@ has a family of actual pairs](delay-cubic-attainment.md#2-fixing-the-fourth-coef
 with prime index and at most twelve prime factors of the reduced
 discriminant. This is a statement about the pair's first excess.
 
+[Restricting the characteristic to a fixed residue class](delay-residue23.md#2-a-finite-test-for-any-fixed-modulus)
+selects a periodic list of candidate labels. At $23B(p)=8p+121$
+the first remaining label is $(1,12)$.
+
 **Formal verification.** [DelayFourth.lean](../../../lean/GrossCrossings/Directional/DelayFourth.lean)
 proves the two progressions, their uniqueness and separation,
 finiteness below any bound, the rounding identities in Section 1,

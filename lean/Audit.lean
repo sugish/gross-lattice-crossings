@@ -824,6 +824,12 @@ run_cmd
                 ``GrossCrossings.Directional.DelayProgression.primitive_step,
                 ``GrossCrossings.Directional.DelayProgression.forced_square,
                 ``GrossCrossings.Directional.DelayProgression.interval_count,
+                ``GrossCrossings.Directional.DelayResidue23.cases_mod,
+                ``GrossCrossings.Directional.DelayResidue23.cases_int,
+                ``GrossCrossings.Directional.DelayResidue23.sharp_residue,
+                ``GrossCrossings.Directional.DelayResidue23.sharp_exclusions,
+                ``GrossCrossings.Directional.DelayResidue23.sharp_quartic,
+                ``GrossCrossings.Directional.DelayResidue23.sharp_quartic_residue,
                 ``GrossCrossings.LocalClassification.all_places] do
     let deps ← collectAxioms decl
     let unexpected := deps.filter fun n => !permitted.contains n

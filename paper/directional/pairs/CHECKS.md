@@ -35,6 +35,13 @@ These scripts use explicit failure checks that remain active under
   proves the index congruence, exact interval count, primitivity
   implication and forced square. The analytic estimates in the
   [growing-modulus argument](delay-growing.md) are on paper.
+* [The exact correction and the fourth coefficient](delay-residue23.md)
+  use `python -B -O check_delay_residue23.py` to verify the local tables
+  for 88 residue pairs and both Pocklington certificates. The script
+  bounds $J(p,L)$ for each pair. It does not assume $U(p)=L$.
+  [DelayResidue23](../../../lean/GrossCrossings/Directional/DelayResidue23.lean)
+  proves the coefficient bound from the integer identities and the
+  allowed-label constraints. The exhaustion argument is on paper.
 
 ## The critical scale for unequal minima
 
@@ -176,6 +183,7 @@ python -B -O check_sieve_shells.py
 python -B -O check_cubic_order.py
 python -B -O check_delay_kao.py
 python -B -O check_delay_signs.py
+python -B -O check_delay_residue23.py
 python -B -O check_small_fourth_example.py
 ~~~
 

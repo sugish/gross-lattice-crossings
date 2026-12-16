@@ -68,6 +68,12 @@ and $(Cp^{3/4}-U(p))/p^{7/12}\to0$ simultaneously. At any fixed
 positive multiple of $P^{7/12}$, the count in $(P,2P]$ is of order
 $P^{23/24}/(\log P)^2$ before imposing a slope restriction.
 
+[When the two maxima compete](paper/directional/pairs/delay-residue23.md)
+the exact equality $23B(p)=8p+121$ rules out the first two curves for
+$U(p)$. The fourth coefficient must be at least $245/156$ in the limit,
+a loss of $4/3$. Attaining the integer floor alone still allows
+$37/156$ in the local test. [Lean checks the exclusion](lean/GrossCrossings/Directional/DelayResidue23.lean).
+
 [What survives without Hypothesis H?](paper/directional/pairs/unequal.md#how-close-can-we-get-without-a-prime-values-hypothesis)
 Reaching the cubic coefficient $11/6$ is equivalent to finding primes
 early in a specific family of progressions. This infinitude remains open.
