@@ -222,6 +222,11 @@ and each listed fourth coefficient with at most **twelve**, counted with
 multiplicity. The index stays prime. The [geometric argument](delay-cubic-order.md)
 excludes collisions on the entire competing shell, with no primality
 assumption on the discriminant.
+[Growing residue classes](delay-growing.md) give matching orders for
+a prime upper bound and an almost-prime count in a shrinking window.
+[Prescribing quadratic signs](delay-signs.md) gives a ratio of order
+$(\log\log R)^2$ between opposite patterns in the almost-prime family,
+where $R=P^{1/8}$.
 
 The almost-prime results count actual pairs of orders in a common
 definite rational algebra. At composite reduced discriminant $N$

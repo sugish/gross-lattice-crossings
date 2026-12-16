@@ -80,6 +80,9 @@ Keeping the prime index $r$, the [moving progression argument](delay-cubic-attai
 gives $j=o(r)$ with at most nine prime factors of $X_r-dj$ and
 establishes the first excess using [direct collision exclusion](delay-cubic-order.md).
 This does not supply a prime in the progression.
+See [the growing-modulus estimate](delay-growing.md) and
+[the quadratic bias](delay-signs.md) for unconditional upper bounds
+on prime values and corresponding counts for almost-prime inputs.
 
 ## 2. Conditional counts
 

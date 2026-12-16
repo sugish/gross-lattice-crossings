@@ -816,6 +816,14 @@ run_cmd
                 ``GrossCrossings.Directional.DelayCubicCollision.main_pos,
                 ``GrossCrossings.Directional.DelayCubicCollision.all_shells,
                 ``GrossCrossings.Directional.DelayCubicCollision.no_collision,
+                ``GrossCrossings.Directional.DelayProgression.soluble_iff,
+                ``GrossCrossings.Directional.DelayProgression.period_dvd,
+                ``GrossCrossings.Directional.DelayProgression.solution_iff,
+                ``GrossCrossings.Directional.DelayProgression.progression_iff,
+                ``GrossCrossings.Directional.DelayProgression.positive_step,
+                ``GrossCrossings.Directional.DelayProgression.primitive_step,
+                ``GrossCrossings.Directional.DelayProgression.forced_square,
+                ``GrossCrossings.Directional.DelayProgression.interval_count,
                 ``GrossCrossings.LocalClassification.all_places] do
     let deps ← collectAxioms decl
     let unexpected := deps.filter fun n => !permitted.contains n

@@ -70,6 +70,12 @@ $\gg_{\eta,A}P^{(1+\eta)/8}/(\log P)^2$ such discriminants for
 either choice of $t$. Take the leading terms in $[1.1P,1.9P]$
 and use the prime number theorem in the fixed progression for $r$.
 
+[A shorter window](delay-growing.md) is possible with a weaker
+least-factor requirement. For instance $\eta=0.91$ gives
+$11/6+O(r^{-0.09})$ with at most nine prime factors.
+The proof also allows growing moduli and
+[local quadratic conditions](delay-signs.md).
+
 ## 2. Fixing the fourth coefficient
 
 For each fixed $t,D$ in the [two candidate lists](unequal-fourth.md)

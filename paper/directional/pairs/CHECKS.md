@@ -27,6 +27,14 @@ These scripts use explicit failure checks that remain active under
   below 12. Neither the integration bounds nor these examples prove
   the infinitude of prime values. The [almost-prime conclusions](delay-cubic-attainment.md)
   use sieve theorems on paper.
+* [Progression and sign counts](delay-signs.md#2-where-the-bias-arises)
+  use `python -B -O check_delay_signs.py`. It verifies the image and
+  multiplicities for 2,304 pairs $(r,B)$, then the local factor and
+  its mean for all sign vectors at $B=385,1547,1147,355$.
+  [DelayProgression](../../../lean/GrossCrossings/Directional/DelayProgression.lean)
+  proves the index congruence, exact interval count, primitivity
+  implication and forced square. The analytic estimates in the
+  [growing-modulus argument](delay-growing.md) are on paper.
 
 ## The critical scale for unequal minima
 
@@ -167,6 +175,7 @@ python -B -O check_parity_almost.py
 python -B -O check_sieve_shells.py
 python -B -O check_cubic_order.py
 python -B -O check_delay_kao.py
+python -B -O check_delay_signs.py
 python -B -O check_small_fourth_example.py
 ~~~
 

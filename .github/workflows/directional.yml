@@ -67,5 +67,6 @@ jobs:
           python3 -B -O check_sieve_shells.py
           python3 -B -O check_cubic_order.py
           python3 -B -O check_delay_kao.py
+          python3 -B -O check_delay_signs.py
           python3 -B -O check_small_fourth_example.py
           python3 -B -O check_slope_fibres.py

@@ -74,6 +74,9 @@ early in a specific family of progressions. This infinitude remains open.
 [Allowing almost-prime discriminants](paper/directional/pairs/delay-cubic-attainment.md)
 gives actual pairs with a prime index, at most nine prime factors for the
 cubic coefficient and at most twelve for each fourth coefficient.
+[A quadratic bias](paper/directional/pairs/delay-signs.md) distinguishes
+two opposite sign patterns among the constructed almost primes.
+For prime discriminants the sign count is an upper bound.
 [Six complete shell counts](paper/directional/pairs/sieve-shells.md)
 illustrate the difference between prime and composite discriminants.
 
