@@ -235,3 +235,9 @@ import GrossCrossings.Directional.CrossRough
 import GrossCrossings.Directional.CrossTies
 import GrossCrossings.Directional.CrossReceiver
 import GrossCrossings.Directional.CrossBudget
+import GrossCrossings.Directional.CrossFrequencyExtra
+import GrossCrossings.Directional.CrossDual
+import GrossCrossings.Directional.CrossRowMass
+import GrossCrossings.Directional.CrossDilates
+import GrossCrossings.Directional.CrossBin
+import GrossCrossings.Directional.CrossJacobi

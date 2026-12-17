@@ -151,3 +151,10 @@ $$
 $$
 There are $O(\log P)$ blocks, giving the claim. This does not
 resolve the full bin width of order $P^{-.029}\log P$.
+
+[Poisson summation in both factors](cross-ratio-poisson.md) and
+[cancellation across the rows](cross-upper-poisson.md#5-what-the-saving-removes)
+improve the widths to $P^{-.0292}$ for a common centre and
+$P^{-.0582}$ for a varying centre. Independently, the
+[interval sieve](cross-limit-band.md) bounds entire bins touching
+the low end of the prime labels, yielding the reduced test in §3 there.

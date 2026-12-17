@@ -158,6 +158,11 @@ resultant argument dispenses with colouring.
 [Near-rational additive frequencies](cross-lower.md) can also be
 removed from the unshifted different-row term. Equation (2) gives
 the cost including all mixed terms, in terms of the total energy.
+[Averaging the rational witnesses](cross-lower-extended.md)
+reaches denominator $P^{.2498}$ at residual $1$ for the signed
+off-diagonal estimate. For $U\le P^{.49}$ the bilinear estimate
+alone reaches $P^{.2515}$. The mixed same-row term in the latter
+range remains outside that argument.
 
 ### Which signed sum is bounded?
 
@@ -192,6 +197,7 @@ Each normalization is local to its note.
 | [Pairwise coprime inputs and moduli](cross-rough-sieve.md) | [Sifted mass including primes](cross-cm-rough.md) at least $14.93-o(1)$ | (2) below $222.9049$ by a fixed margin |
 | [Signed projection to large cofactors](cross-upper-tail.md) | Möbius cancellation of all small cofactors and the norm (4) | (2), for example with $C=1.67$ at the stated cutoffs |
 | [Moving endpoints](cross-one-row.md) | Mixed harmonic norm and its optimal limit within the given family | (5) with $C=2.4$ for the 256 specified intervals and suitable smooth weights |
+| [Low prime labels removed](cross-limit-band.md#3-continuing-to-the-quarter-power) | All bins touching $[X^{.75}/2,X^{.924}]$ cost at most $3.531+o(1)$ in mass | (2) with 163.4 on the remaining bins |
 
 Run `python -B -O check_cross_rough.py` for the lower sum
 `14930538 millionths`. The sieve and the distribution estimates
@@ -201,6 +207,36 @@ satisfies the first moments on multiples at every endpoint.
 The cofactor $v=1$ carries the primes. None of the proposed upper
 bounds uses it. In particular, a first moment that **includes** this
 cofactor is insufficient to prove that it has positive mass.
+
+### Cancellation in the cofactor comparison
+
+For the original positive bins start with
+[Poisson summation in both factors](cross-ratio-poisson.md) and
+then [combine the rows before squaring](cross-upper-poisson.md).
+For coprime moduli the difference of two Jacobi grids has a single
+character on the product modulus. Burgess then gives cancellation
+unless both moduli are squares. After counting exceptional pairs
+and restoring the moving bins, all nonzero first frequencies of
+the **smooth majorant** cost $O(\delta P^{-.006})$ in normalized
+squared norm. Returning to the rounded entries still loses
+$P^{.000125+o(1)}$ over the desired scale. This calculation drops
+the restrictions on the two factors using positivity.
+
+A second route compares [two sums of composite pairs](cross-right-dilates.md#4-calibrating-a-prime-cutoff-for-a-power-saving).
+Their normalized difference recovers the prime mass $d_1$ to
+a power-saving error. The part depending on the particular first
+entry is controlled. A positive lower bound for the common part
+is open. In [the row partition](cross-right-columns.md) an upper
+and lower sieve can also be made close by varying the cutoff.
+This gives no strict gap in the required direction.
+
+From this directory run `python -B -O check_cross_bins.py` and
+`python -B -O check_cross_phases.py`. The first checks the
+interval costs and remaining margins with rational arithmetic.
+The second checks 18,754 Gauss completions, 41,055 translations
+and 19,233 pairs on the Jacobi grids by exact integer arithmetic.
+For the finite identities verified in Lean see
+[the audit index](../../../lean/README.md#correlations-between-rows).
 
 ### Large conductors
 

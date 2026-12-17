@@ -46,6 +46,22 @@ two lower bounds and the prime threshold from explicit inequalities.
 The prime supply for the example, the sieve, the limiting cost
 approximation and the signed errors remain paper inputs.
 
+[CrossFrequencyExtra](GrossCrossings/Directional/CrossFrequencyExtra.lean)
+checks the integer identities and exponents for the extended rational
+frequencies. In [the cofactor comparison](../paper/directional/pairs/CHECKS.md#cancellation-in-the-cofactor-comparison),
+[CrossDual](GrossCrossings/Directional/CrossDual.lean) proves the
+Kloosterman product rule for coprime coefficient pairs and the
+full-period second moment.
+[CrossJacobi](GrossCrossings/Directional/CrossJacobi.lean) identifies
+the signed difference of two Jacobi grids, including nonunits.
+[CrossBin](GrossCrossings/Directional/CrossBin.lean) checks the
+exponents and the last inequality for the rounded entries.
+[CrossRowMass](GrossCrossings/Directional/CrossRowMass.lean) and
+[CrossDilates](GrossCrossings/Directional/CrossDilates.lean) check
+the finite row-group inequalities, Möbius expansion and the prime
+correction with explicit error inputs. Poisson summation, Burgess,
+the sieves and the limiting estimates are outside these proofs.
+
 ### Large conductors
 
 For the [signed reduction](../paper/directional/pairs/high-conductors.md),

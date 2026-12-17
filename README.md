@@ -90,6 +90,9 @@ the refined row choice, to coprime moduli and at most one common
 neighbour in the actual inputs.
 [A two-way split](paper/directional/pairs/cross-count-local.md#5-removing-all-same-row-terms-after-a-split)
 removes the same-row contributions even at balance.
+In a [separate test on composite pairs](paper/directional/pairs/CHECKS.md#cancellation-in-the-cofactor-comparison),
+a product of Jacobi symbols gives cancellation across rows for a
+smooth upper bound. A loss remains when returning to the rounded inputs.
 [The current lower bound](paper/directional/pairs/cross-right.md)
 for the signed sum is $-12.8111 B_P$. The
 [effect of ties](paper/directional/pairs/CHECKS.md#which-signed-sum-is-bounded)
