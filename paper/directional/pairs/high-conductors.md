@@ -64,7 +64,7 @@ part if the selections do not respect conjugation.
      differ between families.
 
 6. In the Mellin representation of what is left, remove one
-   [interval of heights](high-right-low.md) of length $O(P^{0.018})$
+   [interval of heights](high-right-energy.md) of length $O(P^{0.023})$
    at any position per row and block. This step uses all remaining
    characters. The real height in this integral is distinct from the
    integer Poisson frequency $t$ in step 4.
@@ -117,6 +117,7 @@ $0.049+0.000125+0.0001-0.3745/2+(0.374475-0.125275)/2=-0.013425$.
 This bounds the intersection of steps 4 and 5.
 
 For step 6 first apply [the short Mellin bound](high-right-low.md)
+with its [multiplicative energy refinement](high-right-energy.md)
 to the remaining characters with the entire Poisson expansion.
 Subtract the contribution from the frequencies deleted in step 4.
 Each such term of the completed input is supported on an interval
@@ -132,10 +133,14 @@ $\sum_\chi|B_\chi|^2\ll P^{o(1)}$ by orthogonality. Cauchy in the
 characters and the length of the height interval now give relative
 exponent at most
 $$
- 0.049+0.000125-0.3745/2+0.018+0.1246/2=-0.057825
+ 0.049+0.000125-0.3745/2+0.023+0.1246/2=-0.052825
 $$
 before subpower losses. The finitely many rectangles and logarithmic
 number of dyadic blocks preserve a fixed saving. This completes the proof.
+
+The available interval in step 6 is short compared with the natural
+Mellin scale $P^{0.250125}$. Summing its bound over a cover of that
+scale loses the saving.
 
 ## Where a sign is still needed
 
@@ -149,4 +154,35 @@ persists when the entire Mellin integral is kept signed but absolute
 values are taken between sufficiently small groups. Its coefficients
 are chosen signs, so it does not resolve the signed prime test.
 
-[Reproduction and Lean scope](CHECKS.md#large-conductors)
+## Other ways to isolate the remaining problem
+
+* **Count primes directly.** At multiplier one,
+  [the prime projection](high-lower-square.md) handles all nonprincipal
+  characters with $g\le P^{0.3328}$. The
+  [prime count after grouping higher characters](high-prime-packets.md)
+  has principal term $(1+o(1))B_P$. Bounding the rest from below with
+  a fixed margin above $-B_P$ would suffice for primes. Its cutoff
+  and its weights differ from those of $F_{\rm high}$.
+* **Use additive characters.** First remove the zero mode and
+  [whole small denominators](high-delay-additive.md#3-a-second-cutoff-by-reduced-denominator).
+  On the remaining modes use the initial cutoff on that page,
+  [the nonstationary extension](high-top-additive.md) and then
+  [the estimate near rational points](high-top-major.md). This leaves
+  $b\bmod q$ with $q/(b,q)>P^{0.3745}$ and
+  $|kb-aq|>P^{0.250125}/200$ for all coprime $a,k$ with
+  $1\le k\le P^{0.041}$. This alternative expansion estimates the
+  same signed test. Its exclusions have not been combined with
+  steps 3–6 above.
+* **Keep the original rows in a second moment.**
+  [Repeated neighbours](high-delay-rectangles.md) bound all the
+  rectangles inside one row and give two choices for Cauchy.
+  If $U\le P^{0.49965}$ the shorter-side version discards the entire
+  same-row term. Correlations between distinct rows remain.
+* **Test the signed factorization coefficient itself.**
+  [The residue-moment criterion](high-limit-moment.md) would suffice
+  with a square-root estimate at any fixed moment above $4004/1999$.
+  This is an open sufficient condition. The sharpness examples there
+  concern less structured coefficients.
+
+[What changes when the congruence or the sequence varies](high-comparisons.md)
+ · [Reproduction and Lean scope](CHECKS.md#large-conductors)

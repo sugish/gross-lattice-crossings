@@ -136,6 +136,21 @@ below 11.8908 and final constant 12.817 by rational arithmetic.
 For the division between formal and analytic arguments see the
 [Lean guide](../../../lean/README.md#large-conductors).
 
+For the [additive expansion](high-top-major.md#4-reproducing-two-finite-checks)
+and [divisor-test counterexample](high-cm-switch.md), run
+
+```sh
+python -B high-top-check.py
+python -B -O high-cm-switch-check.py
+```
+
+Keep assertions enabled for the first script. It checks 7,043 Gauss
+sum squares and 15,140 frequency tuples. The second checks the rational
+capacity bounds and an example with prime change $-2$, total change
+zero and two nonzero divisor discrepancies, $-1$ at 3287 and $+1$
+at 3289. See [the comparison guide](high-comparisons.md) for what
+changes in the examples and in the multiplier averages.
+
 ### Limits of the divisor tests
 
 For limits on deductions from Type I, read the

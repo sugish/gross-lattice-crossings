@@ -215,3 +215,9 @@ import GrossCrossings.Directional.HighPacket
 import GrossCrossings.Directional.HighKernel
 import GrossCrossings.Directional.HighCredit
 import GrossCrossings.Directional.HighOverlap
+import GrossCrossings.Directional.HighMellin
+import GrossCrossings.Directional.HighMajor
+import GrossCrossings.Directional.HighRotation
+import GrossCrossings.Directional.HighPooled
+import GrossCrossings.Directional.HighPrime
+import GrossCrossings.Directional.HighEnergy

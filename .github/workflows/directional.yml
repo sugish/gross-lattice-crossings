@@ -85,4 +85,6 @@ jobs:
           python3 -B -O high-lower-check.py
           python3 -B -O high-upper-credit.py
           python3 -B -O check_high_kernel.py
+          python3 -B high-top-check.py
+          python3 -B -O high-cm-switch-check.py
           python3 -B -O check_strip_cubic.py

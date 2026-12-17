@@ -26,6 +26,20 @@ comparison with its stated error budget.
 The mean squares of character sums, Burgess shifts, Poisson and
 Selberg estimates are paper inputs. The target inequality remains open.
 
+[HighMellin](GrossCrossings/Directional/HighMellin.lean) and
+[HighEnergy](GrossCrossings/Directional/HighEnergy.lean)
+check the moment exponents, including the extension to height bands
+of length $P^{0.023}$ and the overlap in the simultaneous reduction.
+[HighMajor](GrossCrossings/Directional/HighMajor.lean) checks the
+four ranges of the alternative additive estimate.
+[HighPrime](GrossCrossings/Directional/HighPrime.lean) checks
+exponents in the direct prime argument and the square-multiplier bound.
+[HighRotation](GrossCrossings/Directional/HighRotation.lean) and
+[HighPooled](GrossCrossings/Directional/HighPooled.lean) check the
+spacing and moment exponents and finite divisor identities for the
+[comparison problems](../paper/directional/pairs/high-comparisons.md).
+The character estimates and duality arguments are on paper.
+
 [HighCollision](GrossCrossings/Directional/HighCollision.lean)
 checks the fixed-pair collision count used in the short-interval mean square.
 [HighDivisor](GrossCrossings/Directional/HighDivisor.lean)

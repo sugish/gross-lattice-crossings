@@ -28,7 +28,14 @@ For example, in the signed test one may take $f\asymp P^{0.1256}$,
 $K\asymp P^{0.0623}$, or near equal factors $f\asymp P^{0.2498}$,
 $K\asymp P^{0.0415}$. Unions of sizes $P^{0.1879+o(1)}$ and
 $P^{0.2913+o(1)}$, respectively, are available **before** the high
-conductor restriction. Only the high part is charged here. The estimate
+conductor restriction. Only the high part is charged here.
+A common translate retains a $1-o(1)$ fraction above the cutoff:
+by the [local decomposition](strip-balanced-characters.md#4-the-conductor-of-the-square),
+at most $P^{0.3745+o(1)}$ characters lie below or at the cutoff,
+so the expected lost fraction for a uniform translate is
+$P^{-0.1255+o(1)}$ or smaller. This is a size assertion and does
+not say which translates carry the largest contribution.
+The estimate
 does not apply to arbitrary sets of those sizes.
 
 ## 1. A nonnegative kernel
