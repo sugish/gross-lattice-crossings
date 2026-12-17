@@ -63,6 +63,22 @@ checks the phase split, both congruences, the paired phase,
 and preliminary exponent bounds. These checks do not prove the
 oscillatory estimates or the final summation.
 
+For [the least-prime test](strip-least.md), run
+`python -B -O check_strip_least.py` here. This compares the direct
+divisor sum with the factorization sum and its upper tail on every
+one of the 182,015 composite integers up to 200,000 for each cutoff.
+For $47/125$, 19,639 summands have the same least prime on both
+sides. The triple region contains 16 cubes, 186 products of two
+distinct primes with one repeated, and 364 squarefree triples.
+The auxiliary cutoff $2/5$ also tests ten integral thresholds.
+[StripLeast](../../../lean/GrossCrossings/Directional/StripLeast.lean)
+proves the truncated Möbius pairing, the upper crossing criterion
+and its sign. [StripLeastLoss](../../../lean/GrossCrossings/Directional/StripLeastLoss.lean)
+checks the reciprocal bound and loss arithmetic at $0.376$ and
+$0.3759$. The integral and the estimates for [small least primes](strip-least-small.md)
+and [fixed rectangles](strip-least-boxes.md) are on paper.
+The required one-sided estimate at unbounded scales is open.
+
 The [row supply](strip-balanced-supply.md),
 [comparison](strip-balanced-model.md), [low range](strip-balanced-i.md)
 and [constant rounding mode](strip-typei-zero.md) are paper proofs.

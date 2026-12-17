@@ -220,7 +220,10 @@ of requiring $(Z_p-1/6)\log p<c$.
 For the optimal square-root coefficient, a
 [direct reduction](strip-balanced.md) shows that a bilinear estimate
 on balanced products would suffice. The [rounded divisor sums](strip-typei-nonzero.md)
-are controlled through exponent $0.376$. The prime counts above do
+are controlled through exponent $0.376$. Alternatively, it is enough
+to prove a lower bound for [one signed sum](strip-least.md), which
+can be tested on [fixed rectangles of rough factors](strip-least-boxes.md).
+The prime counts above do
 not require the remaining bilinear estimate. See also the exact [lower](strip-balanced-transfer.md#5-the-optimal-constant-under-the-original-fm-hypotheses)
 and [upper](strip-balanced-upper.md) constants for the corresponding
 general sieve under the Ford–Maynard hypotheses.

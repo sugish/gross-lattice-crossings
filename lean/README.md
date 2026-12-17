@@ -4,6 +4,15 @@ This package verifies the exact first crossings in Proposition 6.1, the local cl
 
 ## Directional first differences
 
+[StripLeast](GrossCrossings/Directional/StripLeast.lean) pairs terms
+of the truncated Möbius sum and identifies the three primes and
+the sign of a term crossing the upper cutoff.
+[StripLeastLoss](GrossCrossings/Directional/StripLeastLoss.lean) checks
+the reciprocal inequality and the numerical margins in the
+[one-sided test](../paper/directional/pairs/strip-least.md). The integral,
+sieve estimates and passage to primes are on paper. The required
+signed estimate remains open.
+
 [StripHarmonic](GrossCrossings/Directional/StripHarmonic.lean) proves
 the phase identities and several exponent bounds in the
 [nonconstant rounding calculation](../paper/directional/pairs/strip-harmonic.md).

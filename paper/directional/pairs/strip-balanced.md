@@ -11,7 +11,10 @@ exponent $0.5749875$. This note concerns the gap to $1/2$.
 is proved. The [maximal divisor estimate](strip-typei-nonzero.md)
 includes every rounding mode and all positive moduli through
 $(2P)^{0.376}$. It leaves the balanced product estimate (B)
-as a sufficient hypothesis. We have no proof of (B).
+as a sufficient hypothesis. A [single signed sum](strip-least.md)
+also suffices, with a [finite list of fixed logarithmic boxes](strip-least-boxes.md)
+if the cutoff is lowered to $0.3759$. Neither the required lower bound on
+the signed sum nor (B) has been proved.
 This endpoint is above the necessary starting exponent
 $0.375375$ in Section 4.
 
