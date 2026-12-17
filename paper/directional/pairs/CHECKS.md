@@ -98,6 +98,18 @@ periods and four exponent calculations exactly. Its 30,750 complete-sum
 tests use binary64 arithmetic without a certified roundoff bound.
 They include repeated characters and serve as a numerical diagnostic.
 
+For limits on deductions from Type I, read the
+[Liouville example](strip-least-parity.md), the
+[localized construction](strip-least-switch.md) with its
+[semiprime supply](strip-least-products.md), and the
+[support lower bound](strip-support.md).
+[StripSwitch](../../../lean/GrossCrossings/Directional/StripSwitch.lean)
+proves the finite transport identities, the divisibility and orientation
+arguments, preservation on products of at least three factors and the
+cell-length condition in the all-interval approach. The short-interval
+prime estimates, existence of the redistribution, random thinning
+and optimal size bounds are paper arguments.
+
 The [row supply](strip-balanced-supply.md),
 [comparison](strip-balanced-model.md), [low range](strip-balanced-i.md)
 and [constant rounding mode](strip-typei-zero.md) are paper proofs.

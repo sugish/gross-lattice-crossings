@@ -78,7 +78,10 @@ The optimal coefficient at scale $\sqrt p$ is still open.
 now reaches exponent $0.376$. A [balanced product estimate](paper/directional/pairs/strip-balanced.md)
 would suffice to reach the square-root coefficient. It would even
 suffice to bound [one signed sum from below](paper/directional/pairs/strip-least.md#4-two-ways-to-isolate-the-remaining-estimate)
-on an unbounded sequence of scales. We also determine the [lower](paper/directional/pairs/strip-balanced-transfer.md#5-the-optimal-constant-under-the-original-fm-hypotheses)
+on an unbounded sequence of scales.
+[Why a missing band matters](paper/directional/pairs/strip-least-switch.md)
+explains how all the prime mass could escape the divisor tests
+in a comparison sequence. We also determine the [lower](paper/directional/pairs/strip-balanced-transfer.md#5-the-optimal-constant-under-the-original-fm-hypotheses)
 and [upper](paper/directional/pairs/strip-balanced-upper.md) constants
 in a region of the Ford–Maynard sieve problem.
 [Verification guide](paper/directional/pairs/CHECKS.md#primes-below-the-transition)

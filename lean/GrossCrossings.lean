@@ -204,3 +204,4 @@ import GrossCrossings.Directional.StripHarmonic
 import GrossCrossings.Directional.StripLeast
 import GrossCrossings.Directional.StripLeastLoss
 import GrossCrossings.Directional.StripConductor
+import GrossCrossings.Directional.StripSwitch

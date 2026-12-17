@@ -4,6 +4,14 @@ This package verifies the exact first crossings in Proposition 6.1, the local cl
 
 ## Directional first differences
 
+[StripSwitch](GrossCrossings/Directional/StripSwitch.lean) proves
+the changes of finite weighted tests under transport, both
+orientations of a semiprime, preservation on triple products and
+eventual support restrictions for the
+[prime-mass construction](../paper/directional/pairs/strip-least-switch.md).
+The existence of enough semiprimes and the probabilistic estimates
+are on paper.
+
 [StripConductor](GrossCrossings/Directional/StripConductor.lean)
 checks the powers of $P$ and thresholds in the
 [conductor estimate](../paper/directional/pairs/strip-balanced-characters.md#4-the-conductor-of-the-square).

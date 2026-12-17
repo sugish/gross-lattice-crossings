@@ -159,11 +159,13 @@ This proves the implication.
 
 The support size of $a_n$ is at most
 $R^{5-3\eta+o(1)}=P^{\sigma+o(1)}$, $\sigma=0.624625$.
-In (B) a starting exponent below $1-\sigma=0.375375$ is impossible
+In (B) a starting exponent at or below $1-\sigma=0.375375$ is impossible
 for this model. This extends the [dense comparison obstruction](unequal-prime-routes.md#a-support-obstruction-to-a-dense-type-ii-comparison)
 to the actual moving windows.
 
-Indeed choose $0.37<z<0.375375$ above the proposed starting
+The [column and sign argument](strip-support.md) includes equality
+and gives a quantitative lower bound for the discrepancy. Here is a
+shorter proof for a strict inequality. Choose $0.37<z<0.375375$ above the proposed starting
 exponent and take $u$ odd in $[P^z,2P^z]$. The total mass
 $\sum_{u,v} b_{uv}$ on these rows is $\gg P$, since for each $u$
 there is one allowed class of $v$ modulo four and $Y_r/u$
@@ -176,6 +178,13 @@ mass is $O(P^{\sigma+z+o(1)})=o(P)$. The surviving indicator
 coefficients annihilate $a$ but retain $\gg P$ of $b$, a
 contradiction. This argument only excludes the indicated
 uniformity in arbitrary coefficients.
+
+Even above the support threshold, Type I alone has a separate
+limitation. The [prime-mass construction](strip-least-switch.md)
+preserves the comparison on every nontrivial tested divisor and on
+triples, yet has no primes. It can place every changed composite
+in one prescribed semiprime band. This is a statement about
+restricted tests. The original $U(p)$ remains outside this construction.
 
 ## 5. What is optimal, and what is open?
 

@@ -894,6 +894,19 @@ run_cmd
                 ``GrossCrossings.Directional.StripConductor.saving,
                 ``GrossCrossings.Directional.StripConductor.concrete,
                 ``GrossCrossings.Directional.StripConductor.cost_negative_iff,
+                ``GrossCrossings.Directional.StripSwitch.divisors,
+                ``GrossCrossings.Directional.StripSwitch.smaller_factor,
+                ``GrossCrossings.Directional.StripSwitch.unchanged,
+                ``GrossCrossings.Directional.StripSwitch.typeI,
+                ``GrossCrossings.Directional.StripSwitch.typeII,
+                ``GrossCrossings.Directional.StripSwitch.test_change,
+                ``GrossCrossings.Directional.StripSwitch.cell_mass,
+                ``GrossCrossings.Directional.StripSwitch.prime_mass,
+                ``GrossCrossings.Directional.StripSwitch.cell_width,
+                ``GrossCrossings.Directional.StripSwitch.orientations,
+                ``GrossCrossings.Directional.StripSwitch.triples,
+                ``GrossCrossings.Directional.StripSwitch.eventual_typeI,
+                ``GrossCrossings.Directional.StripSwitch.eventual_typeII,
                 ``GrossCrossings.LocalClassification.all_places] do
     let deps ← collectAxioms decl
     let unexpected := deps.filter fun n => !permitted.contains n

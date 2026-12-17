@@ -188,5 +188,12 @@ The lower bound on $F$ remains open.
 A fixed list of rectangles still requires estimates at unbounded
 scales.
 
+**Why are products of two primes important?**
+The [redistribution example](strip-least-switch.md) changes
+the comparison weights only on primes and selected products of
+two primes. It has $M=0$, the triple term vanishes and $S=-B_P$.
+Thus the required signed estimate must use more about the original
+rows than these two controls.
+
 See the [verification guide](CHECKS.md#the-square-root-scale) for
 the finite checks and the exact scope of the Lean statements.
