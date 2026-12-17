@@ -24,6 +24,17 @@ the exponents in the hybrid character estimate. The maximal mean
 square and the analytic large-values estimates are proved or invoked
 in [the notes](../paper/directional/pairs/CHECKS.md#signed-comparisons).
 
+[CrossLocal](GrossCrossings/Directional/CrossLocal.lean) checks
+finite collisions and the quadratic and Pell identities used for
+the two masks. [CrossFrequency](GrossCrossings/Directional/CrossFrequency.lean)
+checks the finite reductions and exponents for near-rational frequencies.
+[CrossCMPrime](GrossCrossings/Directional/CrossCMPrime.lean),
+[CrossWeightedPrime](GrossCrossings/Directional/CrossWeightedPrime.lean)
+and [CrossRough](GrossCrossings/Directional/CrossRough.lean) check finite
+implications for [tests on composites](../paper/directional/pairs/CHECKS.md#tests-using-only-composites).
+The first moments and the sieve are paper arguments. The proposed
+second-moment bounds are open.
+
 ### Large conductors
 
 For the [signed reduction](../paper/directional/pairs/high-conductors.md),

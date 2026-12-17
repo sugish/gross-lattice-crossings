@@ -129,6 +129,12 @@ identifies the finite identities. Prime distribution, sieve estimates,
 asymptotic counts and the remaining signed inequality are outside
 these Lean checks.
 
+The [local count and two masks](cross-count-local.md#5-removing-all-same-row-terms-after-a-split)
+give a separate way to remove all same-row terms **throughout**
+the balanced range, including the endpoint. Section 7 localizes the
+remaining tests using matching labels. One has to pay for the labels.
+Estimates in the unmasked version need not hold after splitting.
+
 ### Signed comparisons
 
 * [Moving bands](cross-bdh.md) keeps the square in the Type I
@@ -145,6 +151,29 @@ these Lean checks.
   with exponent $0.0273$ throughout or $0.02765$ in the signed range.
   These are single bands. Adding the bounds over all bands does not
   give a saving.
+
+[Near-rational additive frequencies](cross-lower.md) can also be
+removed from the unshifted different-row term. Equation (2) gives
+the cost including all mixed terms, in terms of the total energy.
+
+### Tests using only composites
+
+The original high-conductor inequality is sufficient for prime inputs.
+The following are **alternative** sufficient conditions for the same
+prime supply. The upper bounds in the last column remain open.
+Each normalization is local to its note.
+
+| Inputs to inspect | What is already proved | Upper bound still needed |
+| --- | --- | --- |
+| [Prime columns with a shared cofactor](cross-cm-prime.md) | First moment with the endpoint correction, prime powers removed | (2) with a fixed gap |
+| [Weighted columns](cross-weighted-prime.md) | First moment on multiples and the harmonic norm of the Selberg weight | (1) below 9998 by a fixed margin |
+| [Distinct rows](cross-distinct.md) | First moment $12+o(1)$ and the negligible cost of the four exclusions | (2) strictly below $144/5$ by a fixed margin |
+| [Pairwise coprime inputs and moduli](cross-rough-sieve.md) | Sifted mass including primes at least $13.32\log3-o(1)$ | (2) below $(13.32\log3)^2$ by a fixed margin |
+| [Signed projection to large cofactors](cross-upper-tail.md) | Möbius cancellation of all small cofactors and the norm (4) | (2), for example with $C=1.67$ at the stated cutoffs |
+
+The cofactor $v=1$ carries the primes. None of the proposed upper
+bounds uses it. In particular, a first moment that **includes** this
+cofactor is insufficient to prove that it has positive mass.
 
 ### Large conductors
 

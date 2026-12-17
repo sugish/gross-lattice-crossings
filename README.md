@@ -87,7 +87,12 @@ removes structured families and selected dual frequencies together.
 [Correlations between different rows](paper/directional/pairs/CHECKS.md#correlations-between-rows)
 reduce, for $U\le P^{0.404}$ with the shorter factor shared and
 the refined row choice, to coprime moduli and at most one common
-neighbour in the actual inputs. The one-sided inequality is still open.
+neighbour in the actual inputs.
+[A two-way split](paper/directional/pairs/cross-count-local.md#5-removing-all-same-row-terms-after-a-split)
+removes the same-row contributions even at balance.
+The one-sided inequality and the upper bounds in the
+[alternative tests using only composites](paper/directional/pairs/CHECKS.md#tests-using-only-composites)
+are still open.
 [Why a missing band matters](paper/directional/pairs/strip-least-switch.md)
 explains how all the prime mass could escape the divisor tests
 in a comparison sequence. We also determine the [lower](paper/directional/pairs/strip-balanced-transfer.md#5-the-optimal-constant-under-the-original-fm-hypotheses)

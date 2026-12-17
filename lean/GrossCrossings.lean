@@ -227,3 +227,8 @@ import GrossCrossings.Directional.CrossCollisions
 import GrossCrossings.Directional.CrossColour
 import GrossCrossings.Directional.CrossHybrid
 import GrossCrossings.Directional.CrossBands
+import GrossCrossings.Directional.CrossCMPrime
+import GrossCrossings.Directional.CrossWeightedPrime
+import GrossCrossings.Directional.CrossFrequency
+import GrossCrossings.Directional.CrossLocal
+import GrossCrossings.Directional.CrossRough
