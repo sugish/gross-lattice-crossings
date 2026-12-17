@@ -107,6 +107,11 @@ $1199/3200=0.3746875$. At $0.3745$ the saving for the added range
 is $3/16000$ before subpower losses. The character average and
 the extension to the actual signed test are paper arguments.
 
+For the [individual modulus bound and factor deletion](high-count.md),
+run `python -B -O check_high_count.py`. The 687,225 congruence tests
+include 25,823 with noncoprime `g` and `f`. They test the arithmetic
+reduction in (2). The sum estimates and the passage to (6) are on paper.
+
 For limits on deductions from Type I, read the
 [Liouville example](strip-least-parity.md), the
 [localized construction](strip-least-switch.md) with its

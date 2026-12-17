@@ -910,6 +910,21 @@ run_cmd
                 ``GrossCrossings.Directional.StripShift.expansion,
                 ``GrossCrossings.Directional.StripShift.shift_cutoff,
                 ``GrossCrossings.Directional.StripShift.bracket,
+                ``GrossCrossings.Directional.HighCollision.step_facts,
+                ``GrossCrossings.Directional.HighCollision.shift_dvd,
+                ``GrossCrossings.Directional.HighCollision.one_class,
+                ``GrossCrossings.Directional.HighCollision.count_exact,
+                ``GrossCrossings.Directional.HighCollision.count,
+                ``GrossCrossings.Directional.HighCollision.count_boxes,
+                ``GrossCrossings.Directional.HighDivisor.divisor_sum,
+                ``GrossCrossings.Directional.HighDivisor.wave_norm,
+                ``GrossCrossings.Directional.HighDivisor.first_difference,
+                ``GrossCrossings.Directional.HighDivisor.differencing,
+                ``GrossCrossings.Directional.HighDivisor.mean_square,
+                ``GrossCrossings.Directional.HighDivisor.reduce_row,
+                ``GrossCrossings.Directional.HighDivisor.residue,
+                ``GrossCrossings.Directional.HighDivisor.period_sum,
+                ``GrossCrossings.Directional.HighDivisor.period_mean_square,
                 ``GrossCrossings.LocalClassification.all_places] do
     let deps ← collectAxioms decl
     let unexpected := deps.filter fun n => !permitted.contains n

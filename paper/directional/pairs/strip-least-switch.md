@@ -173,7 +173,7 @@ $$
 $$
 Thus the error still saves a power for coefficients bounded by
 $P^{o(1)}$, for instance any fixed power of the divisor function.
-Restricting the smaller index to any subset costs nothing. In
+Restricting the $u$ index to any subset costs nothing. In
 particular **when $u$ avoids the chosen set of smaller primes** the same estimate
 holds with $b$ in place of $\bar a$. On that range
 $\bar a_{uv}=b_{uv}$ term by term, since a changed composite has

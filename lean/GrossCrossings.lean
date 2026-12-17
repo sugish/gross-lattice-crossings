@@ -206,3 +206,5 @@ import GrossCrossings.Directional.StripLeastLoss
 import GrossCrossings.Directional.StripConductor
 import GrossCrossings.Directional.StripSwitch
 import GrossCrossings.Directional.StripShift
+import GrossCrossings.Directional.HighCollision
+import GrossCrossings.Directional.HighDivisor

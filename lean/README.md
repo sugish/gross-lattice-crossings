@@ -4,6 +4,13 @@ This package verifies the exact first crossings in Proposition 6.1, the local cl
 
 ## Directional first differences
 
+[HighCollision](GrossCrossings/Directional/HighCollision.lean)
+checks the fixed-pair collision count used in the short-interval mean square.
+[HighDivisor](GrossCrossings/Directional/HighDivisor.lean)
+checks the row congruence reduction, differencing and grouping by product
+in the [individual modulus estimate](../paper/directional/pairs/high-count.md).
+The geometric sum estimate and the smooth weights are analytic inputs.
+
 [StripShift](GrossCrossings/Directional/StripShift.lean)
 checks the exponent expansion, strict threshold and margin
 in the [shifted-interval mean square](../paper/directional/pairs/strip-character-shift.md).

@@ -25,6 +25,9 @@ of squarefreeness is needed. This is a bilinear estimate for short
 factor intervals covering a whole block. It does not give a
 pointwise bound for each interval separately.
 
+See the [fixed-pair collision bound in Lean](../../../lean/GrossCrossings/Directional/HighCollision.lean)
+and the [separate estimate for selected divisors](high-count.md#3-deleting-factors-from-the-actual-large-conductor-sum).
+
 ## 1. A mean square over the positions of the short intervals
 
 Set
