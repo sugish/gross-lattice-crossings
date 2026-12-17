@@ -98,6 +98,15 @@ periods and four exponent calculations exactly. Its 30,750 complete-sum
 tests use binary64 arithmetic without a certified roundoff bound.
 They include repeated characters and serve as a numerical diagnostic.
 
+For the [mean square over interval positions](strip-character-shift.md),
+run `python -B -O check_strip_shift.py`. The integer checks include
+1,008 blocks, both signs of the shift, prime powers, and the diagonal
+of $ut^2\equiv u't'^2\bmod g$. [StripShift](../../../lean/GrossCrossings/Directional/StripShift.lean)
+checks the exponent expansion and the strict upper endpoint
+$1199/3200=0.3746875$. At $0.3745$ the saving for the added range
+is $3/16000$ before subpower losses. The character average and
+the extension to the actual signed test are paper arguments.
+
 For limits on deductions from Type I, read the
 [Liouville example](strip-least-parity.md), the
 [localized construction](strip-least-switch.md) with its

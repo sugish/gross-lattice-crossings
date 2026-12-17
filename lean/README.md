@@ -4,6 +4,11 @@ This package verifies the exact first crossings in Proposition 6.1, the local cl
 
 ## Directional first differences
 
+[StripShift](GrossCrossings/Directional/StripShift.lean)
+checks the exponent expansion, strict threshold and margin
+in the [shifted-interval mean square](../paper/directional/pairs/strip-character-shift.md).
+The character estimates and the summation over intervals are on paper.
+
 [StripSwitch](GrossCrossings/Directional/StripSwitch.lean) proves
 the changes of finite weighted tests under transport, both
 orientations of a semiprime, preservation on triple products and

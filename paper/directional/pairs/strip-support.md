@@ -109,3 +109,57 @@ Thus [test (B)](strip-balanced.md#1-the-two-tests) cannot start
 at exponent $0.375375$ even with its strict lower cutoff.
 The [switch construction](strip-least-switch.md) separately explains
 why a test above this threshold must still see products of two primes.
+
+## 4. What survives in the large conductors?
+
+Use the **actual** quadratic rows and restrict to
+$P^{0.3754}\le U\le\sqrt x/2$. The lower bound (1), and also (2)
+when $2U\le x^{0.376}$, continue to hold with $a_{uv}-b_{uv}$
+in the definition of $D_U$ replaced by the real
+[large-conductor projection](strip-balanced-characters.md#5-a-test-using-only-congruences)
+$W^{\rm high}_{uv}$ at $G=P^{0.3745}$.
+
+To prove this, use two distinct comparisons.
+
+* For any fixed choice of the two coefficient vectors, replacing
+  $a-b$ by $W^{\rm high}$ costs $O(P^{1-\delta})$ in the bilinear
+  sum, uniformly for some $\delta>0$, by the character estimates.
+  Include the right endpoint $2U$ in the next dyadic block with
+  the other coefficients zero. We use this comparison only for
+  discrepancies of order at least $P/L$.
+* Pointwise, write $W^{\rm high}_n=a_n^{\rm unit}-E_n$,
+  where $a^{\rm unit}$ counts the input with $(j,q)=1$.
+  Then $\sum_n(a_n-a_n^{\rm unit})=o(P/L)$ by the
+  [nonunit estimate](strip-balanced-characters.md#1-a-projection-identity).
+  The removed projection has
+  $|E_n|\le K P^{-0.1255+o(1)}$.
+
+For the latter bound, in the formula for $G_q$ use $g\le G$
+instead of $g>G$. In a term indexed by $d\mid g$ the kernel $C_d$
+has size $\le d P^{o(1)}$ and requires $-4j^2\equiv n\bmod d$,
+with $n,j$ units. This leaves at most $2^{\omega(d)}$ classes
+for $j$ by simple-root lifting, hence $O(P^{o(1)}(1+H/d))$
+possible inputs. Only one row can occur, by the spacing of the
+centres, even for the slightly enlarged support of $V_{r,j}$.
+Summing over divisors and normalizing gives
+$$
+ |E_n|\ll K P^{o(1)}(H+G)/q\ll K P^{-0.1255+o(1)} .
+$$
+
+Now retain precisely the columns in Section 2. If their $a$ mass
+is below half of their comparison mass, the first comparison
+gives the required lower bound. Otherwise their $a^{\rm unit}$
+mass is $\gg P/L$ since each integer occurs at most twice.
+On the support of these entries the sum of $|E_n|$ is
+$O(\mathcal M K P^{-0.1255+o(1)})=o(P/L)$. The second comparison
+thus suffices in the columnwise Cauchy and sign argument. This
+proves the assertion even if $\delta$ in the first comparison is
+very small.
+
+For instance, at $U=P^{0.3754}$ the supremum for the retained
+characters is $\gg P^{1-1/80000}$ by (2) and
+$K\gg P^{0.375375}L$. Any uniform estimate over both coefficient
+vectors must accommodate this lower bound. The
+[fixed one-sided test](strip-least.md#4-two-ways-to-isolate-the-remaining-estimate)
+chooses its coefficients in advance. The signs used here can depend
+on the entire array and give no lower bound for that particular test.

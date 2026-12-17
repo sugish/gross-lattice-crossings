@@ -16,10 +16,42 @@ also suffices, with a [finite list of fixed logarithmic boxes](strip-least-boxes
 if the cutoff is lowered to $0.3759$. Neither the required lower bound on
 the signed sum nor (B) has been proved.
 The [character calculation](strip-balanced-characters.md#5-a-test-using-only-congruences)
-removes all terms with $\operatorname{cond}(\chi^2)\le P^{0.312}$
-from the one-sided test at a power-saving cost.
+and [an average over positions](strip-character-shift.md)
+remove all terms with $\operatorname{cond}(\chi^2)\le P^{0.3745}$
+from the one-sided test at a power-saving cost. The estimate for
+the remaining large conductors is open.
 The endpoint $0.376$ is above the necessary starting exponent
 $0.375375$ in Section 4.
+
+### The remaining one-sided question
+
+In the notation of the [explicit congruence formula](strip-balanced-characters.md#5-a-test-using-only-congruences),
+is there an unbounded sequence of real $P$ on which
+$$
+ F_{\rm high}\ \ge\ -0.925 B_P,\qquad
+ B_P=\sum_{p\ {\rm prime}} b_p\sim 2P/\log P\ ?
+$$
+A positive answer would suffice. Here are three steps to check it.
+
+1. [Which factors enter?](strip-least.md#2-an-exact-identity-on-integers)
+   The least prime pairs terms of a Möbius sum, including ties.
+   The only upper tail consists of three primes.
+2. [What needs estimating?](strip-least-boxes.md)
+   Fix the tolerance at $1/20000$. The resulting log intervals
+   and signs are fixed while $P$ grows. The conductor projection
+   above preserves the required estimate to within $o(B_P)$.
+3. [Why does the constant suffice?](strip-least.md#4-two-ways-to-isolate-the-remaining-estimate)
+   The resulting prime weight is at least $0.00052B_P$ on
+   sufficiently large successful blocks. [Section 3](#3-transfer-to-primes-and-to-lattices)
+   converts any fixed positive proportion to lattice witnesses.
+
+The [support obstruction](strip-support.md#4-what-survives-in-the-large-conductors)
+concerns coefficients chosen after seeing the entries. The
+[redistribution example](strip-least-switch.md) concerns other
+sequences satisfying many of the same estimates. Neither decides
+the displayed question for these rows. Even a positive answer
+would leave [exact attainment of the upper curve](unequal-third.md)
+as a separate problem.
 
 ## 1. The two tests
 

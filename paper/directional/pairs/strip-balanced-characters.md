@@ -8,6 +8,8 @@ characters saves a fixed power after summing the moving rows, for
 [Section 4](#4-the-conductor-of-the-square) further removes all
 characters for which the conductor of the square is at most
 $P^{0.312}$, with a larger cutoff near equal factors.
+A [mean square over positions](strip-character-shift.md) then
+reaches $P^{0.3745}$ over the full range of factor sizes.
 
 One can [discard rows with a prime cube in the modulus](strip-cubefree.md)
 before projecting. Even without that step one can [discard small
@@ -337,6 +339,13 @@ the remaining large conductors is open in this argument.
 
 ## 5. A test using only congruences
 
+By [averaging the shorter factor](strip-character-shift.md) we
+can further remove $P^{0.312}<g\le P^{0.3745}$, with any
+selection of these characters in each row. The new estimate saves
+$P^{-0.0001875+o(1)}$ relative to $P$ **on this range**.
+For the full removal we claim only a fixed positive saving,
+which may depend on the roughness parameter.
+
 Here is an explicit form of the remaining sum that requires no
 complex character evaluations. For $d\mid q$ and $t$ a unit modulo
 $q$ put
@@ -345,11 +354,11 @@ $$
        \prod_{\substack{\ell\mid q,\ \ell\ {\rm prime}\\\ell\nmid d}}
              \left(1+\left(\frac t\ell\right)\right),\qquad
  G_q(t)=\frac1{\varphi(q)}
-        \sum_{\substack{g\mid q\\g>P^{0.312}}}\ \sum_{d\mid g}
+        \sum_{\substack{g\mid q\\g>P^{0.3745}}}\ \sum_{d\mid g}
                             \mu(g/d)C_d(t).
 $$
 In particular $C_1$ includes the quadratic restrictions at all primes.
-If $q$ is prime and $q>P^{0.312}$, this becomes
+If $q$ is prime and $q>P^{0.3745}$, this becomes
 $G_q(t)=\mathbf1_{t=1\bmod q}-(1+(\frac tq))/(q-1)$.
 
 In fact $C_d(t)$ is the sum of $\chi(t)$ over characters modulo $q$
@@ -382,11 +391,15 @@ Indeed both indices exceed $P^{0.3759}$. Split at $u=\sqrt{2P}$.
 Above that point $v\le\sqrt{2P}$ on the support, so interchange
 the variables, keeping the restriction on $u$ in its coefficient.
 In either part split the chosen index into $O(\log P)$ dyadic
-intervals starting at $P^{0.3759}$. Apply (1) and Section 4, with
-indicator coefficients common to all rows. There are only a fixed
+intervals starting at $P^{0.3759}$. Apply (1), Section 4 and the
+[interval average](strip-character-shift.md) with indicator
+coefficients common to all rows. There are only a fixed
 number of rectangles. This proves the replacement.
 
 In particular, it would suffice to show
 $F_{\rm high}\ge-0.925B_P$ on an unbounded sequence of scales.
-This inequality is open. The [finite checks](CHECKS.md#the-square-root-scale)
+This inequality is open.
+A [lower bound for the remaining terms](strip-support.md#4-what-survives-in-the-large-conductors)
+limits the savings obtainable uniformly in arbitrary coefficients.
+The [finite checks](CHECKS.md#the-square-root-scale)
 concern the projection itself.

@@ -907,6 +907,9 @@ run_cmd
                 ``GrossCrossings.Directional.StripSwitch.triples,
                 ``GrossCrossings.Directional.StripSwitch.eventual_typeI,
                 ``GrossCrossings.Directional.StripSwitch.eventual_typeII,
+                ``GrossCrossings.Directional.StripShift.expansion,
+                ``GrossCrossings.Directional.StripShift.shift_cutoff,
+                ``GrossCrossings.Directional.StripShift.bracket,
                 ``GrossCrossings.LocalClassification.all_places] do
     let deps ← collectAxioms decl
     let unexpected := deps.filter fun n => !permitted.contains n
