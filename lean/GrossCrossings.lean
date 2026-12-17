@@ -232,3 +232,6 @@ import GrossCrossings.Directional.CrossWeightedPrime
 import GrossCrossings.Directional.CrossFrequency
 import GrossCrossings.Directional.CrossLocal
 import GrossCrossings.Directional.CrossRough
+import GrossCrossings.Directional.CrossTies
+import GrossCrossings.Directional.CrossReceiver
+import GrossCrossings.Directional.CrossBudget

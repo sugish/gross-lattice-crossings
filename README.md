@@ -90,7 +90,11 @@ the refined row choice, to coprime moduli and at most one common
 neighbour in the actual inputs.
 [A two-way split](paper/directional/pairs/cross-count-local.md#5-removing-all-same-row-terms-after-a-split)
 removes the same-row contributions even at balance.
-The one-sided inequality and the upper bounds in the
+[The current lower bound](paper/directional/pairs/cross-right.md)
+for the signed sum is $-12.8111 B_P$. The
+[effect of ties](paper/directional/pairs/CHECKS.md#which-signed-sum-is-bounded)
+matters when comparing it with a modified sum.
+The one-sided target $-0.925 B_P$ and the upper bounds in the
 [alternative tests using only composites](paper/directional/pairs/CHECKS.md#tests-using-only-composites)
 are still open.
 [Why a missing band matters](paper/directional/pairs/strip-least-switch.md)

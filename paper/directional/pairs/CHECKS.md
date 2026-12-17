@@ -134,6 +134,9 @@ give a separate way to remove all same-row terms **throughout**
 the balanced range, including the endpoint. Section 7 localizes the
 remaining tests using matching labels. One has to pay for the labels.
 Estimates in the unmasked version need not hold after splitting.
+For $0.3754\le a<0.4059375$ [intervals and colouring](cross-near.md)
+also impose coprimality on all surviving pairs. With strict slack the
+resultant argument dispenses with colouring.
 
 ### Signed comparisons
 
@@ -156,6 +159,24 @@ Estimates in the unmasked version need not hold after splitting.
 removed from the unshifted different-row term. Equation (2) gives
 the cost including all mixed terms, in terms of the total energy.
 
+### Which signed sum is bounded?
+
+For the [original test](cross-right.md) the lower bound is
+$-12.8111 B_P$. The [extra rectangles](cross-right-ties.md) share
+weight according to how many factors on each side are in the
+lowest occupied prime cell. Their addition gives a different sum
+with lower bound $-11.5641 B_P$. Both targets of $-0.925 B_P$
+remain open. The [four-prime redistribution](cross-right-switch.md)
+keeps all tested divisor totals on whole cells, all prime and triple
+weights (at $\rho=0$), and changes the original test by order $B_P$.
+This is a comparison sequence outside the quadratic parametrization.
+
+Run `python -B -O cross-right.py` and `python -B -O cross-right-ties.py`
+here for the rational enclosures and profile costs. The optimality
+arguments apply to separate pricing of prime bands. See the
+[Lean coverage](../../../lean/README.md#correlations-between-rows)
+for the exact finite counts, logarithms and conditional inequalities.
+
 ### Tests using only composites
 
 The original high-conductor inequality is sufficient for prime inputs.
@@ -168,8 +189,14 @@ Each normalization is local to its note.
 | [Prime columns with a shared cofactor](cross-cm-prime.md) | First moment with the endpoint correction, prime powers removed | (2) with a fixed gap |
 | [Weighted columns](cross-weighted-prime.md) | First moment on multiples and the harmonic norm of the Selberg weight | (1) below 9998 by a fixed margin |
 | [Distinct rows](cross-distinct.md) | First moment $12+o(1)$ and the negligible cost of the four exclusions | (2) strictly below $144/5$ by a fixed margin |
-| [Pairwise coprime inputs and moduli](cross-rough-sieve.md) | Sifted mass including primes at least $13.32\log3-o(1)$ | (2) below $(13.32\log3)^2$ by a fixed margin |
+| [Pairwise coprime inputs and moduli](cross-rough-sieve.md) | [Sifted mass including primes](cross-cm-rough.md) at least $14.93-o(1)$ | (2) below $222.9049$ by a fixed margin |
 | [Signed projection to large cofactors](cross-upper-tail.md) | Möbius cancellation of all small cofactors and the norm (4) | (2), for example with $C=1.67$ at the stated cutoffs |
+| [Moving endpoints](cross-one-row.md) | Mixed harmonic norm and its optimal limit within the given family | (5) with $C=2.4$ for the 256 specified intervals and suitable smooth weights |
+
+Run `python -B -O check_cross_rough.py` for the lower sum
+`14930538 millionths`. The sieve and the distribution estimates
+are paper arguments. [A comparison with no prime mass](cross-upper-tail.md#what-the-first-moments-on-multiples-cannot-detect)
+satisfies the first moments on multiples at every endpoint.
 
 The cofactor $v=1$ carries the primes. None of the proposed upper
 bounds uses it. In particular, a first moment that **includes** this

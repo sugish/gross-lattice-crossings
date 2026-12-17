@@ -63,7 +63,9 @@ This proves (1). The estimate alone does not bound $d_1$ from below.
 ## A test with four pairwise coprime integers
 
 Take [the rougher row supply](cross-quartic.md) with $\kappa=.24$.
-Let $B=13.32\log 3$. Partition odd $z\le v\le Y'$ into
+One can use $B=13.32\log 3$ by (1), or **$B=14.93$** by
+[directly sieving the integers](cross-cm-rough.md). Both bounds
+apply to exactly the same input and cutoff. Partition odd $z\le v\le Y'$ into
 $N=\lfloor P^{.029}\rfloor$ bins of equal logarithmic width
 (assign endpoints consistently). Only $v$ with $(v,Q)=1$ are used.
 For each entry $e=(r,p,v)$ put
@@ -80,7 +82,7 @@ rows and primes differ and the cofactors are distinct.
 of scales, for a fixed $\eta>0$,
 $$
  N\sum_I \sum_{\substack{e,e'\in I\\\text{good}}}t_e t_{e'}
- \le (13.32\log 3)^2-\eta,                                     \tag{2}
+ \le B^2-\eta,                                     \tag{2}
 $$
 then $d_1\ge\eta/(2B)-o(1)$. The ordered pairs on the left are
 entirely composite. This is an alternative to the
@@ -99,7 +101,7 @@ at $\ell$ on the unit-restricted inputs. If $\ell>2P$ this mass
 is zero. Thus bad partners have mass at most $P^{-.03+o(1)}$
 even without the bin restriction. Since $\sum_e t_e\le\log X$,
 their total cost including $N$ is $P^{-.001+o(1)}$.
-Now (1), Cauchy and (2) give
+Now the chosen lower bound, Cauchy and (2) give
 $$
  B-o(1)\le d_1+\sum_I x_I
  \le d_1+\sqrt{N\sum_I x_I^2}
@@ -118,3 +120,34 @@ $\sum_{d\mid a}\lambda_d$ given $\ell\mid a$ is nonpositive.
 Multiplying each such inequality by $\log\ell/(\ell-1)$ and
 summing gives $-\sum_d\lambda_d(\log d)/d\ge J\sum_d\lambda_d/d$.
 The distribution of the inputs and the linear sieve remain paper inputs.
+
+## Removing very close cofactor ratios
+
+In the positive pair test above, for each first
+entry $e$ one may remove **all** partners with $\log(v'/v)$ in an
+arbitrarily prescribed interval of length $O(P^{-.148})$, at total
+cost $O(P^{-.0005+o(1)})$ including $N$, even without coprimality
+between entries. Indeed split $m=\min(p',v')$ into dyadic blocks
+$M\le m<2M$, $M=P^b$, separating the two choices of smaller factor.
+Here $v'\ge(2P)^{.075}$ and $p'>P/(2P)^{.924}$, so
+$M\gg P^{.075}$ and $M\le\sqrt{2P}$, with endpoint constants
+changing exponents by $O(1/\log P)$. For fixed $e,s$ and interval
+length $O(P^{-\sigma})$, $0<\sigma\le .25$, the row window
+$p'v'=Z_s(1+O(1/T))$, $T=P^{.250125}$, restricts $m$ to length
+$O(MP^{-\sigma})$ in either case. By [the individual bound](high-count.md)
+the unnormalized partner mass without logarithms is
+$\ll P^{o(1)}(1+MP^{-\sigma})(M_s/M+P^{.1249375})$,
+using only divisors coprime to the row modulus. On blocks starting
+at $M\ge P^{.3754}$ we may also cut this interval into
+$O(TP^{-\sigma})$ pieces of length $M/T$, each restricting the
+other factor to length $O(P/(MT))$. The [local box estimate](cross-count-local.md)
+then gives $O(TP^{-\sigma}P^{.368})$ instead. Use the individual
+bound alone on every lower block, including any crossing the cutoff.
+Dividing by $M_s\asymp P^{.499625}$, averaging over $s$, and using
+$\sum_e t_e\le\log(2P)$ gives the cost per block, including $N$,
+$$
+ \ll P^{o(1)}\left(P^{-.046}
+    +P^{.029-\sigma+\min\{.1185,\max(0,b-.3746875)\}}\right).
+$$
+There are $O(\log P)$ blocks, giving the claim. This does not
+resolve the full bin width of order $P^{-.029}\log P$.

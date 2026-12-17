@@ -35,6 +35,17 @@ implications for [tests on composites](../paper/directional/pairs/CHECKS.md#test
 The first moments and the sieve are paper arguments. The proposed
 second-moment bounds are open.
 
+For [the two signed tests](../paper/directional/pairs/CHECKS.md#which-signed-sum-is-bounded),
+[CrossTies](GrossCrossings/Directional/CrossTies.lean) proves the exact
+least-cell multiplicity identity on distinct factors.
+[CrossReceiver](GrossCrossings/Directional/CrossReceiver.lean) checks
+the local divisor balance, logarithmic cuts and sign changes in a
+four-prime example. [CrossBudget](GrossCrossings/Directional/CrossBudget.lean)
+bounds the limiting logarithmic cost by $11.88536$ and derives the
+two lower bounds and the prime threshold from explicit inequalities.
+The prime supply for the example, the sieve, the limiting cost
+approximation and the signed errors remain paper inputs.
+
 ### Large conductors
 
 For the [signed reduction](../paper/directional/pairs/high-conductors.md),

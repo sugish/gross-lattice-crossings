@@ -183,3 +183,46 @@ $$
 $$
 Since $2\int gF=1$, the full squared norm is $1+J+o(1)$.
 Removing the term $v=1$ from both full sums proves (4).
+
+## What the first moments on multiples cannot detect
+
+There is a nonnegative comparison satisfying the
+[first moments on multiples](cross-weighted-prime.md#1-a-first-moment-on-multiples)
+**exactly and simultaneously** for every $0<b<.376$, with zero
+prime column. Put
+$$
+ \mathcal P=\{p\ {\rm prime}: X^{.376}\le p\le X^{.624}\},\qquad
+ S=\sum_{p\in\mathcal P}1/p=\log(78/47)+o(1)>\tfrac12
+$$
+by the prime number theorem. For sufficiently large $X$ and odd $v>1$ take
+$$
+ d_1^*=0,\qquad d_v^*=\frac{2}{v}\left(1+
+              \frac{\mathbf1_{v\in\mathcal P}}S\right),\qquad
+ d_{r,v}^*=\frac{M_r}{\mathcal M}d_v^*
+$$
+with the same proportional split at $v=1$. For every odd $d\le X^b$,
+$$
+ \sum_{\substack{v\le X^{.624+b}\\d\mid v}}(d_v^*-2/v)=0 .
+$$
+For $d=1$ the extra mass on $\mathcal P$ is exactly two.
+For $d>1$ no changed column is a multiple of $d$.
+
+The bound $\max_v v d_v^*=2+2/S<6$ is optimal among redistributions
+of the missing two units that only **increase** the other columns,
+are supported in $v\le X$, and preserve all these identities at
+fixed $X$. Indeed, taking $b$ arbitrarily small forces all increases
+into $v\le X^{.624}$. Taking $b$ arbitrarily close to $.376$ rules
+out any prime factor below $X^{.376}$. Since $2(.376)>.624$, only
+$\mathcal P$ remains. A bound $vd_v^*\le B$ permits at most
+$(B-2)S$ additional mass there, forcing $B\ge2+2/S$.
+
+Thus (3) holds with left side $2$ for every permitted choice of $g$.
+The projection in §1 gives a bracket in (5) of at least $4/J-o(1)$
+by Cauchy, and the proportional row masses permit the same
+$O(P^{-.002+o(1)})$ deletions. Hence the left side of (2) for these
+columns is at least $4/J-o(1)>C$.
+
+This obstruction concerns only the stated first moments of the
+**columns**. It does not realize these columns by a sequence on the
+quadratic rows or give a counterexample to the underlying maximal
+Type I estimate.

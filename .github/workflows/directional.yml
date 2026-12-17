@@ -84,6 +84,9 @@ jobs:
           python3 -B -O check_high_count.py
           python3 -B -O high-lower-check.py
           python3 -B -O high-upper-credit.py
+          python3 -B -O cross-right.py
+          python3 -B -O cross-right-ties.py
+          python3 -B -O check_cross_rough.py
           python3 -B -O check_high_kernel.py
           python3 -B high-top-check.py
           python3 -B -O high-cm-switch-check.py

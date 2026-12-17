@@ -5,10 +5,14 @@ The target is $F_{\rm high}\ge-0.925 B_P$ along an unbounded sequence,
 where $B_P\sim2P/\log P$. **This remains open.** The results below
 do not use Hypothesis H.
 
-* [A lower bound for the same sum](high-lower.md) and
-  [a refinement by prime bands](high-upper-credit.md) give
-  $F_{\rm high}\ge-12.817B_P$ for all sufficiently large $P$,
-  with the fixed mesh chosen sufficiently fine.
+* [The signed comparison](high-lower.md), [prime bands](high-upper-credit.md)
+  and [the extra Type I level](cross-right.md) give
+  $F_{\rm high}\ge-12.8111 B_P$ for all sufficiently large $P$,
+  with the fixed mesh chosen sufficiently fine. The last step
+  improves the earlier $-12.817 B_P$. The stronger numerical bound
+  [$-11.5641 B_P$](cross-right-ties.md) concerns a **different** sum.
+  [A local redistribution](cross-right-switch.md) shows why the two
+  tests cannot be identified just from the maximal Type I estimates.
 * [A comparison with three positive masses](high-lower.md#4-returning-to-the-high-conductor-test)
   locates the difficulty more precisely. Let $A$ be the actual prime
   weight. Let $C$ be the combined cost of the three-prime region and
