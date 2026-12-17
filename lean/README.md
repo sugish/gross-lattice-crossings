@@ -17,6 +17,13 @@ checks the two shifts, the collision inequality and the difference
 congruences. The [guide](../paper/directional/pairs/CHECKS.md#correlations-between-rows)
 separates the analytic arguments from the formal results.
 
+[CrossBands](GrossCrossings/Directional/CrossBands.lean) checks the
+finite passage from maximal errors to a moving interval comparison.
+[CrossHybrid](GrossCrossings/Directional/CrossHybrid.lean) checks
+the exponents in the hybrid character estimate. The maximal mean
+square and the analytic large-values estimates are proved or invoked
+in [the notes](../paper/directional/pairs/CHECKS.md#signed-comparisons).
+
 ### Large conductors
 
 For the [signed reduction](../paper/directional/pairs/high-conductors.md),

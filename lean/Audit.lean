@@ -1031,6 +1031,18 @@ run_cmd
                 ``GrossCrossings.Directional.CrossColour.split_square,
                 ``GrossCrossings.Directional.CrossColour.split_energy,
                 ``GrossCrossings.Directional.CrossColour.short_margin,
+                ``GrossCrossings.Directional.CrossHybrid.slab,
+                ``GrossCrossings.Directional.CrossHybrid.cone_iff,
+                ``GrossCrossings.Directional.CrossHybrid.ranges,
+                ``GrossCrossings.Directional.CrossHybrid.weighted,
+                ``GrossCrossings.Directional.CrossHybrid.examples,
+                ``GrossCrossings.Directional.CrossBands.deleted_mass,
+                ``GrossCrossings.Directional.CrossBands.variation_bound,
+                ``GrossCrossings.Directional.CrossBands.dilated,
+                ``GrossCrossings.Directional.CrossBands.cross,
+                ``GrossCrossings.Directional.CrossBands.varying_cross,
+                ``GrossCrossings.Directional.CrossBands.band,
+                ``GrossCrossings.Directional.CrossBands.moving_bands,
                 ``GrossCrossings.LocalClassification.all_places] do
     let deps ← collectAxioms decl
     let unexpected := deps.filter fun n => !permitted.contains n

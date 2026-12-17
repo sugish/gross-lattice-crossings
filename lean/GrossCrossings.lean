@@ -225,3 +225,5 @@ import GrossCrossings.Directional.CrossQuartic
 import GrossCrossings.Directional.CrossSeparation
 import GrossCrossings.Directional.CrossCollisions
 import GrossCrossings.Directional.CrossColour
+import GrossCrossings.Directional.CrossHybrid
+import GrossCrossings.Directional.CrossBands

@@ -129,6 +129,23 @@ identifies the finite identities. Prime distribution, sieve estimates,
 asymptotic counts and the remaining signed inequality are outside
 these Lean checks.
 
+### Signed comparisons
+
+* [Moving bands](cross-bdh.md) keeps the square in the Type I
+  argument. Through $U\le(2P)^{0.376}$ with $u$ truncated at that
+  level, it compares any two rows against interval and divisor tests
+  on one side. Section 4 gives the stronger version on rough factors
+  with a fixed power of slack.
+* [The mixed term](cross-cm.md) reduces the comparison side for
+  fixed rough rectangles to a single divisor marginal in both
+  orientations. Section 5 gives a power saving for individual pairs
+  at the Type I level.
+* [Hybrid Mellin bands](cross-delay.md) uses the Heath-Brown double
+  sum separately in each row. The interval lengths are powers of $P$
+  with exponent $0.0273$ throughout or $0.02765$ in the signed range.
+  These are single bands. Adding the bounds over all bands does not
+  give a saving.
+
 ### Large conductors
 
 Read [the simultaneous reduction](high-conductors.md) first.
