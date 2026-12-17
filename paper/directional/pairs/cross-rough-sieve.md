@@ -158,3 +158,7 @@ improve the widths to $P^{-.0292}$ for a common centre and
 $P^{-.0582}$ for a varying centre. Independently, the
 [interval sieve](cross-limit-band.md) bounds entire bins touching
 the low end of the prime labels, yielding the reduced test in §3 there.
+[Inserting two sieve weights](cross-limit-sift.md) gives a
+constant-order estimate at each fixed rounding width. The
+[geometric limit](cross-cm-width.md) requires control at arbitrarily
+small widths.

@@ -241,3 +241,5 @@ import GrossCrossings.Directional.CrossRowMass
 import GrossCrossings.Directional.CrossDilates
 import GrossCrossings.Directional.CrossBin
 import GrossCrossings.Directional.CrossJacobi
+import GrossCrossings.Directional.CrossWidth
+import GrossCrossings.Directional.CrossClique

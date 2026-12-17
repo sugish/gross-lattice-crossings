@@ -238,6 +238,25 @@ and 19,233 pairs on the Jacobi grids by exact integer arithmetic.
 For the finite identities verified in Lean see
 [the audit index](../../../lean/README.md#correlations-between-rows).
 
+### Fixed widths and the liminf
+
+[Two Selberg squares](cross-limit-sift.md) recover the logarithms
+at the **actual** bin width. For every allowed rounding width
+$\omega$, the normalized good-pair sum $G$ obeys
+$$
+                    18.4<G\le K/\omega
+$$
+for sufficiently large blocks, with $K$ independent of the width.
+[Simultaneous coprime selections](cross-limit-sift.md#4-coprime-selections-in-many-bins-simultaneously)
+are possible across all heavy bins. Here the inputs are composites.
+The [geometric argument](cross-cm-width.md) only needs one prime
+on arbitrarily large blocks for each of arbitrarily small fixed
+widths. A bound of $G\le222.905$ on such blocks would suffice.
+This is the open hypothesis in
+[`CrossWidth.prime_liminf`](../../../lean/GrossCrossings/Directional/CrossWidth.lean).
+The constant-order estimate at fixed width leaves that hypothesis
+unresolved.
+
 ### Large conductors
 
 Read [the simultaneous reduction](high-conductors.md) first.

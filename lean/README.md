@@ -62,6 +62,15 @@ the finite row-group inequalities, Möbius expansion and the prime
 correction with explicit error inputs. Poisson summation, Burgess,
 the sieves and the limiting estimates are outside these proofs.
 
+[CrossWidth](GrossCrossings/Directional/CrossWidth.lean) proves
+the finite numerical margins, the heavy-bin count and the conditional
+liminf implication on primes. The hypothesis `remaining` in
+`prime_liminf` is open.
+[CrossClique](GrossCrossings/Directional/CrossClique.lean) proves the
+one-bin selection and positivity from the collision recurrence.
+The estimates on the quartic rows and the geometric application are
+given in [the fixed-width notes](../paper/directional/pairs/CHECKS.md#fixed-widths-and-the-liminf).
+
 ### Large conductors
 
 For the [signed reduction](../paper/directional/pairs/high-conductors.md),

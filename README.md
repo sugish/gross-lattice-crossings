@@ -92,7 +92,9 @@ neighbour in the actual inputs.
 removes the same-row contributions even at balance.
 In a [separate test on composite pairs](paper/directional/pairs/CHECKS.md#cancellation-in-the-cofactor-comparison),
 a product of Jacobi symbols gives cancellation across rows for a
-smooth upper bound. A loss remains when returning to the rounded inputs.
+smooth upper bound. [At fixed rounding width](paper/directional/pairs/CHECKS.md#fixed-widths-and-the-liminf)
+the normalized pair sum has order one. The constant needed as the
+width shrinks is still unknown.
 [The current lower bound](paper/directional/pairs/cross-right.md)
 for the signed sum is $-12.8111 B_P$. The
 [effect of ties](paper/directional/pairs/CHECKS.md#which-signed-sum-is-bounded)

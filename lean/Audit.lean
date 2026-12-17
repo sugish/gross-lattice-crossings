@@ -1141,6 +1141,14 @@ run_cmd
                 ``GrossCrossings.Directional.CrossJacobi.grid_apply,
                 ``GrossCrossings.Directional.CrossJacobi.grid_values,
                 ``GrossCrossings.Directional.CrossJacobi.grid_sum,
+                ``GrossCrossings.Directional.CrossWidth.fixed_margin,
+                ``GrossCrossings.Directional.CrossWidth.occupied_lower,
+                ``GrossCrossings.Directional.CrossWidth.many_bins,
+                ``GrossCrossings.Directional.CrossWidth.prime_liminf,
+                ``GrossCrossings.Directional.CrossClique.extend,
+                ``GrossCrossings.Directional.CrossClique.greedy,
+                ``GrossCrossings.Directional.CrossClique.greedy_succ,
+                ``GrossCrossings.Directional.CrossClique.local_positive,
                 ``GrossCrossings.LocalClassification.all_places] do
     let deps ← collectAxioms decl
     let unexpected := deps.filter fun n => !permitted.contains n

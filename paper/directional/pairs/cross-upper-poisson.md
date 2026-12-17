@@ -266,6 +266,10 @@ the original bins. This does not establish the [constant
 threshold](cross-rough-sieve.md). Nor does the argument allow
 arbitrary signed coefficients on the two original factors.
 
+[Sieve weights on both factors](cross-limit-sift.md) remove the
+subpower loss in the full-width bound and give order one if the
+rounding width is held fixed.
+
 ### Why the rounding still matters
 
 For example, retaining a single Fourier mode $e(2j/r)$ would

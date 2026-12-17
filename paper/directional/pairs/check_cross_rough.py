@@ -16,6 +16,6 @@ for i in range(n):
     J += (y-x)*logs(1+x)[0]*logs((s-1)/(3+y))[0]/(2+y)
     K += (b-a)*logs(1+b)[1]/(2+a)
 bound = F(500,47)*(logs(s-1)[0]+J) - (1+K)/75
-if bound <= F(1493,100):
+if bound <= F(149305,10000):
     raise ArithmeticError("insufficient margin")
 print((bound*10**6)//1, "millionths")
