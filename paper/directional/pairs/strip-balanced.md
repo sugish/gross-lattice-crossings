@@ -15,7 +15,10 @@ as a sufficient hypothesis. A [single signed sum](strip-least.md)
 also suffices, with a [finite list of fixed logarithmic boxes](strip-least-boxes.md)
 if the cutoff is lowered to $0.3759$. Neither the required lower bound on
 the signed sum nor (B) has been proved.
-This endpoint is above the necessary starting exponent
+The [character calculation](strip-balanced-characters.md#5-a-test-using-only-congruences)
+removes all terms with $\operatorname{cond}(\chi^2)\le P^{0.312}$
+from the one-sided test at a power-saving cost.
+The endpoint $0.376$ is above the necessary starting exponent
 $0.375375$ in Section 4.
 
 ## 1. The two tests

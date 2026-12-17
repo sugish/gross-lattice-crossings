@@ -79,6 +79,25 @@ $0.3759$. The integral and the estimates for [small least primes](strip-least-sm
 and [fixed rectangles](strip-least-boxes.md) are on paper.
 The required one-sided estimate at unbounded scales is open.
 
+Run `python -B -O check_strip_projection.py` for the
+[congruence projection](strip-balanced-characters.md#5-a-test-using-only-congruences).
+It squares the kernel of reduction modulo each divisor $d$ directly,
+checks its index and its membership rule, and verifies inversion
+and full orthogonality. It covers 84,784 triples $(q,d,t)$ for
+the odd moduli from 3 to 255 and $q(5),q(7),q(11)$.
+These small indices test arithmetic only.
+[StripConductor](../../../lean/GrossCrossings/Directional/StripConductor.lean)
+checks the exponent bounds of Section 4, including the margin
+$31/80000$ before subpower losses at the uniform cutoff $0.312$.
+The projection estimates, [cubefree reduction](strip-cubefree.md)
+and [mixed character bound](strip-character-order.md) are paper proofs.
+The estimate for all remaining terms is open.
+
+For the last bound, `python -B -O check_strip_mixed.py` checks 370
+periods and four exponent calculations exactly. Its 30,750 complete-sum
+tests use binary64 arithmetic without a certified roundoff bound.
+They include repeated characters and serve as a numerical diagnostic.
+
 The [row supply](strip-balanced-supply.md),
 [comparison](strip-balanced-model.md), [low range](strip-balanced-i.md)
 and [constant rounding mode](strip-typei-zero.md) are paper proofs.

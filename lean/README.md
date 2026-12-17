@@ -4,6 +4,11 @@ This package verifies the exact first crossings in Proposition 6.1, the local cl
 
 ## Directional first differences
 
+[StripConductor](GrossCrossings/Directional/StripConductor.lean)
+checks the powers of $P$ and thresholds in the
+[conductor estimate](../paper/directional/pairs/strip-balanced-characters.md#4-the-conductor-of-the-square).
+The analytic character estimates are on paper.
+
 [StripLeast](GrossCrossings/Directional/StripLeast.lean) pairs terms
 of the truncated Möbius sum and identifies the three primes and
 the sign of a term crossing the upper cutoff.

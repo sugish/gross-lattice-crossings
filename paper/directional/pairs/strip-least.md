@@ -182,7 +182,9 @@ rectangles and the $o(1)$ in the triple comparison is at most
 $0.0001 B_P$. Subtract these errors and $0.925$ from
 $1-0.07437$. The same calculation allows any additional $o(B_P)$
 error in replacing $F$, since half the error budget is reserved for
-terms tending to zero. The lower bound on $F$ remains open.
+terms tending to zero. The [character calculation](strip-balanced-characters.md#5-a-test-using-only-congruences)
+replaces $F$ by an explicit congruence sum to this accuracy.
+The lower bound on $F$ remains open.
 A fixed list of rectangles still requires estimates at unbounded
 scales.
 

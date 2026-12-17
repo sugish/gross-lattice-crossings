@@ -78,4 +78,6 @@ jobs:
           python3 -B -O check_strip_balanced.py
           python3 -B -O check_strip_harmonic.py
           python3 -B -O check_strip_least.py
+          python3 -B -O check_strip_projection.py
+          python3 -B -O check_strip_mixed.py
           python3 -B -O check_strip_cubic.py
