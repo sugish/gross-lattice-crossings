@@ -221,3 +221,7 @@ import GrossCrossings.Directional.HighRotation
 import GrossCrossings.Directional.HighPooled
 import GrossCrossings.Directional.HighPrime
 import GrossCrossings.Directional.HighEnergy
+import GrossCrossings.Directional.CrossQuartic
+import GrossCrossings.Directional.CrossSeparation
+import GrossCrossings.Directional.CrossCollisions
+import GrossCrossings.Directional.CrossColour

@@ -84,7 +84,10 @@ with $\operatorname{cond}(\chi^2)>P^{0.3745}$ after
 [averaging over short intervals](paper/directional/pairs/strip-character-shift.md).
 [Grouping the remaining characters](paper/directional/pairs/high-conductors.md)
 removes structured families and selected dual frequencies together.
-The one-sided inequality is still open.
+[Correlations between different rows](paper/directional/pairs/CHECKS.md#correlations-between-rows)
+reduce, for $U\le P^{0.404}$ with the shorter factor shared and
+the refined row choice, to coprime moduli and at most one common
+neighbour in the actual inputs. The one-sided inequality is still open.
 [Why a missing band matters](paper/directional/pairs/strip-least-switch.md)
 explains how all the prime mass could escape the divisor tests
 in a comparison sequence. We also determine the [lower](paper/directional/pairs/strip-balanced-transfer.md#5-the-optimal-constant-under-the-original-fm-hypotheses)

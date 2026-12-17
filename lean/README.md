@@ -4,6 +4,19 @@ This package verifies the exact first crossings in Proposition 6.1, the local cl
 
 ## Directional first differences
 
+### Correlations between rows
+
+[CrossQuartic](GrossCrossings/Directional/CrossQuartic.lean) checks
+the rescaled quartic over the integers and the exponent margin.
+[CrossColour](GrossCrossings/Directional/CrossColour.lean) checks the
+finite colouring and the square inequality.
+[CrossSeparation](GrossCrossings/Directional/CrossSeparation.lean)
+connects both windows to separation and uniqueness of the ordered row pair.
+[CrossCollisions](GrossCrossings/Directional/CrossCollisions.lean)
+checks the two shifts, the collision inequality and the difference
+congruences. The [guide](../paper/directional/pairs/CHECKS.md#correlations-between-rows)
+separates the analytic arguments from the formal results.
+
 ### Large conductors
 
 For the [signed reduction](../paper/directional/pairs/high-conductors.md),

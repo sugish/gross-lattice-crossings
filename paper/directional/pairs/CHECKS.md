@@ -107,6 +107,28 @@ $1199/3200=0.3746875$. At $0.3745$ the saving for the added range
 is $3/16000$ before subpower losses. The character average and
 the extension to the actual signed test are paper arguments.
 
+### Correlations between rows
+
+Start with [the square before any deletions](high-delay-rectangles.md#3-exact-scope-in-the-bilinear-problem)
+and [what the literature covers](cross-literature.md). Use the version
+with $u$ shared for the following combined reduction.
+
+1. Choose [rougher moduli](cross-quartic.md) with $\kappa=0.24$.
+   For $U\le P^{0.404}$ remove the same row and all [pairs with a
+   common prime](cross-upper.md) at a power saving.
+2. Each remaining $v,v'$ determines at most one ordered pair of rows.
+   [Repeated actual neighbours](cross-limit.md#5-removing-every-repeated-neighbour-between-rows)
+   can be removed through $U=P^{0.41661}$. Pairs with no actual
+   neighbour can still have nonzero comparison terms.
+3. [Small reduced ratios](cross-limit.md) and
+   [clusters of offsets](cross-count.md) have absolute estimates.
+   Use the bounds for a single orientation when taking unions.
+
+The [Lean index](../../../lean/README.md#correlations-between-rows)
+identifies the finite identities. Prime distribution, sieve estimates,
+asymptotic counts and the remaining signed inequality are outside
+these Lean checks.
+
 ### Large conductors
 
 Read [the simultaneous reduction](high-conductors.md) first.
