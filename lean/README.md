@@ -4,6 +4,28 @@ This package verifies the exact first crossings in Proposition 6.1, the local cl
 
 ## Directional first differences
 
+### Large conductors
+
+For the [signed reduction](../paper/directional/pairs/high-conductors.md),
+[HighGram](GrossCrossings/Directional/HighGram.lean) and
+[HighPacket](GrossCrossings/Directional/HighPacket.lean)
+verify the dyadic loss estimates and the exponent thresholds.
+[HighKernel](GrossCrossings/Directional/HighKernel.lean) proves the
+finite-group multiplicity bounds, including `packet_lower`, and the
+transform formula for the nonnegative kernel.
+[HighCRT](GrossCrossings/Directional/HighCRT.lean) checks the small
+and large conductor exponents for the plane sums.
+[HighOverlap](GrossCrossings/Directional/HighOverlap.lean)
+checks the two intersection exponents for characters and Poisson frequencies.
+[HighCredit](GrossCrossings/Directional/HighCredit.lean)
+proves the revised band inequalities, logarithm bounds and the transfer
+to the constant 12.817 from the sieve and signed comparison hypotheses.
+[HighLower](GrossCrossings/Directional/HighLower.lean)
+checks discrete credits and the two implications from the signed
+comparison with its stated error budget.
+The mean squares of character sums, Burgess shifts, Poisson and
+Selberg estimates are paper inputs. The target inequality remains open.
+
 [HighCollision](GrossCrossings/Directional/HighCollision.lean)
 checks the fixed-pair collision count used in the short-interval mean square.
 [HighDivisor](GrossCrossings/Directional/HighDivisor.lean)

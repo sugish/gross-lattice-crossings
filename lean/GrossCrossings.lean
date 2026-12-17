@@ -208,3 +208,10 @@ import GrossCrossings.Directional.StripSwitch
 import GrossCrossings.Directional.StripShift
 import GrossCrossings.Directional.HighCollision
 import GrossCrossings.Directional.HighDivisor
+import GrossCrossings.Directional.HighGram
+import GrossCrossings.Directional.HighLower
+import GrossCrossings.Directional.HighCRT
+import GrossCrossings.Directional.HighPacket
+import GrossCrossings.Directional.HighKernel
+import GrossCrossings.Directional.HighCredit
+import GrossCrossings.Directional.HighOverlap

@@ -107,10 +107,36 @@ $1199/3200=0.3746875$. At $0.3745$ the saving for the added range
 is $3/16000$ before subpower losses. The character average and
 the extension to the actual signed test are paper arguments.
 
+### Large conductors
+
+Read [the simultaneous reduction](high-conductors.md) first.
+The estimates on the original sum use the same signed boxes and
+normalization throughout.
+
 For the [individual modulus bound and factor deletion](high-count.md),
 run `python -B -O check_high_count.py`. The 687,225 congruence tests
 include 25,823 with noncoprime `g` and `f`. They test the arithmetic
 reduction in (2). The sum estimates and the passage to (6) are on paper.
+
+Run the other checks in this directory with Python 3.
+
+```sh
+python -B -O check_high_kernel.py
+python -B -O high-lower-check.py
+python -B -O high-upper-credit.py
+```
+
+The [kernel test](check_high_kernel.py) checks multiplicities, coverage
+and packing in 21 finite abelian groups (4,646 normalized sets and
+306 target sizes). The [first credit test](high-lower-check.py)
+checks 20 and 48 multiplicity patterns and cuts, then the constant
+12.87 and the sufficient and necessary margins 0.00074 and 0.00057.
+The [refinement](high-upper-credit.py) checks the new cutoffs, cost
+below 11.8908 and final constant 12.817 by rational arithmetic.
+For the division between formal and analytic arguments see the
+[Lean guide](../../../lean/README.md#large-conductors).
+
+### Limits of the divisor tests
 
 For limits on deductions from Type I, read the
 [Liouville example](strip-least-parity.md), the

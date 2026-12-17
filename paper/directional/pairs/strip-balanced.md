@@ -31,7 +31,8 @@ $$
  F_{\rm high}\ \ge\ -0.925 B_P,\qquad
  B_P=\sum_{p\ {\rm prime}} b_p\sim 2P/\log P\ ?
 $$
-A positive answer would suffice. Here are three steps to check it.
+A positive answer would suffice. The [current reduction and lower bound](high-conductors.md)
+describe the part that still needs cancellation. Here are three steps to check the target.
 
 1. [Which factors enter?](strip-least.md#2-an-exact-identity-on-integers)
    The least prime pairs terms of a Möbius sum, including ties.

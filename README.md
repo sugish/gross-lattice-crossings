@@ -82,6 +82,9 @@ on an unbounded sequence of scales. This test reduces to
 [an explicit congruence sum](paper/directional/pairs/strip-balanced-characters.md#5-a-test-using-only-congruences)
 with $\operatorname{cond}(\chi^2)>P^{0.3745}$ after
 [averaging over short intervals](paper/directional/pairs/strip-character-shift.md).
+[Grouping the remaining characters](paper/directional/pairs/high-conductors.md)
+removes structured families and selected dual frequencies together.
+The one-sided inequality is still open.
 [Why a missing band matters](paper/directional/pairs/strip-least-switch.md)
 explains how all the prime mass could escape the divisor tests
 in a comparison sequence. We also determine the [lower](paper/directional/pairs/strip-balanced-transfer.md#5-the-optimal-constant-under-the-original-fm-hypotheses)
