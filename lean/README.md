@@ -4,6 +4,11 @@ This package verifies the exact first crossings in Proposition 6.1, the local cl
 
 ## Directional first differences
 
+[StripHarmonic](GrossCrossings/Directional/StripHarmonic.lean) proves
+the phase identities and several exponent bounds in the
+[nonconstant rounding calculation](../paper/directional/pairs/strip-harmonic.md).
+The analytic second moment is proved on paper.
+
 [StripBalanced](GrossCrossings/Directional/StripBalanced.lean) classifies
 the normalized factor lists in the [balanced sieve](../paper/directional/pairs/strip-balanced-transfer.md)
 after the small factors have been removed. It also checks the product

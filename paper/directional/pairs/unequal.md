@@ -218,9 +218,10 @@ For sufficiently large fixed $c$, see also [the relative cost](delay-sparse-crit
 of requiring $(Z_p-1/6)\log p<c$.
 
 For the optimal square-root coefficient, a
-[direct reduction](strip-balanced.md) isolates a signed Möbius average
-and a bilinear estimate on balanced products. Neither estimate is
-assumed in the prime counts above. See also the exact [lower](strip-balanced-transfer.md#5-the-optimal-constant-under-the-original-fm-hypotheses)
+[direct reduction](strip-balanced.md) shows that a bilinear estimate
+on balanced products would suffice. The [rounded divisor sums](strip-typei-nonzero.md)
+are controlled through exponent $0.376$. The prime counts above do
+not require the remaining bilinear estimate. See also the exact [lower](strip-balanced-transfer.md#5-the-optimal-constant-under-the-original-fm-hypotheses)
 and [upper](strip-balanced-upper.md) constants for the corresponding
 general sieve under the Ford–Maynard hypotheses.
 

@@ -46,9 +46,24 @@ These scripts use explicit failure checks that remain active under
 
 ## The square-root scale
 
-The [reduction](strip-balanced.md) proves that two estimates would
-suffice for the optimal square-root coefficient. They are marked
-(R) and (B). The [row supply](strip-balanced-supply.md),
+In the [reduction](strip-balanced.md), (R) is proved through
+$\theta=0.376$, so (B) alone there would suffice for the optimal
+square-root coefficient. Read [the second moment](strip-harmonic.md)
+alongside [the reduction to it](strip-typei-nonzero.md).
+Together they cover the rounding frequencies omitted by the constant mode.
+
+Run `python -B -O check_strip_harmonic.py` in this directory.
+It checks 71,232 phase and CRT identities with integer arithmetic,
+including the constant phase in the conjugate product. For the
+local identity (4), it compares coefficients in the ring of
+$p$-th roots of unity for 14,772 triples at primes $3$ through $19$.
+There are 1,828 cases with $s=0$ or $v=0$ modulo $p$.
+[StripHarmonic](../../../lean/GrossCrossings/Directional/StripHarmonic.lean)
+checks the phase split, both congruences, the paired phase,
+and preliminary exponent bounds. These checks do not prove the
+oscillatory estimates or the final summation.
+
+The [row supply](strip-balanced-supply.md),
 [comparison](strip-balanced-model.md), [low range](strip-balanced-i.md)
 and [constant rounding mode](strip-typei-zero.md) are paper proofs.
 The [lower](strip-balanced-transfer.md#5-the-optimal-constant-under-the-original-fm-hypotheses)

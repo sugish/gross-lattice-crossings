@@ -7,14 +7,15 @@ gives $\liminf_{p\ {\rm prime}}\Delta(p)/\sqrt p\ge D_0=4/(13\sqrt3)$.
 The [unconditional prime count](strip-beyond-primes.md) reaches
 exponent $0.5749875$. This note concerns the gap to $1/2$.
 
-We isolate two estimates for integers given by an explicit formula.
-One is a **one-sided bound on a single Möbius sum**. In particular
-it only sees the deviation of a rounding test from its mean.
-The other concerns products with smaller factor between $P^{0.38}$
-and $\sqrt{2P}$. We prove the reduction, including the other
-analytic inputs. Both estimates remain hypotheses here.
+**Status.** For $\theta=0.376$ the rounding estimate (R) below
+is proved. The [maximal divisor estimate](strip-typei-nonzero.md)
+includes every rounding mode and all positive moduli through
+$(2P)^{0.376}$. It leaves the balanced product estimate (B)
+as a sufficient hypothesis. We have no proof of (B).
+This endpoint is above the necessary starting exponent
+$0.375375$ in Section 4.
 
-## 1. The two missing estimates
+## 1. The two tests
 
 Put $R=P^{1/8}$, $x=2P$, $H=R^{2-\eta}$, $\eta=1/1000$.
 Use the [prime rows](strip-balanced-supply.md) and fix the
@@ -63,8 +64,8 @@ for which
 $$
           \Delta(p)=D_0\sqrt p+O(\sqrt p\,R^{-\eta}).                 \tag{1}
 $$
-In particular the two tests on an unbounded sequence of common
-blocks would give equality in the liminf. These conditions are
+In particular (B) alone at $\theta=0.376$ on an unbounded
+sequence of blocks would give equality in the liminf. These conditions are
 sufficient. The [exact arithmetic criterion](unequal-secondary-sieve.md#1-a-criterion-using-two-varying-parameters)
 does not require so many witnesses.
 
@@ -94,6 +95,19 @@ total sum and $|H_\theta(n)|\le\tau(n)$. This error saves a power
 relative to $M_r\asymp R^{4-3\eta}$. The nonconstant part gives
 exactly the displayed sum (R). This proves (2).
 
+**The full rounding estimate through 0.376.** Fix
+$0.3754\le\theta\le0.376$. By the [nonconstant-mode calculation](strip-harmonic.md)
+and [its application](strip-typei-nonzero.md), the first argument of
+this section works all the way through $x^\theta$.
+For some $\delta'>0$, uniformly in the chosen rows,
+$$
+ \sum_n w_n H_\theta(n)\ll PR^{-\delta'},\qquad
+ \mathcal E_\theta\ll\mathcal M R^{-\min(\delta,\delta')}.
+$$
+The second estimate follows by (2). This proves (R) with a power
+saving. The extension to $0.38$ in the constant mode does not by
+itself give (R) at $0.38$.
+
 ## 3. Transfer to primes and to lattices
 
 The [comparison calculation](strip-balanced-model.md#3-prime-product-regularity)
@@ -108,6 +122,8 @@ The bound on twice the triple integral is
 $(3\theta-1)^2/(6(1-2\theta)\theta^2)$, increasing in $\theta$.
 It is at most $1225/12996$ here. Hence the transfer gives
 $\sum_p a_p\ge0.005 B_P$ for large $P$.
+For $\theta\le0.376$ in our range, the full rounding estimate
+improves $0.005$ to $0.905$ under (B).
 Only the ordered triples and the prime mass are needed from
 the comparison calculation.
 
@@ -120,7 +136,11 @@ number of primes before geometric exclusions.
 Apply [the first quadratic box](strip-quadratic.md#1-the-two-boxes)
 with $m=4j$, $D_{\rm geom}=4l$ and $d=4q$. The proof there uses
 $r=o(H)$, $H=o(r^2)$, $H/r^2\ll R^{-\eta}$ and a rounding error
-$O(R^{-\eta})$, all valid with the common scale $R$.
+at most $R^{-\eta}+O(1/r)$, all valid with the common scale $R$.
+In particular $Z_r\le1.8P$ gives $(r/R)^8\le1.8\cdot48/169+o(1)<1$.
+Thus with $k=r^2$ the rounding error times $k/H$ is at most
+$1+o(1)$. The lower bound $(64/3-8/3-13/3-o(1))kH>0$
+for the exterior norm minus $ke$ is preserved, with $e=d-D_{\rm geom}$.
 Discard at most $O(Hr)$ inputs per row, which is
 $o(M_r/\log P)$. The remaining prime discriminants give actual
 maximal orders and the first excess satisfies
@@ -159,8 +179,9 @@ the Ford–Maynard problem. Those constants apply to their full
 class of sequences. The lower constant jumps from zero at the
 point where the Type I range reaches the start of Type II.
 This helps explain why the gap between $0.3745$ and $0.375375$
-matters. The proof here uses the single signed test (R) in place of
-a full Type I bound in the gap.
+matters. The full Type I bound through $0.376$ now crosses the gap.
+The tests meet on a nonempty interval, although proving (B) there
+remains a separate problem.
 
 Even (1) does not assert that the
 [exact upper curve](unequal-third.md) is attained infinitely often.

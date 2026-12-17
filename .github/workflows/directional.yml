@@ -76,4 +76,5 @@ jobs:
           python3 -B -O check_strip_edge.py
           python3 -B -O check_strip_beyond.py
           python3 -B -O check_strip_balanced.py
+          python3 -B -O check_strip_harmonic.py
           python3 -B -O check_strip_cubic.py

@@ -866,6 +866,15 @@ run_cmd
                 ``GrossCrossings.Directional.StripBalanced.triangle_product,
                 ``GrossCrossings.Directional.StripBalanced.classify,
                 ``GrossCrossings.Directional.StripBalanced.numerical_bound,
+                ``GrossCrossings.Directional.StripHarmonic.offset,
+                ``GrossCrossings.Directional.StripHarmonic.exact_split,
+                ``GrossCrossings.Directional.StripHarmonic.congruences,
+                ``GrossCrossings.Directional.StripHarmonic.inverse_phase,
+                ``GrossCrossings.Directional.StripHarmonic.paired_phase,
+                ``GrossCrossings.Directional.StripHarmonic.phase_difference,
+                ``GrossCrossings.Directional.StripHarmonic.frequency_shift,
+                ``GrossCrossings.Directional.StripHarmonic.local_quadratic,
+                ``GrossCrossings.Directional.StripHarmonic.harmonic_powers,
                 ``GrossCrossings.LocalClassification.all_places] do
     let deps ← collectAxioms decl
     let unexpected := deps.filter fun n => !permitted.contains n
