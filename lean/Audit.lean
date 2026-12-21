@@ -1149,6 +1149,13 @@ run_cmd
                 ``GrossCrossings.Directional.CrossClique.greedy,
                 ``GrossCrossings.Directional.CrossClique.greedy_succ,
                 ``GrossCrossings.Directional.CrossClique.local_positive,
+                ``GrossCrossings.Directional.LongAxis.matrix_lower,
+                ``GrossCrossings.Directional.LongAxis.matrix_ratio_gt,
+                ``GrossCrossings.Directional.LongAxis.matrix_upper,
+                ``GrossCrossings.Directional.LongAxis.matrix_gap,
+                ``GrossCrossings.Directional.GrossBridge.gross_gap,
+                ``GrossCrossings.Directional.GrossBridge.type_gap,
+                ``GrossCrossings.Directional.GrossBridge.maximal_gap,
                 ``GrossCrossings.LocalClassification.all_places] do
     let deps ← collectAxioms decl
     let unexpected := deps.filter fun n => !permitted.contains n

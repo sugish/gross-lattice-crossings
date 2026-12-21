@@ -35,6 +35,12 @@ The proof links the two papers. If $h$ is the first norm where the primitive cou
 
 ## Typical pairs and rare large delays
 
+**The largest delay over all pairs.** [The lattice reduction](lean/GrossCrossings/Directional/LawGrossGap.lean)
+separates axes below 300 from the long-axis congruence at a threshold
+approached from above. [The prime-count study](tail-lean/README.md) proves
+oscillation in every sufficiently long logarithmic interval. The short-axis
+table connecting these results is still a separate verification step.
+
 What if the two types are chosen uniformly at random? The characteristic
 scale for the two first excesses is $(2p)^{2/3}$. Rare pairs sharing a
 plane change the behavior at moment order $9/2$. The fourth moment of

@@ -243,3 +243,4 @@ import GrossCrossings.Directional.CrossBin
 import GrossCrossings.Directional.CrossJacobi
 import GrossCrossings.Directional.CrossWidth
 import GrossCrossings.Directional.CrossClique
+import GrossCrossings.Directional.LawGrossGap

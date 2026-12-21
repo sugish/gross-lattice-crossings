@@ -1,0 +1,53 @@
+Loading the source environment for 39 targets
+Axiom propext
+Axiom Quot.sound
+Axiom Classical.choice
+Visited 25000 declarations
+Visited 50000 declarations
+Visited 75000 declarations
+Visited 100000 declarations
+Visited 125000 declarations
+Visited 150000 declarations
+Visited 175000 declarations
+Visited 200000 declarations
+Replaying a closure of 210909 declarations into an empty kernel environment
+Accepted VerifiedZeros.bins
+Accepted VerifiedZeros.counts
+Accepted Conductor24.logSum_neg
+Accepted Multiplicity24.identity
+Accepted ResidueCount.fibre
+Accepted VerifiedZeros.many
+Accepted VerifiedZeros.high
+Accepted VerifiedZeros.infinite
+Accepted VerifiedZeros.exact_theta
+Accepted Central24.L_nonzero
+Accepted OrderSymmetry.symm
+Accepted GrossConclusion.square_sum
+Accepted VerifiedZeros.zeros_both
+Accepted GrossConclusion.zeros_quantitative
+Accepted PrimeTransfer.transfer
+Accepted PrimeTransfer.observable
+Accepted ExplicitInput.mem_zeros
+Accepted ExplicitInput.term_L
+Accepted ExplicitInput.align
+Accepted ExplicitInput.ave_main
+Accepted ExplicitInput.strict_of_inclusive
+Accepted ExplicitInput.approximation
+Accepted Quantitative.ordinary
+Accepted Quantitative.two_signs
+Accepted GrossConclusion.prime_windows
+Accepted GrossConclusion.count_both
+Accepted explicitFormula_closed
+Accepted FromPI.imprimitive
+Accepted FromPI.ends
+Accepted FromPI.align
+Accepted FromPI.main_error
+Accepted FromPI.matched_of
+Accepted PrimeWindows.matched
+Accepted PrimeWindows.weighted
+Accepted PrimeWindows.strict_counts
+Accepted PrimeWindows.approximation
+Accepted PrimeWindows.quantitative
+Accepted PrimeWindows.witness
+Accepted PrimeWindows.both
+Kernel replay passed for 39 targets

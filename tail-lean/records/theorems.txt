@@ -1,0 +1,189 @@
+def Survival.Many : Prop :=
+∃ k > 0, ∀ᶠ (T : ℝ) in Filter.atTop, k * T / Real.log T ≤ ↑(ZeroCountBridge.surviving T).card
+def ZeroCountBridge.surviving : ℝ → Finset ℝ :=
+fun T => {t ∈ Height24.heights T | ResidueCount.b t ≠ 0}
+def ResidueCount.b : ℝ → ℂ :=
+fun t => GrossSeries24.four GrossSeries24.coeff (Multiplicity24.point t)
+def WindowCore.both : (ℝ → ℝ) → Prop :=
+fun f =>
+  ∃ c > 0,
+    ∃ δ > 0,
+      ∀ᶠ (L : ℝ) in Filter.atTop,
+        ∀ (U : ℝ),
+          Real.log 21 ≤ U →
+            δ * L < MeasureTheory.volume.real (Set.Icc U (U + L) ∩ {u | c < f u}) ∧
+              δ * L < MeasureTheory.volume.real (Set.Icc U (U + L) ∩ {u | c < -f u})
+def SignalSigns.R : ℝ → ℝ :=
+fun u => (MovingSeries.signal Spectrum.F ResidueCount.b u).re
+def TailObservable.Y : ℝ → ℝ :=
+fun u => u * Real.exp (-u / 2) * TailObservable.E (Real.exp u)
+def TailObservable.E : ℝ → ℝ :=
+fun x =>
+  -Real.log (GrossCrossings.Directional.Tail.mass x) / Real.log 2 - 9 -
+    (TailObservable.li (3 * x) / 8 + TailObservable.li x / 8 + TailObservable.li (5 * x) / 8 +
+      TailObservable.li (25 * x) / 8)
+def ExplicitInput.PublishedBound : Prop :=
+∀ (χ : GrossTail24.Char24),
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (x T : ℝ),
+        2 ≤ x →
+          2 ≤ T →
+            ‖ExplicitInput.inclusive χ x - ExplicitInput.pole χ x + ExplicitInput.zsum χ x T‖ ≤
+              C * ExplicitInput.bound x T
+def ExplicitInput.Lemma4 : Prop :=
+∀ (χ : GrossTail24.Char24),
+  ∃ C, 0 ≤ C ∧ ∀ (x T : ℝ), 2 ≤ x → 2 ≤ T → ‖ExplicitInput.err χ x T‖ ≤ C * ExplicitInput.bound x T
+def GrossFrequency.conclusion : ℝ → ℝ → Prop :=
+fun c δ =>
+  ∀ᶠ (L : ℝ) in Filter.atTop,
+    ∀ (U : ℝ),
+      Real.log 21 ≤ U →
+        δ * L < MeasureTheory.volume.real (Set.Icc U (U + L) ∩ {u | c < TailObservable.Y u}) ∧
+          δ * L < MeasureTheory.volume.real (Set.Icc U (U + L) ∩ {u | c < -TailObservable.Y u})
+VerifiedZeros.bins : ∃ C, 0 ≤ C ∧ ∀ (F : ℝ → Finset ℝ), CoeffBin.orderBound F C
+VerifiedZeros.counts (χ : GrossTail24.Char24) : RvmSlope.DyadicCount (DirichletCharacter.conductor χ) (Height24.Count χ)
+Conductor24.logSum_neg : ∑ χ, (if χ 13 = 1 then 1 else -1) * Real.log ↑(DirichletCharacter.conductor χ) < 0
+Multiplicity24.identity (t : ℝ) :
+  GrossSeries24.four GrossSeries24.coeff (Multiplicity24.point t) =
+    -Multiplicity24.amplitude t / (8 * Multiplicity24.point t)
+ResidueCount.fibre (s : Finset ℝ) (v : Fin 4 → ℤ) (hv : v 0 ≠ 0) :
+  {t ∈ s | Multiplicity24.m t = v ∧ ResidueCount.b t = 0}.card ≤ 4
+VerifiedZeros.many : ∃ k > 0, ∀ᶠ (T : ℝ) in Filter.atTop, k * T / Real.log T ≤ ↑(ZeroCountBridge.surviving T).card
+VerifiedZeros.high (H : ℝ) :
+  ∃ t > H,
+    ResidueCount.b t ≠ 0 ∧
+      Multiplicity24.point t ∈ GrossTail24.unequal ∧
+        Filter.Tendsto (fun s => (s - Multiplicity24.point t) * GrossSeries24.four GrossSeries24.regular s)
+          (nhdsWithin (Multiplicity24.point t) {Multiplicity24.point t}ᶜ) (nhds (ResidueCount.b t))
+VerifiedZeros.infinite : GrossTail24.unequal.Infinite
+VerifiedZeros.exact_theta : sSup (Complex.re '' GrossTail24.unequal) = 1 / 2
+Central24.L_nonzero (χ : GrossTail24.Char24) {σ : ℝ} (h₀ : 0 < σ) (h₁ : σ < 1) : DirichletCharacter.LFunction χ ↑σ ≠ 0
+OrderSymmetry.symm (χ : GrossTail24.Char24) (t : ℝ) :
+  analyticOrderNatAt (entireL χ) (Multiplicity24.point (-t)) = analyticOrderNatAt (entireL χ) (Multiplicity24.point t)
+GrossConclusion.square_sum : HasSum (fun t => ‖ResidueCount.b t‖ ^ 2) Variance.V ∧ 0 < Variance.V
+VerifiedZeros.zeros_both : WindowCore.both SignalSigns.R
+GrossConclusion.zeros_quantitative {γ c δ : ℝ} (hb : ResidueCount.b γ ≠ 0) (hc : 0 < c)
+  (hch : c < ‖ResidueCount.b γ‖ / 2) (hd : 0 < δ) (hd' : δ < (‖ResidueCount.b γ‖ / 2 - c) ^ 2 / Variance.V) :
+  ∀ᶠ (L : ℝ) in Filter.atTop,
+    ∀ (U : ℝ),
+      Real.log 21 ≤ U →
+        δ * L < MeasureTheory.volume.real (Set.Icc U (U + L) ∩ {u | c < SignalSigns.R u}) ∧
+          δ * L < MeasureTheory.volume.real (Set.Icc U (U + L) ∩ {u | c < -SignalSigns.R u})
+PrimeTransfer.transfer (a : ℕ) (ha : a = 13 ∨ a = 17 ∨ a = 19 ∨ a = 23) :
+  (fun y =>
+      ↑(GrossCrossings.Directional.Tail.piLT a y) - AbelPrime.Li y / 8 - PrimeTransfer.psiModel a y) =o[Filter.atTop]
+    fun y => √y / Real.log y
+PrimeTransfer.observable : Filter.Tendsto (fun u => TailObservable.Y u - PrimeTransfer.model u) Filter.atTop (nhds 0)
+ExplicitInput.mem_zeros {χ : GrossTail24.Char24} {T : ℝ} {z : ℂ} :
+  z ∈ ExplicitInput.zeros χ T ↔ 0 < z.re ∧ z.re < 1 ∧ |z.im| ≤ T ∧ DirichletCharacter.LFunction χ z = 0
+ExplicitInput.term_L (χ : GrossTail24.Char24) (x : ℝ) {z : ℂ} (h₀ : 0 < z.re) (h₁ : z.re < 1) :
+  ExplicitInput.term χ x z =
+    ↑(analyticOrderNatAt (DirichletCharacter.LFunction χ) z) * Complex.exp (z * ↑(Real.log x)) / z
+ExplicitInput.align (χ : GrossTail24.Char24) (x T : ℝ) :
+  ExplicitInput.zsum χ x T = ∑ t ∈ Spectrum.F T, ExplicitInput.term χ x (Multiplicity24.point t)
+ExplicitInput.ave_main (a : ℕ) (ha : a = 13 ∨ a = 17 ∨ a = 19 ∨ a = 23) (x : ℝ) :
+  (ExplicitInput.ave a fun χ => ExplicitInput.twist χ x - ExplicitInput.pole χ x) = ↑(PrimeTransfer.psiDev a x)
+ExplicitInput.strict_of_inclusive (h : ExplicitInput.PublishedBound) : ExplicitInput.Lemma4
+ExplicitInput.approximation (h : ExplicitInput.Lemma4) {C T γ : ℝ} (hc : 0 ≤ C) (hm : CoeffBin.orderBound Spectrum.F C)
+  (hT : 0 < T) (ht : γ ∈ Height24.heights T) :
+  ∃ V > 0, UniformFourier.Approx TailObservable.Y ResidueCount.b (Real.log 21) γ V
+Quantitative.ordinary (h : ExplicitInput.PublishedBound) (a : ℕ) (ha : a = 13 ∨ a = 17 ∨ a = 19 ∨ a = 23) :
+  (fun y => ↑(GrossCrossings.Directional.Tail.piLT a y) - AbelPrime.Li y / 8) =O[Filter.atTop] fun y => √y * Real.log y
+Quantitative.two_signs (h : ExplicitInput.PublishedBound) {γ c δ : ℝ} (hγ : 0 < γ) (hb : ResidueCount.b γ ≠ 0)
+  (hc : 0 < c) (hch : c < ‖ResidueCount.b γ‖ / 2) (hd : 0 < δ)
+  (hd' : δ < (‖ResidueCount.b γ‖ / 2 - c) ^ 2 / Variance.V) : GrossFrequency.conclusion c δ
+GrossConclusion.prime_windows (h : ExplicitInput.PublishedBound) :
+  ∃ γ > 0,
+    ResidueCount.b γ ≠ 0 ∧
+      GrossFrequency.conclusion (‖ResidueCount.b γ‖ / 4) ((‖ResidueCount.b γ‖ / 4) ^ 2 / Variance.V / 2)
+GrossConclusion.count_both (h : ExplicitInput.PublishedBound) : WindowCore.both TailObservable.Y
+def PI.ExplicitFormulaWith : ℝ → Prop :=
+fun C =>
+  ∀ (N : ℕ) [inst : NeZero N] (χ : DirichletCharacter ℂ N),
+    χ.IsPrimitive →
+      ∀ (u T : ℝ),
+        2 ≤ T →
+          T ≤ u →
+            (PI.ZerosBelow χ T).Finite ∧
+              ‖PI.psi0 χ u +
+                    ∑ᶠ (ρ : ℂ) (_ : ρ ∈ PI.ZerosBelow χ T),
+                      ↑(analyticOrderNatAt (DirichletCharacter.LFunction χ) ρ) * (↑u ^ ρ / ρ)‖ ≤
+                C *
+                  (u * Real.log (↑N * u * T) ^ 2 / T + Real.log (↑N * u) +
+                    ∑ᶠ (ρ : ℂ) (_ : ρ ∈ PI.ZerosBelow χ 1),
+                      ↑(analyticOrderNatAt (DirichletCharacter.LFunction χ) ρ) / ‖ρ‖)
+def FromPI.Matched : Prop :=
+∀ (χ : GrossTail24.Char24) (d : ℕ), 1 ≤ d → FromPI.negligible (ExplicitInput.err χ) d
+def FromPI.negligible : (ℝ → ℝ → ℂ) → ℕ → Prop :=
+fun e d => Filter.Tendsto (fun u => ↑(Real.exp (-u / 2)) * e (↑d * Real.exp u) (Real.exp u)) Filter.atTop (nhds 0)
+explicitFormula_closed : PI.ExplicitFormula
+FromPI.imprimitive (χ : GrossTail24.Char24) (d : ℕ) (hd : 1 ≤ d) :
+  FromPI.negligible (fun x x_1 => ExplicitInput.twist χ x - ExplicitInput.pole χ x - FromPI.base χ x) d
+FromPI.ends {C : ℝ} (hc : 0 ≤ C) (hm : ∀ (F : ℝ → Finset ℝ), CoeffBin.orderBound F C) (χ : GrossTail24.Char24) (d : ℕ)
+  (hd : 1 ≤ d) : FromPI.negligible (fun x T => ExplicitInput.zsum χ x T - FromPI.strict χ x T) d
+FromPI.align (χ : GrossTail24.Char24) (x T : ℝ) (hx : 0 < x) : FromPI.psum χ x T = FromPI.strict χ x T
+FromPI.main_error (h : PI.ExplicitFormula) (χ : GrossTail24.Char24) (d : ℕ) (hd : 1 ≤ d) :
+  FromPI.negligible (fun x T => FromPI.base χ x + FromPI.psum χ x T) d
+FromPI.matched_of (h : PI.ExplicitFormula) : FromPI.Matched
+PrimeWindows.matched : FromPI.Matched
+PrimeWindows.weighted (a : ℕ) (ha : a = 13 ∨ a = 17 ∨ a = 19 ∨ a = 23) :
+  PrimeTransfer.psiDev a =O[Filter.atTop] fun y => √y * Real.log y ^ 2
+PrimeWindows.strict_counts (a : ℕ) (ha : a = 13 ∨ a = 17 ∨ a = 19 ∨ a = 23) :
+  (fun y => ↑(GrossCrossings.Directional.Tail.piLT a y) - AbelPrime.Li y / 8) =O[Filter.atTop] fun y => √y * Real.log y
+PrimeWindows.approximation {γ : ℝ} (hγ : 0 < γ) (hb : ResidueCount.b γ ≠ 0) :
+  UniformFourier.Approx TailObservable.Y ResidueCount.b (Real.log 21) γ Variance.V
+PrimeWindows.quantitative {γ c δ : ℝ} (hγ : 0 < γ) (hb : ResidueCount.b γ ≠ 0) (hc : 0 < c)
+  (hch : c < ‖ResidueCount.b γ‖ / 2) (hd : 0 < δ) (hd' : δ < (‖ResidueCount.b γ‖ / 2 - c) ^ 2 / Variance.V) :
+  GrossFrequency.conclusion c δ
+PrimeWindows.witness :
+  ∃ γ > 0,
+    ResidueCount.b γ ≠ 0 ∧
+      GrossFrequency.conclusion (‖ResidueCount.b γ‖ / 4) ((‖ResidueCount.b γ‖ / 4) ^ 2 / Variance.V / 2)
+PrimeWindows.both :
+  ∃ c > 0,
+    ∃ δ > 0,
+      ∀ᶠ (L : ℝ) in Filter.atTop,
+        ∀ (U : ℝ),
+          Real.log 21 ≤ U →
+            δ * L < MeasureTheory.volume.real (Set.Icc U (U + L) ∩ {u | c < TailObservable.Y u}) ∧
+              δ * L < MeasureTheory.volume.real (Set.Icc U (U + L) ∩ {u | c < -TailObservable.Y u})
+VerifiedZeros.bins verified with [propext, Classical.choice, Quot.sound]
+VerifiedZeros.counts verified with [propext, Classical.choice, Quot.sound]
+Conductor24.logSum_neg verified with [propext, Classical.choice, Quot.sound]
+Multiplicity24.identity verified with [propext, Classical.choice, Quot.sound]
+ResidueCount.fibre verified with [propext, Classical.choice, Quot.sound]
+VerifiedZeros.many verified with [propext, Classical.choice, Quot.sound]
+VerifiedZeros.high verified with [propext, Classical.choice, Quot.sound]
+VerifiedZeros.infinite verified with [propext, Classical.choice, Quot.sound]
+VerifiedZeros.exact_theta verified with [propext, Classical.choice, Quot.sound]
+Central24.L_nonzero verified with [propext, Classical.choice, Quot.sound]
+OrderSymmetry.symm verified with [propext, Classical.choice, Quot.sound]
+GrossConclusion.square_sum verified with [propext, Classical.choice, Quot.sound]
+VerifiedZeros.zeros_both verified with [propext, Classical.choice, Quot.sound]
+GrossConclusion.zeros_quantitative verified with [propext, Classical.choice, Quot.sound]
+PrimeTransfer.transfer verified with [propext, Classical.choice, Quot.sound]
+PrimeTransfer.observable verified with [propext, Classical.choice, Quot.sound]
+ExplicitInput.mem_zeros verified with [propext, Classical.choice, Quot.sound]
+ExplicitInput.term_L verified with [propext, Classical.choice, Quot.sound]
+ExplicitInput.align verified with [propext, Classical.choice, Quot.sound]
+ExplicitInput.ave_main verified with [propext, Classical.choice, Quot.sound]
+ExplicitInput.strict_of_inclusive verified with [propext, Classical.choice, Quot.sound]
+ExplicitInput.approximation verified with [propext, Classical.choice, Quot.sound]
+Quantitative.ordinary verified with [propext, Classical.choice, Quot.sound]
+Quantitative.two_signs verified with [propext, Classical.choice, Quot.sound]
+GrossConclusion.prime_windows verified with [propext, Classical.choice, Quot.sound]
+GrossConclusion.count_both verified with [propext, Classical.choice, Quot.sound]
+explicitFormula_closed verified with [propext, Classical.choice, Quot.sound]
+FromPI.imprimitive verified with [propext, Classical.choice, Quot.sound]
+FromPI.ends verified with [propext, Classical.choice, Quot.sound]
+FromPI.align verified with [propext, Classical.choice, Quot.sound]
+FromPI.main_error verified with [propext, Classical.choice, Quot.sound]
+FromPI.matched_of verified with [propext, Classical.choice, Quot.sound]
+PrimeWindows.matched verified with [propext, Classical.choice, Quot.sound]
+PrimeWindows.weighted verified with [propext, Classical.choice, Quot.sound]
+PrimeWindows.strict_counts verified with [propext, Classical.choice, Quot.sound]
+PrimeWindows.approximation verified with [propext, Classical.choice, Quot.sound]
+PrimeWindows.quantitative verified with [propext, Classical.choice, Quot.sound]
+PrimeWindows.witness verified with [propext, Classical.choice, Quot.sound]
+PrimeWindows.both verified with [propext, Classical.choice, Quot.sound]
