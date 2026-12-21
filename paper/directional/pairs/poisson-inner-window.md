@@ -4,6 +4,11 @@ This paper argument refines the [strict threshold](poisson-threshold.md),
 referred to below as T. It is not a Lean proof. In particular an unspecified $o(m)$ in T does not suffice
 at the scale considered here.
 
+**Update.** The [vertical-fiber calculation](poisson-fiber-law.md) now
+evaluates the unit-window moment throughout this regime. In particular
+bounded $S$ gives convergence to one. The bounds below supply its
+ordinary region and the estimates on exceptional matrices.
+
 ## 1. Uniform upper estimate
 
 Use the full Haar setting of T, with
@@ -534,7 +539,8 @@ $b_m\to-b_*$ by (XI) and (XII), first bracketing $b_m$ by
 fixed constants on either side of $-b_*$. In the regime
 $d_m\to d_*$ the remaining uncertainty is confined to
 $O(L_0\log L_0)$ integer positions about $m_0$ for each $r$.
-In particular these estimates do not decide bounded $S$.
+These estimates alone leave bounded $S$ undecided. See the
+[corrected products and centers](poisson-fiber-score.md) for the resolution.
 
 ## 9. Exact checks
 

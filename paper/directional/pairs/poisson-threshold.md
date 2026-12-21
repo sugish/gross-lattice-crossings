@@ -41,6 +41,8 @@ than $d_*$, the [partial alignment example](poisson-second-order.md#1-statement)
 gives divergence for $r_m=O(\log m)$. This is a uniform threshold
 over input orders and shifts. At the limiting ratio itself [both behaviors occur](#9-the-limiting-ratio-alone-does-not-determine-the-answer)
 along subsequences. The ratio formulation keeps integer rounding visible.
+The [critical-window law](poisson-fiber-law.md) determines the
+unit-window factorial moment for every sequence at the limiting ratio.
 
 For comparison, [Ma and Tang, §3.3](https://arxiv.org/pdf/2602.05768#page=8)
 compare growing factorial moments of random subset sums in a prime field
