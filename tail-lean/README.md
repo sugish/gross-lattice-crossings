@@ -25,33 +25,36 @@ The prime limit defining the measure is taken first.
 
 ## Audit scope
 
-The [14 statements on maximal orders](LawRamifiedAudit.lean) include the
-norm certificate, the comparison of cutoffs and the existence of a family
-valid for all real thresholds. See the [audit output](records/ramified.txt).
-The [independent integer check](ramified.md#independent-integer-check)
-covers all 16,745 short-axis norm certificates.
+Each row links the target list, its printed types and axioms, and a
+separate replay in Lean's kernel. The dependency closures overlap.
 
-The [24 lattice and distribution statements](LawResultAudit.lean) include
-the final identification and oscillation theorems. Read the
-[theorem types and axiom output](records/identification.txt).
-The [67 arithmetic statements](LawAudit.lean) check the density of the
-explicit residue test. See their [audit output](records/density.txt)
-and [kernel replay](records/density-kernel.txt).
-For the independent integer checks and the distinction between order types
-and a prescribed rational algebra see the [proof map](identification.md).
+| Targets | Types and axioms | Declarations replayed from an empty environment |
+|---|---|---:|
+| [39 on the prime-count oscillation](FinalAudit.lean) | [Output](records/theorems.txt) | [210,909](records/kernel.txt) |
+| [67 on residue densities](LawAudit.lean) | [Output](records/density.txt) | [210,235](records/density-kernel.txt) |
+| [24 on the lattice law, atoms and oscillation](LawResultAudit.lean) | [Output](records/identification.txt) | [214,999](records/identification-kernel.txt) |
+| [14 on the ramified family and comparison of cutoffs](LawRamifiedAudit.lean) | [Output](records/ramified.txt) | [215,473](records/ramified-kernel.txt) |
 
-The [39 statements](FinalAudit.lean) include intermediate implications.
-Check the printed *types* in the [audit output](records/theorems.txt).
-The older [route](GrossConclusion.lean) assumes an all-height character
-estimate. The final route uses the primitive explicit formula at the
-heights it actually needs. The only permitted axioms are Lean's
-`propext`, `Classical.choice` and `Quot.sound`.
-The [replay record](records/kernel.txt) reports 210,909 reachable
-declarations. [KernelCheck](KernelCheck.lean) and [LawKernel](LawKernel.lean)
-reject unsafe or partial dependencies and compare the theorem types
-after replay in an empty environment using Lean's own kernel.
-These are local verification records.
-The ordinary repository CI runs a different Lean project.
+Read the types for the scope of intermediate implications. The older
+[route](GrossConclusion.lean) assumes an all-height character estimate.
+The final route uses the primitive explicit formula at the heights it
+actually needs. The [proof map](identification.md) distinguishes the
+chosen family from an arbitrary prescribed family and gives independent
+integer checks. The [norm check](ramified.md#independent-integer-check)
+covers all 16,745 short-axis triples.
+
+[KernelCheck](KernelCheck.lean) and [LawKernel](LawKernel.lean) traverse
+the proof terms, reject unsafe or partial dependencies, and permit only
+`propext`, `Classical.choice` and `Quot.sound`. Each driver compares the
+replayed theorem types and universe parameters with the original ones.
+These are local Lean 4.35.0 records. Repository CI builds the separate
+Lean 4.33.1 project.
+
+For the local cross-check we reused the first 155 compiled inputs after
+checking their sources against the manifest. We rebuilt the remaining
+59 modules in order in a separate directory without access to their
+previous builds. All three audits in those modules reproduced the
+recorded output. The command below rebuilds all 214 modules.
 
 ## Rebuild
 

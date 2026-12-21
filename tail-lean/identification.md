@@ -122,7 +122,7 @@ Run these from the repository root. Use a new path for the CSV.
 ```sh
 python3 -B -O paper/directional/spectrum/check_centered_rows.py
 python3 -B -O paper/directional/spectrum/check_primitive_projection.py
-python3 -B -O paper/directional/spectrum/check_spectrum.py --csv levels.csv
+python3 -B -O paper/directional/spectrum/check_spectrum.py --all-pairs --csv levels.csv
 python3 -B -O tail-lean/make_law_rows.py paper/directional/spectrum levels.csv --check
 python3 -B -O tail-lean/check_law_rows.py levels.csv
 ```
@@ -132,9 +132,19 @@ python3 -B -O tail-lean/check_law_rows.py levels.csv
 | Centered enumeration | 59,767 labels, 28,120 with unit residue |
 | Comparison with the sign table | 171,464 compatible triples, 7,456 active, all 247 rows used |
 | Independent projections | 53,970 model labels, 470,274 directed comparisons, 27,316 unit rows |
+| Direct ternary enumeration | 6,307 rows with a pair, 167,052 directed checks |
 | Unit square classes | 1,206 total, 56 above one sixth |
 | Rebuilding from the CSV | 5,448 sign patterns and 247 positive thresholds |
 
 The two enumerations use different representatives. Compare the scores for
-each axis and residue. For the Lean proof and its audit, follow the
+each axis and residue. For each $(d,r)$ with at least two distinct profiles,
+the direct check takes the first two primes $p\equiv r\bmod d$ at or above
+$\max(4096,d^3)$. It enumerates primitive ternary vectors of norm below
+$p/2$ and compares each ordered pair with its predicted first excess.
+The sample covers both directions for every pair of profiles on these
+rows. The proof for general primes is in Lean. The integer check at
+$x=20$ concerns the finite table alone. The closed formula above
+requires $x>20$.
+
+For the Lean proof and its audit, follow the
 [reproduction instructions](README.md#rebuild).
