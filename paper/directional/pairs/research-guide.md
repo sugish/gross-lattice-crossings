@@ -53,7 +53,10 @@ $$
   interval estimate.
 * If $\liminf x_m>d_*$ and $r=O(\log m)$ the moment
   [diverges for the first $m$ odd primes](poisson-second-order.md).
-  This is an example. The case $x_m\to d_*$ is open.
+  This is an example.
+* With the [same rounding rule](poisson-threshold.md#9-the-limiting-ratio-alone-does-not-determine-the-answer)
+  and the same odd-prime family, two subsequences with $x_m\to d_*$
+  give limits one and infinity. The speed of approach matters.
 
 See [the leading term](poisson-critical.md) for the different compact
 range and [the second logarithmic term](poisson-subcritical.md) for

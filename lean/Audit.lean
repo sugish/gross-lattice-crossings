@@ -1628,6 +1628,9 @@ run_cmd
                 ``GrossCrossings.Directional.SignTransition.scaled_gap,
                 ``GrossCrossings.Directional.SignTransition.bracket,
                 ``GrossCrossings.Directional.SignTransition.root,
+                ``GrossCrossings.Directional.SignApproximation.below,
+                ``GrossCrossings.Directional.SignApproximation.approx,
+                ``GrossCrossings.Directional.SignDiagonal.two_sides,
                 ``GrossCrossings.LocalClassification.all_places] do
     let deps ← collectAxioms decl
     let unexpected := deps.filter fun n => !permitted.contains n

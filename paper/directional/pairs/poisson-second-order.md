@@ -6,7 +6,7 @@ can come from *any* subset of the inputs lying on the shortest
 circle. The sum over these subsets changes the constant in the
 divergence criterion. This gives a sufficient condition for
 divergence. The [matching strict criterion](poisson-threshold.md#1-statement)
-leaves the critical ratio itself open.
+is complemented by [two subsequences at the critical ratio](poisson-threshold.md#9-the-limiting-ratio-alone-does-not-determine-the-answer).
 
 ## 1. Statement
 

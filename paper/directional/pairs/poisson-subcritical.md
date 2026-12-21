@@ -34,7 +34,7 @@ diverge by the [partial alignment obstruction](poisson-second-order.md).
 That obstruction also gives divergence for some constant shifts
 at $\beta=1$. The [matching strict threshold](poisson-threshold.md#1-statement)
 uses the ratio $2^{r-1}/(m\log m)$ to account for integer rounding.
-The case of convergence to the critical ratio remains open.
+At the critical ratio the [rate of approach matters](poisson-threshold.md#9-the-limiting-ratio-alone-does-not-determine-the-answer).
 Section 6 below states the moving-level version of the upper bound.
 
 ## 2. Reduction to a uniform upper bound

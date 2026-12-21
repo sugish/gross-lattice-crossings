@@ -39,8 +39,8 @@ converges uniformly to one when
 $\limsup 2^{r_m-1}/(m\log m)<d_*$. When the liminf is greater
 than $d_*$, the [partial alignment example](poisson-second-order.md#1-statement)
 gives divergence for $r_m=O(\log m)$. This is a uniform threshold
-over input orders and shifts. We make no claim at equality.
-The ratio formulation keeps integer rounding visible.
+over input orders and shifts. At the limiting ratio itself [both behaviors occur](#9-the-limiting-ratio-alone-does-not-determine-the-answer)
+along subsequences. The ratio formulation keeps integer rounding visible.
 
 For comparison, [Ma and Tang, §3.3](https://arxiv.org/pdf/2602.05768#page=8)
 compare growing factorial moments of random subset sums in a prime field
@@ -398,3 +398,46 @@ also for the [strict divergence examples](poisson-second-order.md#4-transfer-to-
 with $k$ the product of the first $m$ odd primes. In particular
 the matching strict criteria apply with $k=p^{o(1)}$ along such
 sequences.
+
+## 9. The limiting ratio alone does not determine the answer
+
+**Corollary.** Use the first $m$ odd primes, fix the shift to zero in
+the Haar model and take $r(m)$ to be the nearest integer to
+$\log_2(2d_*m\log m)$, breaking ties downwards. Along two increasing
+subsequences of $m$ the ratio
+$x_m=2^{r(m)-1}/(m\log m)$ tends to $d_*$. On one subsequence the
+unit-window factorial moment tends to one. On the other it tends to
+infinity. Both conclusions also hold for the same sequence of Gross
+populations in §8, for example at content one and any choice of primes
+$p_m>k_m^m$ with $k_m$ the product of those $m$ odd primes.
+
+**Proof.** For fixed $d>0$, take an integer $h\to\infty$ and put
+$$
+ m_h(d)=\left\lfloor\frac{2^{h-1}}{d h\log 2}\right\rfloor .
+$$
+Since $\log m_h(d)\sim h\log 2$, the order-$h$ ratio tends to $d$.
+For each sufficiently large integer $j$ first fix
+$d_j^\pm=d_*\pm1/j$. Apply the strict estimates to the two sequences
+$m_h(d_j^\pm)$ with $j$ fixed. At the smaller target the order-$h$
+moment tends to one. At the larger target it diverges. Choose the same
+$h=h_j$ so large that both indices exceed all previous ones, both
+ratios are within $1/(2j)$ of their respective targets, and the
+moments are within $1/j$ of one and above $j$, respectively.
+One may impose the conditions for both models at once, since
+$k_m=p_m^{o(1)}$. The two ratios now tend to $d_*$ on opposite sides.
+The difference between $h_j$ and the real number being rounded in
+$r(m)$ is $\log_2(x/d_*)$, where $x$ is the order-$h_j$ ratio,
+hence tends to zero. Thus $r(m)=h_j$ eventually on both
+subsequences.
+
+A positive finite ratio limit along **all** consecutive $m$ would
+force $2^{r(m+1)-r(m)}\to1$, hence eventual constancy of $r(m)$ and
+ratio zero. The subsequences matter. No rate of approach is fixed
+by this construction.
+
+[Integer approximation](../../../lean/GrossCrossings/Directional/SignApproximation.lean)
+and [abstract diagonal selection](../../../lean/GrossCrossings/Directional/SignDiagonal.lean)
+are checked separately in Lean. The latter assumes arbitrarily late
+witnesses near every strict target. The probabilistic estimates
+providing these witnesses and the common rounding rule are paper
+arguments.

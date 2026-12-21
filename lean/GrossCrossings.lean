@@ -275,6 +275,8 @@ import GrossCrossings.Directional.EdgeCusp
 import GrossCrossings.Directional.AtomicTypical
 import GrossCrossings.Directional.AtomicMoment
 import GrossCrossings.Directional.AtomicTail
+import GrossCrossings.Directional.SignApproximation
+import GrossCrossings.Directional.SignDiagonal
 import GrossCrossings.Directional.FrobeniusTruncated
 import GrossCrossings.Directional.SignTransition
 import GrossCrossings.Directional.FrobeniusMovingCount
