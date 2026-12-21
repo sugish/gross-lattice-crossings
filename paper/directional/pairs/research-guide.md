@@ -57,11 +57,37 @@ $$
 * With the [same rounding rule](poisson-threshold.md#9-the-limiting-ratio-alone-does-not-determine-the-answer)
   and the same odd-prime family, two subsequences with $x_m\to d_*$
   give limits one and infinity. The speed of approach matters.
-* [Inside the critical window](poisson-inner-window.md#8-approaching-the-critical-ratio),
-  the sign change of an explicit prime product locates a center $m_0(r)$.
-  For each large order $r$, the estimates leave at most
-  $O(\log m_0\log\log m_0)$ integer positions near that center undecided.
-  The finite product alone does not decide the moment at the center.
+* [At the critical ratio](poisson-fiber-law.md) the unit-window
+  factorial moment has the uniform expansion below. The earlier
+  [prime sum](poisson-inner-window.md) gives an envelope.
+
+### What happens inside the transition?
+
+For input orders $N_i$, let $n_i=N_i/\gcd(2,N_i)$, let
+$\psi(n)=n\prod_{p\mid n}(1+1/p)$, and count hits $Y$ in $[0,1]$.
+When $x_m\to d_*$,
+$$
+ \mathbb E(Y)_r
+ =1+\frac{6r}{\pi^2(r-3)}\,
+   \underbrace{\frac1{2^{m-1}}\prod_i
+   \left(1+\frac{2^{r-1}-1}{\psi(n_i)}\right)}_{T}
+   +O(e^{-cm}).
+$$
+
+The extra term comes from [hits at one vertical coordinate up to
+sign](poisson-normal.md) in very thin lattices. The [free signs](poisson-fiber-inputs.md)
+supply the product. Integrating the horizontal sections supplies
+the factor $6r/(\pi^2(r-3))$. There is a [limiting distribution for
+the shortest length biased by the number of tuples](poisson-fiber-law.md#7-the-shape-seen-by-a-tuple-of-hits).
+
+At $r=12$ the first index with **main term below two** is $1094$
+for the first $m$ odd primes and $1107$ for the maximizing orders
+$4,3,5,\ldots,p_m$. These [integer and rational checks](check_poisson_fiber.py)
+do not locate the exact crossing of the finite moment.
+See [the two centers and their relative phase](poisson-fiber-score.md)
+and [prescribing any finite limit at least one](poisson-fiber-range.md).
+A positive prescribed excess can be attained in the limit by
+changing just two terminal primes after choosing the index.
 
 See [the leading term](poisson-critical.md) for the different compact
 range and [the second logarithmic term](poisson-subcritical.md) for
@@ -208,10 +234,60 @@ not certify the analytic inputs or establish priority.
   The lattice estimates and Hecke input are paper arguments. See
   [the exact input table](multiple-lean.md).
 
+### Which steps of the critical formula are mechanized?
+
+* [Jordan's count](../../../lean/GrossCrossings/Directional/SignFiberJordan.lean),
+  [the two possible vertical residues](../../../lean/GrossCrossings/Directional/SignFiberPrimitive.lean)
+  and [the local ratio](../../../lean/GrossCrossings/Directional/SignFiberLocal.lean) compute the
+  free-sign probability from the primitive grid, including even orders.
+  [The fiber count](../../../lean/GrossCrossings/Directional/SignFiberCRT.lean) removes global reversal.
+  [The product measure](../../../lean/GrossCrossings/Directional/SignFiberIndependence.lean) includes
+  the all-invisible correction.
+  [SignFiberGrid.grid_integral](../../../lean/GrossCrossings/Directional/SignFiberGrid.lean) connects the
+  actual circle coordinates, the corrected finite average and the
+  geometric integral. The finite average includes repeated choices.
+* [Tilt](../../../lean/GrossCrossings/Directional/SignFiberTilt.lean) and [truncation](../../../lean/GrossCrossings/Directional/SignFiberTruncate.lean)
+  give the Bernoulli identities and both finite endpoint bounds.
+  [Agreement](../../../lean/GrossCrossings/Directional/SignFiberAgreement.lean) estimates the two-row sign tails.
+  [Collision](../../../lean/GrossCrossings/Directional/SignFiberCollision.lean) bounds the distinct-choice
+  error assuming the two horizontal moment estimates.
+* For [the exclusion of different fibers](poisson-normal.md), see
+  [the product of moduli](../../../lean/GrossCrossings/Directional/SignFiberExceptional.lean),
+  [the cutoff product inequality](../../../lean/GrossCrossings/Directional/SignFiberWidth.lean)
+  and [the short relations and their span](../../../lean/GrossCrossings/Directional/SignFiberLift.lean).
+* [Section integrals](../../../lean/GrossCrossings/Directional/SignFiberSection.lean) give the exact coefficient.
+  [Clipped sections](../../../lean/GrossCrossings/Directional/SignFiberClipped.lean) bound the cumulative error
+  by $3/(r-3)$. [The continuous profile](../../../lean/GrossCrossings/Directional/SignFiberProfile.lean)
+  has integral one and second moment two. [The CDF proof](../../../lean/GrossCrossings/Directional/SignFiberCDF.lean)
+  identifies the two orders of integration and proves uniform
+  convergence of the clipped geometric integrals on the half-line.
+  [Mixture](../../../lean/GrossCrossings/Directional/SignFiberMixture.lean)
+  and [Shape](../../../lean/GrossCrossings/Directional/SignFiberShape.lean)
+  deduce the normalized limits at every finite cutoff from the
+  restricted and total moment estimates, including a diverging score.
+* [Maximum](../../../lean/GrossCrossings/Directional/SignFiberMaximum.lean) proves the product comparison for
+  reduced orders sorted by least prime factor. [Center](../../../lean/GrossCrossings/Directional/SignFiberCenter.lean)
+  uses the auxiliary product $P/2^m$.
+  [Crossing](../../../lean/GrossCrossings/Directional/SignFiberCrossing.lean) proves unique crossings for both
+  $P/M$ and $C_rP/M$ when $r\ge5$ for the two prime lists.
+  [Replacement](../../../lean/GrossCrossings/Directional/SignFiberReplacement.lean) handles the scale change
+  and its rounding errors given the required approximating primes.
+* [Formula](../../../lean/GrossCrossings/Directional/SignFiberFormula.lean) evaluates the integrated expression.
+  Its finite and infinite limit criteria require approximation by
+  that expression. The estimates that justify this approximation
+  (including arc discrepancy, exceptional matrices and the Haar
+  reduction), the prime asymptotics, distribution of relative phases
+  and moving-level comparison are paper arguments. The axiom audit
+  checks the declared implications, including their hypotheses.
+
+### Finite replays
+
 Run from the repository root with standard Python. The checks use
 integer and rational arithmetic and retain their checks under `-O`.
 
 ```sh
+python3 -B -O paper/directional/pairs/check_poisson_fiber.py
+python3 -B -O paper/directional/pairs/check_poisson_normal.py
 python3 -B -O paper/directional/pairs/check_poisson_planes.py
 python3 -B -O paper/directional/pairs/check_poisson_signs.py
 python3 -B -O paper/directional/pairs/check_frobenius_tail.py
