@@ -56,6 +56,8 @@ See [the one-sided measure calculation](LawAtoms.lean).
   for sufficiently large primes. Every participating subring must
   generate a rational algebra isomorphic to $A_p$. This arithmetic
   classification is an explicit hypothesis of that version only.
+  The [separate Lean 4.38 proof](../global-lean/) derives it from
+  dimension, center and finite division tests on the prescribed family.
 
 ## From prime frequencies to a closed probability
 

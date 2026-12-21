@@ -66,7 +66,9 @@ over a continuum of levels is unnecessary.
 There is no assertion of equality of the two cutoffs at every prime.
 For a family prescribed in advance, [the separate transfer theorem](LawResults.lean)
 retains the eventual rational isomorphism hypothesis. The existence
-theorem above uses no such hypothesis.
+theorem above uses no such hypothesis. The [Lean 4.38 theorem](../global-lean/Intrinsic.lean)
+now supplies that eventual hypothesis for every family meeting the
+intrinsic conditions. The arithmetic and analytic builds are separate.
 
 ## Independent integer check
 

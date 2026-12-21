@@ -58,8 +58,11 @@ and identifies the limiting probability including its atoms.
 The same law holds for **all maximal orders in one rational quaternion
 algebra per sufficiently large prime**, ramified exactly at $p$ and
 infinity. [The choice of algebra](tail-lean/ramified.md) works for
-every cutoff. The result for an arbitrary prescribed family has an
-additional isomorphism hypothesis.
+every cutoff. For a family specified in advance, the
+[combined Lean 4.38 proof](global-lean/) derives rational isomorphism
+from dimension, center and finite ramification. It checks the exact
+cutoff, the spectrum and both limiting extrema. The prime-counting
+transfer uses a separate Lean 4.35 build.
 [Oscillation theorem](tail-lean/LawActual.lean) · [Reproduction](tail-lean/README.md)
 
 **Inside one atom.** Once the winning slope $s$ is fixed in one of
@@ -287,6 +290,8 @@ The manuscripts and checks were developed with AI assistance. Independent expert
 <a name="日本語の概要"></a>
 
 ## Japanese summary
+
+**四元数環を先に指定する場合。** 実ハミルトン四元数環の有理部分代数について、次元4、中心が有理数体、有限素点での分岐が $p$ だけという条件から、[有理同型と最大値の一致](global-lean/)を導きました。下極限 $1/6$ と上極限 $8/23$ まで同じLean環境で検証しています。
 
 **25倍を超える例外。** $p>647$ では $p\equiv41\pmod{48}$ のときだけ1組あり、比は49です。小素数を含む[全体の最大値は175](paper/directional/pairs/ratio-extremes.md)で、$p=281$ の1組だけが達成します。
 
