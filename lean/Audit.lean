@@ -1389,6 +1389,18 @@ run_cmd
                 ``GrossCrossings.Directional.FrobeniusWitness.card_box_lower,
                 ``GrossCrossings.Directional.FrobeniusWitness.prod_le_f_pow,
                 ``GrossCrossings.Directional.FrobeniusWitness.one_le_Z,
+                ``GrossCrossings.Directional.SignCube.coeff_of_half,
+                ``GrossCrossings.Directional.SignCube.linear_three_quarters,
+                ``GrossCrossings.Directional.SignCube.linear_five_eighths,
+                ``GrossCrossings.Directional.SignCube.sharp_three_quarters,
+                ``GrossCrossings.Directional.SignCube.sharp_five_eighths,
+                ``GrossCrossings.Directional.SignCube.parallelogram_count,
+                ``GrossCrossings.Directional.SignCube.vertices_bound,
+                ``GrossCrossings.Directional.SignCube.repeats_of_dense,
+                ``GrossCrossings.Directional.SignCube.four_rows_of_dense,
+                ``GrossCrossings.Directional.MultipleLabels.Label.ratios_injective,
+                ``GrossCrossings.Directional.MultipleLabels.Label.minor,
+                ``GrossCrossings.Directional.MultipleLabels.Label.separation,
                 ``GrossCrossings.LocalClassification.all_places] do
     let deps ← collectAxioms decl
     let unexpected := deps.filter fun n => !permitted.contains n
