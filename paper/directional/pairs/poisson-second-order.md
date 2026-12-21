@@ -5,7 +5,8 @@ to a growing range of Poisson factorial moments. A cluster of hits
 can come from *any* subset of the inputs lying on the shortest
 circle. The sum over these subsets changes the constant in the
 divergence criterion. This gives a sufficient condition for
-divergence. The optimal second-order transition remains open.
+divergence. The [matching strict criterion](poisson-threshold.md#1-statement)
+leaves the critical ratio itself open.
 
 ## 1. Statement
 

@@ -36,7 +36,10 @@ order $R$.
 For $a>b/\log 2$ the latter moment at order $\lceil a\log m\rceil$
 can diverge by [the two obstructions](poisson-multiscale.md#8-why-the-logarithmic-order-is-necessary).
 Thus each constant is sharp for a uniform theorem over the input
-orders and shifts. We leave equality open. The obstruction concerns
+orders and shifts. For Haar averaging the
+[refined threshold](poisson-threshold.md#1-statement) includes
+equality in the leading coefficient. The compact endpoint remains
+open here. The obstruction concerns
 factorial moments and imposes no such restriction on distributional
 convergence by itself.
 

@@ -32,8 +32,10 @@ of the [whole-surface range](poisson-critical.md) is allowed.
 For $\beta>1$, even the moment at $r=R$ in the unit window can
 diverge by the [partial alignment obstruction](poisson-second-order.md).
 That obstruction also gives divergence for some constant shifts
-at $\beta=1$. The best constant shift is open. Section 6 below
-states the moving-level version of the upper bound.
+at $\beta=1$. The [matching strict threshold](poisson-threshold.md#1-statement)
+uses the ratio $2^{r-1}/(m\log m)$ to account for integer rounding.
+The case of convergence to the critical ratio remains open.
+Section 6 below states the moving-level version of the upper bound.
 
 ## 2. Reduction to a uniform upper bound
 

@@ -40,14 +40,28 @@ rank four tends to $1/4$. In the other cases the two tests agree.
 
 ### How many moments look Poisson?
 
-In the signed model averaged over Haar shapes, put
-$r=\lfloor(\log m+\beta\log\log m)/\log 2\rfloor$.
-For every fixed $\beta<1$, [the error is exponentially small](poisson-subcritical.md)
-through order $r$. For $\beta>1$, the unit-window factorial moment
-[can diverge](poisson-second-order.md) at this order. The second
-note also gives a one-sided obstruction at $\beta=1$. The optimal
-additive constant there is open. Restricting the shapes to a fixed
-compact set changes [the leading coefficient](poisson-critical.md).
+Let $r$ be the order of the factorial moment and put
+$x_m=2^{r-1}/(m\log m)$. Over the full Haar distribution of shapes
+there is a [strict threshold](poisson-threshold.md) at the unique
+positive root
+$$
+ (1+d_*)\log(1+d_*)-d_*\log d_*=\log 2,\qquad d_*\approx0.29381537 .
+$$
+* If $\limsup x_m<d_*$ the factorial moment in the unit window
+  tends to one **uniformly** over pairwise coprime input orders
+  at least three. There is also an exponentially accurate weighted
+  interval estimate.
+* If $\liminf x_m>d_*$ and $r=O(\log m)$ the moment
+  [diverges for the first $m$ odd primes](poisson-second-order.md).
+  This is an example. The case $x_m\to d_*$ is open.
+
+See [the leading term](poisson-critical.md) for the different compact
+range and [the second logarithmic term](poisson-subcritical.md) for
+the preliminary estimate. For Gross planes use
+[the transfer conditions](poisson-threshold.md#8-moving-gross-levels).
+The [marking argument](poisson-mark-level.md) needs principal level
+$4k$ for content one and $2k$ for content four. It is specific to
+functions of the marked shape.
 
 ## What changes if the largest coin is fixed?
 
@@ -80,7 +94,10 @@ $\mathcal M_n$ and $M_n$ are defined by different functionals.
 [Finite thresholds](frobenius-endpoints.md) compute all three suprema
 in Theorem A. In particular the strict tail uses a **left limit** at
 each observed value. [Counting strips](frobenius-critical-strips.md)
-gives the logarithmic lower bound by a finite argument.
+and [summing supported boxes](frobenius-critical-upper.md) give
+matching logarithmic bounds by finite arguments. See also
+[below the critical order](frobenius-subcritical.md) and
+[five families of moduli](frobenius-families.md).
 
 ### Four denominations
 
@@ -104,6 +121,17 @@ The [stability calculation](frobenius-stability.md) locates the most
 and least damaging small shortages of primes. In the most damaging
 case, [moving the threshold](frobenius-second-variation.md) changes
 the sign of the second-order term.
+
+### More denominations
+
+For small fixed shortages, [the optimal location](frobenius-reversal.md)
+changes with the number of denominations. In [large dimension](frobenius-global.md),
+full prime density is the unique tail maximizer. Given any fixed
+$\eta>0$, for $n$ sufficiently large depending on $\eta$, a prescribed
+mass at least $\eta$ maximizes the tail when placed at the right end
+and minimizes it at the left end. The Gaussian approximation has
+uniform **absolute** error on its stated scale. These are statements
+about the limiting profiles after taking the modulus limit at fixed $n$.
 
 ## Several multiples of one point
 
@@ -152,6 +180,18 @@ not certify the analytic inputs or establish priority.
   the case of a unit coin.
   [FrobeniusMomentLower.lower](../../../lean/GrossCrossings/Directional/FrobeniusMomentLower.lean)
   proves the logarithmic lower bound for every modulus greater than one.
+* Start from [the finite sample](../../../lean/GrossCrossings/Directional/FrobeniusWitness.lean).
+  [FrobeniusMomentAll.all_moduli](../../../lean/GrossCrossings/Directional/FrobeniusMomentAll.lean)
+  proves $\mathbf E_q Z^n\asymp_n\log q$ for all $q\ge2$,
+  with constants chosen before the modulus. The exact asymptotic
+  coefficient remains a paper result.
+  [FrobeniusSubcritical.uniform](../../../lean/GrossCrossings/Directional/FrobeniusSubcritical.lean)
+  and [FrobeniusTruncated.uniform_cutoff](../../../lean/GrossCrossings/Directional/FrobeniusTruncated.lean)
+  give uniform bounds and a common cutoff for integer orders $0\le s<n$.
+* [SignTransition.root](../../../lean/GrossCrossings/Directional/SignTransition.lean)
+  proves existence, uniqueness and $0.29381<d_*<0.29382$.
+  The sharper numerical bracket is a rational computation.
+  The matching asymptotic estimates are paper arguments.
 * [MultipleLabels](../../../lean/GrossCrossings/Directional/MultipleLabels.lean)
   treats recovery of absolute labels.
   [MultipleTypical](../../../lean/GrossCrossings/Directional/MultipleTypical.lean)
@@ -174,6 +214,11 @@ python3 -B -O paper/directional/pairs/check_frobenius_scale.py
 python3 -B -O paper/directional/pairs/check_frobenius_endpoints.py
 python3 -B -O paper/directional/pairs/check_frobenius_strips.py
 python3 -B -O paper/directional/pairs/check_frobenius_variation.py
+python3 -B -O paper/directional/pairs/check_frobenius_reversal.py
+python3 -B -O paper/directional/pairs/check_frobenius_truncation.py
+python3 -B -O paper/directional/pairs/check_poisson_mark_level.py
+python3 -B -O paper/directional/pairs/check_poisson_transition.py
+python3 -B -O paper/directional/pairs/check_poisson_cuts.py
 ```
 
 Expected checkpoints include 1,003 planes and 3,452 delays, 2,172
