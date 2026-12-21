@@ -1,0 +1,264 @@
+def LowerLaw.APUniform : (m : ℕ) → [NeZero m] → Prop :=
+fun m [NeZero m] =>
+  ∀ (u : (ZMod m)ˣ),
+    Filter.Tendsto (LowerLaw.apDensity fun p => ↑p = ↑u) Filter.atTop (nhds (1 / ↑(Fintype.card (ZMod m)ˣ)))
+def LowerLaw.primeDensity : (ℕ → Prop) → ℕ → ℝ :=
+fun A X => ↑{p ∈ Finset.range (X + 1) | Nat.Prime p ∧ A p}.card / ↑X.primeCounting
+def LowerLaw.accepted : ℝ → ℕ → Prop :=
+fun x p =>
+  p % 24 = 1 ∧
+    (∀ q ∈ LowerLaw.fixed, q ≠ 7 → LowerLaw.positive (↑p) q) ∧ ¬∃ q, LowerLaw.small x (LowerLaw.positive ↑p) q
+def LowerLaw.passes : ℝ → ℕ → Prop :=
+fun x p => ¬LowerLaw.tableHit (↑p) x ∧ ¬LowerLaw.longAxis x ↑p
+def LowerLaw.tableHit : ℤ → ℝ → Prop :=
+fun p x => LowerLaw.Table.Hit x (p % 24).toNat (LowerLaw.positive p)
+def LowerLaw.Reduces : (ℕ → ℝ) → ℝ → Prop :=
+fun z x =>
+  ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    ∀ᶠ (p : ℕ) in Filter.atTop, Nat.Prime p → (z p ≤ GrossCrossings.Directional.Tail.slope x + ε ↔ LowerLaw.passes x p)
+LowerLaw.all_characters {m : ℕ} [NeZero m] (χ : DirichletCharacter ℂ m) :
+  Filter.Tendsto (fun x => PI.psi0 χ x / ↑x) Filter.atTop (nhds 0)
+LowerLaw.apDensity_of_uniform {m : ℕ} [NeZero m] (h : LowerLaw.APUniform m) (P : (ZMod m)ˣ → Prop) :
+  Filter.Tendsto (LowerLaw.apDensity (LowerLaw.onUnits P)) Filter.atTop
+    (nhds (↑(Finset.filter P Finset.univ).card / ↑(Fintype.card (ZMod m)ˣ)))
+LowerLaw.apDensity_union {m : ℕ} [NeZero m] (P : (ZMod m)ˣ → Prop) (X : ℕ) :
+  LowerLaw.apDensity (LowerLaw.onUnits P) X = ∑ u with P u, LowerLaw.apDensity (fun p => ↑p = ↑u) X
+LowerLaw.axes_iff {p : ℤ} {x : ℝ} (hp : p % 24 = 1) (h5 : LowerLaw.positive p 5) (hx : 0 < x) :
+  (LowerLaw.longAxis x p ∨ ∃ q d, LowerLaw.shortRow x (LowerLaw.positive p) q d) ↔
+    ∃ q, LowerLaw.small x (LowerLaw.positive p) q
+LowerLaw.axis372 {p : ℤ} {x : ℝ} (hp : p % 24 = 7) (hx : 20 < x) (h31 : LowerLaw.positive p 31) : LowerLaw.longAxis x p
+LowerLaw.build_mul {p : ℤ} {c q : ℕ} (h : c.Coprime q) (hc : ∃ y, ↑c ∣ y ^ 2 + 6 * p) (hq : ∃ y, ↑q ∣ y ^ 2 + 6 * p) :
+  ∃ y, ↑(c * q) ∣ y ^ 2 + 6 * p
+LowerLaw.build13 {p : ℤ} {D : ℕ} (hp : p % 24 = 1) (hr : D % 24 = 13) (hy : ∃ y, ↑D ∣ y ^ 2 + 6 * p)
+  (hs : 300 ≤ 3 * D) : ∃ b u v, 3 * ↑D = 24 * b - 3 ^ 2 ∧ 6 ≤ b ∧ 3 * ↑D ∣ p + 6 * u ^ 2 - 3 * u * v + b * v ^ 2
+LowerLaw.build17 {p : ℤ} {D : ℕ} (hp : p % 24 = 1) (hr : D % 24 = 17) (hy : ∃ y, ↑D ∣ y ^ 2 + 6 * p)
+  (hs : 300 ≤ 4 * D) : ∃ b u v, 4 * ↑D = 24 * b - 2 ^ 2 ∧ 6 ≤ b ∧ 4 * ↑D ∣ p + 6 * u ^ 2 - 2 * u * v + b * v ^ 2
+LowerLaw.build23 {p : ℤ} {D : ℕ} (_hp : p % 24 = 1) (hr : D % 24 = 23) (hy : ∃ y, ↑D ∣ y ^ 2 + 6 * p) (hs : 300 ≤ D) :
+  ∃ b u v, ↑D = 24 * b - 5 ^ 2 ∧ 6 ≤ b ∧ ↑D ∣ p + 6 * u ^ 2 - 5 * u * v + b * v ^ 2
+LowerLaw.card_cut (x : ℝ) (b : Bool) (hx : 20 < x) :
+  (LowerLaw.cut x b).card =
+    if b = true then GrossCrossings.Directional.Tail.N' x else GrossCrossings.Directional.Tail.N x
+LowerLaw.cdf_from_reduction {z : ℕ → ℝ} {x : ℝ} {μ : MeasureTheory.ProbabilityMeasure ℝ} (hx : 20 < x)
+  (h : LowerLaw.Reduces z x) (hw : Filter.Tendsto (LowerLaw.primeLaw z) Filter.atTop (nhds μ)) :
+  (↑μ).real (Set.Iic (GrossCrossings.Directional.Tail.slope x)) = GrossCrossings.Directional.Tail.mass x
+LowerLaw.cdf_of_right_limits {ν : ℕ → MeasureTheory.ProbabilityMeasure ℝ} {μ : MeasureTheory.ProbabilityMeasure ℝ}
+  {t L : ℝ} (hw : Filter.Tendsto ν Filter.atTop (nhds μ))
+  (hr :
+    ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+      Filter.Tendsto (fun X => ↑(ProbabilityTheory.cdf ↑(ν X)) (t + ε)) Filter.atTop (nhds L)) :
+  ↑(ProbabilityTheory.cdf ↑μ) t = L
+LowerLaw.closed_limit {z : ℕ → ℝ} {A : ℕ → Prop} {t L : ℝ}
+  (hA : Filter.Tendsto (LowerLaw.primeDensity A) Filter.atTop (nhds L))
+  (hlo : ∀ (ε : ℝ), 0 < ε → ∀ᶠ (p : ℕ) in Filter.atTop, Nat.Prime p → A p → z p ≤ t + ε)
+  (hhi : ∃ δ, 0 < δ ∧ ∀ᶠ (p : ℕ) in Filter.atTop, Nat.Prime p → ¬A p → t + δ < z p) :
+  ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    Filter.Tendsto (LowerLaw.primeDensity fun p => z p ≤ t + ε) Filter.atTop (nhds L)
+LowerLaw.closed_probability {z : ℕ → ℝ} {A : ℕ → Prop} {t L : ℝ} {μ : MeasureTheory.ProbabilityMeasure ℝ}
+  (hw : Filter.Tendsto (LowerLaw.primeLaw z) Filter.atTop (nhds μ))
+  (hA : Filter.Tendsto (LowerLaw.primeDensity A) Filter.atTop (nhds L))
+  (hlo : ∀ (ε : ℝ), 0 < ε → ∀ᶠ (p : ℕ) in Filter.atTop, Nat.Prime p → A p → z p ≤ t + ε)
+  (hhi : ∃ δ, 0 < δ ∧ ∀ᶠ (p : ℕ) in Filter.atTop, Nat.Prime p → ¬A p → t + δ < z p) : (↑μ).real (Set.Iic t) = L
+LowerLaw.coordinates_good {x : ℝ} (hx : 20 < x) (q : ℕ) : q ∈ LowerLaw.coordinates x → Nat.Prime q ∧ 5 ≤ q
+LowerLaw.cut_disjoint (x : ℝ) (b : Bool) (hx : 20 < x) : Disjoint {5, 7, 11, 31, 59, 79} (LowerLaw.cut x b)
+LowerLaw.cut_ge {x : ℝ} {b : Bool} {q : ℕ} (hx : 20 < x) (h : q ∈ LowerLaw.cut x b) : 5 ≤ q ∧ ↑q < 36 * x
+LowerLaw.cylinder {Q S : Finset ℕ} (h : S ⊆ Q) (v : ℕ → Bool) :
+  (LowerLaw.sample Q fun a e => a = 1 ∧ ∀ q ∈ S, e q = v q) = (1 / 2) ^ (3 + S.card)
+LowerLaw.cylinder_at {Q S : Finset ℕ} (h : S ⊆ Q) (v : ℕ → Bool) (a : (ZMod 24)ˣ) :
+  (LowerLaw.sample Q fun r e => r = a ∧ ∀ q ∈ S, e q = v q) = (1 / 2) ^ (3 + S.card)
+LowerLaw.density (x : ℝ) (hx : 20 < x) :
+  Filter.Tendsto (LowerLaw.primeDensity (LowerLaw.accepted x)) Filter.atTop
+    (nhds (GrossCrossings.Directional.Tail.mass x))
+LowerLaw.density_of_one (x : ℝ) (hx : 20 < x) (Q : Finset ℕ) (hQ : ∀ q ∈ Q, Nat.Prime q ∧ 5 ≤ q)
+  (hsub : LowerLaw.coordinates x ⊆ Q) [NeZero (24 * ∏ q ∈ Q, q)] (h : LowerLaw.APUniform (24 * ∏ q ∈ Q, q)) :
+  Filter.Tendsto (LowerLaw.primeDensity (LowerLaw.accepted x)) Filter.atTop
+    (nhds (GrossCrossings.Directional.Tail.mass x))
+LowerLaw.density_of_uniform (x : ℝ) (hx : 20 < x) (h : ∀ (m : ℕ) [inst : NeZero m], LowerLaw.APUniform m) :
+  Filter.Tendsto (LowerLaw.primeDensity (LowerLaw.accepted x)) Filter.atTop
+    (nhds (GrossCrossings.Directional.Tail.mass x))
+LowerLaw.event_card {Q S : Finset ℕ} (h : S ⊆ Q) (v : ℕ → Bool) (a : (ZMod 24)ˣ) :
+  (LowerLaw.event Q fun r e => r = a ∧ ∀ q ∈ S, e q = v q).card = 2 ^ (Q \ S).card
+LowerLaw.factor {x : ℝ} {e : ℕ → Prop} {D : ℕ} (hx : 0 < x) (hD : LowerLaw.danger x D)
+  (hs : ∀ (q : ℕ), Nat.Prime q → q ∣ D → e q) : ∃ q, LowerLaw.small x e q
+LowerLaw.factor_dvd {x : ℝ} {e : ℕ → Prop} {D : ℕ} (hx : 0 < x) (hD : LowerLaw.danger x D)
+  (hs : ∀ (q : ℕ), Nat.Prime q → q ∣ D → e q) : ∃ q, q ∣ D ∧ LowerLaw.small x e q
+LowerLaw.forced {p : ℤ} {x : ℝ} (hu : p % 2 ≠ 0) (ht : p % 3 ≠ 0) (hx : 20 < x) (hs : ¬LowerLaw.tableHit p x)
+  (hl : ¬LowerLaw.longAxis x p) :
+  p % 24 = 1 ∧ (∀ q ∈ {5, 7, 11, 31, 59, 79}, q ≠ 7 → LowerLaw.positive p q) ∧ ¬LowerLaw.positive p 13
+LowerLaw.from_reduction {z : ℕ → ℝ} {x : ℝ} (hx : 20 < x) (h : LowerLaw.Reduces z x) :
+  ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    Filter.Tendsto (LowerLaw.primeDensity fun p => z p ≤ GrossCrossings.Directional.Tail.slope x + ε) Filter.atTop
+      (nhds (GrossCrossings.Directional.Tail.mass x))
+LowerLaw.long_to_D {p d w b u v : ℤ} {x : ℝ} (hp : p % 24 = 1) (hd : 300 ≤ d) (hD : d = 24 * b - w ^ 2)
+  (hw : 1 ≤ w ∧ w ≤ 6) (hcut : ↑d < ↑w ^ 2 * x) (hc : d ∣ p + 6 * u ^ 2 - w * u * v + b * v ^ 2) :
+  ∃ D,
+    (D % 24 = 13 ∧ ↑D < 3 * x ∨ D % 24 = 17 ∧ ↑D < x ∨ D % 24 = 19 ∧ ↑D < 3 * x ∨ D % 24 = 23 ∧ ↑D < 25 * x) ∧
+      ∀ (q : ℕ), Nat.Prime q → q ∣ D → ∃ y, ↑q ∣ y ^ 2 + 6 * p
+LowerLaw.long_to_small {p : ℤ} {x : ℝ} (hp : p % 24 = 1) (hx : 0 < x) (h : LowerLaw.longAxis x p) :
+  ∃ q, LowerLaw.small x (LowerLaw.positive p) q
+LowerLaw.mem_cut {x : ℝ} {b : Bool} {q : ℕ} (hx : 20 < x) :
+  q ∈ LowerLaw.cut x b ↔
+    Nat.Prime q ∧
+      (q % 24 = 13 ∧ ↑q < 3 * x ∨
+        q % 24 = 17 ∧ (↑q < x ∨ b = true ∧ ↑q < 25 * x / 7) ∨ q % 24 = 19 ∧ ↑q < 5 * x ∨ q % 24 = 23 ∧ ↑q < 25 * x)
+LowerLaw.modulus_pos (Q : Finset ℕ) (hQ : ∀ q ∈ Q, Nat.Prime q ∧ 5 ≤ q) : 0 < 24 * ∏ q ∈ Q, q
+LowerLaw.outcome_card (Q : Finset ℕ) : Fintype.card (LowerLaw.Outcome Q) = 8 * 2 ^ Q.card
+LowerLaw.prime_pi
+  (h :
+    ∀ (χ : DirichletCharacter ℂ 1),
+      Filter.Tendsto (fun n => (↑(Real.log ↑n) * ∑ p ∈ Finset.range (n + 1) with Nat.Prime p, χ ↑p) / ↑n) Filter.atTop
+        (nhds (if χ = 1 then 1 else 0))) :
+  Filter.Tendsto (fun n => Real.log ↑n * ↑n.primeCounting / ↑n) Filter.atTop (nhds 1)
+LowerLaw.primeDensity_congr {A B : ℕ → Prop} {L : ℝ} (h : ∀ᶠ (p : ℕ) in Filter.atTop, Nat.Prime p → (A p ↔ B p))
+  (hA : Filter.Tendsto (LowerLaw.primeDensity A) Filter.atTop (nhds L)) :
+  Filter.Tendsto (LowerLaw.primeDensity B) Filter.atTop (nhds L)
+LowerLaw.primeDensity_le {A B : ℕ → Prop} {K : ℕ} (h : ∀ (p : ℕ), K ≤ p → Nat.Prime p → A p → B p) (X : ℕ) :
+  LowerLaw.primeDensity A X ≤ LowerLaw.primeDensity B X + ↑K / ↑X.primeCounting
+LowerLaw.primeLaw_cdf (z : ℕ → ℝ) {X : ℕ} (hX : 2 ≤ X) (t : ℝ) :
+  ↑(ProbabilityTheory.cdf ↑(LowerLaw.primeLaw z X)) t = LowerLaw.primeDensity (fun p => z p ≤ t) X
+LowerLaw.primitive_change {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) :
+  Filter.Tendsto (fun x => PI.psi0 χ x / ↑x - PI.psi0 χ.primitiveCharacter x / ↑x) Filter.atTop (nhds 0)
+LowerLaw.primitive_change_bound {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) {x : ℝ} (hx : 1 ≤ x) :
+  ‖PI.psi0 χ x - PI.psi0 χ.primitiveCharacter x‖ ≤ ↑N * Real.log x
+LowerLaw.primitive_limit {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) :
+  Filter.Tendsto (fun x => PI.psi0 χ x / ↑x) Filter.atTop (nhds 0)
+LowerLaw.prob_of_fibers.{u_1, u_2} {A : Type u_1} {B : Type u_2} [Fintype A] [Fintype B] [DecidableEq B] [Nonempty A]
+  [Nonempty B] (f : A → B) (P : B → Prop) (hf : ∀ (b : B), {a | f a = b}.card * Fintype.card B = Fintype.card A) :
+  ↑{a | P (f a)}.card / ↑(Fintype.card A) = ↑(Finset.filter P Finset.univ).card / ↑(Fintype.card B)
+LowerLaw.pull_prob (Q : Finset ℕ) (hQ : ∀ q ∈ Q, Nat.Prime q ∧ 5 ≤ q) (P : (ZMod 24)ˣ → (ℕ → Bool) → Prop)
+  [NeZero (24 * ∏ q ∈ Q, q)] :
+  ↑(Finset.filter (LowerLaw.pulled Q hQ P) Finset.univ).card / ↑(Fintype.card (ZMod (24 * ∏ q ∈ Q, q))ˣ) =
+    LowerLaw.sample Q P
+LowerLaw.pulled_accepted_iff {x : ℝ} (hx : 20 < x) {Q : Finset ℕ} (hQ : ∀ q ∈ Q, Nat.Prime q ∧ 5 ≤ q)
+  (hsub : LowerLaw.coordinates x ⊆ Q) (u : (ZMod (24 * ∏ q ∈ Q, q))ˣ) (p : ℕ) (hu : ↑u = ↑p) :
+  LowerLaw.pulled Q hQ (LowerLaw.survive x) u ↔ LowerLaw.accepted x p
+LowerLaw.pulled_iff (Q : Finset ℕ) (hQ : ∀ q ∈ Q, Nat.Prime q ∧ 5 ≤ q) (P : (ZMod 24)ˣ → (ℕ → Bool) → Prop)
+  (u : (ZMod (24 * ∏ q ∈ Q, q))ˣ) (p : ℕ) (hu : ↑u = ↑p) (a : (ZMod 24)ˣ) (ha : ↑a = ↑p) (e : ℕ → Bool)
+  (he : ∀ q ∈ Q, e q = true ↔ ∃ y, ↑q ∣ y ^ 2 + 6 * ↑p) (hout : ∀ q ∉ Q, e q = false) : LowerLaw.pulled Q hQ P u ↔ P a e
+LowerLaw.root_of_odd_divisor {p d w b u v : ℤ} {D : ℕ} (hD : d = 24 * b - w ^ 2)
+  (hc : d ∣ p + 6 * u ^ 2 - w * u * v + b * v ^ 2) (ho : D % 2 = 1) (hdiv : ↑D ∣ d) : ∃ y, ↑D ∣ y ^ 2 + 6 * p
+LowerLaw.sample_congr (Q : Finset ℕ) {P R : (ZMod 24)ˣ → (ℕ → Bool) → Prop}
+  (h : ∀ (a : (ZMod 24)ˣ) (e : ℕ → Bool), P a e ↔ R a e) : LowerLaw.sample Q P = LowerLaw.sample Q R
+LowerLaw.sample_survive (x : ℝ) (hx : 20 < x) (Q : Finset ℕ) (hfix : LowerLaw.fixed ⊆ Q)
+  (hcut : ∀ (b : Bool), LowerLaw.cut x b ⊆ Q) :
+  LowerLaw.sample Q (LowerLaw.survive x) = GrossCrossings.Directional.Tail.mass x
+LowerLaw.sample_union (Q : Finset ℕ) (P R : (ZMod 24)ˣ → (ℕ → Bool) → Prop)
+  (h : ∀ (a : (ZMod 24)ˣ) (e : ℕ → Bool), ¬(P a e ∧ R a e)) :
+  (LowerLaw.sample Q fun a e => P a e ∨ R a e) = LowerLaw.sample Q P + LowerLaw.sample Q R
+LowerLaw.short_to_small {x : ℝ} {e : ℕ → Prop} {q d : ℕ} (h : LowerLaw.shortRow x e q d) : LowerLaw.small x e q
+LowerLaw.sign_card {q : ℕ} [Fact (Nat.Prime q)] (hq : 5 ≤ q) (c : (ZMod q)ˣ) (b : Bool) :
+  2 * {u | LowerLaw.sign c u = b}.card = Fintype.card (ZMod q)ˣ
+LowerLaw.sign_true_iff {q : ℕ} [Fact (Nat.Prime q)] (c u : (ZMod q)ˣ) : LowerLaw.sign c u = true ↔ IsSquare (↑c * ↑u)
+LowerLaw.signs_card.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (q : ι → ℕ) [∀ (i : ι), Fact (Nat.Prime (q i))]
+  (hq : ∀ (i : ι), 5 ≤ q i) (c : (i : ι) → (ZMod (q i))ˣ) (b : ι → Bool) :
+  2 ^ Fintype.card ι * Fintype.card { u // ∀ (i : ι), LowerLaw.sign (c i) (u i) = b i } =
+    Fintype.card ((i : ι) → (ZMod (q i))ˣ)
+LowerLaw.signs_prob.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (q : ι → ℕ) [∀ (i : ι), Fact (Nat.Prime (q i))]
+  (hq : ∀ (i : ι), 5 ≤ q i) (c : (i : ι) → (ZMod (q i))ˣ) (P : (ZMod 24)ˣ → (ι → Bool) → Prop) :
+  ↑{z | P z.1 fun i => LowerLaw.sign (c i) (z.2 i)}.card / ↑(Fintype.card ((ZMod 24)ˣ × ((i : ι) → (ZMod (q i))ˣ))) =
+    ↑{z | P z.1 z.2}.card / ↑(Fintype.card ((ZMod 24)ˣ × (ι → Bool)))
+LowerLaw.small_iff_cut {x : ℝ} (hx : 20 < x) (e : ℕ → Bool) (q : ℕ) :
+  LowerLaw.small x (fun r => e r = true) q ↔ q ∈ LowerLaw.cut x (e 7) ∧ e q = true
+LowerLaw.small_to_axis {p : ℤ} {x : ℝ} {q : ℕ} (hp : p % 24 = 1) (h5 : LowerLaw.positive p 5)
+  (h : LowerLaw.small x (LowerLaw.positive p) q) :
+  LowerLaw.longAxis x p ∨ ∃ d, LowerLaw.shortRow x (LowerLaw.positive p) q d
+LowerLaw.survive_iff_accepted {x : ℝ} (hx : 20 < x) (p : ℕ) (a : (ZMod 24)ˣ) (ha : ↑a = ↑p) (e : ℕ → Bool)
+  (he : ∀ q ∈ LowerLaw.coordinates x, e q = true ↔ LowerLaw.positive (↑p) q) :
+  LowerLaw.survive x a e ↔ LowerLaw.accepted x p
+LowerLaw.table_iff {p : ℤ} {x : ℝ} (hu : p % 2 ≠ 0) (ht : p % 3 ≠ 0) (hx : 20 < x) :
+  ¬LowerLaw.tableHit p x ∧ ¬LowerLaw.longAxis x p ↔
+    p % 24 = 1 ∧
+      (∀ q ∈ {5, 7, 11, 31, 59, 79}, q ≠ 7 → LowerLaw.positive p q) ∧ ¬∃ q, LowerLaw.small x (LowerLaw.positive p) q
+LowerLaw.Table.force_core {a : ℕ} {x : ℝ} {e : ℕ → Prop} (ha : a ∈ LowerLaw.Table.units) (hx : 20 < x)
+  (h : ¬LowerLaw.Table.Hit x a e) : (a = 1 ∨ a = 7) ∧ e 31 ∧ e 11 ∧ ¬e 13
+LowerLaw.Table.residual_iff {x : ℝ} {e : ℕ → Prop} (hx : 20 < x) (hf : ∀ q ∈ {5, 7, 11, 31, 59, 79}, q ≠ 7 → e q) :
+  LowerLaw.Table.Hit x 1 e ↔ ∃ q d, LowerLaw.shortRow x e q d
+LowerLaw.Table.table_shape (r : LowerLaw.Table.Row) :
+  r ∈ List.flatMap LowerLaw.Table.rows LowerLaw.Table.units → 3 ≤ r.axis ∧ r.axis < 300 ∧ 0 < r.num ∧ 0 < r.den
+LowerLaw.Table.table_size : (List.flatMap LowerLaw.Table.rows LowerLaw.Table.units).length = 247
+LowerLaw.test_density (x : ℝ) (hx : 20 < x) :
+  Filter.Tendsto (LowerLaw.primeDensity (LowerLaw.passes x)) Filter.atTop
+    (nhds (GrossCrossings.Directional.Tail.mass x))
+LowerLaw.uniform (m : ℕ) [NeZero m] : LowerLaw.APUniform m
+LowerLaw.uniform_of_chars {m : ℕ} [NeZero m]
+  (h :
+    ∀ (χ : DirichletCharacter ℂ m),
+      Filter.Tendsto (fun n => (↑(Real.log ↑n) * ∑ p ∈ Finset.range (n + 1) with Nat.Prime p, χ ↑p) / ↑n) Filter.atTop
+        (nhds (if χ = 1 then 1 else 0)))
+  (hpi : Filter.Tendsto (fun n => Real.log ↑n * ↑n.primeCounting / ↑n) Filter.atTop (nhds 1)) : LowerLaw.APUniform m
+LowerLaw.unitCRT_fst (Q : Finset ℕ) (hQ : ∀ q ∈ Q, Nat.Prime q ∧ 5 ≤ q) (u : (ZMod (24 * ∏ q ∈ Q, q))ˣ) (p : ℕ)
+  (hu : ↑u = ↑p) : ↑((LowerLaw.unitCRT Q hQ) u).1 = ↑p
+LowerLaw.unitCRT_snd (Q : Finset ℕ) (hQ : ∀ q ∈ Q, Nat.Prime q ∧ 5 ≤ q) (u : (ZMod (24 * ∏ q ∈ Q, q))ˣ) (p : ℕ)
+  (hu : ↑u = ↑p) (i : ↥Q) : ↑(((LowerLaw.unitCRT Q hQ) u).2 i) = ↑p
+LowerLaw.unweight {m : ℕ} [NeZero m] (χ : DirichletCharacter ℂ m)
+  (h : Filter.Tendsto (fun x => PI.psi0 χ x / ↑x) Filter.atTop (nhds 0)) :
+  Filter.Tendsto (fun n => (↑(Real.log ↑n) * ∑ p ∈ Finset.range (n + 1) with Nat.Prime p, χ ↑p) / ↑n) Filter.atTop
+    (nhds (if χ = 1 then 1 else 0))
+LowerLaw.passes_iff {p : ℕ} {x : ℝ} (hp : Nat.Prime p) (h : 3 < p) (hx : 20 < x) :
+  LowerLaw.passes x p ↔ LowerLaw.accepted x p
+LowerLaw.all_characters verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.apDensity_of_uniform verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.apDensity_union verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.axes_iff verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.axis372 verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.build_mul verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.build13 verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.build17 verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.build23 verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.card_cut verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.cdf_from_reduction verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.cdf_of_right_limits verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.closed_limit verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.closed_probability verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.coordinates_good verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.cut_disjoint verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.cut_ge verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.cylinder verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.cylinder_at verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.density verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.density_of_one verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.density_of_uniform verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.event_card verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.factor verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.factor_dvd verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.forced verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.from_reduction verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.long_to_D verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.long_to_small verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.mem_cut verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.modulus_pos verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.outcome_card verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.prime_pi verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.primeDensity_congr verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.primeDensity_le verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.primeLaw_cdf verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.primitive_change verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.primitive_change_bound verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.primitive_limit verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.prob_of_fibers verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.pull_prob verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.pulled_accepted_iff verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.pulled_iff verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.root_of_odd_divisor verified with [propext, Quot.sound]
+LowerLaw.sample_congr verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.sample_survive verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.sample_union verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.short_to_small verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.sign_card verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.sign_true_iff verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.signs_card verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.signs_prob verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.small_iff_cut verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.small_to_axis verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.survive_iff_accepted verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.table_iff verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.Table.force_core verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.Table.residual_iff verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.Table.table_shape verified with []
+LowerLaw.Table.table_size verified with []
+LowerLaw.test_density verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.uniform verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.uniform_of_chars verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.unitCRT_fst verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.unitCRT_snd verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.unweight verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.passes_iff verified with [propext, Classical.choice, Quot.sound]

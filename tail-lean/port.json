@@ -1,0 +1,339 @@
+{
+  "pi": {
+    "Formalism/PeriodIntegrals/DiscIn.lean": "27dcb2c4e4a0498da529959adc88f7614c5789010d269bcf920d115929fec20d",
+    "Formalism/PeriodIntegrals/ZerosWindowIn.lean": "cba9e0c1f790b71660fa4cc677589bed864801f19ce256cfdcd0dffd430988f9",
+    "Formalism/LandauZeroFreeBounds/Statement.lean": "5cd1f4d8ad1fac62aca7a5ea5fe5e64b35fe4ffe513b76cd34d340445ff12cb6",
+    "Formalism/Statement.lean": "ae9733a3faa3c29aaff14c34b886081a05ca9849a50ebabcbd3a2c9df5101482",
+    "Formalism/StatementOC.lean": "0249562a8b70df61856f6fdce16afdf17fbe88c9945af4231700503d11027f8a",
+    "Formalism/StatementU.lean": "8f3f0e446fc494188419e861738af0061a00019b0efbfa8dea63a4c54cd1fd9e",
+    "Formalism/ZetaNonvanishingGeneralWeights.lean": "575de9dabb38e714e34ad0b374cbcde69c0f85e887f832c8830b26caa4fc2791",
+    "Formalism/ZetaNonvanishingChebyshevWeights.lean": "33f02f0a9087db6afe706c46a634b6b62ace5e38fc9e6d545065395cc93cff96",
+    "Formalism/StatementCM.lean": "34b777490bcd150acd710d51293b810083e53eeb71f0f7b06b48846a93524d32",
+    "Formalism/ProductFormula/StatementOCCM.lean": "4a067bf15eb312c9c575dc12a2b075c7fa0d7eade8b89c0d33ca8cd896e04fc1",
+    "Formalism/HalfLinks/Statement.lean": "483b5e42711e9eb57c5f45d6526d1780a20c4783c959603f8c516367cf5eade7",
+    "Formalism/JacobiWeightFamilies/Statement.lean": "fb31cc69c4023f09df8fe772478ca51dcf1c2c116ed98dd97ff31dbc15090afc",
+    "Formalism/StatementFL.lean": "a8d866d97246f234ea6f2fc8aa53eb2ed3aef91eb430ca1a43227bb16fb212ea",
+    "Formalism/LFunctionBounds/Statement.lean": "dfa61cf615914092fcbac4e69a1d67a9ca47464c464e1f652fab65c277198f3f",
+    "Formalism/LFunctionBounds/PositivityBound.lean": "3dbe3585652c017f2d02800ad8d40bd3564847b6845f659a0eb7dd78266a0085",
+    "Formalism/JacobiWeightFamilies/LFunctionOnePositive.lean": "8303754d3164982e85d80e3152d8936499c4983b0761807eddab09411a635485",
+    "Formalism/TwistFamilyExistence/Statement.lean": "8dbd66a4578ec0180ac816983bab473eacfed70d8d43c8bf2299a4f7fe32a7c1",
+    "Formalism/LandauZeroFreeBounds/SiegelWalfiszAP.lean": "ffc6cbe11bad1af708baf3fd708b07343b06f7d5a13fab31a4dd9ea388364192",
+    "Formalism/ZeroFreeRegion/Statement.lean": "493eb881ee2f3ca5d041c2326fcdac11634d91e28c64dabc492e731c4745d785",
+    "Formalism/LandauZeroFreeBounds/NoZeroComplexOf.lean": "9c6b397b521792d5ff504c2ae0c5df4d6a02e2c18b71d6ed0d208e750ab75882",
+    "Formalism/ZeroFreeRegion/SmallHeightLogDeriv.lean": "e7365d4e4f5d41c2112998a82038afb454e31454ffb65b75721a424488999cc1",
+    "Formalism/LandauZeroFreeBounds/LogDerivRegionChiOf.lean": "8f77b0e113aa4684c5e2af1e4b57edbc9af14ca8da8316b5b35de35f994368b4",
+    "Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/LandauLocalOf.lean": "69e193fea77869a85e01187503d43df9e3b1fef42512e2a5c33d3d82be26e36a",
+    "Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/ZeroFactor.lean": "9fca8780e5bfeef3bf3a851c95396a9608bc0a823b46d305b816988581ddf2e0",
+    "Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/LogDerivBound.lean": "31607eeeb241b21f7b7c906f696ad2d8ab8e2b6ed1601ebf5758596e209d3924",
+    "Formalism/LandauZeroFreeBounds/ExceptionalZeroBounds/ExistsLocalZeroExpansionOfBound.lean": "87179136a09e6f65d5cbf1b3c9cea5916df27cb16f66294411e6356f391be1e5",
+    "Formalism/LandauZeroFreeBounds/ExceptionalZeroBounds/LandauLocal3.lean": "7c67995c87b75cd158ad27d00c8b568ddfe4eed6a5f667ec140c1805931e9034",
+    "Formalism/LFunctionBounds/LFunctionBoundsProofs/LFunctionEqGOfOneLt.lean": "a0de79a9a1b6321a3241295dbd5125083ea6ab0172c8789f798c3413ec2007cb",
+    "Formalism/LFunctionBounds/LFunctionBoundsProofs/LPartialSum.lean": "b4048c955b1c27abda40dada8a5b9f8e1eeb160f58184a3f5895f4d8714d95a5",
+    "Formalism/LandauZeroFreeBounds/ExceptionalZeroBounds/LGrowth.lean": "cd396940bb4deab7e61fb2504a50cb1e95e993b4c045bb929e0506033c22dff7",
+    "Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/ZetaInvBound.lean": "952d891c2fdf5ab9212cc8cec5b259ec4042d6a665fc3bca0ec06697e39ff9ee",
+    "Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/NormLogDerivLeLamF.lean": "f923e81d87bc69edf0906d87f671a971bfd8e9bc9051f1fee16212b575a741cf",
+    "Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/LogDerivRight.lean": "eef7a9d5e7e1ed4bb1f99d100e9161054c9b7fe6c8265b35b61ac0c596077190",
+    "Formalism/LandauZeroFreeBounds/ExceptionalZeroBounds/LRight.lean": "45ec16b7324bbd7e8d784faf7e46750bedd52e5646e4367a8d1f320d67aff5cf",
+    "Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/NormCpowSubLePoint.lean": "6db6866c4f9995a0670e02331299149db2b66484a3f92c422638c8d75608c4ec",
+    "Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/DzDifferentiableOn.lean": "4a0699732db0ddcdd91537ee58fae61bdc228052258f50cd35460c435a756827",
+    "Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/RiemannZetaOneEqOneSubOfRePos.lean": "8b209c2a6ba51a44e68050de04b9ab23ad667350deaa0a0d8221f4c3ec7abfa4",
+    "Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/ZetaGrowth.lean": "8c778748601e610275726fffe9ee67c768e82e4f970961a2ecfd67c906ba00dc",
+    "Formalism/PeriodIntegrals/ExplicitFormulaCounts/AnalyticInputs.lean": "edf9ff0c94abfd1ac577036ce83ae9050872731b23bbc1f47e9274bad188c25c",
+    "Formalism/PeriodIntegrals/ZerosWindow.lean": "191302e250d53e5c93ade37455589671ec98a3a4fb77a486b646287a28c5938b",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ZeroWindow/RightHalfWith.lean": "21f6803fde8204a12cb31f43fc2c9d7bbe1e972a22c713afc756a783d228ce41",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ZeroWindow/FinsumMemLeFinsumMem.lean": "ad2326e0fe944afc6d29d1b65c3eb55bbbd0d5837e7de3749cc08ee65abf068c",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ZeroWindow/Jensen.lean": "e1de88c838bd1b8ea3bbdd55fb9ca54877a36cb458aee905df623b9c5bee52d9",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ZeroWindow/RightChi.lean": "e84028f9663f10db566ad97de717bf4cc9e5260aedf57829d0b12684e5910260",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ZeroWindow/RightOne.lean": "db3fe597166b25461c5d83a9c610733f87f8cc1954d55d4d61272d6875ab1245",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ZeroWindow/Assemble.lean": "5ccdd34fe5a39737960c1029eb92fdec692019cba12c72c0b5afa5a6bed4b3e2",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ZeroWindow/Transfer.lean": "0c661ec40fbb8565bacac8cbb7da22acc0be7a42cfc4c3d82ee625696cdd60aa",
+    "Formalism/PeriodIntegrals/OrbitalBoundsConclusion/ZerosWindow.lean": "48936daaafb7e3f5d6e0b872df34ede662a3f82dee398b4bfacb04cac811d42a",
+    "Formalism/PeriodIntegrals/ExplicitFormula.lean": "42c23e43b1e392adabf7f31ae01cd6398c330212479cdc3e7c1b816104cc01c2",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/GoodHeightExists.lean": "6021320654ad07c3c1a892b4c187c7a48fa4c79f466b97c0aa8b6b26610e5719",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/ExplicitFormulaFromGluing.lean": "33f3939b6616f334185268d163c41b12e05940da6de03eb37e13768a9f035ab3",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/GoodHeight.lean": "7235c4e4a0050084204d25a54577e8e75926467c39864c5bda8f53a179b30136",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/RectInv.lean": "e86102e79b4320f02ddded40917fd49957ae68df868fbd066d78436de6edbe17",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/PerronKernelA.lean": "b82be7cc7cd3c277bc485d1108641c64536ea661ebee12c3bb8761f281df336c",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/PerronKernelB.lean": "ec20961c13711f0eaec390fddd81330befb3e7ade237d1428564951076a4e634",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/PerronSum.lean": "4345e48dd7906dd99b3c526d24e2a020bad33fdf547a4fd90967a2b9a3170217",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/PerronSumBound.lean": "7d04c70df5ef8f4a61ec147e805f90f2945391120538acd3a3efaa34438addeb",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/PerronTruncOf.lean": "d352081bb1389cce7f768ef6f15d3bef00054ec1826f6de59923be1fcbbc0167",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/PerronLOf.lean": "dd1634934924a847b5458bb176dce99087c2cbe73884f0c525efa3e308bc63b7",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/RectIntEqZeroOfDifferentiableOn.lean": "6a4945c288ea238ebde2f54bdaa1123f31bf6c6a6a16d513b2906d4dbc4da006",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/RectProofs.lean": "89e3cd83c825dde4ed5dca5b499d5f658a1dd1211897d5c9a9ef8061d6e365f3",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/LStructA.lean": "bd4c669fa33ad429ea34628a0d394b99827f0e36c07d2a20dd18e1e6a320bd80",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/LStructB.lean": "af7491a03cf1b66aa7ab514c86d5349ceffa4de88a24894804408166d35fbac7",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/LStructC.lean": "1ae3592f78ad8b4bcdcea6cae6259a27914c9a547e06a379e63f86797bc7179c",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/Contour.lean": "41118aaa1feb6965962a9713b46244ac0d5361e715fb8b57cad3590041d0755b",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/LogDerivBounds.lean": "8519866ac415ed65d55aacab99d1669496b1dd2108b2757add1546d43c2f5809",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/RegZero.lean": "4ad5991b8053a9bada5f07a6cea045cdba6e0929107d0b715f617929b69923c1",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/ShiftBoundOf.lean": "84a40cff5efb3888c911ab13bb38fa08cadaf75a87e40d7e5f1cd277ee8300fa",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/Assemble.lean": "473dedef0fc6c7b3872b0919c99ef317eb5b64f7c4fd383be7c14f2eba2308c3",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/ContinuousInvSqrt.lean": "275db5d1ceb246f453e5c87c0d917441819b7fa92c741ad4a69b9b14c719a8f8",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/PerronGlue.lean": "0355e558e3e385f9e76be658dd2569bb50a7f1989265d3e4532e5a2bda463ebc",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/LogDerivBoundOfZeroFree.lean": "463ddcefb592ee00aa5c7bd14268c8a161288afbbb1ca9c1cabd7538e760d3d0",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/NormLogDerivReflLe.lean": "0e6af9d43220fa030088d6c9f6c045aedef62fabe6863367bed37f1c101d7bbd",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/LocalAbstract.lean": "c90483c91a79de70412c602edbdaf2efb8f78e2ba499df5ae4d6ed5dd622883c",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/LocalProofs.lean": "9a6c4e3492d9c351bed4e165355e8f18eb6f6439673db4c31662f505c476b375",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/HalfLeNormLentCtr.lean": "f8f3da9249c1d6e295a1cecc32f742450ea2461d054e812f0d2b0f60bb6d20e8",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/NormSubCtrSq.lean": "c6879eb33c44922a41f74624e8426682405ffe22a91c4ba63b81e2be1ceffdb6",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/LogWindowLe.lean": "4e94e888e0a1b01543b642f728904d652882e4be873236bdfe8b4696e7da498f",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/LGrowthGamma.lean": "60778226a4026264304015ff915babcdc576f1be43e87341dec1a70615347d42",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/LGrowthFE.lean": "b0402aaf983d1c82069deb1e75f4ec828173234e8e18df62eace7caa7a41a7f9",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/LGrowthDefs.lean": "0db8d8efd8ef411b7835016a32ebfe4760bc7cda6e7b719556716eb72adc3ebd",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/LGrowthMain.lean": "4909a0f4048ca8ebdc66a4dce6dcc22461963d6628fd9d0f8d9cf9e4ab08f1a3",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/LGrowthZeta.lean": "460192d144ee159f8153c4c5e30fe58a0a47bc50ed49085bc7062f44eec734b0",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/LGrowthFinal.lean": "77f18f0655a79cf54f8a9d18423d1ffa6058534fea48bfc145ba9a9ca0bb2704",
+    "Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/LocalLemmaOfHelpers.lean": "b938e85bcbad574eff97cf96646284242053fe3c8fd33719bc9e21d2cdbeea80",
+    "Formalism/PeriodIntegrals/OrbitalBoundsConclusion/ExplicitFormula.lean": "e7a152aca9404e895beb974ee040d84050ae1ac6a283b6c126078dd267cab568",
+    "Formalism/PeriodIntegrals/ExplicitFormulaCounts/ExplicitFormula.lean": "548946ac21a7b7e01c70951dd4febce8ae323ce35ad7f37da9f7e24e9f8d0179"
+  },
+  "zeta": {
+    "Zeta23/Defs.lean": "216b34de76394522aea610c57d342f3dfe8aa1c3d9d6b2ec11509de92f1c6bb0",
+    "Zeta23/Hypotheses.lean": "b64911caaf69328e0ca4fced1fd1f80fdca02d57bce390db34843b9849ccb4e2",
+    "Zeta23/ThmE/Hypotheses.lean": "71e110346f37789777718d6b9e4ff68e41b4a726a3efe47a3803ecf89f2fad08",
+    "Zeta23/Defs/Counting.lean": "0d403d6d4d3f4cdfa370b374376dede2d56fa79e1b0146d48ce8c4321496ee0d",
+    "Zeta23/ThmE/Statement.lean": "2501cf165507ebf8c4a3b06e7e7ca274050fe05dcd3ec068ebf5999bbe2c5368",
+    "Zeta23/Statement.lean": "3458af8531decf948319517543f731dcdc2c5a7de47e9339f9a443530e60d205",
+    "Zeta23/ZetaReflect.lean": "ffd9ae4718636d898462b0d31625122f0064256b5910250a3e45f7298d75db63",
+    "Zeta23/ThmE/SeamL.lean": "7ae031e5189cf51808c82913a3fb866e95458ee1be204131336665d3aee2df9b",
+    "Zeta23/FromPNTPlus/Auxiliary.lean": "8852b7ebc572ae4eda1f3c3e94f4cc072b1c744c2b71ae297bec3ebb74b00069",
+    "Zeta23/FromPNTPlus/Sobolev.lean": "e3f254f6e772ebf941f67b4ad978858b6355b00433a943a4e318c22425959062",
+    "Zeta23/FromPNTPlus/Fourier.lean": "8d53e47135861fd5afaa2ff273737e09353dc9ae0ba8b6875baa16f3a167b1bc",
+    "Zeta23/FromPNTPlus/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean": "b345f59bff825700221040fb575823d6902383ff1ab340b2ff849d8382460954",
+    "Zeta23/FromPNTPlus/Rectangle.lean": "6cf1dfca9dd3bbe3db9c58acf135a5ea20669808418ad994ed27f67931ea53d9",
+    "Zeta23/FromPNTPlus/ResidueCalcOnRectangles.lean": "081d38aa0c5eec725a1582eea3bdf4e51d604f6c2ebb3c9729d91df3aa092956",
+    "Zeta23/FromPNTPlus/EulerMaclaurin.lean": "0e2b201e2a99db8650c565f14c2d4c65ff54a59a29f81137a63a00f2d1776ab6",
+    "Zeta23/FromPNTPlus/ZetaBounds.lean": "62ab370e278be47e7fbd03ab74b1442010da1fc17b9dec96ea952e9259bfcd06",
+    "Zeta23/RvM/ZetaGrowth.lean": "91a33dcf908921bfaa05ec64f4c20f40d83593228f956d945cd71c272a98ef44",
+    "Zeta23/ThmE/LGrowth.lean": "9eaf95806a3d5ac076aa5c91cbd7807be7fc93de2b8fa8519d65e66befe5e57f",
+    "Zeta23/RvM/Halving.lean": "de1713457eee0763fdb1e02634939664d9ce000bb8e736f2c18b85425b7c5d30",
+    "Zeta23/Prelude/InstancePriorities.lean": "2c9d2ee602987da89bbbe621149fad2b4a2476699f60535706a12b2fe9833f8e",
+    "Zeta23/RvM/BacklundDefs.lean": "83b7dcab714041eb8146a9b80f143ee7e6be7c742891074a638d7c2eaa4e1e95",
+    "Zeta23/Statement/Seam.lean": "d16cbfbbfff2cfe3d4df0425957ae20fd1828d8faf39e70f11a2acd85b45c7e3",
+    "Zeta23/Statement/SeamClosed.lean": "b2b03190fb3cf4520d273f8bdb9fc7a89939381c8aaff360e5845108b4d8b88d",
+    "Zeta23/FromPNTPlus/StrongPNTPrefix.lean": "ce842f7e65f1764273f3ff331f4218a0ed94688f36e28c7e4b5bf1f05c5af180",
+    "Zeta23/RvM/LocalCount.lean": "f23b7b226a62a7622e09bd867136faf00567e2c14a1fc697cf83b5aa5f065b45",
+    "Zeta23/RvM/ReZeroCount.lean": "7e37c415190d1dc2a30ed85d23ede62243aaaa164cb3930cb9c11632bc33bb05",
+    "Zeta23/ThmE/LocalCountChi.lean": "51534ee6d2d9866e34186d23d55cf97efb8c7011dbd6e4e01b2f996c62e6d2c2",
+    "Zeta23/RvM/Defs.lean": "32662cdfc84f70be58210feaf6a7f8db3588565c74d52e030d1edb9ef32d8671",
+    "Zeta23/RvM/GammaSide.lean": "1c1b862f6645e0f9d16872bc25c8e4e986258777ce3b3a67d4da9f2aa3149573",
+    "Zeta23/ThmE/GammaSideChi.lean": "c94f43c09f47893bf9ba6afb5e668c8482d6878c1a2189ba12582a393c5dca8e",
+    "Zeta23/Analytic/RectangleLogDeriv.lean": "6606f32e30fe5f7a5c0660e2c9ecb8bb041144e52b090fe880d2c0e4734f5755",
+    "Zeta23/ThmE/CountByIntegralChi.lean": "b385ea789543a5e9e88d6676a7f732ead433c08b0f70b989b041b5c3a40d2e8f",
+    "Zeta23/RvM/CountByIntegral.lean": "2a3bb9d814f6e3edc26015f6a6363439b827080c0d62aa348af7cf9bf4af665e",
+    "Zeta23/WeilEF/XiLogDeriv.lean": "ff98bfa205ba351b510a68fdae02a695a4671091b5e3c33509e37412a4b1bd9f",
+    "Zeta23/FromPNTPlus/ZetaConj.lean": "6160b5a4e5cbcc346a67f973a4ed7d68f535eb79d803c10882eef74a6c2b8fb5",
+    "Zeta23/RvM/Fold.lean": "2f1ba3640d30c967327bb0aff86832bdb1d327fe9ee810ae40bd96c55e12131a",
+    "Zeta23/ThmE/FoldChi.lean": "e507df99c23df94399c00d6ed8442552ba4ed9a8ae31cd2a3a9ed6d36482719f",
+    "Zeta23/ThmE/RvMChiDefs.lean": "6df91d98553fbf7a174a7bde8670e83293b4c8a35887f4036329b25ea4110865",
+    "Zeta23/LinAlg/PosIndex.lean": "e07fdb5ba552308fd859248133464a2a3610d55521ff56716515a050ddd6e167",
+    "Zeta23/LinAlg/HermitianPosPart.lean": "f3d73476b80f31a8c2b680ef25b7471d20f2df86ed27b7f74045e56086a6a6b3",
+    "Zeta23/LinAlg/Sylvester.lean": "2aa520bf586d06265e74b3e86967cf36f7e68e87457c1777fdb58da3d324c510",
+    "Zeta23/LinAlg/Inertia.lean": "afb853a1772319779d614c3c82304880e2cb8f6272004cb49fa4662340fc458f",
+    "Zeta23/LinAlg/VonNeumann.lean": "854d6b95c53a25476fa352f138a46b9d83937e3df28b87739309e03f1fcdc89a",
+    "Zeta23/LinAlg/RankTrace.lean": "960a7b4e4f1091bf7fce2efe1135e52aa4e16c9d1c389aca382a1f1795c8a9c5",
+    "Zeta23/LinAlg/Weyl.lean": "961387b3f2b8a6dc62d72dfd6a6e8ad5800b638b8b341ffdde4d7f5afc41d900",
+    "Zeta23/LinAlg.lean": "a08efc558bdaae67271c6ca0ef87847284237b1bf0c4409595ba72abec96805f",
+    "Zeta23/Assembly/Inputs.lean": "4774543e7049159ac2bfd6de313a77edbc7222a5ea9cd1d98b3accc8568da273",
+    "Zeta23/PrimeSideTemp.lean": "143b8a1d2dd5ac52ccde472e53ee7a34d1794dd3c7992466f2b01236f72088cc",
+    "Zeta23/TracesBoundsE.lean": "4e44c73d585d13f594f3f09199e59660b742b46a1a446ccf004cadeb48692954",
+    "Zeta23/Assembly.lean": "ff1c57696310e3b9cf0bb39ce7fcfc4f4c4ba654a605daa30b66c3c9b900e7cf",
+    "Zeta23/ThmE/BacklundChi.lean": "74e5625f40662a1e164ce58390b381f1ccfe9ee6cfe52ecc93169c8f36812e2a",
+    "Zeta23/ThmE/ReZeroCountChi.lean": "563a062809c71d41d5434c1f9550ba67226248f8a46ccd818728324e8d59af01",
+    "Zeta23/GammaFacts.lean": "a93c29cf24e253f6f3b7af0fadf18cbc5fe9fe1a67c6e060322f425d2d677674",
+    "Zeta23/GammaFacts/Series.lean": "15a7ed9d63288e9630300898f9a1ed78fee3bf32c889f81cb5081d17d76a4f59",
+    "Zeta23/Analytic/Stirling.lean": "db1638101a09faf22aac70ae379c3f37df5b7767e123bf4f6b6f2892d75d999d",
+    "Zeta23/GammaFacts/Mu.lean": "71e4d99a73604b9e09009d897a0bbbaf5d3a950a470758f07738ccc67a171c97",
+    "Zeta23/GammaFacts/IntMu.lean": "1a5e17a5e2482f5119a8e0b0f00b738fe4eece35edba818094c4f92c35d0c5a7",
+    "Zeta23/GammaFacts/StirlingVert.lean": "c982dc94e4193d2b3c69fd1f939b9055b6368332fd24d38bdf5bad37c487b661",
+    "Zeta23/GammaFacts/Complete.lean": "d43b2d4f3fa0c1d22210e1f671b875a88b09747247e67becbbc38f85f34f2fb0",
+    "Zeta23/WeilEF/GammaRBracket.lean": "3b9d237b07e090f4f25cd11a2b54a74ae0fd561779511b55dd2763691d427c24",
+    "Zeta23/ThmE/IntMuChi.lean": "557b3aff6e363881a6c8cc0785da535f7ced76915fc1a7e16818f41a0546e229",
+    "Zeta23/ThmE/GammaFactsChiProof.lean": "4c54051657ac81fa4604b55cf333f6076df90aae4fc6258e41a9544bff81e76a",
+    "Zeta23/ThmE/MainTermChi.lean": "d9b11971ad2117fc008b7a4eb76c66ad5cc3c1ad5930690b0e55fc412f2f672d",
+    "Zeta23/RvM/Backlund.lean": "64a52ae59879ba2bf46aabfad96d8e591f2e4cbc01b755a5d9d024d4229685ba",
+    "Zeta23/RvM/NcountWindow.lean": "f8b4ff9a1577af9064de082d250a4433392578a96e235209214bdaaeffaf2482",
+    "Zeta23/RvM/MainTerm.lean": "e1e5eb11901595177457869b70d6d7dbb0a5c2c27ede33955efafec5f93c301f"
+  },
+  "edits": {
+    "Zeta23/FromPNTPlus/ResidueCalcOnRectangles.lean": [
+      [
+        20,
+        21,
+        [
+          "import Mathlib.Tactic.LinearCombination\n",
+          "import Mathlib.Tactic.Abel\n",
+          "-- Local Lean 4.35 port: combine the same eight equalities with the current tactic.\n"
+        ]
+      ],
+      [
+        342,
+        343,
+        [
+          "  linear_combination (norm := abel) h₁ + h₂ + h₃ + h₄ + h₅ + h₆ + h₇ + h₈\n"
+        ]
+      ]
+    ],
+    "Zeta23/FromPNTPlus/EulerMaclaurin.lean": [
+      [
+        6,
+        7,
+        [
+          "Local modifications for Lean 4.35: import floor measurability explicitly.\n"
+        ]
+      ],
+      [
+        17,
+        17,
+        [
+          "public import Mathlib.MeasureTheory.Function.Floor\n"
+        ]
+      ],
+      [
+        32,
+        32,
+        [
+          "  apply Measurable.aestronglyMeasurable\n"
+        ]
+      ]
+    ],
+    "Zeta23/FromPNTPlus/StrongPNTPrefix.lean": [
+      [
+        115,
+        116,
+        [
+          "      4 * M * (R + r) ^ 2 / (R - r) ^ 3 := by\n",
+          "    -- Lean 4.35: normalize the two equal differences before clearing denominators.\n",
+          "    rw [show R - (R + r)/2 = (R-r)/2 by ring, show (R+r)/2 - r = (R-r)/2 by ring]\n",
+          "    have : R - r ≠ 0 := by linarith\n",
+          "    field_simp\n",
+          "    <;> ring\n"
+        ]
+      ],
+      [
+        363,
+        364,
+        [
+          "  apply Finset.prod_le_prod₀\n"
+        ]
+      ],
+      [
+        468,
+        469,
+        [
+          "      apply Finset.prod_le_prod₀\n"
+        ]
+      ]
+    ],
+    "Zeta23/RvM/GammaSide.lean": [
+      [
+        82,
+        83,
+        [
+          "  rw [e]\n",
+          "  change logDeriv ((fun s : ℂ => (Real.pi : ℂ) ^ (-s / 2)) * (fun s : ℂ => Complex.Gamma (s / 2))) s = _\n",
+          "  rw [ logDeriv_mul (f := fun s : ℂ => (Real.pi : ℂ) ^ (-s / 2)) (g := fun s : ℂ => Complex.Gamma (s / 2)) s hf hg hdf hdg]\n"
+        ]
+      ]
+    ],
+    "Zeta23/ThmE/GammaSideChi.lean": [
+      [
+        98,
+        99,
+        [
+          "  rw [e]\n",
+          "  change logDeriv ((fun s : ℂ => (q : ℂ) ^ (s / 2)) * (fun s : ℂ => Complex.Gammaℝ (s + κ))) s = _\n",
+          "  rw [ logDeriv_mul (f := fun s : ℂ => (q : ℂ) ^ (s / 2))\n"
+        ]
+      ]
+    ],
+    "Zeta23/Analytic/RectangleLogDeriv.lean": [
+      [
+        256,
+        257,
+        [
+          "          erw [e1, logDeriv_mul (f := fun s : ℂ => (s - q) ^ analyticOrderNatAt f q) (g := h) s\n"
+        ]
+      ],
+      [
+        320,
+        321,
+        [
+          "          erw [hF, logDeriv_mul (f := fun s : ℂ => (s - q) ^ m q) (g := f) s\n"
+        ]
+      ]
+    ],
+    "Zeta23/ThmE/CountByIntegralChi.lean": [
+      [
+        64,
+        65,
+        [
+          "  erw [logDeriv_mul (f := fun s : ℂ => (q : ℂ) ^ (s / 2)) (g := completedLFunction χ) s\n"
+        ]
+      ],
+      [
+        167,
+        168,
+        [
+          "  erw [e1, logDeriv_mul (f := fun z => (q : ℂ) ^ (z / 2) * gammaFactor χ z) (g := χ.LFunction) s\n"
+        ]
+      ]
+    ],
+    "Zeta23/GammaFacts/IntMu.lean": [
+      [
+        72,
+        73,
+        [
+          "    exact (ContinuousAt.comp (f := fun x : ℝ => x / (2 * Real.pi)) (x := τ) (Real.continuousAt_log (show τ / (2 * Real.pi) ≠ 0 by positivity))\n"
+        ]
+      ],
+      [
+        105,
+        106,
+        [
+          "    exact (ContinuousAt.comp (f := fun x : ℝ => x / (2 * Real.pi)) (x := τ) (Real.continuousAt_log (show τ / (2 * Real.pi) ≠ 0 by positivity))\n"
+        ]
+      ],
+      [
+        214,
+        215,
+        [
+          "    exact ((ContinuousAt.comp (f := fun x : ℝ => x / (2 * Real.pi)) (x := τ) (Real.continuousAt_log (show τ / (2 * Real.pi) ≠ 0 by positivity))\n"
+        ]
+      ],
+      [
+        345,
+        346,
+        [
+          "    exact ((continuousAt_const.mul (ContinuousAt.comp (f := fun x : ℝ => x / (2 * Real.pi)) (x := τ) (Real.continuousAt_log (show τ / (2 * Real.pi) ≠ 0 by positivity))\n"
+        ]
+      ]
+    ],
+    "Zeta23/WeilEF/GammaRBracket.lean": [
+      [
+        81,
+        82,
+        [
+          "  erw [hfun, logDeriv_mul s hpow_ne (by exact hGne) hdiff_pow hdiff_G,\n"
+        ]
+      ]
+    ],
+    "Zeta23/ThmE/IntMuChi.lean": [
+      [
+        54,
+        55,
+        [
+          "    exact (ContinuousAt.comp (f := fun x : ℝ => x / (2 * Real.pi)) (x := τ) (Real.continuousAt_log (show τ / (2 * Real.pi) ≠ 0 by positivity))\n"
+        ]
+      ],
+      [
+        237,
+        238,
+        [
+          "    exact ((continuousAt_const.mul (ContinuousAt.comp (f := fun x : ℝ => x / (2 * Real.pi)) (x := τ) (Real.continuousAt_log (show τ / (2 * Real.pi) ≠ 0 by positivity))\n"
+        ]
+      ]
+    ]
+  }
+}

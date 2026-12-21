@@ -1,0 +1,185 @@
+def GrossCrossings.Directional.GrossBridge.reps : Subring GrossCrossings.GrossModel.H → ℤ → ℕ :=
+fun S n => {z | GrossCrossings.Directional.GrossBridge.Primitive z ∧ Quaternion.normSq ↑z = ↑n}.ncard
+def GrossCrossings.Directional.GrossBridge.OrderCovers : ℕ → ℕ → Prop :=
+fun p B =>
+  ∀ (S T : Subring GrossCrossings.GrossModel.H),
+    Nonempty (GrossCrossings.OrderSubring.TraceBasis p S) →
+      Nonempty (GrossCrossings.OrderSubring.TraceBasis p T) →
+        GrossCrossings.Directional.GrossBridge.Isometric S T ∨
+          ∃ n,
+            0 < n ∧
+              n ≤ ↑B ∧ GrossCrossings.Directional.GrossBridge.reps T n < GrossCrossings.Directional.GrossBridge.reps S n
+def GrossCrossings.Directional.GrossBridge.grossMaximum : ℕ → ℕ :=
+fun p => sInf {B | GrossCrossings.Directional.GrossBridge.OrderCovers p B}
+def GrossCrossings.Directional.GrossBridge.TypeCovers : ℕ → ℕ → Prop :=
+fun p B =>
+  ∀ (S T : Subring GrossCrossings.GrossModel.H),
+    Nonempty (GrossCrossings.OrderSubring.TraceBasis p S) →
+      Nonempty (GrossCrossings.OrderSubring.TraceBasis p T) →
+        ¬GrossCrossings.Directional.GrossBridge.Conjugate S T →
+          ∃ n,
+            0 < n ∧
+              n ≤ ↑B ∧ GrossCrossings.Directional.GrossBridge.reps T n < GrossCrossings.Directional.GrossBridge.reps S n
+def GrossCrossings.Directional.GrossBridge.RationalClass : ℕ → Subalgebra ℚ GrossCrossings.GrossModel.H → Prop :=
+fun p A =>
+  ∀ (S : Subring GrossCrossings.GrossModel.H),
+    Nonempty (GrossCrossings.OrderSubring.TraceBasis p S) → Nonempty (↥(Algebra.adjoin ℚ ↑S) ≃ₐ[ℚ] ↥A)
+def GrossCrossings.Directional.primeRatio : (ℕ → ℕ) → ℕ → ℝ :=
+fun B p => ↑(B p) / ↑p
+@[reducible] def LowerLaw.statistic : ℕ → ℝ :=
+GrossCrossings.Directional.primeRatio GrossCrossings.Directional.GrossBridge.grossMaximum
+def LowerLaw.primeLaw : (ℕ → ℝ) → ℕ → MeasureTheory.ProbabilityMeasure ℝ :=
+fun z X =>
+  if hX : 2 ≤ X then ⟨MeasureTheory.Measure.map z (MeasureTheory.Measure.uniformOfFinset X.primesLE), ⋯⟩
+  else ⟨MeasureTheory.Measure.dirac 0, LowerLaw.primeLaw._proof_3⟩
+def GrossCrossings.Directional.Tail.piLT : ℕ → ℝ → ℕ :=
+fun r z => {q | Nat.Prime q ∧ q % 24 = r ∧ ↑q < z}.ncard
+def LowerLaw.FiniteRows : (ℤ → ℤ → ℕ) → Prop :=
+fun score =>
+  ∀ d ∈ List.range 300,
+    3 ≤ d →
+      ∀ a ∈ LowerLaw.Table.units,
+        ∀ r ∈ List.range d,
+          r.Coprime d →
+            a % Nat.gcd 24 d = r % Nat.gcd 24 d →
+              (d < 24 * score ↑d ↑r ↔ LowerLaw.Table.axisRows a d r ≠ []) ∧
+                ∀ s ∈ LowerLaw.Table.axisRows a d r, s.num * (24 * score ↑d ↑r - d) = s.den * d
+def LowerLaw.latticeError : MeasureTheory.ProbabilityMeasure ℝ → ℝ → ℝ :=
+fun μ x =>
+  -Real.log ((↑μ).real (Set.Iic (GrossCrossings.Directional.Tail.slope x))) / Real.log 2 - 9 -
+    (TailObservable.li (3 * x) / 8 + TailObservable.li x / 8 + TailObservable.li (5 * x) / 8 +
+      TailObservable.li (25 * x) / 8)
+def LowerLaw.latticeSignal : MeasureTheory.ProbabilityMeasure ℝ → ℝ → ℝ :=
+fun μ u => u * Real.exp (-u / 2) * LowerLaw.latticeError μ (Real.exp u)
+GrossCrossings.Directional.GrossBridge.gross_eq_matrix {p : ℕ} (hp : 0 < p) :
+  GrossCrossings.Directional.GrossBridge.grossMaximum p = GrossCrossings.Directional.matrixMaximum p
+GrossCrossings.Directional.GrossBridge.type_eq_gross {p : ℕ} (hp : 0 < p) :
+  GrossCrossings.Directional.GrossBridge.typeMaximum p = GrossCrossings.Directional.GrossBridge.grossMaximum p
+GrossCrossings.Directional.GrossBridge.gross_all_cuts (t : ℝ) (ht : 1 / 6 < t) :
+  ∃ m,
+    0 < m ∧
+      ∃ P,
+        ∀ᶠ (δ : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+          ∀ᶠ (p : ℕ) in Filter.atTop,
+            Nat.Prime p →
+              (GrossCrossings.Directional.primeRatio GrossCrossings.Directional.GrossBridge.grossMaximum p ≤ t + δ ↔
+                P (p % m))
+GrossCrossings.Directional.GrossBridge.gross_row_gap {x : ℝ} (hx : 20 < x) :
+  ∀ᶠ (δ : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    ∀ᶠ (p : ℕ) in Filter.atTop,
+      Nat.Prime p →
+        (GrossCrossings.Directional.primeRatio GrossCrossings.Directional.GrossBridge.grossMaximum p ≤
+            1 / 6 + 1 / (6 * x) + δ ↔
+          ¬GrossCrossings.Directional.LongAxis.RowHit p x ∧ ¬GrossCrossings.Directional.LongAxis.LongCondition p x)
+GrossCrossings.Directional.LongAxis.score_square_class {r s d a : ℤ} (hd : 3 ≤ d) (hd' : d < 300) (ha : IsCoprime a d)
+  (hrs : s ≡ a ^ 2 * r [ZMOD d]) :
+  GrossCrossings.Directional.LongAxis.score d r = GrossCrossings.Directional.LongAxis.score d s
+GrossCrossings.Directional.LongAxis.rowHit_iff_score {p : ℕ} {x : ℝ} (hx : 20 < x) :
+  GrossCrossings.Directional.LongAxis.RowHit p x ↔
+    ∃ d, 3 ≤ d ∧ d < 300 ∧ ↑d < (24 * ↑(GrossCrossings.Directional.LongAxis.score d ↑p) - ↑d) * x
+LowerLaw.gross_bounds : ∀ᶠ (p : ℕ) in Filter.atTop, Nat.Prime p → LowerLaw.statistic p ∈ Set.Icc (1 / 6) (1 / 2)
+LowerLaw.gross_approx : LowerLaw.UnitApprox LowerLaw.statistic
+LowerLaw.gross_weak : ∃ μ, Filter.Tendsto (LowerLaw.primeLaw LowerLaw.statistic) Filter.atTop (nhds μ)
+LowerLaw.gross_frequency {x : ℝ} (hx : 0 < x) :
+  ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    Filter.Tendsto (LowerLaw.primeDensity fun p => LowerLaw.statistic p ≤ GrossCrossings.Directional.Tail.slope x + ε)
+      Filter.atTop (nhds (LowerLaw.rowFraction x))
+LowerLaw.gross_law :
+  ∃ μ,
+    Filter.Tendsto (LowerLaw.primeLaw LowerLaw.statistic) Filter.atTop (nhds μ) ∧
+      ∀ (x : ℝ), 0 < x → (↑μ).real (Set.Iic (GrossCrossings.Directional.Tail.slope x)) = LowerLaw.rowFraction x
+LowerLaw.OrbitData.hcover (d : ℕ) :
+  d ∈ List.range 300 → 3 ≤ d → LowerLaw.OrbitCover d (LowerLaw.OrbitData.lookup d) (LowerLaw.OrbitData.reps d)
+LowerLaw.OrbitData.hrows (d : ℕ) : d ∈ List.range 300 → 3 ≤ d → LowerLaw.OrbitRows d (LowerLaw.OrbitData.reps d)
+LowerLaw.all_scores (d : ℕ) :
+  d ∈ List.range 300 → 3 ≤ d → ∀ z ∈ LowerLaw.OrbitData.reps d, GrossCrossings.Directional.LongAxis.score ↑d ↑z.1 = z.2
+LowerLaw.finite_rows : LowerLaw.FiniteRows GrossCrossings.Directional.LongAxis.score
+LowerLaw.row_mass {x : ℝ} (hx : 20 < x) : LowerLaw.rowFraction x = GrossCrossings.Directional.Tail.mass x
+LowerLaw.cut_density {x : ℝ} (hx : 20 < x) :
+  ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    Filter.Tendsto (LowerLaw.primeDensity fun p => LowerLaw.statistic p ≤ GrossCrossings.Directional.Tail.slope x + ε)
+      Filter.atTop (nhds (GrossCrossings.Directional.Tail.mass x))
+LowerLaw.exact_cdf {μ : MeasureTheory.ProbabilityMeasure ℝ}
+  (hw : Filter.Tendsto (LowerLaw.primeLaw LowerLaw.statistic) Filter.atTop (nhds μ)) {x : ℝ} (hx : 20 < x) :
+  (↑μ).real (Set.Iic (GrossCrossings.Directional.Tail.slope x)) = GrossCrossings.Directional.Tail.mass x
+LowerLaw.identified :
+  ∃ μ,
+    Filter.Tendsto (LowerLaw.primeLaw LowerLaw.statistic) Filter.atTop (nhds μ) ∧
+      ∀ (x : ℝ),
+        20 < x →
+          (↑μ).real (Set.Iic (1 / 6 + 1 / (6 * x))) =
+            (1 / 2) ^
+                (9 +
+                  (GrossCrossings.Directional.Tail.piLT 13 (3 * x) + GrossCrossings.Directional.Tail.piLT 17 x +
+                      GrossCrossings.Directional.Tail.piLT 19 (5 * x) +
+                    GrossCrossings.Directional.Tail.piLT 23 (25 * x))) *
+              (1 +
+                (1 / 2) ^
+                  (GrossCrossings.Directional.Tail.piLT 17 (25 * x / 7) - GrossCrossings.Directional.Tail.piLT 17 x))
+LowerLaw.type_identified :
+  ∃ μ,
+    Filter.Tendsto
+        (LowerLaw.primeLaw (GrossCrossings.Directional.primeRatio GrossCrossings.Directional.GrossBridge.typeMaximum))
+        Filter.atTop (nhds μ) ∧
+      ∀ (x : ℝ),
+        20 < x → (↑μ).real (Set.Iic (GrossCrossings.Directional.Tail.slope x)) = GrossCrossings.Directional.Tail.mass x
+LowerLaw.maximal_identified (A : ℕ → Subalgebra ℚ GrossCrossings.GrossModel.H)
+  (hc :
+    ∀ᶠ (p : ℕ) in GrossCrossings.Directional.throughPrimes,
+      GrossCrossings.Directional.GrossBridge.RationalClass p (A p)) :
+  ∃ μ,
+    Filter.Tendsto
+        (LowerLaw.primeLaw
+          (GrossCrossings.Directional.primeRatio fun p => GrossCrossings.Directional.GrossBridge.maximalMaximum (A p)))
+        Filter.atTop (nhds μ) ∧
+      ∀ (x : ℝ),
+        20 < x → (↑μ).real (Set.Iic (GrossCrossings.Directional.Tail.slope x)) = GrossCrossings.Directional.Tail.mass x
+LowerLaw.atoms :
+  ∃ μ,
+    Filter.Tendsto (LowerLaw.primeLaw LowerLaw.statistic) Filter.atTop (nhds μ) ∧
+      (∀ (x : ℝ),
+          20 < x →
+            (0 < (↑μ).real {GrossCrossings.Directional.Tail.slope x} ↔
+              ∃ i q, GrossCrossings.Directional.Tail.Good i q ∧ GrossCrossings.Directional.Tail.point i q = x)) ∧
+        ∀ (i : GrossCrossings.Directional.Tail.Row) (q : ℕ),
+          GrossCrossings.Directional.Tail.Good i q →
+            20 < GrossCrossings.Directional.Tail.point i q →
+              (↑μ).real {GrossCrossings.Directional.Tail.slope (GrossCrossings.Directional.Tail.point i q)} =
+                GrossCrossings.Directional.Tail.dropAt i (GrossCrossings.Directional.Tail.point i q)
+LowerLaw.signal_eq {μ : MeasureTheory.ProbabilityMeasure ℝ}
+  (hw : Filter.Tendsto (LowerLaw.primeLaw LowerLaw.statistic) Filter.atTop (nhds μ)) {u : ℝ} (hu : Real.log 21 ≤ u) :
+  LowerLaw.latticeSignal μ u = TailObservable.Y u
+LowerLaw.oscillation :
+  ∃ μ,
+    Filter.Tendsto (LowerLaw.primeLaw LowerLaw.statistic) Filter.atTop (nhds μ) ∧
+      ∃ c > 0,
+        ∃ δ > 0,
+          ∀ᶠ (L : ℝ) in Filter.atTop,
+            ∀ (U : ℝ),
+              Real.log 21 ≤ U →
+                δ * L < MeasureTheory.volume.real (Set.Icc U (U + L) ∩ {u | c < LowerLaw.latticeSignal μ u}) ∧
+                  δ * L < MeasureTheory.volume.real (Set.Icc U (U + L) ∩ {u | c < -LowerLaw.latticeSignal μ u})
+GrossCrossings.Directional.GrossBridge.gross_eq_matrix verified with [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.GrossBridge.type_eq_gross verified with [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.GrossBridge.gross_all_cuts verified with [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.GrossBridge.gross_row_gap verified with [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.LongAxis.score_square_class verified with [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.LongAxis.rowHit_iff_score verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.gross_bounds verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.gross_approx verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.gross_weak verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.gross_frequency verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.gross_law verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.OrbitData.hcover verified with [propext, Quot.sound]
+LowerLaw.OrbitData.hrows verified with []
+LowerLaw.all_scores verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.finite_rows verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.row_mass verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.cut_density verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.exact_cdf verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.identified verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.type_identified verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.maximal_identified verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.atoms verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.signal_eq verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.oscillation verified with [propext, Classical.choice, Quot.sound]

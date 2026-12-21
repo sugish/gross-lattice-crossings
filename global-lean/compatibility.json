@@ -1,0 +1,188 @@
+{
+  "GrossCrossings/Directional/Axis31Equiv.lean": [
+    [
+      18,
+      "  commutes' _ := by simp [QuaternionAlgebra.algebraMap_eq]\n",
+      "  map_smul' _ _ := by ext <;> simp <;> ring\n"
+    ]
+  ],
+  "GrossCrossings/Directional/AxisObstruction.lean": [
+    [
+      94,
+      "  | h q ih =>\n",
+      "  | ind q ih =>\n"
+    ],
+    [
+      150,
+      "  simp only [mul_zero,mul_one,add_zero,Int.odd_iff] at e₀ e₁ e₂ e₃\n",
+      "  simp only [mul_zero,mul_one,add_zero,Int.even_iff,Int.odd_iff] at e₀ e₁ e₂ e₃\n"
+    ]
+  ],
+  "GrossCrossings/Directional/GrossAnisotropy.lean": [
+    [
+      25,
+      "  change (1:ℝ)*1 + (0*0 + (0*0 + 0*0)) = 1\n  norm_num\n",
+      ""
+    ]
+  ],
+  "GrossCrossings/Directional/GrossConjugacy.lean": [
+    [
+      15,
+      "",
+      "set_option maxHeartbeats 500000\n\n"
+    ],
+    [
+      144,
+      "  erw [neg_mul]\n",
+      "  rw [neg_mul]\n"
+    ],
+    [
+      171,
+      "    erw [← Quaternion.coe_commutes,mul_assoc,Units.mul_inv,mul_one]\n",
+      "    rw [← Quaternion.coe_commutes,mul_assoc,Units.mul_inv,mul_one]\n"
+    ]
+  ],
+  "GrossCrossings/Directional/GrossLatticeBridge.lean": [
+    [
+      25,
+      "    exact neg_zero\n",
+      ""
+    ]
+  ],
+  "GrossCrossings/Directional/GrossRationalConjugacy.lean": [
+    [
+      98,
+      "    rfl\n",
+      ""
+    ]
+  ],
+  "GrossCrossings/Directional/GrossSubring.lean": [
+    [
+      25,
+      "    rfl\n",
+      ""
+    ],
+    [
+      30,
+      "    rfl\n",
+      ""
+    ]
+  ],
+  "GrossCrossings/Directional/InfiniteDirect.lean": [
+    [
+      120,
+      "  refine ⟨hl,hs,many.mono (fun _ e => ⟨e.2,e.1⟩),?_,tail,\n",
+      "  refine ⟨hl,hs,many.mono (fun _ e => ⟨And.right e,And.left e⟩),?_,tail,\n"
+    ]
+  ],
+  "GrossCrossings/Directional/MatrixLower.lean": [
+    [
+      48,
+      "  exact ⟨hl, hmany.mono (fun _ hx => hx.2), hc, fun _ ht => spectrum_tail approx ht,\n",
+      "  exact ⟨hl, hmany.mono (fun _ hx => And.right hx), hc, fun _ ht => spectrum_tail approx ht,\n"
+    ]
+  ],
+  "GrossCrossings/Directional/OrderGamma.lean": [
+    [
+      32,
+      "    exact (congrArg (fun z : H => ((r : ℝ) : H) * z) (star_add x.val y.val)).trans\n      (mul_add _ _ _)\n",
+      "    exact mul_add _ _ _\n"
+    ]
+  ],
+  "GrossCrossings/Directional/PadicBinaryObstruction.lean": [
+    [
+      63,
+      "",
+      "      change ‖x i / x m‖ ≤ 1\n"
+    ]
+  ],
+  "GrossCrossings/Directional/PairConjugacy.lean": [
+    [
+      10,
+      "",
+      "\nset_option maxHeartbeats 500000\n"
+    ],
+    [
+      27,
+      "  erw [Quaternion.star_eq_neg.mpr hy, Quaternion.star_eq_neg.mpr hY, mul_neg, mul_neg,\n",
+      "  rw [Quaternion.star_eq_neg.mpr hy, Quaternion.star_eq_neg.mpr hY, mul_neg, mul_neg,\n"
+    ],
+    [
+      30,
+      "    erw [pure_sum hX hY, pure_sum hx hy, hxy, Quaternion.coe_commutes]\n    rfl\n",
+      "    rw [pure_sum hX hY, pure_sum hx hy, hxy, Quaternion.coe_commutes]\n"
+    ],
+    [
+      42,
+      "  erw [sub_mul, mul_sub, mul_assoc Y q y, mul_assoc q y y, ← mul_assoc Y Y q,\n",
+      "  rw [sub_mul, mul_sub, mul_assoc Y q y, mul_assoc q y y, ← mul_assoc Y Y q,\n"
+    ],
+    [
+      45,
+      "  rfl\n",
+      ""
+    ],
+    [
+      49,
+      "  erw [mul_assoc, hs, mul_neg, ← mul_assoc r x s, hr, neg_mul, neg_neg, mul_assoc]\n  rfl\n",
+      "  rw [mul_assoc, hs, mul_neg, ← mul_assoc r x s, hr, neg_mul, neg_neg, mul_assoc]\n"
+    ],
+    [
+      66,
+      "      exact ⟨s, hs, by erw [he, neg_mul, hsx]; rfl⟩\n",
+      "      exact ⟨s, hs, by rw [he, neg_mul, hsx]⟩\n"
+    ]
+  ],
+  "GrossCrossings/Directional/PairConjugacySubring.lean": [
+    [
+      14,
+      "  erw [mul_assoc, hs, mul_neg, ← mul_assoc r x s, hr, neg_mul, neg_neg, mul_assoc]\n  rfl\n",
+      "  rw [mul_assoc, hs, mul_neg, ← mul_assoc r x s, hr, neg_mul, neg_neg, mul_assoc]\n"
+    ],
+    [
+      33,
+      "      exact ⟨s, hsa, hs, by erw [he, neg_mul, hsx]; rfl⟩\n",
+      "      exact ⟨s, hsa, hs, by rw [he, neg_mul, hsx]⟩\n"
+    ]
+  ],
+  "GrossCrossings/Directional/SlopeConnection.lean": [
+    [
+      139,
+      "  exact ⟨hlim, hmany.mono (fun _ hx => hx.2), hc, fun _ ht => spectrum_tail approx ht,\n",
+      "  exact ⟨hlim, hmany.mono (fun _ hx => And.right hx), hc, fun _ ht => spectrum_tail approx ht,\n"
+    ]
+  ],
+  "GrossCrossings/OrderGram.lean": [
+    [
+      61,
+      "    Fin.sum_univ_succ, ht, h0, hrest]\n",
+      "    Fin.sum_univ_succ, ht, h0, hrest, Function.swap]\n"
+    ]
+  ],
+  "GrossCrossings/OrderShells.lean": [
+    [
+      60,
+      "  apply Set.ncard_congr (fun x hx => ((e ⟨x,hx.1⟩ : T) : W))\n",
+      "  apply Set.ncard_congr (fun x (hx : x ∈ S ∧ Q x = n) => ((e ⟨x,hx.1⟩ : T) : W))\n"
+    ]
+  ],
+  "GrossCrossings/PadicDivision.lean": [
+    [
+      60,
+      "",
+      "      change ‖x i / x m‖ ≤ 1\n"
+    ]
+  ],
+  "GrossCrossings/SplitCriterion.lean": [
+    [
+      85,
+      "  commutes' t := by\n",
+      "  map_smul' t q := by\n"
+    ],
+    [
+      88,
+      "      simp [encode, pack, Matrix.algebraMap_eq_diagonal]\n",
+      "      simp [encode, pack] <;> ring\n"
+    ]
+  ]
+}

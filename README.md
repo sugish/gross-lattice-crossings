@@ -35,6 +35,53 @@ The proof links the two papers. If $h$ is the first norm where the primitive cou
 
 ## Typical pairs and rare large delays
 
+**One delay is exactly 25 times the other.** Choose uniformly among
+unordered pairs that still agree below $p/6$. Measure the two first
+leads from $p/6$. In the limit over primes, the longer delay is exactly
+25 times the shorter with probability $\arcsin\sqrt{3/5}/(2\pi)$,
+about **14.10%**. This is the only atom of the ratio law.
+[The proof and an example](paper/directional/pairs/ratio25.md)
+· [Why the plane carries a marking modulo 12](paper/directional/pairs/marked-planes.md)
+· [Lean scope and integer checks](paper/directional/pairs/CHECKS.md)
+
+**Beyond 25.** For a common plane of determinant $40p$ and
+second squared minimum below $p/10$, the delays from $p/10$ have two exact ratios of positive
+limiting probability. They are **81** (4.4620%) and **49/9** (5.3415%).
+[All layers with $k$ twice an odd prime](paper/directional/pairs/layer-atoms.md)
+· [The sharp gap below 25](paper/directional/pairs/edge25.md)
+· [Why average and typical masses differ, with checks and Lean scope](paper/directional/pairs/marked-results.md)
+· [Which four completions arrive first? Results, proofs and finite checks](paper/directional/pairs/research-guide.md)
+· [The critical factorial moment and the shape of a cluster](paper/directional/pairs/poisson-fiber-law.md)
+
+**Can the ratio exceed 25?** For $p>647$ this happens for exactly
+one pair when $p\equiv41\bmod48$, and for none otherwise. Its ratio
+is **49**. Over all primes the record is **175**, at $p=281$.
+[Sharp bounds, examples and proofs](paper/directional/pairs/ratio-extremes.md)
+
+**The largest delay over all pairs.** How often is the largest first
+excess close to $p/6$? For the Gross lattices of integral trace-basis
+orders, [the exact lower tail](tail-lean/identification.md) is determined
+by four prime counts modulo 24 and one correction. The Lean proof starts
+from signed primitive lattice counts, verifies every short-axis score,
+and identifies the limiting probability including its atoms.
+The same law holds for **all maximal orders in one rational quaternion
+algebra per sufficiently large prime**, ramified exactly at $p$ and
+infinity. [The choice of algebra](tail-lean/ramified.md) works for
+every cutoff. For a family specified in advance, the
+[combined Lean 4.38 proof](global-lean/) derives rational isomorphism
+from dimension, center and finite ramification. It checks the exact
+cutoff, the spectrum and both limiting extrema. The prime-counting
+transfer uses a separate Lean 4.35 build.
+[Oscillation theorem](tail-lean/LawActual.lean) · [Reproduction](tail-lean/README.md)
+
+**Inside one atom.** Once the winning slope $s$ is fixed in one of
+the five infinite families, what is the distribution of $B(p)-sp$?
+The largest of the competing lifts produces a piecewise constant
+density for the scaled square root in two families.
+[All five laws](paper/directional/spectrum/atom-offsets.md)
+· [Moving the slope with the prime range](paper/directional/spectrum/moving-offsets.md)
+· [Verification](paper/directional/spectrum/CHECKS.md)
+
 What if the two types are chosen uniformly at random? The characteristic
 scale for the two first excesses is $(2p)^{2/3}$. Rare pairs sharing a
 plane change the behavior at moment order $9/2$. The fourth moment of
@@ -253,6 +300,14 @@ The manuscripts and checks were developed with AI assistance. Independent expert
 
 ## Japanese summary
 
+**四元数環を先に指定する場合。** 実ハミルトン四元数環の有理部分代数について、次元4、中心が有理数体、有限素点での分岐が $p$ だけという条件から、[有理同型と最大値の一致](global-lean/)を導きました。下極限 $1/6$ と上極限 $8/23$ まで同じLean環境で検証しています。
+
+**25倍を超える例外。** $p>647$ では $p\equiv41\pmod{48}$ のときだけ1組あり、比は49です。小素数を含む[全体の最大値は175](paper/directional/pairs/ratio-extremes.md)で、$p=281$ の1組だけが達成します。
+
+**81倍と $49/9$ 倍。** 共通平面の行列式が $40p$ で第2最小ノルムが $p/10$ より小さい層では、$p/10$ からの遅れの比がちょうど81倍になる極限確率は約4.46%、$49/9$ 倍は約5.34%です。[各段階の結果と検算範囲](paper/directional/pairs/marked-results.md)
+
+**二つの遅れの比。** $p/6$ 未満で原始表現数が一致するペアを一様に選び、両方向の初回の差までの遅れを $p/6$ から測ります。片方がもう片方のちょうど25倍になる割合は、素数を大きくすると[約14.10%](paper/directional/pairs/ratio25.md) に収束します。全ペアでの最大値については、[同じ傾きに属する素数の間で残る差の分布](paper/directional/spectrum/atom-offsets.md)も求めました。
+
 **最小ノルムが異なる場合**　初回差の最大値は $\sqrt{64/(13\sqrt3)}\,p^{3/4}$ に漸近します。したがって、十分大きい素数で全体の最大値を達成するペアは、必ず最小ノルムが一致します。[定理と証明](paper/directional/pairs/unequal.md) · [有限例とLeanの範囲](paper/directional/pairs/CHECKS.md#unequal-minima)
 
 この最大値と主項の差を正規化すると、指数分布に従うという予想が、隣り合う素数の間隔についての予想と同値になります。[同値性の証明](paper/directional/pairs/gap-inversion.md)では、どちらの予想も仮定していません。
@@ -262,6 +317,8 @@ The manuscripts and checks were developed with AI assistance. Independent expert
 **下極限と集積点**　方向を指定した初回差の最大値 $B(p)$ について、$B(p)/p$ の下極限は $1/6$ です。それより大きな集積値は、$7/40$ 以上の39個と、それ未満の5つの無限系列に分類できます。$B(p)>p/4$ となる素数の割合は $247/256$ に収束します。任意の定数 $C>0$ に対し、$B(p)/p-1/6<C/\log p$ となる素数は、区間 $(X,2X]$ に $X^{1-o(1)}$ 個あり、その逆数和は収束します。[全区間での評価](paper/directional/spectrum/all-primes.md)[研究ノート](paper/directional/spectrum/) · [個数の評価](paper/directional/spectrum/windows.md) · [Leanと有限検算の範囲](paper/directional/spectrum/CHECKS.md)
 
 **新しい方向別上界**　各順序対で左の格子が原始表現数で初めて上回るノルムの最大値を $B(p)$ とすると、$B(p)\le\lfloor(8p+121)/23\rfloor$ で、$B(p)/p$ の上極限は $8/23$ です。[行列版のLean証明](paper/directional/limits/matrix.md)では、$p\ge138240$ での鋭い上界と等号条件、上極限、無限個の集積値を検証しました。さらに、[法31での分岐](paper/directional/limits/matrix.md#an-effective-alternative-at-31)により、類数評価を使わずに下極限 $1/6$ を証明しました。[極大整環版のLean証明](paper/directional/limits/ramified.md)では、十分大きい各素数で $p$ と無限素点だけで分岐する有理四元数環を一つ構成し、その全極大整環を対象に下極限を検証しました。任意の別表示との同型には紙上の分類定理を使います。[続編の原稿](paper/directional/directional.pdf) · [再現手順](paper/directional/CHECKS.md)
+
+**格子の統計と素数計数。** トレース基底を持つ整環型の $B(p)/p$ には素数上の極限分布があり、下端近くの確率を法24の素数計数で厳密に表せます。全297軸の有限検査と、確率の対数に由来する誤差の正負の振動までLeanで検証しました。十分大きい各素数で [$p$ と無限素点だけで分岐する四元数環を一つ選び](tail-lean/ramified.md)、その中の全極大整環について同じ極限分布を実現できます。[同定定理と仮定の範囲](tail-lean/identification.md)
 
 **曲線の識別。** 超特異楕円曲線の代数閉包上の自己準同型を次数ごとに数え、その $j$ 不変量のフロベニウス軌道を識別します。Ogg の定理を使う一般の上界は $g(X_0(p))=p/12+O(1)$ です。この原稿では一様上界を $\lfloor(p+4)/15\rfloor$ とし、これ以上漸近係数を小さくできないことを示します。実際、素数の相対密度で $1/4$ を占める二つの剰余類 $p\equiv11,14\pmod{15}$ では常に最後の次数が必要です。$p=59$ では $j=48,28$ の個数が次数1〜3で一致し、次数4で8個と6個に分かれます。[識別論文PDF・1頁の定理1.1](https://github.com/sugish/gross-lattice-crossings/blob/914f6a12cacd709e932bd2a7d80826f69b2f6351/paper/recognition/sharp-recognition.pdf) · [有限部分の証明と検算](paper/recognition/README.md)
 

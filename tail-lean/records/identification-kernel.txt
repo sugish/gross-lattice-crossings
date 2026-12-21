@@ -1,0 +1,38 @@
+Loading the source environment for 24 targets
+Axiom propext
+Axiom Quot.sound
+Axiom Classical.choice
+Visited 25000 declarations
+Visited 50000 declarations
+Visited 75000 declarations
+Visited 100000 declarations
+Visited 125000 declarations
+Visited 150000 declarations
+Visited 175000 declarations
+Visited 200000 declarations
+Replaying a closure of 214999 declarations into an empty kernel environment
+Accepted GrossCrossings.Directional.GrossBridge.gross_eq_matrix
+Accepted GrossCrossings.Directional.GrossBridge.type_eq_gross
+Accepted GrossCrossings.Directional.GrossBridge.gross_all_cuts
+Accepted GrossCrossings.Directional.GrossBridge.gross_row_gap
+Accepted GrossCrossings.Directional.LongAxis.score_square_class
+Accepted GrossCrossings.Directional.LongAxis.rowHit_iff_score
+Accepted LowerLaw.gross_bounds
+Accepted LowerLaw.gross_approx
+Accepted LowerLaw.gross_weak
+Accepted LowerLaw.gross_frequency
+Accepted LowerLaw.gross_law
+Accepted LowerLaw.OrbitData.hcover
+Accepted LowerLaw.OrbitData.hrows
+Accepted LowerLaw.all_scores
+Accepted LowerLaw.finite_rows
+Accepted LowerLaw.row_mass
+Accepted LowerLaw.cut_density
+Accepted LowerLaw.exact_cdf
+Accepted LowerLaw.identified
+Accepted LowerLaw.type_identified
+Accepted LowerLaw.maximal_identified
+Accepted LowerLaw.atoms
+Accepted LowerLaw.signal_eq
+Accepted LowerLaw.oscillation
+Kernel replay passed for 24 targets

@@ -89,4 +89,6 @@ It constructs one model per prime. Identifying **every separately
 prescribed presentation** with that model, or transferring the entire
 matrix spectrum to it by this route, requires a further
 [global classification step](tau-ceti.md). That step is absent from
-the proof of the lower limit above.
+the proof of the lower limit above. The [later joint build](../../../global-lean/)
+establishes it and derives both limiting extrema for a prescribed
+family. [Global argument](global-input.md).

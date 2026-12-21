@@ -1,0 +1,28 @@
+GrossCrossings.Directional.GrossBridge.same_ramification: [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.GrossBridge.global_symbol_uniqueness: [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.GrossBridge.prescribed_equiv: [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.GrossBridge.prescribed_class: [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.GrossBridge.prescribed_maximum: [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.GrossBridge.prescribed_eventually: [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.GrossBridge.prescribed_limits: [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.GrossBridge.exists_pure_pair: [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.GrossBridge.rescale_pure: [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.GrossBridge.central_presentation: [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.GrossBridge.intrinsic_ramified: [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.GrossBridge.intrinsic_maximum: [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.GrossBridge.intrinsic_limits: [propext, Classical.choice, Quot.sound]
+'GrossCrossings.Directional.GrossBridge.intrinsic_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.GrossBridge.intrinsic_limits (A : ℕ → Subalgebra ℚ GrossCrossings.GrossModel.H)
+  (hA : ∀ᶠ (p : ℕ) in GrossCrossings.Directional.throughPrimes, IntrinsicModel p (A p)) :
+  (∀ᶠ (p : ℕ) in GrossCrossings.Directional.throughPrimes, RationalClass p (A p)) ∧
+    (∀ᶠ (p : ℕ) in GrossCrossings.Directional.throughPrimes,
+        maximalMaximum (A p) = GrossCrossings.Directional.matrixMaximum p) ∧
+      (SpectrumStatement fun p => maximalMaximum (A p)) ∧
+        Filter.liminf (GrossCrossings.Directional.primeRatio fun p => maximalMaximum (A p))
+              GrossCrossings.Directional.throughPrimes =
+            1 / 6 ∧
+          Filter.limsup (GrossCrossings.Directional.primeRatio fun p => maximalMaximum (A p))
+                GrossCrossings.Directional.throughPrimes =
+              8 / 23 ∧
+            Filter.limsup (fun p => 23 * ↑(maximalMaximum (A p)) - 8 * ↑p) GrossCrossings.Directional.throughPrimes =
+              121

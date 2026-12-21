@@ -10,6 +10,34 @@ arbitrary primes. Python replays exhaustive finite steps and separate
 examples. Lean checks selected implications and finite tables. Neither
 the Python runs nor the Lean audit certify every mathematical input.
 
+## Conditional offsets at the five families
+
+From the repository root run
+
+~~~sh
+python -B -O paper/directional/spectrum/check_atom_offsets.py
+~~~
+
+The [checker](check_atom_offsets.py) enumerates 8,776 unit residues on
+17 axes. There are 2,810 admissible residues and 4,388 directions
+at the specified slope. The additional short axes 139, 163, 211, 278
+and 283 give no ties or higher scores. The axes 164 and 183 do
+contribute. The test of these local profiles uses no sample of large primes.
+
+In the [fixed-parameter proof](atom-offsets.md), the general centered-root
+bijection and the distribution function for a single root are checked in
+[AtomRoot](../../../lean/GrossCrossings/Directional/AtomRoot.lean) and
+[AtomRootLaw](../../../lean/GrossCrossings/Directional/AtomRootLaw.lean).
+[AtomEven](../../../lean/GrossCrossings/Directional/AtomEven.lean)
+handles the maximum under the local conditions for $c=4,5$.
+[AtomMax](../../../lean/GrossCrossings/Directional/AtomMax.lean)
+proves the two-root selection rule and the size of its support for
+odd coprime moduli. In the [simultaneous limit](moving-offsets.md),
+[AtomWindow](../../../lean/GrossCrossings/Directional/AtomWindow.lean)
+deduces the observation window from the stated profile bounds.
+The classification of all tied axes, their realization, the reduction
+to these local inputs and the uniform counts of primes use paper proofs.
+
 ## Replay with Python 3.10 or later
 
 Use the standard library. From `paper/directional/spectrum` run the

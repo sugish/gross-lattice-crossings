@@ -1,0 +1,28 @@
+Loading the source environment for 14 targets
+Axiom propext
+Axiom Quot.sound
+Axiom Classical.choice
+Visited 25000 declarations
+Visited 50000 declarations
+Visited 75000 declarations
+Visited 100000 declarations
+Visited 125000 declarations
+Visited 150000 declarations
+Visited 175000 declarations
+Visited 200000 declarations
+Replaying a closure of 215473 declarations into an empty kernel environment
+Accepted GrossCrossings.Directional.GrossBridge.best_greatest
+Accepted GrossCrossings.Directional.GrossBridge.span_le_best
+Accepted GrossCrossings.Directional.GrossBridge.best_le_type
+Accepted GrossCrossings.Directional.GrossBridge.best_ramification
+Accepted GrossCrossings.Directional.GrossBridge.common_span_excess
+Accepted GrossCrossings.Directional.GrossBridge.symbol_change
+Accepted GrossCrossings.Directional.GrossBridge.best_close_gross
+Accepted GrossCrossings.Directional.LongAxis.long_span_exceeds
+Accepted GrossCrossings.Directional.LongAxis.norm_rows
+Accepted GrossCrossings.Directional.LongAxis.short_span_ratio_gt
+Accepted GrossCrossings.Directional.LongAxis.near_span
+Accepted LowerLaw.law_of_proximity
+Accepted LowerLaw.best_weak
+Accepted LowerLaw.ramified_law
+Kernel replay passed for 14 targets

@@ -1,7 +1,12 @@
 # From a Hamilton subring to the rational algebra ramified at $p$ and infinity
 
-This note records the local Lean proofs and a **formalization roadmap**
-for the remaining global classification step in
+**Update.** The [global proof](global-input.md) and its
+[Lean 4.38 build](../../../global-lean/) now complete this route,
+including a construction of generators from a specified subalgebra.
+The roadmap below records the earlier scope of the Lean 4.33 project.
+
+This note records the local Lean proofs and the original plan for
+the global classification step in
 [Section 1 of the limit argument](README.md#1-matrices-short-norms-and-a-common-plane).
 There are two distinct conclusions. For a chosen family of rational
 algebras with the prescribed ramification, the lower limit $1/6$ over

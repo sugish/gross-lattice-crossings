@@ -11,6 +11,24 @@ $p$. Here the **typical scale is $(2p)^{2/3}$**. Even after this
 normalization the fifth moment tends to infinity, while the fourth
 moment converges. The transition is at **nine halves**.
 
+## What if neither side leads below one sixth?
+
+On this much smaller population of unordered pairs, subtract $p/6$
+from both first leads. Their larger-to-smaller ratio has a single
+atom at 25, of limiting mass $\arcsin\sqrt{3/5}/(2\pi)$.
+[Exact equality and the continuous part](ratio25.md)
+· [Equidistribution with the kernel marked](marked-planes.md)
+· [Reproduction](CHECKS.md)
+
+[From the sharp gap below 25 to two atoms at the next layer](marked-results.md)
+gives a guide to the higher layers, the formula for arbitrary planar
+marks, and the distribution of their atomic mass in higher dimensions.
+
+For $p>647$ at most one pair exceeds 25. It has ratio 49 and
+occurs precisely at $p\equiv41\bmod48$. Including small primes,
+the largest ratio is 175, attained only at $p=281$.
+[Sharp bounds and the effect of a single exceptional pair](ratio-extremes.md)
+
 ## What if the two minima differ?
 
 The [maximum for unequal minima](unequal.md) grows as
