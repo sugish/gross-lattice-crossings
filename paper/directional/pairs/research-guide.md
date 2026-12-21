@@ -1,0 +1,127 @@
+# The first four completions, fixed-maximum Frobenius tails and multiple labels
+
+## Which four arrive first?
+
+Choose **a plane**, uniformly among the eligible unoriented classes in
+[the sampling rule](poisson-planes.md#1-sample-and-result), then take its
+first four completions in order of first strict excess. With
+$m=\omega(k)$ and $M=2^{m-1}$ there are $M$ completions. Let $E$ mean
+that two of these four sign rows have the same sum as the other two.
+
+| Selection rule | Probability of $E$ as $m\to\infty$ |
+|---|---|
+| Four distinct labels chosen uniformly | $\sim 3(3/8)^{m-1}$ |
+| First four in order of excess | $\sim (3J/4)(3/4)^{m-1}$, where $J=1-16/(3\pi^2)$ |
+
+The ratio is asymptotic to $JM/4$. Both probabilities vanish. This
+explains how a large *relative* effect can survive convergence of the
+label law in total variation. [Four early Gross completions](poisson-gross-top4.md)
+also treats relations on the torus. When $k\equiv2\pmod4$, among the
+first four **conditional on a torus relation**, the probability of
+rank four tends to $1/4$. In the other cases the two tests agree.
+[An eight-label example](poisson-top4.md#1-result) exhibits the difference.
+
+* Start with [a single plane at $k=30$](poisson-planes.md#5-a-family-of-four-by-hand)
+  and the [iterated Poisson limit](poisson-planes.md). The delay is
+  measured from $p/k$. Fix the content row of the plane throughout.
+* The [signed torsion model](poisson-signs.md) yields the
+  [first four theorem](poisson-top4.md). See also
+  [quantitative bounds](poisson-rates.md), [the growing moment range](poisson-dual.md),
+  [higher corrections on compact shape sets](poisson-expansion.md)
+  and [averaging over the cusp](poisson-haar-remainder.md).
+* For actual Gross planes, the simultaneous limit requires the
+  [uniform estimate](poisson-level.md#1-result-and-external-input).
+  Using Venkatesh's Theorem 7.1 **as stated** covers $k=p^{o(1)}$
+  and a sufficiently small positive power of $p$, with $\omega(k)\to\infty$.
+  The source omits its proof. The [spectral audit](poisson-spectrum.md)
+  examines a separate route to explicit exponents. No particular
+  numerical exponent from that audit is needed here.
+
+## What changes if the largest coin is fixed?
+
+Choose an ordered vector $(a_1,\ldots,a_n,q)$ uniformly, with
+$1\le a_i\le q$ and joint gcd one. Take $n\ge2$. The largest integer
+missing with **strictly positive** coefficients is $f$, and
+$Z=f/(q\prod_i a_i)^{1/n}$. The [fixed-modulus theorem](frobenius-tail.md#theorem-a)
+measures the worst $R^n\Pr_q(Z>R)$ in terms of the prime divisors of $q$.
+
+The [critical moment](frobenius-critical-constant.md) satisfies
+$$
+  \mathbf E_q Z^n\sim\frac{n^2-1}{2\zeta(n)}\log q .
+$$
+This holds through all moduli, even though the limiting tail constant
+can fail at moving thresholds. For instance the coefficient for three
+coins is $9/\pi^2$. The comparison with Ustinov and Strömbergsson in
+that note describes the overlap with earlier work.
+
+| Question | Argument |
+|---|---|
+| When is the limiting tail constant valid? | [Criterion](frobenius-uniform.md#criterion), [relative formula](frobenius-profile.md#main-term) |
+| How large can the worst tail be? | [All accumulation values](frobenius-variational.md#all-limits) |
+| What gives the first extra term in the critical moment? | [Finite counts](frobenius-critical.md), [the divisor correction](frobenius-remainder.md) |
+| What happens as the exponent moves? | [Fixed exponent above the critical order](frobenius-supercritical.md), [two-sided transition](frobenius-moment-transform.md), [optimization argument](frobenius-optimization.md) |
+
+The optimization of a moment above the critical order and the
+optimization of the tail are separate problems. Their constants
+$\mathcal M_n$ and $M_n$ are defined by different functionals.
+
+## Several multiples of one point
+
+In [the prime-order experiment](multiple-atoms.md), retain all
+$r-1$ distance ratios. When the torus dimension equals $r$, the
+typical contribution is $1/r$ of the mean atomic mass. After
+conditioning on an atom, the chosen shortest relation contributes
+with limiting probability $(r-1)/r$. This experiment samples a Haar
+lattice and a point of prime order. It has its own probability law.
+
+## Proof status and reproduction
+
+The asymptotic theorems above are **paper arguments**. The following
+Lean results and exact finite tests check specific steps. They do
+not certify the analytic inputs or establish priority.
+
+* [SignCube](../../../lean/GrossCrossings/Directional/SignCube.lean)
+  treats dense sections of the sign cube, including the sharp $5/8$
+  bound. [MarkedDeterminant](../../../lean/GrossCrossings/Directional/MarkedDeterminant.lean)
+  proves divisibility of minors and a height bound.
+* [FrobeniusShort](../../../lean/GrossCrossings/Directional/FrobeniusShort.lean)
+  discharges the finite Fourier hypothesis. For $q>1$, positive
+  $a_i\le q$ and joint primitivity, `gap_comparison` gives
+  $q/3\le fD\le 200n(n+2)q$ for the actual minimum $D$ in
+  [Lemma 1](frobenius-tail.md#2-a-short-relation-from-a-missing-residue).
+  `at_threshold` produces the witness for every $0<L\le f$.
+  [FrobeniusTailLower](../../../lean/GrossCrossings/Directional/FrobeniusTailLower.lean)
+  proves the lower comparison with the gcd tail in (A) for $n\ge2$.
+* [MultipleLabels](../../../lean/GrossCrossings/Directional/MultipleLabels.lean)
+  treats recovery of absolute labels.
+  [MultipleTypical](../../../lean/GrossCrossings/Directional/MultipleTypical.lean)
+  derives the conditional shares and three total variation limits
+  from the mean, clipped shortest weight and residual estimates.
+  The lattice estimates and Hecke input are paper arguments.
+
+Run from the repository root with standard Python. The checks use
+integer and rational arithmetic and retain their checks under `-O`.
+
+```sh
+python3 -B -O paper/directional/pairs/check_poisson_planes.py
+python3 -B -O paper/directional/pairs/check_poisson_signs.py
+python3 -B -O paper/directional/pairs/check_frobenius_tail.py
+python3 -B -O paper/directional/pairs/check_frobenius_directions.py
+python3 -B -O paper/directional/pairs/check_multiple_atoms.py
+```
+
+Expected checkpoints include 1,003 planes and 3,452 delays, 2,172
+modular-only outcomes in the skew four-order experiment (552 ties at
+the cutoff are separated), 154,005 primitive Frobenius samples, 98,822
+signed sample-direction pairs and 103,764 parallel hits. The finite
+frequencies depend on the chosen grids. They are not estimates of the
+asymptotic constants.
+
+For the formal checks use the repository toolchain in [lean](../../../lean/),
+build `GrossCrossings` and run [the axiom audit](../../../lean/Audit.lean).
+
+```sh
+cd lean
+lake build GrossCrossings
+lake env lean -DwarningAsError=true Audit.lean
+```

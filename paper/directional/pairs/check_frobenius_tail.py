@@ -10,8 +10,9 @@ S = Z^n = f^n/(q prod(a_i)). All comparisons below are exact.
 
 The census computes C_n(q) = sup_{s>0} s Pr(S>s) and E[S]. Separate
 tests count both witness branches in dyadic boxes, check the divisor
-construction in the lower bound and test disjoint short directions
-for the critical moment. These finite checks give no asymptotic claim.
+construction in the lower bound and test disjoint short directions,
+independent pairs and the exceptional part of the critical moment.
+These finite checks give no asymptotic claim.
 """
 
 import argparse
@@ -56,7 +57,7 @@ def last_missing(a, q):
     coins = set(a) | {q}
     hits = [True]
     run = 1
-    for j in range(1, (m-1)*q + m + 1):
+    for j in range(1, (m-1)*max(coins) + m + 1):
         if run == m:
             return base + j - m - 1
         hits.append(any(x <= j and hits[j-x] for x in coins))
@@ -94,9 +95,46 @@ def profile(hist):
     return best/count, moment/count
 
 
+def axis_sum(n, q):
+    """Parameterize the exceptional tuples again, reducing f by the common h.
+
+    Compute both their exact sum of Z^n and the lower contribution from
+    the one-coordinate gap h*z. Check the harmonic sum by inversion.
+    """
+    r = n-1
+    count = exact = lower = 0
+    for k in range(1, q+1):
+        if k**3 > q or q % k:
+            continue
+        h = q//k
+        zs = [z for z in range(1, q+1) if gcd(z, h) == 1]
+        harmonic = 0
+        for x in product(range(1, k+1), repeat=r):
+            if gcd(*x, k) > 1:
+                continue
+            harmonic += Fraction(1, prod(x))
+            for z in zs:
+                f = last_missing(x+(z,), k)
+                check(z <= f <= z+n*k*k, "reduced gap", x, z, k, f)
+                count += n
+                exact += Fraction(n*f**n, k*z*prod(x))
+        # Inclusion-exclusion over the distinct primes dividing k.
+        divisors = {1: 1}
+        for p in range(2, k+1):
+            if k % p == 0 and jordan(p, 1) == p-1:
+                divisors.update({p*d: -mu for d, mu in divisors.items()})
+        inverted = sum(mu*sum(Fraction(1, i) for i in range(d, k+1, d))**r
+                       for d, mu in divisors.items())
+        check(harmonic == inverted, "primitive harmonic sum", k, r)
+        lower += n*harmonic*sum(z**r for z in zs)/k
+    check(exact >= lower, "axis lower bound", n, q, exact, lower)
+    return count, exact
+
+
 def census(n, q):
     hist = Counter()
     cache = {}
+    exceptions = axis = 0
     # Check the order h of each of three directions modulo Za + qZ^n.
     directions = [(1,) + (0,)*(n-1), (1,)*n, tuple(range(2, n+2))]
     orders = [Counter() for _ in directions]
@@ -109,14 +147,90 @@ def census(n, q):
             check_direction(key, q, f)
             cache[key] = Fraction(f**n, q*prod(key))
         hist[cache[key]] += 1
+        if n >= 3:
+            hs = [gcd(q, *a[:i], *a[i+1:]) for i in range(n)]
+            check(sum(h**3 >= q*q for h in hs) <= 1, "axis overlap", q, a)
+            if max(hs)**3 >= q*q:
+                exceptions += 1
+                axis += cache[key]
         for direction, counts in zip(directions, orders):
             counts[q // wedge_gcd(q, a, direction)] += 1
     size = hist.total()
     check(size == jordan(q, n), "primitive count", q, n, size)
     check(orders[0] == orders[1] == orders[2], "direction law", q, n)
+    for k in range(1, q+1):
+        if q % k == 0:
+            expected = k*jordan(q//k, 1)*jordan(k, n-1)
+            check(orders[0][k] == expected, "direction multiplicity", q, n, k)
     weighted = sum(Fraction(c, h**n) for h, c in orders[0].items())
     check(weighted*q**(n-1) == size, "order identity", q, n, weighted)
+    if n >= 3:
+        check((exceptions, axis) == axis_sum(n, q), "exceptional moment", n, q)
     return size, *profile(hist)
+
+
+def independent_pairs(n, q, S, T):
+    """Compare actual triples (a,v,x) with their row-by-row lifts.
+
+    Here v is primitive in M = Za + qZ^n, x in M is independent of v,
+    and their maximum norms are at most S,T. Include both signs.
+    """
+    def box(U):
+        return product(range(-U, U+1), repeat=n)
+
+    direct = set()
+    for a in product(range(1, q+1), repeat=n):
+        if gcd(q, *a) != 1:
+            continue
+        residues = {tuple(t*y % q for y in a) for t in range(q)}
+
+        def belongs(v):
+            return tuple(y % q for y in v) in residues
+
+        f = last_missing(a, q)
+        xs = [x for x in box(T) if belongs(x)]
+        for v in box(S):
+            if not any(v) or not belongs(v):
+                continue
+            # Direct divisibility in M, without a formula for the order.
+            if any(gcd(*v) % d == 0 and belongs(tuple(y//d for y in v))
+                   for d in range(2, S+1)):
+                continue
+            ratios = [Fraction(0)] + [Fraction(y, z) for y, z in zip(v, a)]
+            check(f*(max(ratios)-min(ratios)) >= q, "width", a, v, q)
+            for x in xs:
+                if wedge_gcd(0, v, x):
+                    direct.add((a, v, x))
+
+    lifted = set()
+    for k in range(1, S+1):
+        if q % k:
+            continue
+        m = q//k
+        for u, s in product(range(m), range(q)):
+            if gcd(u, m) != 1:
+                continue
+            d = gcd(s, k)
+            rows = [(b, x) for b in range(-(S//k), S//k+1)
+                    for x in range(-T, T+1) if (x-s*u*b) % (m*d) == 0]
+            if any(b*y != c*x for (b, x), (c, y) in combinations(rows, 2)):
+                check(len(rows)*q*d <= 18*S*T, "rectangle", k, u, s, len(rows))
+            for choices in product(rows, repeat=n):
+                b, x = zip(*choices)
+                if gcd(*b) != 1 or not wedge_gcd(0, b, x):
+                    continue
+                lifts = [[u*y+m*j for j in range(k) if (s*(u*y+m*j)-z) % q == 0]
+                         for y, z in choices]
+                check(all(len(row) == d for row in lifts), "row lifts", b, x, k, s)
+                for row in product(*lifts):
+                    a = tuple((y-1) % q + 1 for y in row)
+                    if gcd(q, *a) != 1 or wedge_gcd(q, a, b) != m:
+                        continue
+                    triple = (a, tuple(k*y for y in b), x)
+                    check(triple not in lifted, "repeated lift", triple)
+                    lifted.add(triple)
+    check(lifted == direct, "pair census", n, q, len(direct), len(lifted))
+    return len(direct)
 
 
 def row_counts(q, J, t):
@@ -308,6 +422,8 @@ def main():
         print("Lower family (n,q,W), counts by k:", args, used)
     for n, q in [(2, 90), (3, 72)]:
         print("Critical layers (n,q), counts by L:", (n, q), short_layers(n, q, [1, 8]))
+    for args in [(2, 12, 5, 4), (3, 6, 3, 3), (2, 4, 4, 3)]:
+        print("Independent pairs (n,q,S,T), triples:", args, independent_pairs(*args))
 
 
 if __name__ == "__main__":

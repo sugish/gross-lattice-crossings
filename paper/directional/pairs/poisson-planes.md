@@ -383,3 +383,127 @@ proper classes, completable proper classes, retained planes, delays: 147132 1290
 The first two totals count orientations before the cutoff. The last
 two count unoriented planes and their completions after the cutoff.
 These finite checks concern the arithmetic inputs only.
+
+## 6. Retaining small corrections on compact sets of shapes
+
+The simultaneous transfer can resolve much smaller effects than an
+$o(1)$ error. Fix a smooth nonnegative weight $\chi$ of compact
+support on unoriented shapes, with positive Haar integral. Use
+probabilities proportional to $\chi$ in both the arithmetic sample of
+Section 1 and the marked Haar model of Section 2. We prove a comparison
+for the **entire ordering** of the completions.
+
+Name the sign classes relative to a uniformly chosen reference
+completion, using a fixed ordering of the prime factors. Equivalently
+average a test over all choices of reference. Any event independent of
+a reference must be invariant under multiplying all sign vectors by
+the same coordinatewise sign vector modulo overall sign. For instance, every relative overlap has this invariance. The
+individual labels in a fixed coordinate system require the random
+reference convention.
+
+**Proposition.** Assume (U) in the range of the transfer proposition.
+A test $\Psi$ of absolute value at most $B$ may depend arbitrarily on
+the ordering of all labels and their comparisons with $\ell$ given
+thresholds on the $Z$ axis. Thresholds may depend on $p,k$. For
+$0<\epsilon<\epsilon_\chi$ the two weighted expectations differ by
+at most
+$$
+ C_\chi B\left[
+ (M^2+M\ell)(\epsilon+k^{-1/2})
+       +M p^{-\delta}k^A\epsilon^{-d_0}\right]. \tag{3}
+$$
+The constant includes the fixed data in (U), independently of the
+ordering test and the thresholds. If $B,1+\ell$ are bounded by fixed
+powers of $M$, choose
+$$
+ \epsilon=k^{-\gamma},\qquad
+ 0<\gamma<\min\left(\tfrac12,
+                   \frac{\delta/\eta-A}{d_0+1}\right).
+$$
+Since $M=k^{o(1)}$, the error is then $o(M^{-D})$ for **every**
+fixed $D>0$. In particular this bounds the total variation distance
+of the laws of the labelled ordering. The same conclusion holds for
+any fixed factorial count of arrivals in specified intervals, with
+arbitrary bounded weights on the sign tuples.
+
+**Near ties in the model.** Work uniformly on a fixed compact
+neighbourhood of the support of $\chi$. Use squared distances
+$D_\sigma=Z_\sigma/(\pi M)$ and rescale the thresholds accordingly.
+For each pair of distinct classes split the inputs of (2) by whether
+the signs agree or disagree. Up to negating the second point, the
+pair is
+$$
+ X+Y+T,\quad X-Y+T,
+$$
+where $X,Y$ are independent uniform points of exact orders $u,v$,
+respectively. Here $u,v$ are products of disjoint nonempty groups of
+the $n_i$, so $uv\ge k$, and we can take $3\le u\le v$ since $2T=0$.
+
+Condition on $X,T$. In bounded fundamental regions only boundedly
+many lattice translates $l_1,l_2$ can realize the two distances.
+For each choice the difference of squared lengths is affine in $Y$
+with gradient $2(2X+2T-l_1-l_2)$. Its length is at least
+$2\rho$, where $\rho=\operatorname{dist}(2X,0\bmod\Lambda)>0$.
+A tie to within $\epsilon$ therefore restricts $Y$ to a strip of
+width $O(\epsilon/\rho)$. By enclosing each grid point in its cell
+of diameter $O_\chi(1/v)$, the strip contains at most
+$O_\chi(v^2\epsilon/\rho+v)$ points of the full $v$-torsion grid.
+The number of points of exact order $v$ is
+$J_2(v)=v^2\prod_{t\mid v,\ t\ {\rm prime}}(1-t^{-2})\gg v^2$.
+
+The doubled point $2X$ is uniform of exact order $u'=u/\gcd(2,u)>1$.
+Indeed doubling permutes each odd primary factor, and reduction of
+primitive columns at a power of two gives equally many lifts per
+primitive column at the next lower power, including reduction modulo
+one. Thus $\Pr(\rho\le t)\ll_\chi t^2$ for $0<t\le1$. In the lattice
+ball of radius $u't$ there are no nonzero points below the minimum
+and $O_\chi((u't)^2)$ otherwise. In particular
+$\mathbb E\rho^{-1}\ll_\chi1$. Since $v\ge\sqrt k$, the averaged pair
+bound is $O_\chi(\epsilon+k^{-1/2})$.
+
+For one threshold, a single label is uniform of exact order $N$ by
+(2). Each possible lift in the bounded region lies in an annulus of
+squared-radius width $2\epsilon$ on the exceptional event. Its area
+is $O(\epsilon)$ and the boundary has bounded length, giving
+$O_\chi(\epsilon+N^{-1})$ probability by the same grid argument.
+The union $\mathcal B_\epsilon$ of all pair and threshold exceptions
+therefore has model probability bounded by the first term in brackets
+in (3) times a constant.
+
+**Transferring the indicator.** At ties use a fixed ordering of
+the relative labels, averaging over references as above. Real right translations
+within $\epsilon$ of the identity change each $D_\sigma$ by
+$O_\chi(\epsilon)$ on this neighbourhood. Indeed the same linear
+distortion bounds all candidate lengths and the distances are bounded.
+Convolve $1_{E_g}\chi\Psi$ on the right by a smooth nonnegative kernel
+of mass one supported there in the real group. In exponential
+coordinates rescale a fixed smooth bump and normalize, averaging under
+conjugation by rotations. This preserves right rotation invariance,
+and right derivatives of order $j$ of the convolution cost
+$O_{\chi,j}(B\epsilon^{-j})$ by differentiating the kernel in $L^1$.
+The finite level remains $4k$.
+
+Off $\mathcal B_{C\epsilon}$ the comparisons are unchanged by the
+convolution and only the cutoff varies, by $O_\chi(\epsilon)$. To
+bound the exceptional probability on the arithmetic side, take a
+second compact smooth shape cutoff $\chi_1$ equal to one on a
+neighbourhood of the first support. The convolution of
+$1_{E_g}\chi_1 1_{\mathcal B_{C'\epsilon}}$ dominates the indicator of
+$E_g\cap\mathcal B_{C\epsilon}$ wherever the first convolution or its
+original test can be nonzero, for a sufficiently large fixed $C'$.
+This follows by the same distortion estimate, with a slightly larger
+compact neighbourhood throughout. Haar integration of the majorant
+preserves its mass. Apply (U) to both convolutions and to the
+normalizing cutoff, multiplying by $c_g\le4M$. The cutoff mass tends
+to $\int\chi\,d\mu>0$, and all these compact supports satisfy
+$e<p/k$ eventually. The two exceptional probabilities and the
+smooth comparison now give (3).
+
+For conditioning on a compact shape region of positive measure with
+piecewise smooth boundary the same comparison holds, with a constant
+depending on the region. Use its indicator as the first cutoff and
+add an $O(\epsilon)$-neighbourhood of the boundary to the exceptional
+set. This neighbourhood has Haar mass $O(\epsilon)$ by local smooth
+coordinates, and the larger neighbourhood in the majorant has the
+same bound. For an arbitrary compact set a rate of boundary decay
+cannot be inferred from compactness alone.

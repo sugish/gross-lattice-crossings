@@ -1,5 +1,8 @@
 # From Gross lattice pairs to distances on a random torus
 
+For the many-label limit, the first four completions and the related
+fixed-maximum Frobenius problem, see [the research guide](research-guide.md).
+
 Why can a ratio of two first delays equal a single number with positive
 probability? The two shortest lifts can lie on **one line**. Their
 squared length ratio then survives small changes of the lattice. With

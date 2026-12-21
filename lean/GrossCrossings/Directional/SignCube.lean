@@ -16,6 +16,10 @@ signed sum of three distinct coordinates. Both thresholds are strict.
 We average over one coordinate at a time. Two and four free coordinates
 give the upper bounds 3/4 and 10/16. No independence of the rows of a
 sign matrix is assumed.
+
+The final theorem also excludes two distinct extra rows at density
+above 5/8 when signs and repeated rows are identified. A rank deficit
+then comes from exactly one signed four-row relation.
 -/
 
 namespace GrossCrossings.Directional.SignCube
@@ -529,6 +533,226 @@ theorem four_rows_of_dense (hr : finrank ℝ W < Fintype.card ι)
   have h' := he (C.equiv w)
   rw [C.recover, C.project, C.project, C.project] at h'
   exact h'
+
+private theorem IsSign.mul {x y : ℝ} (hx : IsSign x) (hy : IsSign y) : IsSign (x*y) := by
+  rcases hx with rfl|rfl <;> rcases hy with rfl|rfl <;> simp [IsSign]
+
+private theorem IsSign.ne_zero {x : ℝ} (hx : IsSign x) : x ≠ 0 := by
+  rcases hx with rfl|rfl <;> simp
+
+private theorem IsSign.self {x : ℝ} (hx : IsSign x) : x*x = 1 := by
+  rcases hx with rfl|rfl <;> simp
+
+private theorem same_sign {a b c : ℝ} (ha : IsSign a) (hb : IsSign b) (hc : IsSign c)
+    (hne : ¬ IsSign (a + b + c)) : b = a ∧ c = a := by
+  rcases ha with rfl|rfl <;> rcases hb with rfl|rfl <;> rcases hc with rfl|rfl <;>
+    first | exact ⟨rfl, rfl⟩ | norm_num [IsSign] at hne
+
+private theorem failed_triple {a : ι → ℝ} (hs : ∀ i ∈ support a, IsSign (a i))
+    (hc : (support a).card = 3) {x : ι → Bool} (hx : x ∉ hits a) :
+    ∃ t : ℝ, IsSign t ∧ ∀ i ∈ support a, a i * sign (x i) = t := by
+  obtain ⟨i, j, k, hij, hik, hjk, he⟩ := card_eq_three.mp hc
+  have good l (hl : l ∈ support a) : IsSign (a l * sign (x l)) :=
+    (hs l hl).mul (sign_isSign _)
+  have hi := good i (by simp [he])
+  have hj := good j (by simp [he])
+  have hk := good k (by simp [he])
+  rw [mem_hits, ← dot_support, he] at hx
+  simp only [sum_insert (by simp [hij, hik] : i ∉ ({j,k} : Finset ι)),
+    sum_insert (by simp [hjk] : j ∉ ({k} : Finset ι)), sum_singleton,
+    ← add_assoc, point] at hx
+  obtain ⟨h₁, h₂⟩ := same_sign hi hj hk hx
+  refine ⟨_, hi, ?_⟩
+  intro l hl
+  simp only [he, mem_insert, mem_singleton] at hl
+  rcases hl with rfl|rfl|rfl
+  · rfl
+  · exact h₁
+  · exact h₂
+
+private theorem recover_flip {a : ι → ℝ} (hs : ∀ i ∈ support a, IsSign (a i))
+    (hc : (support a).card = 3) {i : ι} (hi : i ∈ support a)
+    {x : ι → Bool} (hx : x ∉ hits a) : toggle i x ∈ hits a := by
+  by_contra hn
+  obtain ⟨c, hs₁, h₁⟩ := failed_triple hs hc hx
+  obtain ⟨d, _, h₂⟩ := failed_triple hs hc hn
+  obtain ⟨j, hj⟩ := card_pos.mp (show 0 < ((support a).erase i).card by
+    rw [card_erase_of_mem hi, hc]; decide)
+  obtain ⟨hji, hja⟩ := mem_erase.mp hj
+  have he := h₂ j hja
+  rw [toggle, if_neg hji, h₁ j hja] at he
+  have hm := h₂ i hi
+  have hn' : sign (toggle i x i) = -sign (x i) := by
+    cases h : x i <;> simp [toggle, h, sign]
+  rw [hn', mul_neg, h₁ i hi] at hm
+  exact hs₁.ne_zero (by linarith)
+
+private theorem preserve_flip {a : ι → ℝ} {i : ι} (hi : i ∉ support a)
+    {x : ι → Bool} (hx : x ∉ hits a) : toggle i x ∉ hits a := by
+  have he : total a (support a) (toggle i x) = total a (support a) x := by
+    refine sum_congr rfl (fun j hj => ?_)
+    rw [toggle, if_neg (by rintro rfl; contradiction : j ≠ i)]
+  rw [mem_hits, ← total_support, he, total_support]
+  exact fun h => hx (mem_hits.mpr h)
+
+/-- Two signed triple sums with a common successful set larger than
+five eighths differ by at most an overall sign. -/
+theorem triple_rigidity {a b : ι → ℝ} (ha : ∀ i ∈ support a, IsSign (a i))
+    (hb : ∀ i ∈ support b, IsSign (b i)) (hca : (support a).card = 3)
+    (hcb : (support b).card = 3)
+    (hd : 5 * 2 ^ Fintype.card ι < 8 * (hits a ∩ hits b).card) :
+    ∃ e : ℝ, IsSign e ∧ ∀ i, a i = e * b i := by
+  let T := (hits a ∪ hits b)ᶜ
+  have large : (hits a)ᶜ.card < 2 * T.card := by
+    have := sharp_three_quarters ha hca
+    have := sharp_three_quarters hb hcb
+    have := card_union_add_card_inter (hits a) (hits b)
+    unfold T
+    rw [card_compl, card_compl, Fintype.card_fun, Fintype.card_bool]
+    omega
+  have bad {x : ι → Bool} (hx : x ∈ T) : x ∉ hits a ∧ x ∉ hits b := by
+    simpa [T] using hx
+  have same : support b = support a := by
+    apply eq_of_subset_of_card_le _ (by omega)
+    intro i hi
+    by_contra hni
+    have h₁ : T ∪ T.image (toggle i) ⊆ (hits a)ᶜ := by
+      intro x hx
+      rw [mem_compl]
+      rcases mem_union.mp hx with hx|hx
+      · exact (bad hx).1
+      obtain ⟨y, hy, rfl⟩ := mem_image.mp hx
+      exact preserve_flip hni (bad hy).1
+    have h₂ : Disjoint T (T.image (toggle i)) := by
+      apply disjoint_left.mpr
+      intro x hx hx'
+      obtain ⟨y, hy, rfl⟩ := mem_image.mp hx'
+      exact (bad hx).2 (recover_flip hb hcb hi (bad hy).2)
+    have h₃ := card_le_card h₁
+    have hinj : Function.Injective (toggle i) :=
+      Function.LeftInverse.injective (show Function.LeftInverse (toggle i) (toggle i)
+        from toggle_twice i)
+    rw [card_union_of_disjoint h₂, card_image_of_injective _ hinj] at h₃
+    omega
+  obtain ⟨x, hx⟩ := card_pos.mp (show 0 < T.card by omega)
+  obtain ⟨t, ht, h₁⟩ := failed_triple ha hca (bad hx).1
+  obtain ⟨u, hu, h₂⟩ := failed_triple hb hcb (bad hx).2
+  refine ⟨t*u, ht.mul hu, fun i => ?_⟩
+  by_cases hi : i ∈ support b
+  · apply mul_right_cancel₀ (sign_isSign (x i)).ne_zero
+    rw [h₁ i (same ▸ hi), mul_assoc, h₂ i hi, mul_assoc, hu.self, mul_one]
+  · have hi' : i ∉ support a := by rwa [← same]
+    simp [support] at hi hi'
+    rw [hi, hi', mul_zero]
+
+/-- Every sign assignment for which all the extra rows pass their tests
+gives a distinct cube vertex in the original subspace. -/
+theorem Chart.extend (C : Chart W) {T : Finset (Fin (finrank ℝ W) → Bool)}
+    (h : ∀ x ∈ T, ∀ i, (∀ j, i ≠ C.axis j) → IsSign (C.form i (point x))) :
+    T.card ≤ (vertices W).card := by
+  let w := fun x => C.equiv.symm (point x)
+  let lift := fun x i => decide ((w x).val i = 1)
+  have he (x) (hx : x ∈ T) : point (lift x) = (w x).val := by
+    funext i
+    have ho : IsSign ((w x).val i) := by
+      by_cases hi : ∀ j, i ≠ C.axis j
+      · exact h x hx i hi
+      · push Not at hi
+        obtain ⟨j, rfl⟩ := hi
+        rw [← C.project, show C.equiv (w x) = point x from C.equiv.apply_symm_apply _]
+        exact sign_isSign _
+    rcases ho with ho|ho <;> norm_num [point, lift, sign, ho]
+  apply card_le_card_of_injOn lift
+  · intro x hx
+    change lift x ∈ vertices W
+    rw [mem_vertices, he x hx]
+    exact (w x).property
+  · intro x hx y hy hxy
+    have hw : w x = w y := Subtype.ext (by rw [← he x hx, ← he y hy, hxy])
+    have hxy' : point x = point y := C.equiv.symm.injective hw
+    funext j
+    exact sign_injective (congrFun hxy' j)
+
+/-- Above three quarters there is no intermediate size. -/
+theorem full_of_dense (h : 3 * 2 ^ finrank ℝ W < 4 * (vertices W).card) :
+    (vertices W).card = 2 ^ finrank ℝ W := by
+  obtain ⟨C⟩ := chart_exists W
+  apply (vertices_bound W).antisymm
+  have he : (univ : Finset (Fin (finrank ℝ W) → Bool)).card = 2 ^ finrank ℝ W := by simp
+  rw [← he]
+  apply C.extend
+  intro x _ i _
+  have hl : Coordinate (C.form i) := by
+    apply linear_three_quarters
+    rw [Fintype.card_fin]
+    have := C.card_le_hits i
+    omega
+  obtain ⟨j, a, ha, hh⟩ := hl
+  rw [hh]
+  exact ha.mul (sign_isSign _)
+
+private theorem Chart.extra_triple (C : Chart W) (h : 5 * 2 ^ finrank ℝ W < 8 * (vertices W).card)
+    (hne : ¬ Repeats W) {u : ι} (hu : ∀ j, u ≠ C.axis j) :
+    (∀ i ∈ support (coeff (C.form u)), IsSign (coeff (C.form u) i)) ∧
+    (support (coeff (C.form u))).card = 3 := by
+  have hl : 5 * 2 ^ Fintype.card (Fin (finrank ℝ W)) <
+      8 * (hits (coeff (C.form u))).card := by
+    rw [Fintype.card_fin]
+    have := C.card_le_hits u
+    omega
+  obtain ⟨hs, hc|hc⟩ := classify_five_eighths hl
+  · exact (hne (C.repeats hu (coordinate_one hs hc))).elim
+  · exact ⟨hs, hc⟩
+
+private theorem Chart.unique_extra (C : Chart W) (h : 5 * 2 ^ finrank ℝ W < 8 * (vertices W).card)
+    (hne : ¬ Repeats W) {u v : ι} (hu : ∀ j, u ≠ C.axis j) (hv : ∀ j, v ≠ C.axis j) :
+    u = v := by
+  obtain ⟨ha, hca⟩ := C.extra_triple h hne hu
+  obtain ⟨hb, hcb⟩ := C.extra_triple h hne hv
+  have h₁ : (vertices W).card ≤ (hits (coeff (C.form u)) ∩ hits (coeff (C.form v))).card := by
+    refine card_le_card_of_injOn (fun x : ι → Bool => x ∘ C.axis) ?_ C.inj
+    intro x hx
+    apply mem_inter.mpr
+    constructor <;> rw [mem_linear_hits, C.restrict_point hx, C.recover] <;> exact sign_isSign _
+  obtain ⟨e, he, hcoeff⟩ := triple_rigidity ha hb hca hcb (by rw [Fintype.card_fin]; omega)
+  by_contra hne'
+  apply hne
+  refine ⟨u, v, hne', e, he, fun w => ?_⟩
+  rw [← C.recover u w, ← C.recover v w, eval, eval (C.form v), dot_support,
+    dot_support, mul_sum]
+  refine sum_congr rfl (fun i _ => ?_)
+  rw [hcoeff i, mul_assoc]
+
+/-- The only rank-deficient case above density five eighths with no two
+rows agreeing up to sign is a single four-row relation. The subspace
+has codimension one and attains exactly three quarters of its rank bound. -/
+theorem sharp_rank_gap (hr : finrank ℝ W < Fintype.card ι)
+    (h : 5 * 2 ^ finrank ℝ W < 8 * (vertices W).card) (hne : ¬ Repeats W) :
+    Fintype.card ι = finrank ℝ W + 1 ∧
+    4 * (vertices W).card = 3 * 2 ^ finrank ℝ W ∧ FourRows W := by
+  obtain ⟨C⟩ := chart_exists W
+  obtain ⟨u, hu⟩ := C.extra hr
+  have unique (v : ι) (hv : ∀ j, v ≠ C.axis j) : v = u := C.unique_extra h hne hv hu
+  refine ⟨?_, ?_, four_rows_of_dense hr h hne⟩
+  · let f : Option (Fin (finrank ℝ W)) → ι := fun o => o.elim u C.axis
+    have surj : Function.Surjective f := by
+      intro i
+      by_cases hi : ∀ j, i ≠ C.axis j
+      · exact ⟨none, (unique i hi).symm⟩
+      push Not at hi
+      obtain ⟨j, rfl⟩ := hi
+      exact ⟨some j, rfl⟩
+    have he := Fintype.card_le_of_surjective f surj
+    rw [Fintype.card_option, Fintype.card_fin] at he
+    omega
+  · have he : (vertices W).card = (hits (coeff (C.form u))).card := by
+      apply (C.card_le_hits u).antisymm
+      apply C.extend
+      intro x hx i hi
+      rw [unique i hi]
+      exact mem_linear_hits.mp hx
+    obtain ⟨hs, hc⟩ := C.extra_triple h hne hu
+    rw [he, sharp_three_quarters hs hc, Fintype.card_fin]
 
 end
 end GrossCrossings.Directional.SignCube

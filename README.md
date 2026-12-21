@@ -50,6 +50,7 @@ limiting probability. They are **81** (4.4620%) and **49/9** (5.3415%).
 [All layers with $k$ twice an odd prime](paper/directional/pairs/layer-atoms.md)
 · [The sharp gap below 25](paper/directional/pairs/edge25.md)
 · [Why average and typical masses differ, with checks and Lean scope](paper/directional/pairs/marked-results.md)
+· [Which four completions arrive first? Results, proofs and finite checks](paper/directional/pairs/research-guide.md)
 
 **Can the ratio exceed 25?** For $p>647$ this happens for exactly
 one pair when $p\equiv41\bmod48$, and for none otherwise. Its ratio

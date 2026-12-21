@@ -209,6 +209,25 @@ def minimum(H, D, q):
     return best//a
 
 
+def first_four(orders, rows, points, D, scores):
+    """Compare coordinate congruences with a direct equality in the torus."""
+    ix = sorted(range(len(rows)), key=scores.__getitem__)
+    if scores[ix[3]] == scores[ix[4]]:
+        return "cutoff tie"
+    labels = [rows[i] for i in ix[:4]]
+    coordinates = [points[i] for i in ix[:4]]
+    modular = False
+    for c in signs(4):
+        by_columns = all(dot(c, col) % n == 0 for n, col in zip(orders, zip(*labels)))
+        by_points = all(dot(c, xy) % D == 0 for xy in zip(*coordinates))
+        check(by_columns == by_points, labels, c, coordinates)
+        modular |= by_points
+    if rank(labels) == 3:
+        check(modular, labels, points)
+        return "exact"
+    return "modular only" if modular else "neither"
+
+
 def check_grid(orders, H):
     """Exhaustive product of primitive local choices, modulo local signs."""
     check(all(n >= 3 for n in orders)
@@ -225,17 +244,22 @@ def check_grid(orders, H):
     cap = isqrt(D**4*(H[0]*H[2]-H[1]**2))//(4*M)
     ties = 0
     moments = [0]*4
+    selected = Counter()
     for points in product(*(representatives(n) for n in orders)):
         raw = [signed_sum(points, orders, v) for v in rows]
         marks, overlaps = orbit(raw, rows, K)
         check(direct.pop(marks) == overlaps, orders, points)
         for t in shifts:
             scores = []
+            shifted = []
             for q in raw:
                 w = tuple((a*(D//K)+b) % D for a, b in zip(q, t))
+                shifted.append(w)
                 score = minimum(H, D, w)
                 check(score == table[D*w[0]+w[1]], orders, t, q)
                 scores.append(score)
+            if M > 4:
+                selected[first_four(orders, rows, shifted, D, scores)] += 1
             ties += scores.count(min(scores)) > 1
             hits = sum(z <= cap for z in scores)
             for j in range(4):
@@ -243,6 +267,11 @@ def check_grid(orders, H):
     check(not direct, orders)
     print(f"orders={orders}, H={H}: {size} orbits x 4 shifts, "
           f"{4*M*size} minima, {ties} tied minima, factorial sums {moments}")
+    if selected:
+        print("  first four:", dict(sorted(selected.items())))
+    if orders == (3, 4, 5, 7) and H == (2, 1, 3):
+        check(selected == {"cutoff tie": 552, "exact": 5976,
+                           "modular only": 2172, "neither": 18948}, selected)
 
 
 def gross_shells(H, q, k, p, cap):

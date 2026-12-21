@@ -164,3 +164,205 @@ normalization there is $\pi 2^{\omega(k)-1}(h_\sigma-p/k)/(2\sqrt{kp})$.
 The denominator $2\sqrt{kp}$ is the covolume of the actual plane,
 also when its content is four. The estimate here does not assume
 independence between the marks.
+
+## 5. Transferring comparisons over the whole surface
+
+Here is a uniform comparison for **all** shapes including the cusp.
+It uses one feature stronger than a bound on each fixed compact
+set. In (1) the implied constant is independent of the support.
+The argument works with any smooth comparison having this property,
+with error at most $C\mathcal E\mathcal D_j$ before conditioning.
+One may take
+$$
+ \mathcal E=(\kappa p)^{-\delta}(8ks)^{4\beta}
+ \quad\text{or an upper bound}\quad C p^{-\delta} k^A.
+$$
+
+Write $M=2^{\omega(k)-1}$ with $\omega(k)\ge2$. The labels form a
+torsor under the group $\Sigma=U/\{\pm1\}$ of order $M$. To use an
+arbitrary function of **named** labels choose one label uniformly
+as origin, then label the rest by multiplication in $\Sigma$.
+This convention is unnecessary for a statistic invariant under
+simultaneous translation of the labels. Use it in both populations.
+The Haar population chooses a unit-area lattice $\Lambda$ by invariant
+probability on shapes and a uniform order-$N$ point as origin, with
+$N=2k$ for $g=1$ and $N=k$ for $g=4$. This is the pushforward of
+$\mu$ conditioned on $E_g$, by the projective marking and transitivity
+on primitive columns. The arithmetic population chooses uniformly
+among the retained unoriented planes of this content. Put
+$$
+ Z_\sigma=\pi M\,\operatorname{dist}(X_\sigma,0)^2
+$$
+on the unit-area torus. In the arithmetic population these are the
+normalized first excesses of Section 4.
+
+Let $F$ be any real function, bounded in absolute value by $B$,
+of the weak ordering of the $M$ named values and their comparisons
+to $\ell$ deterministic real thresholds. Ties can be recorded
+separately. Neither the function nor the thresholds need be fixed as
+$k$ varies. For $H\ge4$, $4H<\sqrt p/k^{3/2}$, $0<\varepsilon<1/10$,
+the comparison is
+$$
+\begin{aligned}
+ |\mathbb E_{\rm arith} F-\mathbb E_{\rm Haar} F|
+ \ll B\big[&
+ H^{-1}+ c_g\mathcal E\,\varepsilon^{-j}\\
+ &+M^2(H^4\varepsilon+H^3 k^{-1/2})
+   +M\ell H(\varepsilon+N^{-1})\big].
+ \tag{3}
+\end{aligned}
+$$
+The $M^2$ term drops out when the statistic uses thresholds alone.
+The comparison applies when the population is nonempty. Below we
+also give a sufficient asymptotic condition for this.
+
+### Population and truncation
+
+Write $\nu^*=c_g1_{E_g}\nu_{p,k,g}$ and $\mu^*=c_g1_{E_g}\mu$.
+Let $Y$ be the reciprocal squared shortest length of the unit-area
+lattice. In a standard reduced shape $z=x+iy$ with
+$|x|\le1/2$ and $|z|\ge1$, the lattice is
+$y^{-1/2}(\mathbb Z+z\mathbb Z)$ up to isometry, and $Y=y$.
+In particular the second squared minimum of the original plane is
+$2\sqrt{kp}\,(y+x^2/y)$. Our bound on $H$ ensures retention for
+$Y\le H$.
+
+Use a smooth probability kernel on the real group supported in a
+ball at the identity where both operator norms of a determinant-one
+lift and its inverse are at most $e^\varepsilon$. It may be chosen
+invariant under conjugation by rotations with derivatives through
+order $j$ of $L^1$ norm $O_j(\varepsilon^{-j})$, by scaling a radial
+bump in a rotation-invariant Lie algebra norm. Write $S_\varepsilon$
+for averaging by right translation against this kernel. A bounded
+function supported on $Y\le 2H$ becomes a smooth function in the
+real variable supported on $Y\le 3H$. Differentiating the kernel
+bounds the derivative norm by its sup norm input times
+$O_j(\varepsilon^{-j})$, independent of $H$. The finite invariance
+is unchanged. The height and each squared distance change by factors
+in $[e^{-2\varepsilon},e^{2\varepsilon}]$, by applying the operator
+bounds to every representative and taking minima.
+
+With a fixed small kernel, smooth $1_{Y\le H/2}$ to get a function
+between $1_{Y\le H/4}$ and $1_{Y\le H}$. Since
+$\mu^*(Y>H/4)\ll H^{-1}$ by hyperbolic area, the smooth comparison
+gives $\nu^*(Y>H)\ll H^{-1}+c_g\mathcal E$. Thus the number of retained
+unoriented planes is
+$$
+ \frac{h(\Delta_g)}{2c_g}
+ \left(1+O(H^{-1}+c_g\mathcal E)\right),\qquad
+ \Delta_1=-16kp,\quad \Delta_4=-kp .
+ \tag{4}
+$$
+Here $h$ counts proper primitive classes. In particular the population
+is nonempty when the relative error tends to zero. Conditioning on
+retention changes the expectation of a bounded statistic by at most
+$2B\,\nu^*(Y>H)$.
+
+### Bands containing all unstable decisions
+
+On $Y\le2H$ the torus diameter is $O(\sqrt H)$. In the **unscaled**
+squared distances put a band of width $C H\varepsilon$ about each
+comparison boundary, using thresholds $t/(\pi M)$ for the $Z$-test
+at $t$. Let $\mathcal B$ be the union of the required bands
+restricted to $Y\le2H$. Use a fixed sufficiently large absolute $C$.
+We estimate its probability only under $\mu^*$, uniformly in each
+shape of this height. We may work with the additional random origin
+and average it out before applying the smooth estimate.
+
+For a single threshold, choose one shortest representative of
+each qualifying primitive point. These are distinct points of
+$\Lambda/N$. The cells about them of area $1/N^2$ have diameter
+$O(\sqrt H/N)$, by the reduced basis. Their union lies in a planar
+annulus of squared-radius width $O(H(\varepsilon+1/N))$, even if the
+inner disk is empty. The area is of the same order or smaller. Since
+the number $J_2(N)$ of primitive points is at least $N^2/\zeta(2)$,
+this gives the desired bound for a single comparison.
+
+For two distinct labels the distances are those of
+$X+T+Y'$ and $X+T-Y'$ for independent primitive points $X,Y'$ of
+orders $u,v$, where $3\le u\le v$ and $uv\ge k$. Here $2T=0$.
+Indeed, decompose the uniform origin into independent prime-power
+components and group them by equality or opposition of the two
+signs. Both groups are nonempty since labels are taken modulo
+overall sign. When $N=2k$ with $k$ odd, the common order-two
+component is $T$. Otherwise $T=0$, including when $k$ is even,
+since the signs on the component of order $2^{1+v_2(k)}$ are then
+distinct. Negating the second representative if necessary swaps
+the two groups.
+
+Use representatives in a centered reduced cell. For either point
+each possible nearest lattice vector has length $O(\sqrt H)$.
+There are $O(H)$ choices, by counting
+$O(1+\sqrt{H/y})$ rows and $O(1+\sqrt{Hy})$ points per row.
+Fix choices $\lambda_+,\lambda_-$ for the two vectors. The difference
+of squared distances with these choices is affine in $Y'$, with
+gradient
+$$
+ 2(2X+2T-\lambda_+-\lambda_-).
+$$
+Its length is at least $2b$ where
+$b=\operatorname{dist}(2X,\Lambda)>0$. For fixed $X,T$ the
+qualifying $Y'$ lie in a strip of width $O(H\varepsilon/b)$.
+The corresponding cells of $\Lambda/v$ broaden the strip by
+$O(\sqrt H/v)$ inside a disk of radius $O(\sqrt H)$.
+Dividing the resulting count by $J_2(v)$ gives probability
+$O(H^{3/2}\varepsilon/b+H/v)$.
+
+Indeed $2X$ is uniform of exact order $u'=u/\gcd(u,2)>1$, since
+multiplication by two has equal fibres onto the primitive points of
+this order by prime-power reduction. The spacing of $\Lambda/u'$
+is at least $1/(u'\sqrt{2H})$. A disk of radius $a$ contains no
+nonzero representatives below this spacing and at most $O(Hu'^2a^2)$
+otherwise, by packing. Thus $\Pr(b\le a)\ll Ha^2$ and
+$\mathbb E(1/b)\ll\sqrt H$. Summing over the $O(H^2)$ possible
+nearest-vector pairs and using $v\ge\sqrt k$ gives
+$O(H^4\varepsilon+H^3/\sqrt k)$ for the selected labels.
+A union bound over at most $\binom M2$ pairs and $M\ell$ threshold
+tests bounds $\mu^*(\mathcal B)$ by the last two terms of (3).
+
+### Smooth comparison and consequences
+
+Set $\overline F=S_\varepsilon(1_{Y\le2H}F)$. On $Y\le H$ any
+change of a comparison during averaging puts the **translated**
+point in $\mathcal B$. Hence everywhere
+$$
+ |F-\overline F|\le 2B\left(1_{Y>H}
+       +S_\varepsilon 1_{\mathcal B}\right).
+$$
+Here the same origin is transported with the frame. One may average
+both sides over the finite origins. This produces functions on the
+projective marked space, independent of the choice of square root.
+The smoothed functions multiplied by $1_{E_g}$ and extended by zero
+are of level $K(4k)$ and rotation invariant. Compare both smooth
+terms under $\nu^*,\mu^*$, paying a total of
+$O(Bc_g\mathcal E\,\varepsilon^{-j})$. Right real invariance of
+$\mu^*$ gives $\mu^*(S_\varepsilon1_{\mathcal B})=\mu^*(\mathcal B)$.
+The two tail bounds and (4) now prove (3).
+
+Suppose $k\to\infty$, $k\le p^\eta$, $\eta A<\delta$, $\eta<1/3$.
+Take $\varepsilon=k^{-\gamma}$ and $H=k^\alpha$, with
+$$
+ 0<\gamma<\frac{\delta/\eta-A}{j+1},\qquad
+ 0<\alpha<\min\left(\frac{\gamma}{4},\frac16,
+                         \frac{1/\eta-3}{2}\right).
+$$
+If $B,1+\ell=k^{o(1)}$, then $M,c_g=k^{o(1)}$ too and (3) saves a
+fixed power of $k$. In particular it is $o(M^{-C})$ for every fixed
+$C$. This includes total variation on the finite comparison data
+by taking indicator tests. It also applies to bounded tests weighted
+by a fixed smooth nonnegative compactly supported function of shape
+of positive integral, with normalization by its expectation in each
+population. Its variation under the kernel adds $O(B\varepsilon)$,
+and its normalizing expectation tends to the positive Haar value.
+
+For example the [finite corrections for ordered distinct tuples](poisson-expansion.md)
+of fixed size $r$ use a sum of at most $M^r$ products of interval
+indicators with deterministic coefficients of modulus at most one.
+Use $B=M^r$ and the $O(r)$ interval endpoints. The arithmetic
+transfer costs $o(M^{-1})$, with the random-origin convention for
+arbitrary label weights. A geometric expansion uniform on compact
+sets of shapes can therefore be integrated against the fixed smooth
+weight. To integrate that expansion over the full surface one must
+also bound its **geometric** remainder in the cusp. Equation (3)
+compares the full statistics, and does not by itself supply such a
+bound for the separate terms of an expansion.
