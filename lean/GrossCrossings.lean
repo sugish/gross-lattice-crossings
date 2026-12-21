@@ -262,3 +262,16 @@ import GrossCrossings.Directional.RatioExcess
 import GrossCrossings.Directional.AtomWindow
 import GrossCrossings.Directional.RatioFortyNine
 import GrossCrossings.Directional.Ratio175
+import GrossCrossings.Directional.MarkedRegion
+import GrossCrossings.Directional.MarkedArea
+import GrossCrossings.Directional.MarkedRay
+import GrossCrossings.Directional.MarkedClasses
+import GrossCrossings.Directional.LayerMultipliers
+import GrossCrossings.Directional.LayerChart
+import GrossCrossings.Directional.FareyDescent
+import GrossCrossings.Directional.AtomicHeight
+import GrossCrossings.Directional.AtomicPrimitive
+import GrossCrossings.Directional.EdgeCusp
+import GrossCrossings.Directional.AtomicTypical
+import GrossCrossings.Directional.AtomicMoment
+import GrossCrossings.Directional.AtomicTail

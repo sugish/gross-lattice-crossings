@@ -4,6 +4,13 @@ This package verifies the exact first crossings in Proposition 6.1, the local cl
 
 ## Directional first differences
 
+### Marked minima and exact delay ratios
+
+The [stage-by-stage proof guide](../paper/directional/pairs/marked-results.md#lean-coverage)
+links the checks for the exact ratios, area integrals, Farey descent,
+strict gap below 25, and mean versus typical behavior. It lists the
+geometric and distributional inputs that remain on paper.
+
 ### Correlations between rows
 
 [CrossQuartic](GrossCrossings/Directional/CrossQuartic.lean) checks

@@ -44,6 +44,13 @@ about **14.10%**. This is the only atom of the ratio law.
 · [Why the plane carries a marking modulo 12](paper/directional/pairs/marked-planes.md)
 · [Lean scope and integer checks](paper/directional/pairs/CHECKS.md)
 
+**Beyond 25.** For a common plane of determinant $40p$ and
+second squared minimum below $p/10$, the delays from $p/10$ have two exact ratios of positive
+limiting probability. They are **81** (4.4620%) and **49/9** (5.3415%).
+[All layers with $k$ twice an odd prime](paper/directional/pairs/layer-atoms.md)
+· [The sharp gap below 25](paper/directional/pairs/edge25.md)
+· [Why average and typical masses differ, with checks and Lean scope](paper/directional/pairs/marked-results.md)
+
 **Can the ratio exceed 25?** For $p>647$ this happens for exactly
 one pair when $p\equiv41\bmod48$, and for none otherwise. Its ratio
 is **49**. Over all primes the record is **175**, at $p=281$.
@@ -294,6 +301,8 @@ The manuscripts and checks were developed with AI assistance. Independent expert
 **四元数環を先に指定する場合。** 実ハミルトン四元数環の有理部分代数について、次元4、中心が有理数体、有限素点での分岐が $p$ だけという条件から、[有理同型と最大値の一致](global-lean/)を導きました。下極限 $1/6$ と上極限 $8/23$ まで同じLean環境で検証しています。
 
 **25倍を超える例外。** $p>647$ では $p\equiv41\pmod{48}$ のときだけ1組あり、比は49です。小素数を含む[全体の最大値は175](paper/directional/pairs/ratio-extremes.md)で、$p=281$ の1組だけが達成します。
+
+**81倍と $49/9$ 倍。** 共通平面の行列式が $40p$ で第2最小ノルムが $p/10$ より小さい層では、$p/10$ からの遅れの比がちょうど81倍になる極限確率は約4.46%、$49/9$ 倍は約5.34%です。[各段階の結果と検算範囲](paper/directional/pairs/marked-results.md)
 
 **二つの遅れの比。** $p/6$ 未満で原始表現数が一致するペアを一様に選び、両方向の初回の差までの遅れを $p/6$ から測ります。片方がもう片方のちょうど25倍になる割合は、素数を大きくすると[約14.10%](paper/directional/pairs/ratio25.md) に収束します。全ペアでの最大値については、[同じ傾きに属する素数の間で残る差の分布](paper/directional/spectrum/atom-offsets.md)も求めました。
 

@@ -20,6 +20,10 @@ atom at 25, of limiting mass $\arcsin\sqrt{3/5}/(2\pi)$.
 · [Equidistribution with the kernel marked](marked-planes.md)
 · [Reproduction](CHECKS.md)
 
+[From the sharp gap below 25 to two atoms at the next layer](marked-results.md)
+gives a guide to the higher layers, the formula for arbitrary planar
+marks, and the distribution of their atomic mass in higher dimensions.
+
 For $p>647$ at most one pair exceeds 25. It has ratio 49 and
 occurs precisely at $p\equiv41\bmod48$. Including small primes,
 the largest ratio is 175, attained only at $p=281$.

@@ -19,6 +19,11 @@ shells. The larger test minimizes both binary cosets and checks the
 determinant inequality. [Scope of the Lean proofs](ratio25.md#4-reproduction-and-scope)
 · [Paper proof of the distribution of the marked planes](marked-planes.md).
 
+For the laws at higher layers, the sharp gap below 25, the marked
+plane formula and its higher-dimensional extension, see the
+[five additional checks](marked-results.md#reproduction) and
+[Lean coverage](marked-results.md#lean-coverage).
+
 ## Typical pairs and moments
 
 Use Python 3.10 or later, with the standard library only. From
