@@ -251,3 +251,12 @@ import GrossCrossings.Directional.LawSquareClass
 import GrossCrossings.Directional.LawScoreExamples
 import GrossCrossings.Directional.LawScoreSquare
 import GrossCrossings.Directional.LawSpan
+import GrossCrossings.Directional.PureSymbolCriterion
+import GrossCrossings.Directional.SharedSlot
+import GrossCrossings.Directional.AtomRootLaw
+import GrossCrossings.Directional.AtomEven
+import GrossCrossings.Directional.AtomMax
+import GrossCrossings.Directional.RatioCoset
+import GrossCrossings.Directional.RatioGram
+import GrossCrossings.Directional.RatioExcess
+import GrossCrossings.Directional.AtomWindow

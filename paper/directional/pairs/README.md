@@ -11,6 +11,15 @@ $p$. Here the **typical scale is $(2p)^{2/3}$**. Even after this
 normalization the fifth moment tends to infinity, while the fourth
 moment converges. The transition is at **nine halves**.
 
+## What if neither side leads below one sixth?
+
+On this much smaller population of unordered pairs, subtract $p/6$
+from both first leads. Their larger-to-smaller ratio has a single
+atom at 25, of limiting mass $\arcsin\sqrt{3/5}/(2\pi)$.
+[Exact equality and the continuous part](ratio25.md)
+· [Equidistribution with the kernel marked](marked-planes.md)
+· [Reproduction](CHECKS.md)
+
 ## What if the two minima differ?
 
 The [maximum for unequal minima](unequal.md) grows as

@@ -1,5 +1,22 @@
 # Verification guide for typical pairs
 
+## The ratio of the two delays
+
+From the repository root, run
+
+~~~sh
+python -B -O paper/directional/pairs/check_ratio25.py
+~~~
+
+Expected counts of exact equalities among the retained planes are
+4/25 at 65537 and 1038/7448 across the first ten primes above ten
+million. Only the smaller test enumerates the primitive ternary
+shells. The larger test minimizes both binary cosets and checks the
+determinant inequality. [Scope of the Lean proofs](ratio25.md#4-reproduction-and-scope)
+· [Paper proof of the distribution of the marked planes](marked-planes.md).
+
+## Typical pairs and moments
+
 Use Python 3.10 or later, with the standard library only. From
 `paper/directional/pairs` run the following.
 

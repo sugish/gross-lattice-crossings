@@ -35,6 +35,15 @@ The proof links the two papers. If $h$ is the first norm where the primitive cou
 
 ## Typical pairs and rare large delays
 
+**One delay is exactly 25 times the other.** Choose uniformly among
+unordered pairs that still agree below $p/6$. Measure the two first
+leads from $p/6$. In the limit over primes, the longer delay is exactly
+25 times the shorter with probability $\arcsin\sqrt{3/5}/(2\pi)$,
+about **14.10%**. This is the only atom of the ratio law.
+[The proof and an example](paper/directional/pairs/ratio25.md)
+· [Why the plane carries a marking modulo 12](paper/directional/pairs/marked-planes.md)
+· [Lean scope and integer checks](paper/directional/pairs/CHECKS.md)
+
 **The largest delay over all pairs.** How often is the largest first
 excess close to $p/6$? For the Gross lattices of integral trace-basis
 orders, [the exact lower tail](tail-lean/identification.md) is determined
@@ -47,6 +56,14 @@ infinity. [The choice of algebra](tail-lean/ramified.md) works for
 every cutoff. The result for an arbitrary prescribed family has an
 additional isomorphism hypothesis.
 [Oscillation theorem](tail-lean/LawActual.lean) · [Reproduction](tail-lean/README.md)
+
+**Inside one atom.** Once the winning slope $s$ is fixed in one of
+the five infinite families, what is the distribution of $B(p)-sp$?
+The largest of the competing lifts produces a piecewise constant
+density for the scaled square root in two families.
+[All five laws](paper/directional/spectrum/atom-offsets.md)
+· [Moving the slope with the prime range](paper/directional/spectrum/moving-offsets.md)
+· [Verification](paper/directional/spectrum/CHECKS.md)
 
 What if the two types are chosen uniformly at random? The characteristic
 scale for the two first excesses is $(2p)^{2/3}$. Rare pairs sharing a
@@ -265,6 +282,8 @@ The manuscripts and checks were developed with AI assistance. Independent expert
 <a name="日本語の概要"></a>
 
 ## Japanese summary
+
+**二つの遅れの比。** $p/6$ 未満で原始表現数が一致するペアを一様に選び、両方向の初回の差までの遅れを $p/6$ から測ります。片方がもう片方のちょうど25倍になる割合は、素数を大きくすると[約14.10%](paper/directional/pairs/ratio25.md) に収束します。全ペアでの最大値については、[同じ傾きに属する素数の間で残る差の分布](paper/directional/spectrum/atom-offsets.md)も求めました。
 
 **最小ノルムが異なる場合**　初回差の最大値は $\sqrt{64/(13\sqrt3)}\,p^{3/4}$ に漸近します。したがって、十分大きい素数で全体の最大値を達成するペアは、必ず最小ノルムが一致します。[定理と証明](paper/directional/pairs/unequal.md) · [有限例とLeanの範囲](paper/directional/pairs/CHECKS.md#unequal-minima)
 

@@ -5,6 +5,12 @@ varies? In half of the prime residue patterns the largest first excess is
 asymptotic to $8p/23$. The other half gives infinitely many smaller slopes.
 We determine all of them and their weights.
 
+For the five infinite families with $x>20$, the [conditional offset
+law](atom-offsets.md) also gives the distribution of the bounded term
+after subtracting the winning slope times $p$. The [simultaneous
+limit](moving-offsets.md) lets the slope approach $1/6$ as the prime
+range moves. [Integer checks and formal scope](CHECKS.md).
+
 For the Gross lattices of distinct maximal-order types in
 $B_{p,\infty}$ let $r_X^*(n)$ count primitive vectors of squared norm $n$,
 including both signs. Define
