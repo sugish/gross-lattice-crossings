@@ -20,6 +20,11 @@ atom at 25, of limiting mass $\arcsin\sqrt{3/5}/(2\pi)$.
 · [Equidistribution with the kernel marked](marked-planes.md)
 · [Reproduction](CHECKS.md)
 
+For $p>647$ at most one pair exceeds 25. It has ratio 49 and
+occurs precisely at $p\equiv41\bmod48$. Including small primes,
+the largest ratio is 175, attained only at $p=281$.
+[Sharp bounds and the effect of a single exceptional pair](ratio-extremes.md)
+
 ## What if the two minima differ?
 
 The [maximum for unequal minima](unequal.md) grows as

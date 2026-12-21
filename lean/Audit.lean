@@ -1279,6 +1279,15 @@ run_cmd
                 ``GrossCrossings.Directional.AtomWindow.omitted_axis,
                 ``GrossCrossings.Directional.AtomWindow.maximizing_profile,
                 ``GrossCrossings.Directional.AtomWindow.window_iff,
+                ``GrossCrossings.Directional.RatioFortyNine.counts_through,
+                ``GrossCrossings.Directional.RatioFortyNine.first_excesses,
+                ``GrossCrossings.Directional.RatioFortyNine.ratio,
+                ``GrossCrossings.Directional.RatioFortyNine.infinitely_many,
+                ``GrossCrossings.Directional.RatioFortyNine.example_617,
+                ``GrossCrossings.Directional.Ratio175.models,
+                ``GrossCrossings.Directional.Ratio175.counts_through,
+                ``GrossCrossings.Directional.Ratio175.first_excesses,
+                ``GrossCrossings.Directional.Ratio175.ratio,
                 ``GrossCrossings.LocalClassification.all_places] do
     let deps ← collectAxioms decl
     let unexpected := deps.filter fun n => !permitted.contains n

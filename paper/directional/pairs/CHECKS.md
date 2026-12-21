@@ -2,6 +2,10 @@
 
 ## The ratio of the two delays
 
+[Sharp bounds, exceptional pairs and the finite certificate](ratio-extremes.md#reproduction-and-formal-scope)
+· [The classification above 25](ratio-auxiliary.md)
+· [The infinite family at 49](ratio-exception.md)
+
 From the repository root, run
 
 ~~~sh

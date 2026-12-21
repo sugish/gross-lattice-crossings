@@ -26,8 +26,9 @@ $$
 
 The event in the limit on the left is **exact equality at each prime**.
 In particular, 25 is the best upper bound even if one may discard an
-arbitrary vanishing fraction of the pairs. We make no bound of 25 for
-the exceptional pairs that do not have a common short plane.
+arbitrary vanishing fraction of the pairs. For the [exceptions without
+a common short plane](ratio-extremes.md), 49 occurs infinitely often
+and 175 occurs just once.
 
 For example, take $p=10000019$ and
 $H=\left(\begin{smallmatrix}168&12\\12&1428575\end{smallmatrix}\right)$.

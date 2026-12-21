@@ -260,3 +260,5 @@ import GrossCrossings.Directional.RatioCoset
 import GrossCrossings.Directional.RatioGram
 import GrossCrossings.Directional.RatioExcess
 import GrossCrossings.Directional.AtomWindow
+import GrossCrossings.Directional.RatioFortyNine
+import GrossCrossings.Directional.Ratio175

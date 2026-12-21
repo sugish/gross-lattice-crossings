@@ -44,6 +44,11 @@ about **14.10%**. This is the only atom of the ratio law.
 · [Why the plane carries a marking modulo 12](paper/directional/pairs/marked-planes.md)
 · [Lean scope and integer checks](paper/directional/pairs/CHECKS.md)
 
+**Can the ratio exceed 25?** For $p>647$ this happens for exactly
+one pair when $p\equiv41\bmod48$, and for none otherwise. Its ratio
+is **49**. Over all primes the record is **175**, at $p=281$.
+[Sharp bounds, examples and proofs](paper/directional/pairs/ratio-extremes.md)
+
 **The largest delay over all pairs.** How often is the largest first
 excess close to $p/6$? For the Gross lattices of integral trace-basis
 orders, [the exact lower tail](tail-lean/identification.md) is determined
@@ -282,6 +287,8 @@ The manuscripts and checks were developed with AI assistance. Independent expert
 <a name="日本語の概要"></a>
 
 ## Japanese summary
+
+**25倍を超える例外。** $p>647$ では $p\equiv41\pmod{48}$ のときだけ1組あり、比は49です。小素数を含む[全体の最大値は175](paper/directional/pairs/ratio-extremes.md)で、$p=281$ の1組だけが達成します。
 
 **二つの遅れの比。** $p/6$ 未満で原始表現数が一致するペアを一様に選び、両方向の初回の差までの遅れを $p/6$ から測ります。片方がもう片方のちょうど25倍になる割合は、素数を大きくすると[約14.10%](paper/directional/pairs/ratio25.md) に収束します。全ペアでの最大値については、[同じ傾きに属する素数の間で残る差の分布](paper/directional/spectrum/atom-offsets.md)も求めました。
 
