@@ -275,3 +275,5 @@ import GrossCrossings.Directional.EdgeCusp
 import GrossCrossings.Directional.AtomicTypical
 import GrossCrossings.Directional.AtomicMoment
 import GrossCrossings.Directional.AtomicTail
+import GrossCrossings.Directional.CriticalDirections
+import GrossCrossings.Directional.FrobeniusWitness
