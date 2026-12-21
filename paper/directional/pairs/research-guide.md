@@ -38,6 +38,17 @@ rank four tends to $1/4$. In the other cases the two tests agree.
   examines a separate route to explicit exponents. No particular
   numerical exponent from that audit is needed here.
 
+### How many moments look Poisson?
+
+In the signed model averaged over Haar shapes, put
+$r=\lfloor(\log m+\beta\log\log m)/\log 2\rfloor$.
+For every fixed $\beta<1$, [the error is exponentially small](poisson-subcritical.md)
+through order $r$. For $\beta>1$, the unit-window factorial moment
+[can diverge](poisson-second-order.md) at this order. The second
+note also gives a one-sided obstruction at $\beta=1$. The optimal
+additive constant there is open. Restricting the shapes to a fixed
+compact set changes [the leading coefficient](poisson-critical.md).
+
 ## What changes if the largest coin is fixed?
 
 Choose an ordered vector $(a_1,\ldots,a_n,q)$ uniformly, with
@@ -66,23 +77,33 @@ The optimization of a moment above the critical order and the
 optimization of the tail are separate problems. Their constants
 $\mathcal M_n$ and $M_n$ are defined by different functionals.
 
+[Finite thresholds](frobenius-endpoints.md) compute all three suprema
+in Theorem A. In particular the strict tail uses a **left limit** at
+each observed value. [Counting strips](frobenius-critical-strips.md)
+gives the logarithmic lower bound by a finite argument.
+
 ### Four denominations
 
 With three variable coordinates, $C_3(q)=\sup_{R>0}R^3\Pr_q(Z>R)$.
 The [unique extremal profile](frobenius-cutoff.md) gives the following
 test along any sequence $q\to\infty$.
-$
+$$
  \frac{C_3(q)}{\log\log q}\longrightarrow M_3
  \quad\Longleftrightarrow\quad
  \sum_{p\mid q,\ p\text{ prime}}\frac{\log p}{p}\sim\log\log q,
  \qquad M_3\approx0.36329475067749 .
-$
+$$
 Products of the first primes attain this value. The
 [four-endpoint argument](frobenius-cutoff-short.md) checks the key
 algebraic exclusion in Lean. The variational reduction, properties
 of the Dickman law and identification of the maximizing profile use
 paper arguments. See also [sharpness after the second term](frobenius-sharp-remainder.md)
 for the critical moment when $n\ge4$.
+
+The [stability calculation](frobenius-stability.md) locates the most
+and least damaging small shortages of primes. In the most damaging
+case, [moving the threshold](frobenius-second-variation.md) changes
+the sign of the second-order term.
 
 ## Several multiples of one point
 
@@ -122,6 +143,15 @@ not certify the analytic inputs or establish priority.
   the Frobenius tail is strict, while the gcd tail includes equality.
   [FrobeniusMoments](../../../lean/GrossCrossings/Directional/FrobeniusMoments.lean)
   bounds the finite moment by a sum over geometric thresholds.
+* [FrobeniusClassification.fixed_maximum](../../../lean/GrossCrossings/Directional/FrobeniusClassification.lean)
+  completes Theorem A through the prime-divisor criterion.
+  [Consequences](../../../lean/GrossCrossings/Directional/FrobeniusClassificationFamilies.lean)
+  include comparison for equal radicals, with constants depending
+  only on dimension. [FrobeniusOrdinary](../../../lean/GrossCrossings/Directional/FrobeniusOrdinary.lean)
+  relates the two conventions for the Frobenius number, including
+  the case of a unit coin.
+  [FrobeniusMomentLower.lower](../../../lean/GrossCrossings/Directional/FrobeniusMomentLower.lean)
+  proves the logarithmic lower bound for every modulus greater than one.
 * [MultipleLabels](../../../lean/GrossCrossings/Directional/MultipleLabels.lean)
   treats recovery of absolute labels.
   [MultipleTypical](../../../lean/GrossCrossings/Directional/MultipleTypical.lean)
@@ -141,6 +171,9 @@ python3 -B -O paper/directional/pairs/check_frobenius_directions.py
 python3 -B -O paper/directional/pairs/check_multiple_atoms.py
 python3 -B -O paper/directional/pairs/check_frobenius_cutoff.py
 python3 -B -O paper/directional/pairs/check_frobenius_scale.py
+python3 -B -O paper/directional/pairs/check_frobenius_endpoints.py
+python3 -B -O paper/directional/pairs/check_frobenius_strips.py
+python3 -B -O paper/directional/pairs/check_frobenius_variation.py
 ```
 
 Expected checkpoints include 1,003 planes and 3,452 delays, 2,172
