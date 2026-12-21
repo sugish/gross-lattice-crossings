@@ -244,3 +244,9 @@ import GrossCrossings.Directional.CrossJacobi
 import GrossCrossings.Directional.CrossWidth
 import GrossCrossings.Directional.CrossClique
 import GrossCrossings.Directional.LawGrossGap
+import GrossCrossings.Directional.LawAllCuts
+import GrossCrossings.Directional.LawProjectionSharp
+import GrossCrossings.Directional.LawScore
+import GrossCrossings.Directional.LawSquareClass
+import GrossCrossings.Directional.LawScoreExamples
+import GrossCrossings.Directional.LawScoreSquare
