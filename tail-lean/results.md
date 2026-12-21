@@ -18,6 +18,7 @@ their axiom dependencies. A theorem with an explicit hypothesis still requires i
 | Error $O(\sqrt y\log y)$ for each ordinary prime count relative to $\operatorname{Li}(y)/8$ | [PrimeWindows.strict_counts](PrimeWindows.lean) | None |
 | Both signs in every sufficiently long log interval for the prime-count model | [PrimeWindows.both](PrimeWindows.lean) | None |
 | Identification for intrinsic counts and nonconjugate trace-basis orders | [LawClosed](LawClosed.lean), [LawResults](LawResults.lean) | None |
+| One family ramified at $p$ and infinity, with all maximal orders, for the entire law | [LawRamified](LawRamified.lean), [comparison](ramified.md) | None |
 | All maximal orders in a prescribed family of algebras | [LawResults](LawResults.lean) | Eventual `RationalClass` |
 | Oscillation of the logarithm of the limiting lattice probability | [LawActual](LawActual.lean) | None |
 

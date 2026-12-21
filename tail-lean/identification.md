@@ -46,6 +46,10 @@ See [the one-sided measure calculation](LawAtoms.lean).
   gives the same cutoff for ordered pairs of nonconjugate subrings.
   [GrossLimits](../lean/GrossCrossings/Directional/GrossLimits.lean)
   identifies the matrix cutoff for every positive $p$.
+* [A single ramified family](ramified.md) realizes the same limiting law
+  using all maximal orders in one rational algebra at each sufficiently
+  large prime. The normalized cutoffs differ by $o(1)$ along the primes.
+  The family is chosen before the real cutoff $x$.
 * For all maximal orders inside a **specified** family of rational
   quaternion algebras $A_p$, the [transfer](LawTransport.lean)
   uses [RationalClass](../lean/GrossCrossings/Directional/GrossFixedAlgebra.lean)

@@ -1,0 +1,81 @@
+Loading the source environment for 67 targets
+Axiom Quot.sound
+Axiom propext
+Axiom Classical.choice
+Visited 25000 declarations
+Visited 50000 declarations
+Visited 75000 declarations
+Visited 100000 declarations
+Visited 125000 declarations
+Visited 150000 declarations
+Visited 175000 declarations
+Visited 200000 declarations
+Replaying a closure of 210235 declarations into an empty kernel environment
+Accepted LowerLaw.all_characters
+Accepted LowerLaw.apDensity_of_uniform
+Accepted LowerLaw.apDensity_union
+Accepted LowerLaw.axes_iff
+Accepted LowerLaw.axis372
+Accepted LowerLaw.build_mul
+Accepted LowerLaw.build13
+Accepted LowerLaw.build17
+Accepted LowerLaw.build23
+Accepted LowerLaw.card_cut
+Accepted LowerLaw.cdf_from_reduction
+Accepted LowerLaw.cdf_of_right_limits
+Accepted LowerLaw.closed_limit
+Accepted LowerLaw.closed_probability
+Accepted LowerLaw.coordinates_good
+Accepted LowerLaw.cut_disjoint
+Accepted LowerLaw.cut_ge
+Accepted LowerLaw.cylinder
+Accepted LowerLaw.cylinder_at
+Accepted LowerLaw.density
+Accepted LowerLaw.density_of_one
+Accepted LowerLaw.density_of_uniform
+Accepted LowerLaw.event_card
+Accepted LowerLaw.factor
+Accepted LowerLaw.factor_dvd
+Accepted LowerLaw.forced
+Accepted LowerLaw.from_reduction
+Accepted LowerLaw.long_to_D
+Accepted LowerLaw.long_to_small
+Accepted LowerLaw.mem_cut
+Accepted LowerLaw.modulus_pos
+Accepted LowerLaw.outcome_card
+Accepted LowerLaw.prime_pi
+Accepted LowerLaw.primeDensity_congr
+Accepted LowerLaw.primeDensity_le
+Accepted LowerLaw.primeLaw_cdf
+Accepted LowerLaw.primitive_change
+Accepted LowerLaw.primitive_change_bound
+Accepted LowerLaw.primitive_limit
+Accepted LowerLaw.prob_of_fibers
+Accepted LowerLaw.pull_prob
+Accepted LowerLaw.pulled_accepted_iff
+Accepted LowerLaw.pulled_iff
+Accepted LowerLaw.root_of_odd_divisor
+Accepted LowerLaw.sample_congr
+Accepted LowerLaw.sample_survive
+Accepted LowerLaw.sample_union
+Accepted LowerLaw.short_to_small
+Accepted LowerLaw.sign_card
+Accepted LowerLaw.sign_true_iff
+Accepted LowerLaw.signs_card
+Accepted LowerLaw.signs_prob
+Accepted LowerLaw.small_iff_cut
+Accepted LowerLaw.small_to_axis
+Accepted LowerLaw.survive_iff_accepted
+Accepted LowerLaw.table_iff
+Accepted LowerLaw.Table.force_core
+Accepted LowerLaw.Table.residual_iff
+Accepted LowerLaw.Table.table_shape
+Accepted LowerLaw.Table.table_size
+Accepted LowerLaw.test_density
+Accepted LowerLaw.uniform
+Accepted LowerLaw.uniform_of_chars
+Accepted LowerLaw.unitCRT_fst
+Accepted LowerLaw.unitCRT_snd
+Accepted LowerLaw.unweight
+Accepted LowerLaw.passes_iff
+Kernel replay passed for 67 targets

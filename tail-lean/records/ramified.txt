@@ -1,0 +1,214 @@
+def GrossCrossings.Directional.GrossBridge.RamifiedModel : ℕ → Subalgebra ℚ GrossCrossings.GrossModel.H → Prop :=
+fun p A =>
+  ∃ a b,
+    0 < a ∧
+      0 < b ∧
+        Nonempty (QuaternionAlgebra ℚ (-↑a) 0 (-↑b) ≃ₐ[ℚ] ↥A) ∧
+          GrossCrossings.Directional.GrossBridge.SymbolRamification p a b
+def GrossCrossings.Directional.GrossBridge.ExactMaximum : Subalgebra ℚ GrossCrossings.GrossModel.H → ℕ → Prop :=
+fun A B =>
+  GrossCrossings.Directional.GrossBridge.MaximalCovers A B ∧
+    ∃ X Y,
+      GrossCrossings.Directional.GrossBridge.MaximalIn A X ∧
+        GrossCrossings.Directional.GrossBridge.MaximalIn A Y ∧
+          ¬GrossCrossings.Directional.GrossBridge.InAlgebraConjugate A X Y ∧
+            (∀ (n : ℤ),
+                0 < n →
+                  n < ↑B →
+                    GrossCrossings.Directional.GrossBridge.reps X n ≤ GrossCrossings.Directional.GrossBridge.reps Y n) ∧
+              GrossCrossings.Directional.GrossBridge.reps Y ↑B < GrossCrossings.Directional.GrossBridge.reps X ↑B
+def GrossCrossings.Directional.GrossBridge.MaximalCovers : Subalgebra ℚ GrossCrossings.GrossModel.H → ℕ → Prop :=
+fun A B =>
+  ∀ (S T : Subring GrossCrossings.GrossModel.H),
+    GrossCrossings.Directional.GrossBridge.MaximalIn A S →
+      GrossCrossings.Directional.GrossBridge.MaximalIn A T →
+        ¬GrossCrossings.Directional.GrossBridge.InAlgebraConjugate A S T →
+          ∃ n,
+            0 < n ∧
+              n ≤ ↑B ∧ GrossCrossings.Directional.GrossBridge.reps T n < GrossCrossings.Directional.GrossBridge.reps S n
+def GrossCrossings.Directional.GrossBridge.maximalMaximum : Subalgebra ℚ GrossCrossings.GrossModel.H → ℕ :=
+fun A => sInf {B | GrossCrossings.Directional.GrossBridge.MaximalCovers A B}
+def GrossCrossings.Directional.GrossBridge.spanCutoffs : ℕ → Set ℕ :=
+fun p =>
+  {n |
+    ∃ S,
+      Nonempty (GrossCrossings.OrderSubring.TraceBasis p S) ∧
+        GrossCrossings.Directional.GrossBridge.maximalMaximum (Algebra.adjoin ℚ ↑S) = n}
+def GrossCrossings.Directional.GrossBridge.bestAlgebra : ℕ → Subalgebra ℚ GrossCrossings.GrossModel.H :=
+fun p => if h : Nat.Prime p ∧ 1468408 ≤ p then Algebra.adjoin ℚ ↑⋯.choose else ⊥
+GrossCrossings.Directional.GrossBridge.best_greatest {p : ℕ} (hp : Nat.Prime p) (hs : 1468408 ≤ p) :
+  IsGreatest (GrossCrossings.Directional.GrossBridge.spanCutoffs p)
+    (GrossCrossings.Directional.GrossBridge.maximalMaximum (GrossCrossings.Directional.GrossBridge.bestAlgebra p))
+GrossCrossings.Directional.GrossBridge.span_le_best {p : ℕ} (hp : Nat.Prime p) (hs : 1468408 ≤ p)
+  {S : Subring GrossCrossings.GrossModel.H} (O : GrossCrossings.OrderSubring.TraceBasis p S) :
+  GrossCrossings.Directional.GrossBridge.maximalMaximum (Algebra.adjoin ℚ ↑S) ≤
+    GrossCrossings.Directional.GrossBridge.maximalMaximum (GrossCrossings.Directional.GrossBridge.bestAlgebra p)
+GrossCrossings.Directional.GrossBridge.best_le_type {p : ℕ} (hp : Nat.Prime p) (hs : 1468408 ≤ p) :
+  GrossCrossings.Directional.GrossBridge.maximalMaximum (GrossCrossings.Directional.GrossBridge.bestAlgebra p) ≤
+    GrossCrossings.Directional.GrossBridge.typeMaximum p
+GrossCrossings.Directional.GrossBridge.best_ramification {p : ℕ} (hp : Nat.Prime p) (hs : 1468408 ≤ p) :
+  GrossCrossings.Directional.GrossBridge.RamifiedModel p (GrossCrossings.Directional.GrossBridge.bestAlgebra p) ∧
+    GrossCrossings.Directional.GrossBridge.ExactMaximum (GrossCrossings.Directional.GrossBridge.bestAlgebra p)
+        (GrossCrossings.Directional.GrossBridge.maximalMaximum (GrossCrossings.Directional.GrossBridge.bestAlgebra p)) ∧
+      p <
+        6 * GrossCrossings.Directional.GrossBridge.maximalMaximum (GrossCrossings.Directional.GrossBridge.bestAlgebra p)
+GrossCrossings.Directional.GrossBridge.common_span_excess {p B a b b' : ℕ} {M N : GrossCrossings.Directional.Mat}
+  (hp : Nat.Prime p) (hs : 1468408 ≤ p)
+  (hB :
+    ∀ (S : Subring GrossCrossings.GrossModel.H),
+      Nonempty (GrossCrossings.OrderSubring.TraceBasis p S) →
+        GrossCrossings.Directional.GrossBridge.maximalMaximum (Algebra.adjoin ℚ ↑S) ≤ B)
+  (hm : GrossCrossings.Directional.Admissible p M) (hn : GrossCrossings.Directional.Admissible p N) (ha : 0 < a)
+  (hb : 0 < b) (hb' : 0 < b') (hx : Matrix.adjugate M 2 2 = ↑a)
+  (hd : Matrix.adjugate M 2 2 * Matrix.adjugate M 1 1 - Matrix.adjugate M 2 1 ^ 2 = ↑b)
+  (hx' : Matrix.adjugate N 2 2 = ↑a)
+  (hd' : Matrix.adjugate N 2 2 * Matrix.adjugate N 1 1 - Matrix.adjugate N 2 1 ^ 2 = ↑b')
+  (he : Nonempty (QuaternionAlgebra ℚ (-↑a) 0 (-(4 * ↑b')) ≃ₐ[ℚ] QuaternionAlgebra ℚ (-↑a) 0 (-(4 * ↑b)))) :
+  (∃ Q, Matrix.adjugate N = Matrix.transpose Q * Matrix.adjugate M * Q) ∨
+    ∃ n, 0 < n ∧ n ≤ ↑B ∧ GrossCrossings.Directional.count N n < GrossCrossings.Directional.count M n
+GrossCrossings.Directional.GrossBridge.symbol_change {a b b' : ℕ} {x y : ℚ} (_ha : 0 < a) (_hb : 0 < b) (hb' : 0 < b')
+  (h : ↑b * (x ^ 2 + ↑a * y ^ 2) = ↑b') :
+  Nonempty (QuaternionAlgebra ℚ (-↑a) 0 (-(4 * ↑b')) ≃ₐ[ℚ] QuaternionAlgebra ℚ (-↑a) 0 (-(4 * ↑b)))
+GrossCrossings.Directional.GrossBridge.best_close_gross (ε : ℝ) :
+  0 < ε →
+    ∀ᶠ (p : ℕ) in Filter.atTop,
+      Nat.Prime p →
+        |GrossCrossings.Directional.primeRatio GrossCrossings.Directional.GrossBridge.bestMaximum p -
+              GrossCrossings.Directional.primeRatio GrossCrossings.Directional.GrossBridge.grossMaximum p| ≤
+          ε
+GrossCrossings.Directional.LongAxis.long_span_exceeds {p B : ℕ} {x : ℝ} (hp : Nat.Prime p) (hs : 1468408 ≤ p)
+  (hB :
+    ∀ (S : Subring GrossCrossings.GrossModel.H),
+      Nonempty (GrossCrossings.OrderSubring.TraceBasis p S) →
+        GrossCrossings.Directional.GrossBridge.maximalMaximum (Algebra.adjoin ℚ ↑S) ≤ B)
+  (hx : 20 < x) (hsize : (36 * x) ^ 2 ≤ ↑p) (hl : GrossCrossings.Directional.LongAxis.LongCondition p x) :
+  1 / 6 + 1 / (6 * GrossCrossings.Directional.LongAxis.previous x) < ↑B / ↑p
+GrossCrossings.Directional.LongAxis.norm_rows {d r : ℤ} {A B : GrossCrossings.Directional.LongAxis.ShortLabel}
+  (hd : 3 ≤ d) (hd' : d < 300) (hc : (r % d).toNat.Coprime d.toNat)
+  (hA : A ∈ GrossCrossings.Directional.LongAxis.labels (r % d) d)
+  (hB : B ∈ GrossCrossings.Directional.LongAxis.labels (r % d) d) : ∃ x y, ↑A.1 * (x ^ 2 + ↑d * y ^ 2) = ↑B.1
+GrossCrossings.Directional.LongAxis.short_span_ratio_gt {p B : ℕ} {x δ : ℝ} (hp : Nat.Prime p) (hs : 1468408 ≤ p)
+  (hB :
+    ∀ (S : Subring GrossCrossings.GrossModel.H),
+      Nonempty (GrossCrossings.OrderSubring.TraceBasis p S) →
+        GrossCrossings.Directional.GrossBridge.maximalMaximum (Algebra.adjoin ℚ ↑S) ≤ B)
+  (hnorm :
+    ∀ {d r : ℤ} {A C : GrossCrossings.Directional.LongAxis.ShortLabel},
+      3 ≤ d →
+        d < 300 →
+          (r % d).toNat.Coprime d.toNat →
+            A ∈ GrossCrossings.Directional.LongAxis.labels (r % d) d →
+              C ∈ GrossCrossings.Directional.LongAxis.labels (r % d) d → ∃ X Y, ↑A.1 * (X ^ 2 + ↑d * Y ^ 2) = ↑C.1)
+  (hl : GrossCrossings.Directional.LongAxis.ShortHit p x δ) : 1 / 6 + 1 / (6 * x) + δ < ↑B / ↑p
+GrossCrossings.Directional.LongAxis.near_span (B : ℕ → ℕ)
+  (hB :
+    ∀ᶠ (p : ℕ) in Filter.atTop,
+      Nat.Prime p →
+        1 / 6 < GrossCrossings.Directional.primeRatio B p ∧
+          GrossCrossings.Directional.primeRatio B p ≤
+            GrossCrossings.Directional.primeRatio GrossCrossings.Directional.matrixMaximum p)
+  (hshort :
+    ∀ (p : ℕ),
+      Nat.Prime p →
+        1468408 ≤ p →
+          ∀ (x δ : ℝ),
+            0 < x →
+              0 < δ →
+                GrossCrossings.Directional.LongAxis.ShortHit p x δ →
+                  1 / 6 + 1 / (6 * x) + δ < GrossCrossings.Directional.primeRatio B p)
+  (hlong :
+    ∀ (x : ℝ),
+      0 < x →
+        ∀ᶠ (p : ℕ) in Filter.atTop,
+          Nat.Prime p →
+            GrossCrossings.Directional.LongAxis.LongCondition p x →
+              1 / 6 + 1 / (6 * x) < GrossCrossings.Directional.primeRatio B p)
+  (ε : ℝ) :
+  0 < ε →
+    ∀ᶠ (p : ℕ) in Filter.atTop,
+      Nat.Prime p →
+        |GrossCrossings.Directional.primeRatio B p -
+              GrossCrossings.Directional.primeRatio GrossCrossings.Directional.matrixMaximum p| ≤
+          ε
+LowerLaw.law_of_proximity {z : ℕ → ℝ}
+  (he : ∀ (ε : ℝ), 0 < ε → ∀ᶠ (p : ℕ) in Filter.atTop, Nat.Prime p → |z p - LowerLaw.statistic p| ≤ ε)
+  {μ : MeasureTheory.ProbabilityMeasure ℝ}
+  (hw : Filter.Tendsto (LowerLaw.primeLaw LowerLaw.statistic) Filter.atTop (nhds μ)) :
+  Filter.Tendsto (LowerLaw.primeLaw z) Filter.atTop (nhds μ)
+LowerLaw.best_weak {μ : MeasureTheory.ProbabilityMeasure ℝ}
+  (hw : Filter.Tendsto (LowerLaw.primeLaw LowerLaw.statistic) Filter.atTop (nhds μ)) :
+  Filter.Tendsto
+    (LowerLaw.primeLaw (GrossCrossings.Directional.primeRatio GrossCrossings.Directional.GrossBridge.bestMaximum))
+    Filter.atTop (nhds μ)
+LowerLaw.ramified_law :
+  ∃ A μ,
+    (∀ (p : ℕ),
+        Nat.Prime p →
+          1468408 ≤ p →
+            GrossCrossings.Directional.GrossBridge.RamifiedModel p (A p) ∧
+              GrossCrossings.Directional.GrossBridge.ExactMaximum (A p)
+                  (GrossCrossings.Directional.GrossBridge.maximalMaximum (A p)) ∧
+                p < 6 * GrossCrossings.Directional.GrossBridge.maximalMaximum (A p)) ∧
+      (∀ (ε : ℝ),
+          0 < ε →
+            ∀ᶠ (p : ℕ) in Filter.atTop,
+              Nat.Prime p →
+                |GrossCrossings.Directional.primeRatio
+                        (fun q => GrossCrossings.Directional.GrossBridge.maximalMaximum (A q)) p -
+                      LowerLaw.statistic p| ≤
+                  ε) ∧
+        Filter.Tendsto (LowerLaw.primeLaw LowerLaw.statistic) Filter.atTop (nhds μ) ∧
+          Filter.Tendsto
+              (LowerLaw.primeLaw
+                (GrossCrossings.Directional.primeRatio fun p =>
+                  GrossCrossings.Directional.GrossBridge.maximalMaximum (A p)))
+              Filter.atTop (nhds μ) ∧
+            (∀ (x : ℝ),
+                0 < x → (↑μ).real (Set.Iic (GrossCrossings.Directional.Tail.slope x)) = LowerLaw.rowFraction x) ∧
+              (∀ (x : ℝ),
+                  20 < x →
+                    (↑μ).real (Set.Iic (GrossCrossings.Directional.Tail.slope x)) =
+                      (1 / 2) ^
+                          (9 +
+                            (GrossCrossings.Directional.Tail.piLT 13 (3 * x) +
+                                  GrossCrossings.Directional.Tail.piLT 17 x +
+                                GrossCrossings.Directional.Tail.piLT 19 (5 * x) +
+                              GrossCrossings.Directional.Tail.piLT 23 (25 * x))) *
+                        (1 +
+                          (1 / 2) ^
+                            (GrossCrossings.Directional.Tail.piLT 17 (25 * x / 7) -
+                              GrossCrossings.Directional.Tail.piLT 17 x))) ∧
+                (∀ (x : ℝ),
+                    20 < x →
+                      (0 < (↑μ).real {GrossCrossings.Directional.Tail.slope x} ↔
+                        ∃ i q,
+                          GrossCrossings.Directional.Tail.Good i q ∧ GrossCrossings.Directional.Tail.point i q = x)) ∧
+                  (∀ (i : GrossCrossings.Directional.Tail.Row) (q : ℕ),
+                      GrossCrossings.Directional.Tail.Good i q →
+                        20 < GrossCrossings.Directional.Tail.point i q →
+                          (↑μ).real
+                              {GrossCrossings.Directional.Tail.slope (GrossCrossings.Directional.Tail.point i q)} =
+                            GrossCrossings.Directional.Tail.dropAt i (GrossCrossings.Directional.Tail.point i q)) ∧
+                    ∃ c > 0,
+                      ∃ δ > 0,
+                        ∀ᶠ (L : ℝ) in Filter.atTop,
+                          ∀ (U : ℝ),
+                            Real.log 21 ≤ U →
+                              δ * L <
+                                  MeasureTheory.volume.real (Set.Icc U (U + L) ∩ {u | c < LowerLaw.latticeSignal μ u}) ∧
+                                δ * L <
+                                  MeasureTheory.volume.real (Set.Icc U (U + L) ∩ {u | c < -LowerLaw.latticeSignal μ u})
+GrossCrossings.Directional.GrossBridge.best_greatest verified with [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.GrossBridge.span_le_best verified with [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.GrossBridge.best_le_type verified with [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.GrossBridge.best_ramification verified with [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.GrossBridge.common_span_excess verified with [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.GrossBridge.symbol_change verified with [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.GrossBridge.best_close_gross verified with [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.LongAxis.long_span_exceeds verified with [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.LongAxis.norm_rows verified with [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.LongAxis.short_span_ratio_gt verified with [propext, Classical.choice, Quot.sound]
+GrossCrossings.Directional.LongAxis.near_span verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.law_of_proximity verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.best_weak verified with [propext, Classical.choice, Quot.sound]
+LowerLaw.ramified_law verified with [propext, Classical.choice, Quot.sound]

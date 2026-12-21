@@ -250,3 +250,4 @@ import GrossCrossings.Directional.LawScore
 import GrossCrossings.Directional.LawSquareClass
 import GrossCrossings.Directional.LawScoreExamples
 import GrossCrossings.Directional.LawScoreSquare
+import GrossCrossings.Directional.LawSpan

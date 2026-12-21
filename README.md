@@ -41,6 +41,11 @@ orders, [the exact lower tail](tail-lean/identification.md) is determined
 by four prime counts modulo 24 and one correction. The Lean proof starts
 from signed primitive lattice counts, verifies every short-axis score,
 and identifies the limiting probability including its atoms.
+The same law holds for **all maximal orders in one rational quaternion
+algebra per sufficiently large prime**, ramified exactly at $p$ and
+infinity. [The choice of algebra](tail-lean/ramified.md) works for
+every cutoff. The result for an arbitrary prescribed family has an
+additional isomorphism hypothesis.
 [Oscillation theorem](tail-lean/LawActual.lean) · [Reproduction](tail-lean/README.md)
 
 What if the two types are chosen uniformly at random? The characteristic
@@ -271,7 +276,7 @@ The manuscripts and checks were developed with AI assistance. Independent expert
 
 **新しい方向別上界**　各順序対で左の格子が原始表現数で初めて上回るノルムの最大値を $B(p)$ とすると、$B(p)\le\lfloor(8p+121)/23\rfloor$ で、$B(p)/p$ の上極限は $8/23$ です。[行列版のLean証明](paper/directional/limits/matrix.md)では、$p\ge138240$ での鋭い上界と等号条件、上極限、無限個の集積値を検証しました。さらに、[法31での分岐](paper/directional/limits/matrix.md#an-effective-alternative-at-31)により、類数評価を使わずに下極限 $1/6$ を証明しました。[極大整環版のLean証明](paper/directional/limits/ramified.md)では、十分大きい各素数で $p$ と無限素点だけで分岐する有理四元数環を一つ構成し、その全極大整環を対象に下極限を検証しました。任意の別表示との同型には紙上の分類定理を使います。[続編の原稿](paper/directional/directional.pdf) · [再現手順](paper/directional/CHECKS.md)
 
-**格子の統計と素数計数。** トレース基底を持つ整環型の $B(p)/p$ には素数上の極限分布があり、下端近くの確率を法24の素数計数で厳密に表せます。全297軸の有限検査と、確率の対数に由来する誤差の正負の振動までLeanで検証しました。[同定定理と仮定の範囲](tail-lean/identification.md)
+**格子の統計と素数計数。** トレース基底を持つ整環型の $B(p)/p$ には素数上の極限分布があり、下端近くの確率を法24の素数計数で厳密に表せます。全297軸の有限検査と、確率の対数に由来する誤差の正負の振動までLeanで検証しました。十分大きい各素数で [$p$ と無限素点だけで分岐する四元数環を一つ選び](tail-lean/ramified.md)、その中の全極大整環について同じ極限分布を実現できます。[同定定理と仮定の範囲](tail-lean/identification.md)
 
 **曲線の識別。** 超特異楕円曲線の代数閉包上の自己準同型を次数ごとに数え、その $j$ 不変量のフロベニウス軌道を識別します。Ogg の定理を使う一般の上界は $g(X_0(p))=p/12+O(1)$ です。この原稿では一様上界を $\lfloor(p+4)/15\rfloor$ とし、これ以上漸近係数を小さくできないことを示します。実際、素数の相対密度で $1/4$ を占める二つの剰余類 $p\equiv11,14\pmod{15}$ では常に最後の次数が必要です。$p=59$ では $j=48,28$ の個数が次数1〜3で一致し、次数4で8個と6個に分かれます。[識別論文PDF・1頁の定理1.1](https://github.com/sugish/gross-lattice-crossings/blob/914f6a12cacd709e932bd2a7d80826f69b2f6351/paper/recognition/sharp-recognition.pdf) · [有限部分の証明と検算](paper/recognition/README.md)
 

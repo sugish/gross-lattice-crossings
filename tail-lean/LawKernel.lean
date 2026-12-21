@@ -43,9 +43,10 @@ def reachable (env : Environment) (roots : Array Name) :
 unsafe def main (args : List String) : IO Unit := do
   initSearchPath (← findSysroot)
   let roots := args.toArray.map String.toName
-  if roots.size != 67 && roots.size != 24 then throw (IO.userError "Expected 67 or 24 named theorems")
+  if ![67,24,14].contains roots.size then throw (IO.userError "Expected 67, 24 or 14 named theorems")
   report s!"Loading the source environment for {roots.size} targets"
-  let top := if roots.size == 67 then `LawConclusion else `LawResults
+  let top := if roots.size == 67 then `LawConclusion else
+    if roots.size == 24 then `LawResults else `LawRamified
   Lean.withImportModules #[{module := top}] {} fun env => do
     let deps ← reachable env roots
     report s!"Replaying a closure of {deps.size} declarations into an empty kernel environment"

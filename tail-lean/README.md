@@ -13,6 +13,7 @@ normalization and the role of the conductor imbalance.
 | Weak convergence and the residue fraction at every level above $1/6$ | [LawIdentification](LawIdentification.lean) |
 | All 297 axes and the four prime counts for $x>20$ | [LawClosed](LawClosed.lean) |
 | Atom locations and sizes, order types and the fixed-algebra hypothesis | [LawResults](LawResults.lean) |
+| A single family of ramified algebras realizing the law for all maximal orders | [LawRamified](LawRamified.lean), [proof map](ramified.md) |
 | Oscillation for the logarithm of the limiting probability | [LawActual](LawActual.lean) |
 | At least $kT/\log T$ distinct surviving heights in $(T,2T]$ and $\Theta=1/2$ | [VerifiedZeros](VerifiedZeros.lean) |
 | Passage from von Mangoldt weights to strict prime counts | [PrimeTransfer](PrimeTransfer.lean) |
@@ -24,11 +25,18 @@ The prime limit defining the measure is taken first.
 
 ## Audit scope
 
+The [14 statements on maximal orders](LawRamifiedAudit.lean) include the
+norm certificate, the comparison of cutoffs and the existence of a family
+valid for all real thresholds. See the [audit output](records/ramified.txt).
+The [independent integer check](ramified.md#independent-integer-check)
+covers all 16,745 short-axis norm certificates.
+
 The [24 lattice and distribution statements](LawResultAudit.lean) include
 the final identification and oscillation theorems. Read the
 [theorem types and axiom output](records/identification.txt).
 The [67 arithmetic statements](LawAudit.lean) check the density of the
-explicit residue test. See their [audit output](records/density.txt).
+explicit residue test. See their [audit output](records/density.txt)
+and [kernel replay](records/density-kernel.txt).
 For the independent integer checks and the distinction between order types
 and a prescribed rational algebra see the [proof map](identification.md).
 
@@ -39,9 +47,10 @@ estimate. The final route uses the primitive explicit formula at the
 heights it actually needs. The only permitted axioms are Lean's
 `propext`, `Classical.choice` and `Quot.sound`.
 The [replay record](records/kernel.txt) reports 210,909 reachable
-declarations. [KernelCheck](KernelCheck.lean) rejects unsafe or partial
-dependencies and compares the theorem types after replay in an empty
-environment using Lean's own kernel. This is a local verification record.
+declarations. [KernelCheck](KernelCheck.lean) and [LawKernel](LawKernel.lean)
+reject unsafe or partial dependencies and compare the theorem types
+after replay in an empty environment using Lean's own kernel.
+These are local verification records.
 The ordinary repository CI runs a different Lean project.
 
 ## Rebuild
@@ -68,7 +77,8 @@ standard library. Prepare these three external checkouts.
   continuous functions and product identities.
 
 Run the following from the repository root with the Lean 4.35.0 binary
-directory first on PATH. Replace the three example paths. Use a new
+directory first on PATH, or pass its executable via `--lean`.
+Replace the three example paths. Use a new
 output directory for each invocation.
 
 ```sh
@@ -78,7 +88,8 @@ python3 tail-lean/replay.py --rh /path/to/riemann-hypothesis \
 ```
 
 [replay.py](replay.py) has no download step. It reconstructs the sources,
-including [the lattice bundles](LawGrid.md), [the short-axis tests](LawGridRows.md)
+including [the lattice bundles](LawGrid.md), [the short-axis tests](LawGridRows.md),
+[the ramified comparison](law_grid_ramified.py)
 and [the orbit certificate](make_orbit_data.py). It
 checks [SHA-256 hashes in build order](sources.sha256) after UTF-8/LF
 normalization, elaborates them, and runs the audit. Add `--prepare`

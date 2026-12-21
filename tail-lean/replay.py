@@ -11,11 +11,12 @@ from collections import Counter
 import law_grid
 import law_grid_rows
 import law_grid_extra
+import law_grid_ramified
 import make_orbit_data
 
 HERE = Path(__file__).resolve().parent
 AUDITS = [('FinalAudit', 'KernelCheck', 39), ('LawAudit', 'LawKernel', 67),
-          ('LawResultAudit', 'LawKernel', 24)]
+          ('LawResultAudit', 'LawKernel', 24), ('LawRamifiedAudit', 'LawKernel', 14)]
 GROUPS = {'PIA1':16, 'PIA2':27, 'PIA3':39, 'PIZero':48, 'PIBase':49,
           'PIB1':55, 'PIB2':59, 'PIB3':65, 'PIB4':71, 'PIC1':78, 'PIC2':84, 'PIClosed':87}
 
@@ -76,6 +77,16 @@ def primitive_formulas(root, hashes):
                                 '  rw [Finset.prod_fn] at h6\n  rw [h6]\n  refine Finset.sum_congr')
         yield name + '.lean', text
 
+def audit_targets(out, audit, count):
+    text = read(out/(audit+'.lean'))
+    targets = re.findall(r'^#check (\S+)$', text, flags=re.M)
+    if len(targets) != count or len(set(targets)) != count:
+        raise ValueError(f'expected {count} distinct targets in {audit}')
+    body = text.partition('for name in #[')[2].partition('] do')[0]
+    if [s.strip() for s in body.split(',')] != ['``'+name for name in targets]:
+        raise ValueError(f'axiom audit and #check targets disagree in {audit}')
+    return targets
+
 def prepare(args, out):
     port = json.loads(read(HERE/'port.json'))
     generated = dict(primitive_formulas(args.rh/'src', port['pi']))
@@ -93,6 +104,11 @@ def prepare(args, out):
     order = []
     for record in read(HERE/'sources.sha256').splitlines():
         digest, f = record.split('  ')
+        if f == 'LawGridL.lean':
+            with (out/'law-grid-k.sha256').open('x', encoding='utf8', newline='\n') as target:
+                target.write(read(HERE/'law-grid-k.sha256'))
+            generated.update((n, text) for n, text in law_grid_ramified.generate(sources, out)
+                             if n.endswith('.lean'))
         if f == 'LawGridK.lean':
             # This generator verifies the contents of the first ten bundles.
             for name in ['law-grid-sources.sha256','law-grid-i.sha256','law-grid-j.sha256']:
@@ -114,6 +130,10 @@ def prepare(args, out):
         order.append(f)
     if generated or len(set(order)) != len(order):
         raise ValueError("unexpected inventory")
+    for audit, _, count in AUDITS:
+        if audit+'.lean' not in order:
+            raise ValueError(f'missing audit {audit}')
+        audit_targets(out, audit, count)
     print(f"Verified {len(order)} Lean sources (UTF-8, LF)", flush=True)
     return order
 
@@ -128,7 +148,7 @@ def build(args, out, order):
     lean = str(args.lean.resolve()) if args.lean else 'lean'
     def call(commands):
         subprocess.run([lean]+commands, cwd=out, env=env, check=True)
-    version = subprocess.check_output([lean,'--version'], cwd=compact, env=env, text=True)
+    version = subprocess.check_output([lean,'--version'], cwd=out, env=env, text=True)
     if '4.35.0' not in version or 'eb6cafb7' not in version:
         raise ValueError(version)
     for f in order:
@@ -139,9 +159,7 @@ def build(args, out, order):
         call(extra + ['-R','.', '-o', f[:-5]+'.olean', f])
     if args.kernel:
         for audit, driver, count in AUDITS:
-            targets = re.findall(r'^#check (\S+)$', read(out/(audit+'.lean')), flags=re.M)
-            if len(targets) != count or len(set(targets)) != count:
-                raise ValueError(f'expected {count} distinct targets in {audit}')
+            targets = audit_targets(out, audit, count)
             call(['-s65536','--run', str(HERE/(driver+'.lean')), *targets])
 
 if __name__ == '__main__':
