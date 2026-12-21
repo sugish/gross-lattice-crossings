@@ -1,25 +1,36 @@
 # Lean checks for the lower tail
 
-For the [four prime counts](../paper/directional/spectrum/tail.md) associated
-with the lower tail of the largest first excess, does their combined error
-really oscillate? **Yes.** The same positive lower bounds for both signs
-hold in every sufficiently long logarithmic window, uniformly in its
-starting point. [Results and notation](results.md) give the exact
-normalization, the role of the conductor imbalance, and the endpoint checks.
+For each prime, take the largest first excess over ordered pairs of
+Gross lattices. Divide by the prime and give all primes equal weight.
+[The identification theorem](identification.md) proves weak convergence
+and computes the closed lower tail using strict prime counts.
+The error in its negative logarithm has both signs in every sufficiently
+long logarithmic window. [Results and notation](results.md) give the
+normalization and the role of the conductor imbalance.
 
 | What to check | Source |
 |---|---|
+| Weak convergence and the residue fraction at every level above $1/6$ | [LawIdentification](LawIdentification.lean) |
+| All 297 axes and the four prime counts for $x>20$ | [LawClosed](LawClosed.lean) |
+| Atom locations and sizes, order types and the fixed-algebra hypothesis | [LawResults](LawResults.lean) |
+| Oscillation for the logarithm of the limiting probability | [LawActual](LawActual.lean) |
 | At least $kT/\log T$ distinct surviving heights in $(T,2T]$ and $\Theta=1/2$ | [VerifiedZeros](VerifiedZeros.lean) |
 | Passage from von Mangoldt weights to strict prime counts | [PrimeTransfer](PrimeTransfer.lean) |
 | Why the primitive explicit formula suffices | [PIBridge](PIBridge.lean) |
 | Ordinary prime-count error and uniform positive and negative proportions | [PrimeWindows](PrimeWindows.lean) |
 
-The independent variable in the last result is the log of a real cutoff.
-[PrimeWindows.both](PrimeWindows.lean) concerns the explicit prime-count
-function. The identification of this function with a limiting lattice
-probability is a separate mathematical step.
+The independent variable for oscillation is the log of the real cutoff $x$.
+The prime limit defining the measure is taken first.
 
 ## Audit scope
+
+The [24 lattice and distribution statements](LawResultAudit.lean) include
+the final identification and oscillation theorems. Read the
+[theorem types and axiom output](records/identification.txt).
+The [67 arithmetic statements](LawAudit.lean) check the density of the
+explicit residue test. See their [audit output](records/density.txt).
+For the independent integer checks and the distinction between order types
+and a prescribed rational algebra see the [proof map](identification.md).
 
 The [39 statements](FinalAudit.lean) include intermediate implications.
 Check the printed *types* in the [audit output](records/theorems.txt).
@@ -67,6 +78,8 @@ python3 tail-lean/replay.py --rh /path/to/riemann-hypothesis \
 ```
 
 [replay.py](replay.py) has no download step. It reconstructs the sources,
+including [the lattice bundles](LawGrid.md), [the short-axis tests](LawGridRows.md)
+and [the orbit certificate](make_orbit_data.py). It
 checks [SHA-256 hashes in build order](sources.sha256) after UTF-8/LF
 normalization, elaborates them, and runs the audit. Add `--prepare`
 to stop after source checks. The optional `--compiled DIR` flag can be

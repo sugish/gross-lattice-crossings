@@ -7,8 +7,15 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
+from collections import Counter
+import law_grid
+import law_grid_rows
+import law_grid_extra
+import make_orbit_data
 
 HERE = Path(__file__).resolve().parent
+AUDITS = [('FinalAudit', 'KernelCheck', 39), ('LawAudit', 'LawKernel', 67),
+          ('LawResultAudit', 'LawKernel', 24)]
 GROUPS = {'PIA1':16, 'PIA2':27, 'PIA3':39, 'PIZero':48, 'PIBase':49,
           'PIB1':55, 'PIB2':59, 'PIB3':65, 'PIB4':71, 'PIC1':78, 'PIC2':84, 'PIClosed':87}
 
@@ -72,6 +79,11 @@ def primitive_formulas(root, hashes):
 def prepare(args, out):
     port = json.loads(read(HERE/'port.json'))
     generated = dict(primitive_formulas(args.rh/'src', port['pi']))
+    sources = HERE.parent/'lean'
+    lattice = law_grid.read_sources(sources)
+    for stream in [law_grid.generate(lattice), law_grid_rows.extra(sources, lattice)]:
+        generated.update((n, text) for n, text in stream if n.endswith('.lean'))
+    generated['OrbitData.lean'] = make_orbit_data.generate(Counter()).decode('utf-8')
     for f, digest in port['zeta'].items():
         original = checked(read(args.zeta/f), digest, f)
         lines = original.splitlines(True)
@@ -81,6 +93,13 @@ def prepare(args, out):
     order = []
     for record in read(HERE/'sources.sha256').splitlines():
         digest, f = record.split('  ')
+        if f == 'LawGridK.lean':
+            # This generator verifies the contents of the first ten bundles.
+            for name in ['law-grid-sources.sha256','law-grid-i.sha256','law-grid-j.sha256']:
+                with (out/name).open('x', encoding='utf8', newline='\n') as target:
+                    target.write(read(HERE/name))
+            generated.update((n, text) for n, text in law_grid_extra.generate(sources, out, None)
+                             if n.endswith('.lean'))
         if f in generated:
             text = generated.pop(f)
         elif f.startswith('GrossCrossings/'):
@@ -113,16 +132,17 @@ def build(args, out, order):
     if '4.35.0' not in version or 'eb6cafb7' not in version:
         raise ValueError(version)
     for f in order:
-        if args.compiled and f != 'FinalAudit.lean':
+        if args.compiled and f not in {name+'.lean' for name, _, _ in AUDITS}:
             continue
         extra = ['-DrelaxedAutoImplicit=false'] if f.startswith('Zeta23/') else []
         print('Checking',f,flush=True)
         call(extra + ['-R','.', '-o', f[:-5]+'.olean', f])
     if args.kernel:
-        targets = re.findall(r'^#check (\S+)$', read(out/'FinalAudit.lean'), flags=re.M)
-        if len(set(targets)) != 39:
-            raise ValueError('expected 39 targets')
-        call(['-s65536','--run', str(HERE/'KernelCheck.lean'), *targets])
+        for audit, driver, count in AUDITS:
+            targets = re.findall(r'^#check (\S+)$', read(out/(audit+'.lean')), flags=re.M)
+            if len(targets) != count or len(set(targets)) != count:
+                raise ValueError(f'expected {count} distinct targets in {audit}')
+            call(['-s65536','--run', str(HERE/(driver+'.lean')), *targets])
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

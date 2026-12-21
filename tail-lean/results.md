@@ -17,7 +17,9 @@ their axiom dependencies. A theorem with an explicit hypothesis still requires i
 | Weighted to ordinary strict counts at the fluctuation scale | [PrimeTransfer](PrimeTransfer.lean) | None |
 | Error $O(\sqrt y\log y)$ for each ordinary prime count relative to $\operatorname{Li}(y)/8$ | [PrimeWindows.strict_counts](PrimeWindows.lean) | None |
 | Both signs in every sufficiently long log interval for the prime-count model | [PrimeWindows.both](PrimeWindows.lean) | None |
-| Identification with the limiting distribution of lattice statistics | [Earlier paper argument](../paper/directional/spectrum/tail.md) | Separate from this Lean calculation |
+| Identification for intrinsic counts and nonconjugate trace-basis orders | [LawClosed](LawClosed.lean), [LawResults](LawResults.lean) | None |
+| All maximal orders in a prescribed family of algebras | [LawResults](LawResults.lean) | Eventual `RationalClass` |
+| Oscillation of the logarithm of the limiting lattice probability | [LawActual](LawActual.lean) | None |
 
 Here “none” includes the use of already proved Lean theorems, notably the
 [compact zero theorem](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Statements.lean)

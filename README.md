@@ -35,11 +35,13 @@ The proof links the two papers. If $h$ is the first norm where the primitive cou
 
 ## Typical pairs and rare large delays
 
-**The largest delay over all pairs.** [The lattice reduction](lean/GrossCrossings/Directional/LawGrossGap.lean)
-separates axes below 300 from the long-axis congruence at a threshold
-approached from above. [The prime-count study](tail-lean/README.md) proves
-oscillation in every sufficiently long logarithmic interval. The short-axis
-table connecting these results is still a separate verification step.
+**The largest delay over all pairs.** How often is the largest first
+excess close to $p/6$? For the Gross lattices of integral trace-basis
+orders, [the exact lower tail](tail-lean/identification.md) is determined
+by four prime counts modulo 24 and one correction. The Lean proof starts
+from signed primitive lattice counts, verifies every short-axis score,
+and identifies the limiting probability including its atoms.
+[Oscillation theorem](tail-lean/LawActual.lean) · [Reproduction](tail-lean/README.md)
 
 What if the two types are chosen uniformly at random? The characteristic
 scale for the two first excesses is $(2p)^{2/3}$. Rare pairs sharing a
@@ -268,6 +270,8 @@ The manuscripts and checks were developed with AI assistance. Independent expert
 **下極限と集積点**　方向を指定した初回差の最大値 $B(p)$ について、$B(p)/p$ の下極限は $1/6$ です。それより大きな集積値は、$7/40$ 以上の39個と、それ未満の5つの無限系列に分類できます。$B(p)>p/4$ となる素数の割合は $247/256$ に収束します。任意の定数 $C>0$ に対し、$B(p)/p-1/6<C/\log p$ となる素数は、区間 $(X,2X]$ に $X^{1-o(1)}$ 個あり、その逆数和は収束します。[全区間での評価](paper/directional/spectrum/all-primes.md)[研究ノート](paper/directional/spectrum/) · [個数の評価](paper/directional/spectrum/windows.md) · [Leanと有限検算の範囲](paper/directional/spectrum/CHECKS.md)
 
 **新しい方向別上界**　各順序対で左の格子が原始表現数で初めて上回るノルムの最大値を $B(p)$ とすると、$B(p)\le\lfloor(8p+121)/23\rfloor$ で、$B(p)/p$ の上極限は $8/23$ です。[行列版のLean証明](paper/directional/limits/matrix.md)では、$p\ge138240$ での鋭い上界と等号条件、上極限、無限個の集積値を検証しました。さらに、[法31での分岐](paper/directional/limits/matrix.md#an-effective-alternative-at-31)により、類数評価を使わずに下極限 $1/6$ を証明しました。[極大整環版のLean証明](paper/directional/limits/ramified.md)では、十分大きい各素数で $p$ と無限素点だけで分岐する有理四元数環を一つ構成し、その全極大整環を対象に下極限を検証しました。任意の別表示との同型には紙上の分類定理を使います。[続編の原稿](paper/directional/directional.pdf) · [再現手順](paper/directional/CHECKS.md)
+
+**格子の統計と素数計数。** トレース基底を持つ整環型の $B(p)/p$ には素数上の極限分布があり、下端近くの確率を法24の素数計数で厳密に表せます。全297軸の有限検査と、確率の対数に由来する誤差の正負の振動までLeanで検証しました。[同定定理と仮定の範囲](tail-lean/identification.md)
 
 **曲線の識別。** 超特異楕円曲線の代数閉包上の自己準同型を次数ごとに数え、その $j$ 不変量のフロベニウス軌道を識別します。Ogg の定理を使う一般の上界は $g(X_0(p))=p/12+O(1)$ です。この原稿では一様上界を $\lfloor(p+4)/15\rfloor$ とし、これ以上漸近係数を小さくできないことを示します。実際、素数の相対密度で $1/4$ を占める二つの剰余類 $p\equiv11,14\pmod{15}$ では常に最後の次数が必要です。$p=59$ では $j=48,28$ の個数が次数1〜3で一致し、次数4で8個と6個に分かれます。[識別論文PDF・1頁の定理1.1](https://github.com/sugish/gross-lattice-crossings/blob/914f6a12cacd709e932bd2a7d80826f69b2f6351/paper/recognition/sharp-recognition.pdf) · [有限部分の証明と検算](paper/recognition/README.md)
 
