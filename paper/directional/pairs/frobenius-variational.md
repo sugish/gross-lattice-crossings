@@ -93,8 +93,9 @@ $$
 
 Both limits are unchanged if the moduli are required to be squarefree.
 The maximum defining $M_n$ is attained. Section 5 gives necessary
-conditions on every optimizer. Its numerical value and the identity
-of the maximizing densities remain open here.
+conditions on every optimizer. For $n=3$ the [four-denomination theorem](frobenius-cutoff.md)
+identifies the unique maximizing density and bounds the constant.
+The higher-dimensional optimization remains open here.
 
 ## 2. From prime divisors to a measure
 

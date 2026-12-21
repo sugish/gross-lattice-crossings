@@ -29,8 +29,9 @@ For $n=2$ we obtain $\mathbf E_q Z^2=c_2\log q+O(D)$.
 For $n\ge3$ the difference from the leading term alone is
 $O_n(D^{n-1})$. It is positive and of order $D^{n-1}$ along
 $q=(M^2)!$ as the integer $M$ tends to infinity. Thus the error order
-after the leading term is sharp in the worst case. We do not assert
-sharpness of the error **after** the explicit divisor term.
+after the leading term is sharp in the worst case. For $n\ge4$ the
+[remaining error after the divisor term](frobenius-sharp-remainder.md)
+also has optimal order.
 
 The source of the extra term is a tuple on which all but one of the
 variable entries share a large divisor of $q$. Its contribution can

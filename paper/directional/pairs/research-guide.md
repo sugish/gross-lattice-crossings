@@ -27,6 +27,7 @@ rank four tends to $1/4$. In the other cases the two tests agree.
 * The [signed torsion model](poisson-signs.md) yields the
   [first four theorem](poisson-top4.md). See also
   [quantitative bounds](poisson-rates.md), [the growing moment range](poisson-dual.md),
+  [logarithmically many moments and a divergence example](poisson-multiscale.md),
   [higher corrections on compact shape sets](poisson-expansion.md)
   and [averaging over the cusp](poisson-haar-remainder.md).
 * For actual Gross planes, the simultaneous limit requires the
@@ -65,6 +66,24 @@ The optimization of a moment above the critical order and the
 optimization of the tail are separate problems. Their constants
 $\mathcal M_n$ and $M_n$ are defined by different functionals.
 
+### Four denominations
+
+With three variable coordinates, $C_3(q)=\sup_{R>0}R^3\Pr_q(Z>R)$.
+The [unique extremal profile](frobenius-cutoff.md) gives the following
+test along any sequence $q\to\infty$.
+$
+ \frac{C_3(q)}{\log\log q}\longrightarrow M_3
+ \quad\Longleftrightarrow\quad
+ \sum_{p\mid q,\ p\text{ prime}}\frac{\log p}{p}\sim\log\log q,
+ \qquad M_3\approx0.36329475067749 .
+$
+Products of the first primes attain this value. The
+[four-endpoint argument](frobenius-cutoff-short.md) checks the key
+algebraic exclusion in Lean. The variational reduction, properties
+of the Dickman law and identification of the maximizing profile use
+paper arguments. See also [sharpness after the second term](frobenius-sharp-remainder.md)
+for the critical moment when $n\ge4$.
+
 ## Several multiples of one point
 
 In [the prime-order experiment](multiple-atoms.md), retain all
@@ -84,20 +103,32 @@ not certify the analytic inputs or establish priority.
   treats dense sections of the sign cube, including the sharp $5/8$
   bound. [MarkedDeterminant](../../../lean/GrossCrossings/Directional/MarkedDeterminant.lean)
   proves divisibility of minors and a height bound.
+  [SignTorsion](../../../lean/GrossCrossings/Directional/SignTorsion.lean)
+  counts relations in a commutative group and
+  [SignUniform](../../../lean/GrossCrossings/Directional/SignUniform.lean)
+  computes the uniform probability and limit.
+  [SignSelection](../../../lean/GrossCrossings/Directional/SignSelection.lean)
+  deduces the amplification and the quarter share **assuming** the
+  selected-label asymptotics.
 * [FrobeniusShort](../../../lean/GrossCrossings/Directional/FrobeniusShort.lean)
   discharges the finite Fourier hypothesis. For $q>1$, positive
   $a_i\le q$ and joint primitivity, `gap_comparison` gives
   $q/3\le fD\le 200n(n+2)q$ for the actual minimum $D$ in
   [Lemma 1](frobenius-tail.md#2-a-short-relation-from-a-missing-residue).
   `at_threshold` produces the witness for every $0<L\le f$.
-  [FrobeniusTailLower](../../../lean/GrossCrossings/Directional/FrobeniusTailLower.lean)
-  proves the lower comparison with the gcd tail in (A) for $n\ge2$.
+  [FrobeniusComparison.fixed_modulus](../../../lean/GrossCrossings/Directional/FrobeniusComparison.lean)
+  proves **both** bounds comparing the worst tail with the gcd
+  statistic in (A) for $n\ge2$ and every $q>1$. The threshold in
+  the Frobenius tail is strict, while the gcd tail includes equality.
+  [FrobeniusMoments](../../../lean/GrossCrossings/Directional/FrobeniusMoments.lean)
+  bounds the finite moment by a sum over geometric thresholds.
 * [MultipleLabels](../../../lean/GrossCrossings/Directional/MultipleLabels.lean)
   treats recovery of absolute labels.
   [MultipleTypical](../../../lean/GrossCrossings/Directional/MultipleTypical.lean)
   derives the conditional shares and three total variation limits
   from the mean, clipped shortest weight and residual estimates.
-  The lattice estimates and Hecke input are paper arguments.
+  The lattice estimates and Hecke input are paper arguments. See
+  [the exact input table](multiple-lean.md).
 
 Run from the repository root with standard Python. The checks use
 integer and rational arithmetic and retain their checks under `-O`.
@@ -108,6 +139,8 @@ python3 -B -O paper/directional/pairs/check_poisson_signs.py
 python3 -B -O paper/directional/pairs/check_frobenius_tail.py
 python3 -B -O paper/directional/pairs/check_frobenius_directions.py
 python3 -B -O paper/directional/pairs/check_multiple_atoms.py
+python3 -B -O paper/directional/pairs/check_frobenius_cutoff.py
+python3 -B -O paper/directional/pairs/check_frobenius_scale.py
 ```
 
 Expected checkpoints include 1,003 planes and 3,452 delays, 2,172
