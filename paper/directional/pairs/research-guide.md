@@ -57,6 +57,11 @@ $$
 * With the [same rounding rule](poisson-threshold.md#9-the-limiting-ratio-alone-does-not-determine-the-answer)
   and the same odd-prime family, two subsequences with $x_m\to d_*$
   give limits one and infinity. The speed of approach matters.
+* [Inside the critical window](poisson-inner-window.md#8-approaching-the-critical-ratio),
+  the sign change of an explicit prime product locates a center $m_0(r)$.
+  For each large order $r$, the estimates leave at most
+  $O(\log m_0\log\log m_0)$ integer positions near that center undecided.
+  The finite product alone does not decide the moment at the center.
 
 See [the leading term](poisson-critical.md) for the different compact
 range and [the second logarithmic term](poisson-subcritical.md) for
@@ -222,6 +227,8 @@ python3 -B -O paper/directional/pairs/check_frobenius_truncation.py
 python3 -B -O paper/directional/pairs/check_poisson_mark_level.py
 python3 -B -O paper/directional/pairs/check_poisson_transition.py
 python3 -B -O paper/directional/pairs/check_poisson_cuts.py
+python3 -B -O paper/directional/pairs/check_poisson_score.py
+python3 -B -O paper/directional/pairs/check_poisson_critical_coefficient.py
 ```
 
 Expected checkpoints include 1,003 planes and 3,452 delays, 2,172
