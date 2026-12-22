@@ -79,6 +79,9 @@ sign](poisson-normal.md) in very thin lattices. The [free signs](poisson-fiber-i
 supply the product. Integrating the horizontal sections supplies
 the factor $6r/(\pi^2(r-3))$. There is a [limiting distribution for
 the shortest length biased by the number of tuples](poisson-fiber-law.md#7-the-shape-seen-by-a-tuple-of-hits).
+The [unified account](poisson-window-shape.md) recovers the moment from
+the fraction below the disk diameter and describes a second transition
+when conditioning on lengths above the diameter.
 
 At $r=12$ the first index with **main term below two** is $1094$
 for the first $m$ odd primes and $1107$ for the maximizing orders
@@ -274,11 +277,17 @@ not certify the analytic inputs or establish priority.
   and its rounding errors given the required approximating primes.
 * [Formula](../../../lean/GrossCrossings/Directional/SignFiberFormula.lean) evaluates the integrated expression.
   Its finite and infinite limit criteria require approximation by
-  that expression. The estimates that justify this approximation
-  (including arc discrepancy, exceptional matrices and the Haar
-  reduction), the prime asymptotics, distribution of relative phases
-  and moving-level comparison are paper arguments. The axiom audit
-  checks the declared implications, including their hypotheses.
+  that expression.
+* [Synthesis](../../../lean/GrossCrossings/Directional/SignFiberSynthesis.lean)
+  derives the first position from PNT. Given local row estimates,
+  it connects the actual signed-hit count, rounded moment and biased
+  shape. A uniform version of the estimates implies the exponential
+  law just beyond the diameter without a phase limit.
+  [SecondWindow](../../../lean/GrossCrossings/Directional/SignFiberSecondWindow.lean)
+  treats all lengths above the diameter given a finer prime expansion
+  and three moment estimates. The [proof map](poisson-window-shape.md#what-lean-checks)
+  separates the checked steps from the analytic inputs, including
+  exceptional matrices, the full Haar reduction and moving-level comparison.
 
 ### Finite replays
 

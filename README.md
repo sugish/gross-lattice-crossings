@@ -52,6 +52,7 @@ limiting probability. They are **81** (4.4620%) and **49/9** (5.3415%).
 · [Why average and typical masses differ, with checks and Lean scope](paper/directional/pairs/marked-results.md)
 · [Which four completions arrive first? Results, proofs and finite checks](paper/directional/pairs/research-guide.md)
 · [The critical factorial moment and the shape of a cluster](paper/directional/pairs/poisson-fiber-law.md)
+· [Two transitions in the shortest length, with Lean proofs and their assumptions](paper/directional/pairs/poisson-window-shape.md)
 
 **Can the ratio exceed 25?** For $p>647$ this happens for exactly
 one pair when $p\equiv41\bmod48$, and for none otherwise. Its ratio
