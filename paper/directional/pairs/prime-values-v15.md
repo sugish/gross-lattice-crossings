@@ -313,6 +313,11 @@ for every $j$ without discarding any specialization.
 
 ## 6. Scope
 
+The [polynomial check in Lean](../../../lean/GrossCrossings/Directional/ThreePolynomialRoots.lean)
+includes the root counts and the complete-period estimate for primes
+$\ell\ge5$. It allows the leading coefficients to vanish at 13.
+The sieve and the comparisons of Euler products remain analytic inputs.
+
 The coefficient average in (5) is an average of local test
 probabilities. The actual prime average used in (4) concerns the
 **index** in progressions of small modulus. It does not locate a

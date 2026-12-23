@@ -10,6 +10,10 @@ provided by an embedding have the same law.
 
 ## 1. Statement and arithmetic rule
 
+[The finite code in Lean](../../../lean/GrossCrossings/Directional/ThreeMenus.lean)
+checks the bijection and exact averages on a complete integer period.
+The distribution of actual minimum norms needs the comparison below.
+
 Use either distribution $\nu_p$ of geometric classes in
 [Section 1 of the shape transfer](three-transfer.md#1-arithmetic-measure-and-input),
 with the same external effective equidistribution input (1) and

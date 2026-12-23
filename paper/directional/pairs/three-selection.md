@@ -285,3 +285,27 @@ of simultaneous jumps. It is not the asymptotic sample in the theorem.
 [The menu replay](check_three_marks.py) independently compares all
 mixed-radix codes with the product of residue choices on two of the
 forms. Neither computation is used to prove a limit.
+
+## 7. Which implications have been formalized?
+
+The [simultaneous estimate](../../../lean/GrossCrossings/Directional/ThreeSimultaneous.lean)
+combines (5) with the bound 48 on the total test weight. It proves (6)
+with factor 28 for all the listed tests and all real arguments in
+each interval, for any minimizer on the positive support. The input
+curves are nonnegative and monotone. The two sets of site weights
+each have an explicit upper bound. The Gross application must supply
+the menus, weights, and curves and show that the given weights are
+normalized and bounded by a constant times $1/p$.
+
+[The pivot window](../../../lean/GrossCrossings/Directional/ThreePivot.lean)
+uses the logarithmic prime-product asymptotic in Section 1.
+[Low orders](../../../lean/GrossCrossings/Directional/ThreeLowOrders.lean)
+use the independent endpoint estimate and the discrepancy budget.
+[The pivot square](../../../lean/GrossCrossings/Directional/ThreePivotSquare.lean)
+passes from the next normalized score to a second moment.
+[The high-order squeeze](../../../lean/GrossCrossings/Directional/ThreeSandwich.lean)
+needs the reference gap and both endpoint errors. The two obstructions
+in Section 5 are formalized [for atoms](../../../lean/GrossCrossings/Directional/ThreeAtoms.lean)
+and [for consecutive rates](../../../lean/GrossCrossings/Directional/ThreeRatio.lean).
+The arithmetic specialization and the independent asymptotics are
+still paper proofs.

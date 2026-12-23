@@ -604,3 +604,9 @@ import GrossCrossings.Directional.ThreeShortCdf
 import GrossCrossings.Directional.ThreeShortLines
 import GrossCrossings.Directional.ThreeSymm
 import GrossCrossings.Directional.ThreeWeights
+import GrossCrossings.Directional.ThreeLowOrders
+import GrossCrossings.Directional.ThreeMenus
+import GrossCrossings.Directional.ThreePivot
+import GrossCrossings.Directional.ThreePivotSquare
+import GrossCrossings.Directional.ThreePolynomialRoots
+import GrossCrossings.Directional.ThreeSimultaneous
