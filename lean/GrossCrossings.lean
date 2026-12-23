@@ -257,3 +257,11 @@ import GrossCrossings.Directional.ThreeSaturation
 import GrossCrossings.Directional.ThreeShear
 import GrossCrossings.Directional.ThreeShrinking
 import GrossCrossings.Directional.ThreeUniformBox
+import GrossCrossings.Directional.ThreeBoxComplement
+import GrossCrossings.Directional.ThreeBoxGuard
+import GrossCrossings.Directional.ThreeBoxLattice
+import GrossCrossings.Directional.ThreeBoxLoss
+import GrossCrossings.Directional.ThreeBoxPlane
+import GrossCrossings.Directional.ThreeBoxRate
+import GrossCrossings.Directional.ThreeBoxSigns
+import GrossCrossings.Directional.ThreeBoxTransfer
