@@ -36,7 +36,7 @@ infinitely many finite subsequential limits at $x=1$.
 | Where does the geometry enter? | [Two successive minima and three independent uniforms](three-minima.md) |
 | What survives on Gross lattices? | [Effective comparison, assumptions and sample weights](three-transfer.md) |
 
-## Two different arithmetic conclusions
+## From shapes to marked lattices
 
 Both use [Pham, Theorems A and B](https://arxiv.org/pdf/2611.18167#page=4)
 for geometric supersingular isomorphism classes with either uniform
@@ -57,8 +57,16 @@ are divided by $(2p)^{1/3}$. The results are about these samples.
   $d$ and saving $\kappa$ of Pham's theorem. The threshold and the
   critical expansion hold in this two-stage experiment. Equidistribution
   of shapes does not prescribe marks selected by an arithmetic rule.
-  No conclusion about those marks or a uniform sample of order types
-  is inferred here.
+* A [population-wide choice](three-selection.md) preserves the law
+  under a sample-size condition that is sharp for the perfect-score
+  profile at every fixed positive radius parameter. A [local rule](three-phase.md)
+  reads the smallest norm and works in a shorter range. Choosing
+  all points on [one shortest axis](three-axis.md) destroys the threshold.
+
+The arithmetic statements use the two specified laws on geometric
+classes. Equal weight on order types would be a separate question.
+The [higher-dimensional extension](higher-plane-v15.md) and
+[small successive minima](higher-minima-v15.md) concern Haar lattices.
 
 ## Formal checks and their limits
 
@@ -82,6 +90,15 @@ it with the pushforward of quotient Haar probability and proving the
 unrestricted tail in Lean remain open tasks. No priority claim or
 independent external peer review is implied.
 
+The [interval inequality](../../../lean/GrossCrossings/Directional/ThreeDelta.lean)
+holds for finite independent menus of nonnegative monotone curves.
+[Simultaneous weights](../../../lean/GrossCrossings/Directional/ThreeWeights.lean)
+take second moments as input. The [atom obstruction](../../../lean/GrossCrossings/Directional/ThreeAtoms.lean)
+and [two consecutive orders](../../../lean/GrossCrossings/Directional/ThreeRatio.lean)
+use different asymptotic hypotheses. See also the [uniform upper
+bound at the fourth coefficient](prime-values-v15.md). Infinite prime
+outputs at a specified coefficient remain open.
+
 ## Replay
 
 From the repository root, using Python's standard library and the
@@ -90,6 +107,10 @@ pinned Lean toolchain, run
 ~~~sh
 python3 -B -O paper/directional/pairs/check_three_law.py
 python3 -B -O paper/directional/pairs/check_three_minima.py
+python3 -B -O paper/directional/pairs/check_three_marks.py
+python3 -B -O paper/directional/pairs/check_three_selector.py
+python3 -B -O paper/directional/pairs/check_higher_minima.py
+python3 -B -O paper/directional/pairs/check_prime_values_v15.py
 cd lean
 lake build
 lake env lean -DwarningAsError=true Audit.lean
@@ -99,4 +120,9 @@ The [first check](check_three_law.py) enumerates 16,170 normal-coordinate
 patterns on special diagonal examples, checks orders 2 through 6,
 and compares the envelopes. The [second](check_three_minima.py)
 checks 99 integrals and four lattice examples including boundary ties.
-These finite checks do not establish an asymptotic or equidistribution.
+At $p=59$ the [menu check](check_three_marks.py) includes 1,102,608
+tuples per form for orders 3, 5 and 7. The [selector](check_three_selector.py)
+minimizes a smaller objective with six equally weighted types and three
+equally weighted scores, giving $124985/2923362$. The [flag check](check_higher_minima.py)
+compares 11,844 flags and the [sieve check](check_prime_values_v15.py)
+verifies 192 local averages. These are finite tests only.

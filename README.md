@@ -8,6 +8,13 @@ In characteristic 59 the curves with $j=48$ and $j=28$ have identical counts thr
 
 **How long can one Gross lattice wait to pull ahead?** In characteristic 4099 the two types of minimum 23 first lead at norms **715** and **1431**. The second value attains the sharp bound in the [new directional draft](paper/directional/directional.pdf).
 
+**Can a fixed arithmetic choice of points preserve the $2/e$ transition?**
+The [simultaneous selection theorem](paper/directional/pairs/three-selection.md)
+gives a sharp sample-size condition for matching the perfect-score profile.
+A [local rule](paper/directional/pairs/three-phase.md) uses one Gram matrix.
+Choosing the [shortest axis](paper/directional/pairs/three-axis.md) instead
+destroys the transition.
+
 ## Research questions
 
 | Question | Result in the manuscript | Reproduce | Version to cite |
