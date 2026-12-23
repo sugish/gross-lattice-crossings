@@ -610,3 +610,9 @@ import GrossCrossings.Directional.ThreePivot
 import GrossCrossings.Directional.ThreePivotSquare
 import GrossCrossings.Directional.ThreePolynomialRoots
 import GrossCrossings.Directional.ThreeSimultaneous
+import GrossCrossings.Directional.ThreeAllOrders
+import GrossCrossings.Directional.ThreeExceptionalRate
+import GrossCrossings.Directional.ThreeOrderRange
+import GrossCrossings.Directional.ThreeRareOrders
+import GrossCrossings.Directional.ThreeSelectedLimit
+import GrossCrossings.Directional.ThreeTransition

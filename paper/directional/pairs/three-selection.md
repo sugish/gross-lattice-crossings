@@ -307,5 +307,18 @@ passes from the next normalized score to a second moment.
 needs the reference gap and both endpoint errors. The two obstructions
 in Section 5 are formalized [for atoms](../../../lean/GrossCrossings/Directional/ThreeAtoms.lean)
 and [for consecutive rates](../../../lean/GrossCrossings/Directional/ThreeRatio.lean).
-The arithmetic specialization and the independent asymptotics are
-still paper proofs.
+
+[ThreeTransition.sample_limit](../../../lean/GrossCrossings/Directional/ThreeTransition.lean)
+combines the [uniform estimate](../../../lean/GrossCrossings/Directional/ThreeAllOrders.lean)
+with the [critical order range](../../../lean/GrossCrossings/Directional/ThreeOrderRange.lean),
+the [rare contribution](../../../lean/GrossCrossings/Directional/ThreeRareOrders.lean)
+and its [exponential rate](../../../lean/GrossCrossings/Directional/ThreeExceptionalRate.lean).
+For a positive finite limiting ratio $\lambda$ it gives relative error
+$o(1)$ in the two-term formula and
+$\lim m^{-1}\log F_r=\max(0,\log(\lambda e/2))$. It also recovers the
+[leading coefficient](../../../lean/GrossCrossings/Directional/ThreeSelectedLimit.lean)
+when $\lambda>2/e$. The theorem takes the prime-product asymptotic,
+the sample-size and pivot conditions, the low-order bounds from (6),
+three endpoint error budgets, the reference gap and the independent
+two-term estimate as inputs. Verifying those inputs for the arithmetic
+sample still requires the paper argument.
