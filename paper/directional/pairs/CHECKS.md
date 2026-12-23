@@ -606,6 +606,8 @@ large-value theorems and passage to prime sums are paper arguments.
 
 ## Formal results
 
+For the two length transitions see [the scope of the Lean proofs and the finite checks](window-verification.md). For the separate prime-value question see [the eight-factor computation](prime-values-status-v09.md#what-can-be-checked-independently).
+
 Use the [pinned Lean project](../../../lean/README.md) and
 [axiom audit](../../../lean/Audit.lean). In `GrossCrossings.Directional`
 the following provide several independent entry points.
