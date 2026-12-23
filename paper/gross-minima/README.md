@@ -93,6 +93,50 @@ direction-dependent frame mean. A chosen representative of a shape
 does not contain every rotation of its bases. It is the distribution
 of the rotation-invariant lengths that descends to shapes.
 
+### The two conditional laws in Theorem 1.2
+
+Start with [ThreeShapeLaws.limits](../../lean/GrossCrossings/Directional/ThreeShapeLaws.lean).
+Write $s,t$ for the first two lengths. The observed angle $U$ is zero
+when the two unoriented lines are ambiguous. For each fixed lower box
+$[0,X]\times[0,Y]\times[0,c]$ in the unit cube, Lean gives the following
+limits and eventual positivity of both denominators.
+
+| Condition | Limiting mass | Coordinates inside the box | Conditional probability limit |
+|---|---|---|---|
+| $st^2\le1$ | $1/\zeta(3)$ | $((s/t)^2,(st^2)^2,U)$ | $XYc$ |
+| $t\le b$, fixed $0<b\le1$ | $b^6/(2\zeta(3))$ | $((s/t)^4,(t/b)^6,U)$ | $XYc$ |
+
+The proof separates the two projections. Moving bases project openly
+onto lattices of covolume one. The primitive-frame mean is assumed on
+that space. A second open quotient map identifies isometric lattices.
+Only the measures projected to **shapes** need to converge weakly.
+[Isometry invariance](../../lean/GrossCrossings/Directional/ThreeAngleIsometry.lean)
+includes ties. [The projection argument](../../lean/GrossCrossings/Directional/ThreeShapeEvent.lean)
+squeezes probabilities between those of the interior and the closure.
+It allows arbitrary choices of representatives in each sample.
+
+* [Exact laws](../../lean/GrossCrossings/Directional/ThreeCompletedLaw.lean)
+  start from the primitive mean. The [angle slice](../../lean/GrossCrossings/Directional/ThreeAngleSlice.lean)
+  and [rectangle argument](../../lean/GrossCrossings/Directional/ThreeMarkedDensity.lean)
+  give the ordered-pair volume density $8\pi^2 c s^3t$ for angle at most $c$.
+  The intensity and the four sign choices give $12 c s^3t/\zeta(3)$
+  on the unique-plane region. The [curved cut](../../lean/GrossCrossings/Directional/ThreeProductDensity.lean)
+  and [length cut](../../lean/GrossCrossings/Directional/ThreeSecondDensity.lean)
+  integrate the same density.
+* [Local regularity](../../lean/GrossCrossings/Directional/ThreeObservation.lean)
+  and [null frontiers](../../lean/GrossCrossings/Directional/ThreeLowerFrontier.lean)
+  allow replacement of the auxiliary continuous angle where the observed
+  lines are unique. Agreement on an open set of full conditional mass
+  is important here. Finite samples can charge $st^2=1$, as at $p=59$.
+* [ThreeSampleRatio.transfer](../../lean/GrossCrossings/Directional/ThreeSampleRatio.lean)
+  specializes either limit to counts for equally weighted finite samples.
+  Repeated observations retain their multiplicities.
+
+The formal conclusion is convergence of the distribution functions on
+the cube. The paper interprets these as convergence in distribution.
+The arithmetic equidistribution input, the primitive mean and the
+identification of the concrete quotient spaces remain external.
+
 ### Height and derivatives
 
 [Plane intensity](../../lean/GrossCrossings/Directional/ThreeCuspTail.lean)
