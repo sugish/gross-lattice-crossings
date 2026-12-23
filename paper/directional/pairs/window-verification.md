@@ -33,7 +33,23 @@ The two centers interpolate the zeros of $\log D$ and $\log(QR_r)$ separately. F
 3. [Complementary vertical rows](../../../lean/GrossCrossings/Directional/SignFiberVerticalPartial.lean) and [the factorial lower bound](../../../lean/GrossCrossings/Directional/SignFiberVerticalDecay.lean) give error $\varepsilon=e^{-bm\log m}$ for $m-j\ge\delta m$ and $0<b<\delta/2$. [The conditional section](../../../lean/GrossCrossings/Directional/SignFiberVerticalSection.lean) pays $2us\eta+(1+\eta)\varepsilon$ at $0<us\le1/2$. The bound is uniform in the fixed row and the external shift. [VerticalPattern](../../../lean/GrossCrossings/Directional/SignFiberVerticalPattern.lean) averages back over the original primitive tuples with precisely the chosen free indices. It keeps the multiplicity of each vertical row.
 4. [Integration](../../../lean/GrossCrossings/Directional/SignFiberMiddleIntegral.lean) and [middle_rate](../../../lean/GrossCrossings/Directional/SignFiberMiddleRate.lean) treat a measurable center and shift and integrate the conditional fraction with weight $6sM W^j/\pi$ up to $ua$. Under their hypotheses, including $u^2=x/(\pi M)$, $0<x\le2$, $M\le2^m$, $a\le e^{h m}$, $u^2a\le1/2$, the main term is $(6/\pi^2)x^2 K_r(a)W^j/M$. The absolute error is at most $10e^{(3h-\delta/128)m}W^j/M$. Take $W=2^{r-1}$ and $3h<\delta/128$.
 
-The full Haar moment still needs the identification of all observed labels with the row decomposition, including the normalization under global sign reversal. The ordinary region, the exceptional-rank estimates and the contribution from tuples on multiple fibers in [the counting argument](poisson-normal.md) are paper inputs. The estimates above apply to the indicated conditional experiment.
+## Single-fiber moments
+
+The [sign reversal identity](../../../lean/GrossCrossings/Directional/SignFiberFlip.lean) uses a shift killed by two. With a nonempty exterior, [changing the pinned sign](../../../lean/GrossCrossings/Directional/SignFiberRepresentatives.lean) is a bijection. For $j$ free signs, [multiplicity](../../../lean/GrossCrossings/Directional/SignFiberMultiplicity.lean) gives $2^{m-j-1}$ exterior representatives and $2^j$ labels in each fiber. For $r>0$ the sum of falling factorials over fibers is therefore $MW^j$ times the **average** of the normalized row statistics. When $j=m$ there is only one fiber and the pin removes one free sign. The upper bound $MW^j$ is still valid.
+
+[DiskEvent](../../../lean/GrossCrossings/Directional/SignFiberDiskEvent.lean) identifies the actual closed-disk test in a signed row with the conditional arc experiment when $s,u>0$ and **$us<1/2$**. At equality two vertical lifts can occur. The shear uses the signed centered coordinate. Replacing that coordinate by its absolute value need not preserve a hit.
+
+[AverageRows.assemble](../../../lean/GrossCrossings/Directional/SignFiberAverageRows.lean) uses pairwise coprime orders at least 3 and $0<\delta\le1/2$. Take $d<\delta m\le d+1$. Its input is the representation by row integrals in `Realizes`, with measurable shifts and centers and a bounded probability for the all-free case. For all sufficiently large $m$, the three estimates below hold at once. Write $S_J$ for the integral after averaging the exterior representatives.
+
+| Range | Bound |
+|---|---|
+| $j\le d$ | $\lvert S_J\rvert\le 2e^{3hm}W^j/M$ from [the exterior arc](../../../lean/GrossCrossings/Directional/SignFiberEndRows.lean) |
+| $j>d,\ m-j>d$ | $\lvert S_J-(6/\pi^2)x^2 K_r(a)W^j/M\rvert\le 10e^{(3h-\delta/128)m}W^j/M$ by [integration with row multiplicities](../../../lean/GrossCrossings/Directional/SignFiberPatternRate.lean) |
+| $m-j\le d$ | $\lvert S_J\rvert\le e^{2hm}W^j$ by [the probability bound](../../../lean/GrossCrossings/Directional/SignFiberEndIntegral.lean) |
+
+At $x=1$ the [kernel tail](../../../lean/GrossCrossings/Directional/SignFiberKernelTail.lean) for $a=e^{hm}$, $h>0$, costs at most $4A e^{-cm}$ in the middle coefficient for any fixed $c>0$ as $m,r\to\infty$, with $A=6/\pi^2$. The [weight bounds](../../../lean/GrossCrossings/Directional/SignFiberGeneralWeights.lean) apply [within bounded distance of either center](../../../lean/GrossCrossings/Directional/SignFiberGeneralAssembly.lean). [RowBridge.moments](../../../lean/GrossCrossings/Directional/SignFiberRowBridge.lean) combines them with `Observation` to obtain both moment estimates at every **fixed** cutoff. It derives all three single-fiber errors, including the tail for the total.
+
+What remains in `Observation` is to identify the two actual measured moments with those row integrals and complementary pieces, and prove the ordinary-region and residual bounds. These include the exceptional ranks and tuples on multiple fibers in [the counting argument](poisson-normal.md). The finite changes of labels above do not by themselves identify the measure. Comparing displaced radii and moving cutoffs also requires uniform estimates.
 
 ## Arithmetic comparison
 
@@ -59,6 +75,7 @@ From the repository root, run
 python3 -B -O paper/directional/pairs/check_signed_crt.py
 python3 -B -O paper/directional/pairs/check_poisson_progressions.py
 python3 -B -O paper/directional/pairs/check_prime_values_v09.py
+python3 -B -O paper/directional/pairs/check_signed_disk.py
 cd lean
 lake build
 lake env lean -DwarningAsError=true Audit.lean
@@ -71,4 +88,8 @@ The possible second-coordinate numerators at order 6 are 0 and 3.
 Among 720 tuples they occur 240 and 480 times. The direct mean and
 the correctly weighted row mean are both $1/4$. Giving the two rows
 equal mass would give $3/16$.
- The second encloses 56 finite product centers over seven lists. The third checks the arithmetic and the sieve integral in the separate prime-value question. The Lean audit checks dependencies of named declarations against the allowed axioms. It does not discharge theorem hypotheses.
+The second encloses 56 finite product centers over seven lists. The third checks the arithmetic and the sieve integral in the separate prime-value question.
+
+The fourth compares a direct search over lattice translations with the fiber decomposition in 102,016 finite experiments. All 452,864 factorial-moment comparisons agree. For 31,040 experiments the number of ordered pairs in one fiber is strictly smaller than the total. At the vertical boundary it records 16 cases where only one of two lifts hits. This checks the reason for the strict inequality in the geometric change of variables.
+
+The Lean audit checks dependencies of named declarations against the allowed axioms. It does not discharge theorem hypotheses.

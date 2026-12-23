@@ -6,9 +6,18 @@ Run from this directory with `lake env lean Audit.lean`. -/
 
 open Lean Elab Command
 
-run_cmd
+private def checkGrossAxioms (decls : Array Name) : CommandElabM Unit := do
   let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
-  for decl in #[``GrossCrossings.AllPairsReduction.both_primitive_signs,
+  for decl in decls do
+    let deps ← collectAxioms decl
+    let unexpected := deps.filter fun n => !permitted.contains n
+    unless unexpected.isEmpty do
+      throwError "{decl} depends on unexpected axioms: {unexpected}"
+    logInfo m!"{decl}: {deps}"
+
+-- Separate commands keep the lists within the code generator's recursion limit.
+run_cmd checkGrossAxioms
+              #[``GrossCrossings.AllPairsReduction.both_primitive_signs,
                 ``GrossCrossings.AllPairsReduction.both_primitive_signs_400,
                 ``GrossCrossings.AllPairsReduction.kernelEstimate400_of_lattice_errors,
                 ``GrossCrossings.OrderSubring.TraceBasis.three_le_gross_norm,
@@ -857,8 +866,10 @@ run_cmd
                 ``GrossCrossings.Directional.StripBeyond.convolution,
                 ``GrossCrossings.Directional.StripBeyond.correction_le,
                 ``GrossCrossings.Directional.StripBeyond.convolution_nonpos,
-                ``GrossCrossings.Directional.StripBeyond.edge_bound,
-                ``GrossCrossings.Directional.StripBeyond.middle_sign,
+                ``GrossCrossings.Directional.StripBeyond.edge_bound]
+
+run_cmd checkGrossAxioms
+              #[``GrossCrossings.Directional.StripBeyond.middle_sign,
                 ``GrossCrossings.Directional.StripBeyond.shifted_total,
                 ``GrossCrossings.Directional.StripBeyond.beyond,
                 ``GrossCrossings.Directional.StripBeyond.beyond_endpoint,
@@ -1707,8 +1718,10 @@ run_cmd
                 ``GrossCrossings.Directional.SignFiberLift.span_zero,
                 ``GrossCrossings.Directional.SignFiberLift.signed_equal,
                 ``GrossCrossings.Directional.SignFiberLift.signed_equal_of_lift,
-                ``GrossCrossings.Directional.SignFiberLocal.jordan_eq_totient_psi,
-                ``GrossCrossings.Directional.SignFiberLocal.psi_pos,
+                ``GrossCrossings.Directional.SignFiberLocal.jordan_eq_totient_psi]
+
+run_cmd checkGrossAxioms
+              #[``GrossCrossings.Directional.SignFiberLocal.psi_pos,
                 ``GrossCrossings.Directional.SignFiberLocal.psi_double,
                 ``GrossCrossings.Directional.SignFiberLocal.freeCount_mul_psi,
                 ``GrossCrossings.Directional.SignFiberLocal.local_ratio,
@@ -2458,9 +2471,98 @@ run_cmd
                 ``GrossCrossings.Directional.SignFiberVerticalPattern.eventMean_eq,
                 ``GrossCrossings.Directional.SignFiberVerticalPattern.event_nonempty,
                 ``GrossCrossings.Directional.SignFiberVerticalPattern.eventMean_eventually,
-                ``GrossCrossings.LocalClassification.all_places] do
-    let deps ← collectAxioms decl
-    let unexpected := deps.filter fun n => !permitted.contains n
-    unless unexpected.isEmpty do
-      throwError "{decl} depends on unexpected axioms: {unexpected}"
-    logInfo m!"{decl}: {deps}"
+                ``GrossCrossings.Directional.SignFiberAverageRows.avg_error,
+                ``GrossCrossings.Directional.SignFiberAverageRows.assemble,
+                ``GrossCrossings.Directional.SignFiberDiskEvent.signed_ite,
+                ``GrossCrossings.Directional.SignFiberDiskEvent.centered_eq,
+                ``GrossCrossings.Directional.SignFiberDiskEvent.coe_signed,
+                ``GrossCrossings.Directional.SignFiberDiskEvent.free_signed,
+                ``GrossCrossings.Directional.SignFiberDiskEvent.coe_lift,
+                ``GrossCrossings.Directional.SignFiberDiskEvent.lift_eq,
+                ``GrossCrossings.Directional.SignFiberDiskEvent.hit_iff_arc,
+                ``GrossCrossings.Directional.SignFiberDiskEvent.arc_hit,
+                ``GrossCrossings.Directional.SignFiberDiskEvent.signed_combine,
+                ``GrossCrossings.Directional.SignFiberDiskEvent.mem_diskHits,
+                ``GrossCrossings.Directional.SignFiberDiskEvent.value_eq_diskHits,
+                ``GrossCrossings.Directional.SignFiberDiskEvent.diskMean_eq,
+                ``GrossCrossings.Directional.SignFiberDiskEvent.diskMean_eventually,
+                ``GrossCrossings.Directional.SignFiberEndIntegral.envelope_integrable,
+                ``GrossCrossings.Directional.SignFiberEndIntegral.envelope,
+                ``GrossCrossings.Directional.SignFiberEndIntegral.many,
+                ``GrossCrossings.Directional.SignFiberEndIntegral.few,
+                ``GrossCrossings.Directional.SignFiberEndIntegral.conditional,
+                ``GrossCrossings.Directional.SignFiberEndRows.observed_bounds,
+                ``GrossCrossings.Directional.SignFiberEndRows.value_bounds,
+                ``GrossCrossings.Directional.SignFiberEndRows.eventMean_bounds,
+                ``GrossCrossings.Directional.SignFiberEndRows.average_le_freq,
+                ``GrossCrossings.Directional.SignFiberEndRows.conditional_of_arc,
+                ``GrossCrossings.Directional.SignFiberEndRows.eventMean_of_arc,
+                ``GrossCrossings.Directional.SignFiberEndRows.eventMean_external,
+                ``GrossCrossings.Directional.SignFiberEndRows.discrepancy_dyadic,
+                ``GrossCrossings.Directional.SignFiberEndRows.eventMean_dyadic,
+                ``GrossCrossings.Directional.SignFiberEndRows.eventMean_eventually,
+                ``GrossCrossings.Directional.SignFiberFlip.hit_congr,
+                ``GrossCrossings.Directional.SignFiberFlip.hit_neg,
+                ``GrossCrossings.Directional.SignFiberFlip.signed_eq_smul,
+                ``GrossCrossings.Directional.SignFiberFlip.signed_circle,
+                ``GrossCrossings.Directional.SignFiberFlip.pass_iff_hit,
+                ``GrossCrossings.Directional.SignFiberFlip.pass_flip,
+                ``GrossCrossings.Directional.SignFiberFlip.pass_iff_coords,
+                ``GrossCrossings.Directional.SignFiberGeneral.Scale.nearby,
+                ``GrossCrossings.Directional.SignFiberGeneral.Scale.nearby_weights,
+                ``GrossCrossings.Directional.SignFiberGeneral.selected_score,
+                ``GrossCrossings.Directional.SignFiberGeneral.moments_of_selected,
+                ``GrossCrossings.Directional.SignFiberGeneral.Scale.selected_assembly,
+                ``GrossCrossings.Directional.SignFiberGeneral.Scale.moving_product,
+                ``GrossCrossings.Directional.SignFiberGeneral.Scale.selected_limit,
+                ``GrossCrossings.Directional.SignFiberGeneral.Scale.prime_upper,
+                ``GrossCrossings.Directional.SignFiberGeneral.Scale.weights,
+                ``GrossCrossings.Directional.SignFiberKernelTail.kernel,
+                ``GrossCrossings.Directional.SignFiberKernelTail.eventually_kernel,
+                ``GrossCrossings.Directional.SignFiberKernelTail.eventually_geometry,
+                ``GrossCrossings.Directional.SignFiberKernelTail.middle,
+                ``GrossCrossings.Directional.SignFiberKernelTail.restore,
+                ``GrossCrossings.Directional.SignFiberKernelTail.eventually_restore,
+                ``GrossCrossings.Directional.SignFiberMultiplicity.power_scale,
+                ``GrossCrossings.Directional.SignFiberMultiplicity.sum_eq_average,
+                ``GrossCrossings.Directional.SignFiberMultiplicity.sum_le,
+                ``GrossCrossings.Directional.SignFiberMultiplicity.sum_eq_of_count,
+                ``GrossCrossings.Directional.SignFiberMultiplicity.key_eq_iff,
+                ``GrossCrossings.Directional.SignFiberMultiplicity.fiber_card,
+                ``GrossCrossings.Directional.SignFiberMultiplicity.partition_size,
+                ``GrossCrossings.Directional.SignFiberMultiplicity.all_free_iff,
+                ``GrossCrossings.Directional.SignFiberMultiplicity.invisible_bound,
+                ``GrossCrossings.Directional.SignFiberMultiplicity.size_of_mem,
+                ``GrossCrossings.Directional.SignFiberMultiplicity.size_product,
+                ``GrossCrossings.Directional.SignFiberMultiplicity.representative_count,
+                ``GrossCrossings.Directional.SignFiberMultiplicity.hits_sum,
+                ``GrossCrossings.Directional.SignFiberMultiplicity.hits_bound,
+                ``GrossCrossings.Directional.SignFiberMultiplicity.single_eq_average,
+                ``GrossCrossings.Directional.SignFiberMultiplicity.visible,
+                ``GrossCrossings.Directional.SignFiberMultiplicity.single_le,
+                ``GrossCrossings.Directional.SignFiberMultiplicity.all_free_count,
+                ``GrossCrossings.Directional.SignFiberMultiplicity.all_free_eq,
+                ``GrossCrossings.Directional.SignFiberMultiplicity.experiment_le,
+                ``GrossCrossings.Directional.SignFiberMultiplicity.all_free_le,
+                ``GrossCrossings.Directional.SignFiberPatternRate.eventMean_integrable,
+                ``GrossCrossings.Directional.SignFiberPatternRate.eventMean_integral,
+                ``GrossCrossings.Directional.SignFiberPatternRate.eventMean_rate,
+                ``GrossCrossings.Directional.SignFiberRepresentatives.normalize_flip,
+                ``GrossCrossings.Directional.SignFiberRepresentatives.normalize_normal,
+                ``GrossCrossings.Directional.SignFiberRepresentatives.normalize_twice,
+                ``GrossCrossings.Directional.SignFiberRepresentatives.test_normalize,
+                ``GrossCrossings.Directional.SignFiberRepresentatives.combine_external,
+                ``GrossCrossings.Directional.SignFiberRepresentatives.combine_internal,
+                ``GrossCrossings.Directional.SignFiberRepresentatives.representatives_test,
+                ``GrossCrossings.Directional.SignFiberRepresentatives.same_normalize,
+                ``GrossCrossings.Directional.SignFiberRepresentatives.same_symm,
+                ``GrossCrossings.Directional.SignFiberRepresentatives.combine_same_iff,
+                ``GrossCrossings.Directional.SignFiberRepresentatives.representatives_same_iff,
+                ``GrossCrossings.Directional.SignFiberRepresentatives.successful_card,
+                ``GrossCrossings.Directional.SignFiberRepresentatives.successful_finset,
+                ``GrossCrossings.Directional.SignFiberRowBridge.lift,
+                ``GrossCrossings.Directional.SignFiberRowBridge.costs,
+                ``GrossCrossings.Directional.SignFiberRowBridge.rows,
+                ``GrossCrossings.Directional.SignFiberRowBridge.selected_rows,
+                ``GrossCrossings.Directional.SignFiberRowBridge.moments,
+                ``GrossCrossings.LocalClassification.all_places]
