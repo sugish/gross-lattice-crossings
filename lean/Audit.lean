@@ -1325,3 +1325,72 @@ run_cmd
     unless unexpected.isEmpty do
       throwError "{decl} depends on unexpected axioms: {unexpected}"
     logInfo m!"{decl}: {deps}"
+
+-- Uniform marked boxes and the transported shortest pair in Theorem 4.3.
+run_cmd
+  let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``GrossCrossings.Directional.ThreeBoxComplement.I.width_nonneg,
+                ``GrossCrossings.Directional.ThreeBoxComplement.I.width_le_one,
+                ``GrossCrossings.Directional.ThreeBoxComplement.Box.vol_nonneg,
+                ``GrossCrossings.Directional.ThreeBoxComplement.Box.vol_le_one,
+                ``GrossCrossings.Directional.ThreeBoxComplement.Box.measurableSet_interior,
+                ``GrossCrossings.Directional.ThreeBoxComplement.Box.measurableSet_closed,
+                ``GrossCrossings.Directional.ThreeBoxComplement.Box.sum_vol,
+                ``GrossCrossings.Directional.ThreeBoxComplement.Box.disjoint_closed,
+                ``GrossCrossings.Directional.ThreeBoxComplement.Box.disjoint_sides,
+                ``GrossCrossings.Directional.ThreeBoxComplement.mass_le_total,
+                ``GrossCrossings.Directional.ThreeBoxComplement.upper,
+                ``GrossCrossings.Directional.ThreeBoxGuard.Distort.pos,
+                ``GrossCrossings.Directional.ThreeBoxGuard.Distort.ratio,
+                ``GrossCrossings.Directional.ThreeBoxGuard.Distort.pow,
+                ``GrossCrossings.Directional.ThreeBoxGuard.Distort.change,
+                ``GrossCrossings.Directional.ThreeBoxGuard.lengths,
+                ``GrossCrossings.Directional.ThreeBoxGuard.squared,
+                ``GrossCrossings.Directional.ThreeBoxGuard.angle,
+                ``GrossCrossings.Directional.ThreeBoxGuard.guard,
+                ``GrossCrossings.Directional.ThreeBoxGuard.transport,
+                ``GrossCrossings.Directional.ThreeBoxLattice.lift_frame,
+                ``GrossCrossings.Directional.ThreeBoxLattice.reselect,
+                ``GrossCrossings.Directional.ThreeBoxLattice.lattice_discrepancy,
+                ``GrossCrossings.Directional.ThreeBoxLoss.clip_nn,
+                ``GrossCrossings.Directional.ThreeBoxLoss.clip_volume,
+                ``GrossCrossings.Directional.ThreeBoxLoss.kernel_integrable,
+                ``GrossCrossings.Directional.ThreeBoxLoss.kernel_integral,
+                ``GrossCrossings.Directional.ThreeBoxLoss.innerR_subset,
+                ``GrossCrossings.Directional.ThreeBoxLoss.inner_kernel,
+                ``GrossCrossings.Directional.ThreeBoxLoss.section_integrable,
+                ``GrossCrossings.Directional.ThreeBoxLoss.section_lower,
+                ``GrossCrossings.Directional.ThreeBoxLoss.integral_loss,
+                ``GrossCrossings.Directional.ThreeBoxLoss.measurable_innerBox,
+                ``GrossCrossings.Directional.ThreeBoxLoss.volume_innerBox,
+                ``GrossCrossings.Directional.ThreeBoxLoss.box_loss,
+                ``GrossCrossings.Directional.ThreeBoxLoss.volume_loss,
+                ``GrossCrossings.Directional.ThreeBoxPlane.short_plane,
+                ``GrossCrossings.Directional.ThreeBoxRate.complement_bound,
+                ``GrossCrossings.Directional.ThreeBoxRate.denominator,
+                ``GrossCrossings.Directional.ThreeBoxRate.lower_bound,
+                ``GrossCrossings.Directional.ThreeBoxRate.box_rate_general,
+                ``GrossCrossings.Directional.ThreeBoxRate.box_rate,
+                ``GrossCrossings.Directional.ThreeBoxRate.Bounds.rate_le,
+                ``GrossCrossings.Directional.ThreeBoxRate.moving_box_tendsto,
+                ``GrossCrossings.Directional.ThreeBoxRate.uniform_box_rate,
+                ``GrossCrossings.Directional.ThreeBoxRate.uniform_box_tendsto,
+                ``GrossCrossings.Directional.ThreeBoxRate.select_box_tendsto,
+                ``GrossCrossings.Directional.ThreeBoxRate.diagonal_width,
+                ``GrossCrossings.Directional.ThreeBoxRate.marked_uniform,
+                ``GrossCrossings.Directional.ThreeBoxSigns.second_le,
+                ``GrossCrossings.Directional.ThreeBoxSigns.lengths,
+                ``GrossCrossings.Directional.ThreeBoxSigns.signs,
+                ``GrossCrossings.Directional.ThreeBoxSigns.marks,
+                ``GrossCrossings.Directional.ThreeBoxTransfer.core_measurable,
+                ``GrossCrossings.Directional.ThreeBoxTransfer.core_subset,
+                ``GrossCrossings.Directional.ThreeBoxTransfer.core_loss,
+                ``GrossCrossings.Directional.ThreeBoxTransfer.push_mass,
+                ``GrossCrossings.Directional.ThreeBoxTransfer.from_open,
+                ``GrossCrossings.Directional.ThreeBoxTransfer.event_test,
+                ``GrossCrossings.Directional.ThreeBoxTransfer.discrepancy] do
+    let deps ← collectAxioms decl
+    let unexpected := deps.filter fun n => !permitted.contains n
+    unless unexpected.isEmpty do
+      throwError "{decl} depends on unexpected axioms: {unexpected}"
+    logInfo m!"{decl}: {deps}"
