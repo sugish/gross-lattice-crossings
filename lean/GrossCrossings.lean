@@ -265,3 +265,13 @@ import GrossCrossings.Directional.ThreeBoxPlane
 import GrossCrossings.Directional.ThreeBoxRate
 import GrossCrossings.Directional.ThreeBoxSigns
 import GrossCrossings.Directional.ThreeBoxTransfer
+import GrossCrossings.Directional.ThreeCuspTail
+import GrossCrossings.Directional.ThreeFrameRealization
+import GrossCrossings.Directional.ThreeHeightMoment
+import GrossCrossings.Directional.ThreeIncidence
+import GrossCrossings.Directional.ThreeJointLaw
+import GrossCrossings.Directional.ThreeNull
+import GrossCrossings.Directional.ThreeOpenFrames
+import GrossCrossings.Directional.ThreeSobolevSum
+import GrossCrossings.Directional.ThreeTailBridge
+import GrossCrossings.Directional.ThreeUpperTail

@@ -54,6 +54,48 @@ lake env lean -DwarningAsError=true Audit.lean
 | Marked boxes | [Volume](../../lean/GrossCrossings/Directional/ThreeBoxLoss.lean), [six disjoint boxes](../../lean/GrossCrossings/Directional/ThreeBoxComplement.lean), [normalization](../../lean/GrossCrossings/Directional/ThreeBoxRate.lean), [comparison](../../lean/GrossCrossings/Directional/ThreeBoxTransfer.lean) | Integration of the angle margin, control of closed boxes using open boxes, and conditional discrepancy for arbitrary choices of faces. |
 | Reselecting the pair | [Distortion](../../lean/GrossCrossings/Directional/ThreeBoxGuard.lean), [plane](../../lean/GrossCrossings/Directional/ThreeBoxPlane.lean), [signs](../../lean/GrossCrossings/Directional/ThreeBoxSigns.lean), [lattice estimate](../../lean/GrossCrossings/Directional/ThreeBoxLattice.lean) | Transport of a minimizing pair through a linear isomorphism, uniqueness after transport and the finite estimate for a family of unimodular lattices. |
 
+### Entry points for the joint law
+
+For Theorem 1.1 start with [the joint-law module](../../lean/GrossCrossings/Directional/ThreeJointLaw.lean).
+Its sample spaces and measures can vary with the index. It takes weak
+convergence of the two successive lengths and a limiting ensemble as
+inputs. The conclusion includes the boundary $ab^2=1$, strict overcounting
+for every $ab^2>1$, and the diagonal limit $b^6/(2Z)$ for $0<b\le1$.
+The paper takes $Z=\zeta(3)$. No genericity of the finite samples is
+required.
+
+* [Incidences](../../lean/GrossCrossings/Directional/ThreeIncidence.lean)
+  count four signed reduced frames per qualifying plane off the exceptional
+  set. The marked count also gives the length and product laws under the
+  indicated mean identities.
+  [Open sets of frames](../../lean/GrossCrossings/Directional/ThreeOpenFrames.lean)
+  give positive mass to multiple planes by perturbing a diagonal lattice.
+* [Null sets](../../lean/GrossCrossings/Directional/ThreeNull.lean) treat
+  the exceptional loci in six real dimensions for each fixed pair of
+  thresholds. [Realizing the minima](../../lean/GrossCrossings/Directional/ThreeFrameRealization.lean)
+  starts with discreteness and one independent pair. Given the primitive
+  frame mean it proves measurability and atomlessness of both marginals.
+
+Use the space of actual lattices for the open projection and the
+direction-dependent frame mean. A chosen representative of a shape
+does not contain every rotation of its bases. It is the distribution
+of the rotation-invariant lengths that descends to shapes.
+
+### Height and derivatives
+
+[Plane intensity](../../lean/GrossCrossings/Directional/ThreeCuspTail.lean)
+controls the tail of the inverse product of the lengths. The
+[bridge to height](../../lean/GrossCrossings/Directional/ThreeTailBridge.lean)
+uses [truncated moments](../../lean/GrossCrossings/Directional/ThreeHeightMoment.lean).
+The [one-sided argument](../../lean/GrossCrossings/Directional/ThreeUpperTail.lean)
+only needs domination for the upper estimate. It drops the minimum-product,
+uniqueness and unit-region mass hypotheses. The plane intensity is needed
+on the full range of rectangles in this argument. A probability law
+restricted to the unit region alone would not suffice.
+[Summing derivatives](../../lean/GrossCrossings/Directional/ThreeSobolevSum.lean)
+bounds the Sobolev norm from pointwise derivative bounds and supplies
+a smooth comparison under the stated invariance and support conditions.
+
 ### What the Lean theorem for marked boxes says
 
 Start with [`lattice_discrepancy`](../../lean/GrossCrossings/Directional/ThreeBoxLattice.lean). For the application take $m=b^6/(2\zeta(3))$, $\eta=\eta_p$ and $\delta=(\eta/m)^{(d+1)/(3d+1)}$. Under the hypotheses below, for $\delta\le1/10$ and $(320+K)\delta\le1/2$, the theorem proves that the conditioning event has positive probability and that the error in Theorem 4.3 is at most $7(320+K)\delta$ for every box. Here $K$ is a common upper bound for the two error constants in the hypotheses.
@@ -62,7 +104,12 @@ Start with [`lattice_discrepancy`](../../lean/GrossCrossings/Directional/ThreeBo
 * `reselect` proves that **every** minimizing frame after transport gives the same two lines. The observation uses zero for an ambiguous angle. Arithmetic mass on faces is allowed. Six open boxes outside the closed box and the bound of the numerator by the total mass give the factor seven.
 * The inputs include a measurable statistic on the lattice family, the reference law on the locus of unique lines, a small linear distortion carrying one lattice onto the other, the ball comparison, and the cutoff, invariance and error estimates. The smooth-test estimate is needed only for the indicated eroded events. No estimate for an arbitrary non-invariant test is required.
 
-The full primitive-frame and arithmetic equidistribution theorems are external. The passage from the geometric frame space to the integral, the null sets and open-set argument, the Sobolev kernel estimates on the quotient, and the application of these hypotheses to the Gross family still require paper proofs. The module statements do not give an end-to-end Lean proof of Theorems 1.1–1.3 or 4.3.
+The primitive-frame mean theorem and Pham's equidistribution theorem
+are external. The concrete Haar space and its projection, the Euclidean
+frame-volume reduction and zeta normalization, the quotient kernel's
+derivative estimates, and the specialization to actual Gross samples
+still need paper arguments. The Lean results do not yet give an
+end-to-end proof of Theorems 1.1–1.3 or 4.3.
 
 ## Rebuild the manuscript
 
