@@ -275,3 +275,11 @@ import GrossCrossings.Directional.ThreeOpenFrames
 import GrossCrossings.Directional.ThreeSobolevSum
 import GrossCrossings.Directional.ThreeTailBridge
 import GrossCrossings.Directional.ThreeUpperTail
+import GrossCrossings.Directional.ThreeEvaluatedLaw
+import GrossCrossings.Directional.ThreeKernelDerivative
+import GrossCrossings.Directional.ThreePlaneMeasurable
+import GrossCrossings.Directional.ThreePrimitiveLaw
+import GrossCrossings.Directional.ThreeRadialVolume
+import GrossCrossings.Directional.ThreeSectionVolume
+import GrossCrossings.Directional.ThreeStationary
+import GrossCrossings.Directional.ThreeZetaIntensity

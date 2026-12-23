@@ -1507,3 +1507,69 @@ run_cmd
     unless unexpected.isEmpty do
       throwError "{decl} depends on unexpected axioms: {unexpected}"
     logInfo m!"{decl}: {deps}"
+
+-- Geometric and analytic steps for two short directions.
+run_cmd
+  let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``GrossCrossings.Directional.ThreeEvaluatedLaw.sector,
+                ``GrossCrossings.Directional.ThreeEvaluatedLaw.samples,
+                ``GrossCrossings.Directional.ThreeEvaluatedLaw.unit_ball,
+                ``GrossCrossings.Directional.ThreeKernelDerivative.test_measurable,
+                ``GrossCrossings.Directional.ThreeKernelDerivative.integrand,
+                ``GrossCrossings.Directional.ThreeKernelDerivative.convolve_le,
+                ``GrossCrossings.Directional.ThreeKernelDerivative.measurable_convolve,
+                ``GrossCrossings.Directional.ThreeKernelDerivative.translate,
+                ``GrossCrossings.Directional.ThreeKernelDerivative.KernelStep.shift,
+                ``GrossCrossings.Directional.ThreeKernelDerivative.KernelStep.error_integrable,
+                ``GrossCrossings.Directional.ThreeKernelDerivative.difference,
+                ``GrossCrossings.Directional.ThreeKernelDerivative.hasDerivAt_convolve,
+                ``GrossCrossings.Directional.ThreeKernelDerivative.Chain.integrable,
+                ``GrossCrossings.Directional.ThreeKernelDerivative.Chain.move,
+                ``GrossCrossings.Directional.ThreeKernelDerivative.smooth_eq,
+                ``GrossCrossings.Directional.ThreeKernelDerivative.Bounds.controlled,
+                ``GrossCrossings.Directional.ThreeKernelDerivative.Bounds.smooth_cut,
+                ``GrossCrossings.Directional.ThreeKernelDerivative.Bounds.lift_cut,
+                ``GrossCrossings.Directional.ThreePlaneMeasurable.measurable_frames,
+                ``GrossCrossings.Directional.ThreePlaneMeasurable.aemeasurable_planes,
+                ``GrossCrossings.Directional.ThreePlaneMeasurable.planeMeasurable,
+                ``GrossCrossings.Directional.ThreePrimitiveLaw.minima_eq,
+                ``GrossCrossings.Directional.ThreePrimitiveLaw.primitive_of_frame,
+                ``GrossCrossings.Directional.ThreePrimitiveLaw.sector_closed,
+                ``GrossCrossings.Directional.ThreePrimitiveLaw.frames_eq,
+                ``GrossCrossings.Directional.ThreePrimitiveLaw.ae_regular,
+                ``GrossCrossings.Directional.ThreePrimitiveLaw.reduced_mean,
+                ``GrossCrossings.Directional.ThreePrimitiveLaw.joint_law,
+                ``GrossCrossings.Directional.ThreePrimitiveLaw.samples,
+                ``GrossCrossings.Directional.ThreeRadialVolume.sector_measurable,
+                ``GrossCrossings.Directional.ThreeRadialVolume.profile_nonneg,
+                ``GrossCrossings.Directional.ThreeRadialVolume.profile_integrable,
+                ``GrossCrossings.Directional.ThreeRadialVolume.radial,
+                ``GrossCrossings.Directional.ThreeRadialVolume.section_ae,
+                ``GrossCrossings.Directional.ThreeRadialVolume.sector_volume,
+                ``GrossCrossings.Directional.ThreeRadialVolume.sector_real,
+                ``GrossCrossings.Directional.ThreeSectionVolume.measurableSet_slice,
+                ``GrossCrossings.Directional.ThreeSectionVolume.volume_slice,
+                ``GrossCrossings.Directional.ThreeStationary.stationary_of_lift,
+                ``GrossCrossings.Directional.ThreeStationary.perturb_measurable,
+                ``GrossCrossings.Directional.ThreeStationary.lift_of_conjugation,
+                ``GrossCrossings.Directional.ThreeStationary.stationary_of_conjugation,
+                ``GrossCrossings.Directional.ThreeStationary.lower,
+                ``GrossCrossings.Directional.ThreeStationary.two_tests,
+                ``GrossCrossings.Directional.ThreeStationary.comparison,
+                ``GrossCrossings.Directional.ThreeStationary.comparison_of_sobolev,
+                ``GrossCrossings.Directional.ThreeZetaIntensity.zetaTwo_eq,
+                ``GrossCrossings.Directional.ThreeZetaIntensity.zetaTwo_pos,
+                ``GrossCrossings.Directional.ThreeZetaIntensity.zetaThree_pos,
+                ``GrossCrossings.Directional.ThreeZetaIntensity.ofReal_zetaTwo,
+                ``GrossCrossings.Directional.ThreeZetaIntensity.ofReal_zetaThree,
+                ``GrossCrossings.Directional.ThreeZetaIntensity.primitiveIntensity_pos,
+                ``GrossCrossings.Directional.ThreeZetaIntensity.primitiveIntensity_ne_top,
+                ``GrossCrossings.Directional.ThreeZetaIntensity.primitiveIntensity_real,
+                ``GrossCrossings.Directional.ThreeZetaIntensity.primitiveIntensity_complex,
+                ``GrossCrossings.Directional.ThreeZetaIntensity.intensity,
+                ``GrossCrossings.Directional.ThreeZetaIntensity.sectorVolume] do
+    let deps ← collectAxioms decl
+    let unexpected := deps.filter fun n => !permitted.contains n
+    unless unexpected.isEmpty do
+      throwError "{decl} depends on unexpected axioms: {unexpected}"
+    logInfo m!"{decl}: {deps}"

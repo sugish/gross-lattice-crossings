@@ -56,13 +56,14 @@ lake env lean -DwarningAsError=true Audit.lean
 
 ### Entry points for the joint law
 
-For Theorem 1.1 start with [the joint-law module](../../lean/GrossCrossings/Directional/ThreeJointLaw.lean).
-Its sample spaces and measures can vary with the index. It takes weak
-convergence of the two successive lengths and a limiting ensemble as
-inputs. The conclusion includes the boundary $ab^2=1$, strict overcounting
-for every $ab^2>1$, and the diagonal limit $b^6/(2Z)$ for $0<b\le1$.
-The paper takes $Z=\zeta(3)$. No genericity of the finite samples is
-required.
+For Theorem 1.1 start with [ThreeEvaluatedLaw](../../lean/GrossCrossings/Directional/ThreeEvaluatedLaw.lean).
+Its theorem `samples` proves the equality region $ab^2\le1$ and strict
+overcounting for every $ab^2>1$. The theorem `unit_ball` gives the
+limit $1/(2\zeta(3))$, eventual positivity and the conditional limit
+$5/32$. The countable sample spaces can vary and may have ties.
+The inputs include weak convergence of the two lengths, a complete
+limiting probability measure of full support, unit covolume, an open
+basis projection and the primitive-frame mean at the classical intensity.
 
 * [Incidences](../../lean/GrossCrossings/Directional/ThreeIncidence.lean)
   count four signed reduced frames per qualifying plane off the exceptional
@@ -75,6 +76,17 @@ required.
   thresholds. [Realizing the minima](../../lean/GrossCrossings/Directional/ThreeFrameRealization.lean)
   starts with discreteness and one independent pair. Given the primitive
   frame mean it proves measurability and atomlessness of both marginals.
+* [The primitive-frame argument](../../lean/GrossCrossings/Directional/ThreePrimitiveLaw.lean)
+  uses regularity only for the counted frames. [Measurability](../../lean/GrossCrossings/Directional/ThreePlaneMeasurable.lean)
+  follows from the frame mean after completion. The more general
+  [joint-law module](../../lean/GrossCrossings/Directional/ThreeJointLaw.lean)
+  also allows an unspecified normalization.
+* [Sections](../../lean/GrossCrossings/Directional/ThreeSectionVolume.lean)
+  have volume $\pi r(b^2-r^2)$ for $0<r\le b$.
+  [Radial integration](../../lean/GrossCrossings/Directional/ThreeRadialVolume.lean)
+  gives $\pi^2(a^4b^2-2a^6/3)$. Multiplication by
+  [the intensity](../../lean/GrossCrossings/Directional/ThreeZetaIntensity.lean)
+  $1/(\zeta(2)\zeta(3))$ and division by four give the stated expression.
 
 Use the space of actual lattices for the open projection and the
 direction-dependent frame mean. A chosen representative of a shape
@@ -96,6 +108,14 @@ restricted to the unit region alone would not suffice.
 bounds the Sobolev norm from pointwise derivative bounds and supplies
 a smooth comparison under the stated invariance and support conditions.
 
+[Differentiating the kernel](../../lean/GrossCrossings/Directional/ThreeKernelDerivative.lean)
+uses convergence of kernel difference quotients in $L^1$.
+[Stationarity on the quotient](../../lean/GrossCrossings/Directional/ThreeStationary.lean)
+allows the averaged perturbation to preserve the distribution. The two
+tests are the lower approximation and the complement of the upper one.
+This avoids assuming that each individual perturbation acts by a
+measure-preserving map on the rotation quotient.
+
 ### What the Lean theorem for marked boxes says
 
 Start with [`lattice_discrepancy`](../../lean/GrossCrossings/Directional/ThreeBoxLattice.lean). For the application take $m=b^6/(2\zeta(3))$, $\eta=\eta_p$ and $\delta=(\eta/m)^{(d+1)/(3d+1)}$. Under the hypotheses below, for $\delta\le1/10$ and $(320+K)\delta\le1/2$, the theorem proves that the conditioning event has positive probability and that the error in Theorem 4.3 is at most $7(320+K)\delta$ for every box. Here $K$ is a common upper bound for the two error constants in the hypotheses.
@@ -105,9 +125,8 @@ Start with [`lattice_discrepancy`](../../lean/GrossCrossings/Directional/ThreeBo
 * The inputs include a measurable statistic on the lattice family, the reference law on the locus of unique lines, a small linear distortion carrying one lattice onto the other, the ball comparison, and the cutoff, invariance and error estimates. The smooth-test estimate is needed only for the indicated eroded events. No estimate for an arbitrary non-invariant test is required.
 
 The primitive-frame mean theorem and Pham's equidistribution theorem
-are external. The concrete Haar space and its projection, the Euclidean
-frame-volume reduction and zeta normalization, the quotient kernel's
-derivative estimates, and the specialization to actual Gross samples
+are external. The concrete Haar space and its projection, the construction
+and analytic estimates for the smoothing kernel, and the specialization to actual Gross samples
 still need paper arguments. The Lean results do not yet give an
 end-to-end proof of Theorems 1.1–1.3 or 4.3.
 
