@@ -95,9 +95,13 @@ of the rotation-invariant lengths that descends to shapes.
 
 ### The two conditional laws in Theorem 1.2
 
-Start with [ThreeShapeLaws.limits](../../lean/GrossCrossings/Directional/ThreeShapeLaws.lean).
+Start with [ThreeWeakLaws.limits](../../lean/GrossCrossings/Directional/ThreeWeakLaws.lean).
+It proves weak convergence of both conditional distributions to the
+[product of three uniform laws](../../lean/GrossCrossings/Directional/ThreeUniformCube.lean).
+The lemmas `marginal` and `independent` identify the three coordinates.
 Write $s,t$ for the first two lengths. The observed angle $U$ is zero
-when the two unoriented lines are ambiguous. For each fixed lower box
+when the **ordered pair of unoriented lines** is ambiguous. Exchanging
+two equal-length minimizing vectors counts as an ambiguity. For each fixed lower box
 $[0,X]\times[0,Y]\times[0,c]$ in the unit cube, Lean gives the following
 limits and eventual positivity of both denominators.
 
@@ -128,14 +132,26 @@ It allows arbitrary choices of representatives in each sample.
   allow replacement of the auxiliary continuous angle where the observed
   lines are unique. Agreement on an open set of full conditional mass
   is important here. Finite samples can charge $st^2=1$, as at $p=59$.
+* [ThreeShapeLaws.limits](../../lean/GrossCrossings/Directional/ThreeShapeLaws.lean)
+  gives the two lower-box formulas. To get weak convergence, first
+  [clip arbitrary lower orthants to the cube](../../lean/GrossCrossings/Directional/ThreeCubeOrthant.lean).
+  The mass outside the cube tends to zero. Subtracting
+  [finite unions of orthants](../../lean/GrossCrossings/Directional/ThreeOrthantUnion.lean)
+  yields every half-open box, a [convergence-determining family](../../lean/GrossCrossings/Directional/ThreePiLimit.lean).
 * [ThreeSampleRatio.transfer](../../lean/GrossCrossings/Directional/ThreeSampleRatio.lean)
   specializes either limit to counts for equally weighted finite samples.
   Repeated observations retain their multiplicities.
 
-The formal conclusion is convergence of the distribution functions on
-the cube. The paper interprets these as convergence in distribution.
-The arithmetic equidistribution input, the primitive mean and the
-identification of the concrete quotient spaces remain external.
+The weak-limit statement uses a countably generated filter, measurable
+singletons and eventually countably supported samples. Arbitrary weights
+are allowed. Under these assumptions the statistic is almost everywhere
+measurable on each such sample. Positive denominators make the
+[conditional law](../../lean/GrossCrossings/Directional/ThreeConditionalVector.lean)
+the actual pushforward eventually. [Changing the default measure](../../lean/GrossCrossings/Directional/ThreeGenuineLaw.lean)
+on empty events has no effect on either limit. The arithmetic
+equidistribution input, the primitive mean and the
+identification of the concrete quotient spaces remain external. This
+argument concerns fixed thresholds. The shrinking regime is separate.
 
 ### Height and derivatives
 

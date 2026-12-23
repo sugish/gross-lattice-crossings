@@ -328,3 +328,13 @@ import GrossCrossings.Directional.ThreeShapeRatio
 import GrossCrossings.Directional.ThreeTransferReplace
 import GrossCrossings.Directional.ThreeTripleBox
 import GrossCrossings.Directional.ThreeTwoLaws
+import GrossCrossings.Directional.ThreeConditionalVector
+import GrossCrossings.Directional.ThreeCubeOrthant
+import GrossCrossings.Directional.ThreeFiniteSupport
+import GrossCrossings.Directional.ThreeOrthantBox
+import GrossCrossings.Directional.ThreeOrthantUnion
+import GrossCrossings.Directional.ThreePiLimit
+import GrossCrossings.Directional.ThreeUniformCube
+import GrossCrossings.Directional.ThreeVectorCdf
+import GrossCrossings.Directional.ThreeWeakLaws
+import GrossCrossings.Directional.ThreeGenuineLaw

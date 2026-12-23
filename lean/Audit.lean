@@ -1775,3 +1775,53 @@ run_cmd
     unless unexpected.isEmpty do
       throwError "{decl} depends on unexpected axioms: {unexpected}"
     logInfo m!"{decl}: {deps}"
+
+-- Geometric and analytic steps for two short directions.
+run_cmd
+  let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``GrossCrossings.Directional.ThreeConditionalVector.preimage_box,
+                ``GrossCrossings.Directional.ThreeConditionalVector.law_eq_map,
+                ``GrossCrossings.Directional.ThreeConditionalVector.law_eq_dirac,
+                ``GrossCrossings.Directional.ThreeConditionalVector.real_Icc,
+                ``GrossCrossings.Directional.ThreeConditionalVector.real_box,
+                ``GrossCrossings.Directional.ThreeCubeOrthant.clip,
+                ``GrossCrossings.Directional.ThreeCubeOrthant.orthant,
+                ``GrossCrossings.Directional.ThreeFiniteSupport.of_countable,
+                ``GrossCrossings.Directional.ThreeFiniteSupport.aemeasurable,
+                ``GrossCrossings.Directional.ThreeFiniteSupport.aemeasurable_finite,
+                ``GrossCrossings.Directional.ThreeOrthantBox.mem_cut,
+                ``GrossCrossings.Directional.ThreeOrthantBox.union_subset,
+                ``GrossCrossings.Directional.ThreeOrthantBox.box_eq,
+                ``GrossCrossings.Directional.ThreeOrthantBox.measurable_union,
+                ``GrossCrossings.Directional.ThreeOrthantBox.measurable_box,
+                ``GrossCrossings.Directional.ThreeOrthantUnion.orthants,
+                ``GrossCrossings.Directional.ThreeOrthantUnion.unions,
+                ``GrossCrossings.Directional.ThreeOrthantUnion.boxes,
+                ``GrossCrossings.Directional.ThreePiLimit.weak,
+                ``GrossCrossings.Directional.ThreeUniformCube.law_eq_pi,
+                ``GrossCrossings.Directional.ThreeUniformCube.marginal,
+                ``GrossCrossings.Directional.ThreeUniformCube.independent,
+                ``GrossCrossings.Directional.ThreeUniformCube.cube,
+                ``GrossCrossings.Directional.ThreeVectorCdf.aemeasurable_empirical,
+                ``GrossCrossings.Directional.ThreeVectorCdf.cdf,
+                ``GrossCrossings.Directional.ThreeVectorCdf.empirical_cdf,
+                ``GrossCrossings.Directional.ThreeWeakLaws.cube_limit,
+                ``GrossCrossings.Directional.ThreeWeakLaws.weak,
+                ``GrossCrossings.Directional.ThreeWeakLaws.of_countable,
+                ``GrossCrossings.Directional.ThreeWeakLaws.limits] do
+    let deps ← collectAxioms decl
+    let unexpected := deps.filter fun n => !permitted.contains n
+    unless unexpected.isEmpty do
+      throwError "{decl} depends on unexpected axioms: {unexpected}"
+    logInfo m!"{decl}: {deps}"
+
+-- Geometric and analytic steps for two short directions.
+run_cmd
+  let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``GrossCrossings.Directional.ThreeGenuineLaw.actual_eventually,
+                ``GrossCrossings.Directional.ThreeGenuineLaw.arbitrary_default] do
+    let deps ← collectAxioms decl
+    let unexpected := deps.filter fun n => !permitted.contains n
+    unless unexpected.isEmpty do
+      throwError "{decl} depends on unexpected axioms: {unexpected}"
+    logInfo m!"{decl}: {deps}"
