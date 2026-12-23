@@ -574,3 +574,12 @@ import GrossCrossings.Directional.SignFiberShortFlips
 import GrossCrossings.Directional.SignFiberShortPacking
 import GrossCrossings.Directional.SignFiberShortProjection
 import GrossCrossings.Directional.SignFiberThreeWords
+import GrossCrossings.Directional.SignFiberCuspArea
+import GrossCrossings.Directional.ThreeFrameIntegral
+import GrossCrossings.Directional.ThreeGamma
+import GrossCrossings.Directional.ThreeMinimaTransfer
+import GrossCrossings.Directional.ThreeRates
+import GrossCrossings.Directional.ThreeReduced
+import GrossCrossings.Directional.ThreeSwitch
+import GrossCrossings.Directional.ThreeUniformBox
+import GrossCrossings.Directional.ThreeVanishing
