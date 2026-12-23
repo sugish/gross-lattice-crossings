@@ -1,0 +1,59 @@
+# Two short directions in Gross lattices
+
+[Read the eight-page paper](gross-minima.pdf) · [LaTeX source](gross-minima.tex) · [Calculation of the joint law](../directional/pairs/three-minima.md)
+
+How often do two independent vectors fit in the unit ball of a normalized Gross lattice? The limiting probability is $1/(2\zeta(3))$, about 41.6%. Conditional on this event, the shortest vector has length at most $1/2$ with limiting probability $5/32$. Its length is at most half the second length with limiting probability $1/16$.
+
+## Where Pham's theorems enter
+
+[Lam L. Pham's Theorem B(1)](https://arxiv.org/pdf/2611.18167v1#page=4) identifies the limiting law of the successive minima with the law for a Haar random lattice of covolume one. [Theorem A](https://arxiv.org/pdf/2611.18167v1#page=4) gives weak convergence of shapes and an estimate for smooth tests. In the table, $s,t$ denote the two successive **lengths** after division by $(2p)^{1/3}$, and $U$ measures the absolute projection of the second vector onto the first, in units of half the first length.
+
+| Read | What is evaluated here | Main step |
+|---|---|---|
+| [Theorem 1.1, p. 1](gross-minima.pdf#page=1) | The joint probability is $a^4(3b^2-2a^2)/(2\zeta(3))$ exactly for $0<a\le b$ with $ab^2\le1$. For $ab^2>1$ the expression strictly overcounts. | A lattice can contribute more than one qualifying primitive plane. A determinant bound and an open set of examples locate the change. |
+| [Theorem 1.2, p. 2](gross-minima.pdf#page=2) | Given $st^2\le1$, the limiting law of $((s/t)^2,(st^2)^2,U)$ is uniform on the unit cube. | The Jacobian cancels the density from the [classical primitive-frame mean value theorem](https://arxiv.org/pdf/2211.05454#page=7). |
+| [Proposition 3.2, p. 4](gross-minima.pdf#page=4) and [Theorem 1.3](gross-minima.pdf#page=2) | A height-tail estimate gives a relative error even when the probability tends to zero. | Smooth two bounded indicators with a height cutoff. Apply Pham's estimate to compactly supported functions. |
+| [Theorem 4.3, p. 6](gross-minima.pdf#page=6) | Under the stated shrinking condition on $b$, the law of $((s/t)^4,(t/b)^6,U)$ given $t\le b$ approaches uniform measure, with an error uniform in boxes. | In the angle coordinate a variable safety margin has finite integral. Bounds from the complement handle possible arithmetic ties. |
+
+The arithmetic sample is a geometric supersingular isomorphism class, chosen uniformly or with inverse-automorphism weights. Counting each maximal-order type once can give different weights. The shrinking range depends on Pham's Sobolev order and power saving. No numerical values for these exponents are assumed. This paper concerns intrinsic lengths and angles. It requires no independent torsion points.
+
+## Exact checks
+
+Run from the repository root with Python 3.10 or newer. Only the standard library is required.
+
+~~~sh
+python3 -B -O examples/crossings.py --check
+python3 -B -O paper/directional/pairs/check_gross_minima.py
+python3 -B -O paper/directional/pairs/check_three_minima.py
+~~~
+
+* The [order certificates](../../examples/README.md#certificates-for-the-orders) explain the input forms. The [first new check](../directional/pairs/check_gross_minima.py) uses the six forms at $p=59$ from [orders.json](../../examples/orders.json), bounding the integer search by a trace estimate. Rows 5 and 6 give $(d_1,d_2,U)=(15,16,4/15),(15,19,14/15)$ in Section 5. Row 1 has a tie between three second lines. Row 2 lies on $st^2=1$.
+* The [second check](../directional/pairs/check_three_minima.py) verifies 6 rectangles, 81 length boxes and 12 curved boxes by rational quadrature after cancelling the common zeta factor. It also counts planes and frames in four lattices, including exceptional equalities.
+
+These are finite identity and enumeration tests. They cannot establish convergence.
+
+## Formal verification
+
+The paper is **partially formalized**. Open a file to inspect each theorem's hypotheses. From the pinned [Lean package](../../lean) run
+
+~~~sh
+cd lean
+lake build
+lake env lean -DwarningAsError=true Audit.lean
+~~~
+
+[Audit.lean](../../lean/Audit.lean) checks the transitive dependencies of the listed declarations. It rejects any axiom outside `propext`, `Classical.choice` and `Quot.sound`.
+
+| Part of the argument | Lean modules | Scope |
+|---|---|---|
+| Short pairs | [Saturation](../../lean/GrossCrossings/Directional/ThreeSaturation.lean), [reduction](../../lean/GrossCrossings/Directional/ThreeReduced.lean), [uniqueness](../../lean/GrossCrossings/Directional/ThreePlaneUnique.lean) | Rounding to the saturated plane, the four signs under strict reduction, and plane uniqueness for actual Euclidean lattices below the determinant boundary. |
+| Frame count | [Multiplicity](../../lean/GrossCrossings/Directional/ThreePlaneCount.lean), [shear](../../lean/GrossCrossings/Directional/ThreeShear.lean) | Count versus probability given the mean and multiplicity inputs, angular and radial changes of variables, constants and density after the indicated coordinate decomposition. |
+| Length laws | [Rectangle integral](../../lean/GrossCrossings/Directional/ThreeFrameIntegral.lean), [curved region](../../lean/GrossCrossings/Directional/ThreeUniformBox.lean), [weak convergence](../../lean/GrossCrossings/Directional/ThreeMinimaTransfer.lean) | Integration of the reduced density and conditional probabilities under convergence and boundary hypotheses. |
+| Height and smoothing | [Height](../../lean/GrossCrossings/Directional/ThreeHeight.lean), [product area](../../lean/GrossCrossings/Directional/ThreeCuspProduct.lean), [comparison](../../lean/GrossCrossings/Directional/ThreeComparison.lean) | Operator norm bound from independent vectors, hyperbolic region area, and the cutoff comparison from the stated analytic inputs. |
+| Moving windows | [Shrinking](../../lean/GrossCrossings/Directional/ThreeShrinking.lean), [ratios](../../lean/GrossCrossings/Directional/ThreeMovingRatio.lean), [angle perturbation](../../lean/GrossCrossings/Directional/ThreeMarkPerturb.lean) | Optimized relative bound given a comparison estimate, length limits from rectangle estimates and strip inclusions, and perturbation of a specified pair. |
+
+The full primitive-frame and arithmetic equidistribution theorems are external. The passage from the geometric frame space to the integral, the null sets and open-set argument, the Sobolev kernel estimates on the quotient, and the complete box argument with the marked minimizing pair still require paper proofs. The module statements do not give an end-to-end Lean proof of Theorems 1.1–1.3 or 4.3.
+
+## Rebuild the manuscript
+
+From this directory run `tectonic gross-minima.tex` or use a standard LaTeX installation with two passes of `pdflatex`. The bibliography is included.

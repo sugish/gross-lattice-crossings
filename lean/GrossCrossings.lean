@@ -243,3 +243,17 @@ import GrossCrossings.Directional.CrossBin
 import GrossCrossings.Directional.CrossJacobi
 import GrossCrossings.Directional.CrossWidth
 import GrossCrossings.Directional.CrossClique
+import GrossCrossings.Directional.ThreeComparison
+import GrossCrossings.Directional.ThreeCuspProduct
+import GrossCrossings.Directional.ThreeFrameIntegral
+import GrossCrossings.Directional.ThreeHeight
+import GrossCrossings.Directional.ThreeMarkPerturb
+import GrossCrossings.Directional.ThreeMinimaTransfer
+import GrossCrossings.Directional.ThreeMovingRatio
+import GrossCrossings.Directional.ThreePlaneCount
+import GrossCrossings.Directional.ThreePlaneUnique
+import GrossCrossings.Directional.ThreeReduced
+import GrossCrossings.Directional.ThreeSaturation
+import GrossCrossings.Directional.ThreeShear
+import GrossCrossings.Directional.ThreeShrinking
+import GrossCrossings.Directional.ThreeUniformBox

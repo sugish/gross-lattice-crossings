@@ -1,0 +1,167 @@
+import Mathlib.Algebra.Module.ZLattice.Covolume
+import Mathlib.Tactic.FinCases
+import Mathlib.Analysis.InnerProductSpace.Orientation
+import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+
+/-!
+# Uniqueness of a short lattice plane
+
+For a full Euclidean lattice, the absolute determinant of three lattice
+vectors is an integral multiple of its covolume. This gives the deterministic
+part of the uniqueness argument for the two shortest directions. At the
+boundary we only deduce a necessary equality of lengths.
+-/
+
+namespace GrossCrossings.Directional.ThreePlaneUnique
+
+open Module MeasureTheory
+
+noncomputable section
+
+abbrev Space := EuclideanSpace ℝ (Fin 3)
+
+variable {L : Submodule ℤ Space} [DiscreteTopology L] [IsZLattice ℝ L]
+
+private def intBasis (L : Submodule ℤ Space) [DiscreteTopology L] [IsZLattice ℝ L] :
+    Basis (Fin 3) ℤ L :=
+  (Free.chooseBasis ℤ L).reindex (Fintype.equivOfCardEq
+    (by rw [← finrank_eq_card_chooseBasisIndex, ZLattice.rank ℝ, finrank_euclideanSpace]))
+
+private theorem integer_det (B : Basis (Fin 3) ℤ L) (w : Fin 3 → Space)
+    (hw : ∀ i, w i ∈ L) :
+    ∃ n : ℤ, (B.ofZLatticeBasis ℝ L).det w = (n : ℝ) := by
+  let w' : Fin 3 → L := fun i => ⟨w i, hw i⟩
+  refine ⟨B.det w', ?_⟩
+  rw [Basis.det_apply, Basis.det_apply, Int.cast_det]
+  congr 1
+  ext i j
+  rw [Matrix.map_apply, Basis.toMatrix_apply, Basis.toMatrix_apply]
+  exact B.ofZLatticeBasis_repr_apply ℝ L (w' j) i
+
+private theorem base_volume (e : OrthonormalBasis (Fin 3) ℝ Space) (B : Basis (Fin 3) ℤ L) :
+    |e.toBasis.det (B.ofZLatticeBasis ℝ L)| = ZLattice.covolume L := by
+  have hb : ⇑(B.ofZLatticeBasis ℝ L) = Subtype.val ∘ ⇑B :=
+    funext (B.ofZLatticeBasis_apply ℝ L)
+  rw [hb, ZLattice.covolume_eq_det_mul_measureReal L volume B e.toBasis,
+    measureReal_congr (ZSpan.fundamentalDomain_ae_parallelepiped e.toBasis volume)]
+  change _ = _ * (volume (parallelepiped e)).toReal
+  rw [e.volume_parallelepiped, ENNReal.toReal_one, mul_one]
+
+/-- The integer multiplier is obtained from the integral change of coordinates. -/
+theorem det_multiple (e : OrthonormalBasis (Fin 3) ℝ Space) (w : Fin 3 → Space)
+    (hw : ∀ i, w i ∈ L) :
+    ∃ n : ℤ, |e.toBasis.det w| = ZLattice.covolume L * |(n : ℝ)| := by
+  let B := intBasis L
+  obtain ⟨n, hn⟩ := integer_det B w hw
+  refine ⟨n, ?_⟩
+  rw [e.toBasis.det.eq_smul_basis_det (B.ofZLatticeBasis ℝ L)]
+  change |e.toBasis.det (B.ofZLatticeBasis ℝ L) * (B.ofZLatticeBasis ℝ L).det w| = _
+  rw [abs_mul, hn, base_volume]
+
+/-- Hadamard's inequality and the nonzero integer multiplier give the sharp bound. -/
+theorem covolume_le_prod (w : Fin 3 → Space) (hw : ∀ i, w i ∈ L)
+    (hi : LinearIndependent ℝ w) : ZLattice.covolume L ≤ ∏ i, ‖w i‖ := by
+  let e := EuclideanSpace.basisFun (Fin 3) ℝ
+  let B := basisOfLinearIndependentOfCardEqFinrank hi finrank_euclideanSpace.symm
+  have hB : ⇑B = w := coe_basisOfLinearIndependentOfCardEqFinrank hi _
+  have hne : e.toBasis.det w ≠ 0 := hB ▸ (e.toBasis.isUnit_det B).ne_zero
+  obtain ⟨n,hn⟩ := det_multiple e w hw
+  have hn0 : n ≠ 0 := by
+    rintro rfl
+    simp [hne] at hn
+  have hn1 : 1 ≤ |(n : ℝ)| := by exact_mod_cast Int.one_le_abs hn0
+  let _ : Fact (finrank ℝ Space = 3) := ⟨finrank_euclideanSpace.trans (Fintype.card_fin 3)⟩
+  have h := e.toBasis.orientation.abs_volumeForm_apply_le w
+  rw [e.toBasis.orientation.volumeForm_robust e rfl, hn] at h
+  exact (le_mul_of_one_le_right (ZLattice.covolume_pos L volume).le hn1).trans h
+
+variable {u v w u' v' : Space} {a b : ℝ}
+
+/-- Three vectors of respective lengths at most a, b, b are dependent
+when a b² is smaller than the covolume. The third vector is put first. -/
+theorem short_dependent (hu : u ∈ L) (hv : v ∈ L) (hw : w ∈ L)
+    (hua : ‖u‖ ≤ a) (hvb : ‖v‖ ≤ b) (hwb : ‖w‖ ≤ b)
+    (hsmall : a * b ^ 2 < ZLattice.covolume L) :
+    ¬ LinearIndependent ℝ (Fin.cons w ![u, v] : Fin 3 → Space) := by
+  intro hi
+  have hm : ∀ i : Fin 3, (Fin.cons w ![u, v] : Fin 3 → Space) i ∈ L := by
+    intro i
+    fin_cases i
+    · exact hw
+    · exact hu
+    · exact hv
+  have h := covolume_le_prod _ hm hi
+  have hb := (norm_nonneg _).trans hvb
+  have hprod : ZLattice.covolume L ≤ ‖w‖ * (‖u‖ * ‖v‖) := by
+    simpa [Fin.prod_univ_succ] using h
+  apply hsmall.not_ge
+  rw [sq, ← mul_assoc, mul_comm _ b]
+  exact hprod.trans (mul_le_mul hwb (mul_le_mul hua hvb (norm_nonneg _) ((norm_nonneg _).trans hua))
+    (mul_nonneg (norm_nonneg _) (norm_nonneg _)) hb)
+
+/-- The real plane determined by the two directions. -/
+def plane (u v : Space) : Submodule ℝ Space :=
+  Submodule.span ℝ (Set.range ![u, v])
+
+/-- Every short vector lies in the qualifying plane, including a vector of
+length exactly b. -/
+theorem short_mem (hu : u ∈ L) (hv : v ∈ L) (hw : w ∈ L)
+    (hi : LinearIndependent ℝ ![u, v])
+    (hua : ‖u‖ ≤ a) (hvb : ‖v‖ ≤ b) (hwb : ‖w‖ ≤ b)
+    (hsmall : a * b ^ 2 < ZLattice.covolume L) : w ∈ plane u v := by
+  by_contra h
+  exact short_dependent hu hv hw hua hvb hwb hsmall (hi.finCons h)
+
+/-- It suffices for the other plane to be generated by any two vectors in
+the b-ball. No a-bound is required for the second plane. -/
+theorem plane_eq (hu : u ∈ L) (hv : v ∈ L) (hu' : u' ∈ L) (hv' : v' ∈ L)
+    (hi : LinearIndependent ℝ ![u, v]) (hi' : LinearIndependent ℝ ![u', v'])
+    (hua : ‖u‖ ≤ a) (hvb : ‖v‖ ≤ b) (hu'b : ‖u'‖ ≤ b) (hv'b : ‖v'‖ ≤ b)
+    (hsmall : a * b ^ 2 < ZLattice.covolume L) : plane u v = plane u' v' := by
+  have hle : plane u' v' ≤ plane u v := by
+    apply Submodule.span_le.mpr
+    rintro _ ⟨j, rfl⟩
+    fin_cases j
+    · exact short_mem hu hv hu' hi hua hvb hu'b hsmall
+    · exact short_mem hu hv hv' hi hua hvb hv'b hsmall
+  exact (Submodule.eq_of_le_of_finrank_eq hle
+    ((finrank_span_eq_card hi').trans (finrank_span_eq_card hi).symm)).symm
+
+/-- The qualifying real planes, with neither bases nor signs counted. -/
+def planes (L : Submodule ℤ Space) (a b : ℝ) : Set (Submodule ℝ Space) :=
+  {W | ∃ u ∈ L, ∃ v ∈ L, LinearIndependent ℝ ![u, v] ∧ ‖u‖ ≤ a ∧ ‖v‖ ≤ b ∧ W = plane u v}
+
+/-- The strict region of Theorem 1, stated for the set of planes itself. -/
+theorem unique_plane (hvol : ZLattice.covolume L = 1) (hab : a ≤ b)
+    (hsmall : a * b ^ 2 < 1) : (planes L a b).Subsingleton := by
+  rintro _ ⟨u, hu, v, hv, hi, hua, hvb, rfl⟩ _ ⟨u', hu', v', hv', hi', hu'a, hv'b, rfl⟩
+  exact plane_eq hu hv hu' hv' hi hi' hua hvb (hu'a.trans hab) hv'b (hvol.symm ▸ hsmall)
+
+/-- Multiplicity in the closed region forces the first length to meet its
+cutoff. The probabilistic null-set claim requires a separate measure argument. -/
+theorem first_eq_of_distinct (hu : u ∈ L) (hv : v ∈ L) (hi : LinearIndependent ℝ ![u, v])
+    (hua : ‖u‖ ≤ a) (hvb : ‖v‖ ≤ b) (hab : a ≤ b)
+    (hclosed : a * b ^ 2 ≤ ZLattice.covolume L)
+    {W : Submodule ℝ Space} (hW : W ∈ planes L a b) (hne : plane u v ≠ W) : ‖u‖ = a := by
+  obtain ⟨u', hu', v', hv', hi', hu'a, hv'b, rfl⟩ := hW
+  have hv0 : v ≠ 0 := (linearIndependent_fin2.mp hi).1
+  have hb : 0 < b := (norm_pos_iff.mpr hv0).trans_le hvb
+  refine hua.eq_or_lt.resolve_right fun hlt => ?_
+  exact hne (plane_eq hu hv hu' hv' hi hi' le_rfl hvb (hu'a.trans hab) hv'b
+    ((mul_lt_mul_of_pos_right hlt (pow_pos hb 2)).trans_le hclosed))
+
+/-- Theorem 2 uses a separate cutoff for each plane. The plane with the
+larger second length must contain both generators of the other. -/
+theorem unique_variable (hu : u ∈ L) (hv : v ∈ L) (hu' : u' ∈ L) (hv' : v' ∈ L)
+    (hi : LinearIndependent ℝ ![u, v]) (hi' : LinearIndependent ℝ ![u', v'])
+    (hord : ‖u‖ ≤ ‖v‖) (hord' : ‖u'‖ ≤ ‖v'‖)
+    (hsmall : ‖u‖ * ‖v‖ ^ 2 < ZLattice.covolume L)
+    (hsmall' : ‖u'‖ * ‖v'‖ ^ 2 < ZLattice.covolume L) :
+    plane u v = plane u' v' := by
+  rcases le_total ‖v'‖ ‖v‖ with h | h
+  · exact plane_eq hu hv hu' hv' hi hi' le_rfl le_rfl (hord'.trans h) h hsmall
+  · exact (plane_eq hu' hv' hu hv hi' hi le_rfl le_rfl (hord.trans h) h hsmall').symm
+
+end
+
+end GrossCrossings.Directional.ThreePlaneUnique

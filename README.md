@@ -10,6 +10,8 @@ In characteristic 59 the curves with $j=48$ and $j=28$ have identical counts thr
 
 ## Research questions
 
+**How often do two independent short vectors fit in a Gross lattice?** After normalizing the lattice to covolume one, the limiting probability for the unit ball is $1/(2\zeta(3))$, about 41.6%. Starting from [Pham's equidistribution theorem](https://arxiv.org/abs/2611.18167), the paper evaluates the joint law of the first two lengths and gives a uniform estimate for the angle and relative lengths even in shrinking balls. [Two short directions in Gross lattices (PDF)](paper/gross-minima/gross-minima.pdf) · [Proof guide, exact checks and scope of the Lean proofs](paper/gross-minima/)
+
 | Question | Result in the manuscript | Reproduce | Version to cite |
 |---|---|---|---|
 | What is the worst first excess in a prescribed direction? | Both signs occur by $\lfloor(8p+121)/23\rfloor$. The optimal asymptotic upper coefficient is $8/23$. | [Two finite checks and the nine short-axis candidates](paper/directional/CHECKS.md) | [Directional draft, 16 December 2026](paper/directional/directional.pdf) |

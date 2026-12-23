@@ -1,0 +1,582 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.09in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,62,91}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Two short directions in Gross lattices},pdfauthor={Hiroki Sugishita}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\hty}{\operatorname{ht}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\z}{\zeta(3)}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\trd}{trd}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\title{\vspace{-2.1em}\bfseries Two short directions in Gross lattices}
+\author{Hiroki Sugishita\\[-1pt]{\small Independent Researcher, Japan}}
+\date{\small December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How often does a Gross lattice have two independent short vectors?
+Pham proved that the normalized successive minima converge in law to
+those of a Haar random lattice in dimension three. We evaluate the joint
+distribution of the first two lengths on the entire region where a
+primitive-plane count is exact. At thresholds $0<a\le b$ with
+$ab^2\le1$ the limiting probability is $a^4(3b^2-2a^2)/(2\z)$.
+Beyond this region the same expression is a strict upper bound.
+On a set of limiting probability $1/\z$, two functions of the lengths
+and a coordinate of the angle are independent uniform variables in the
+limit. We also obtain a relative estimate for shrinking thresholds by
+combining a height-tail calculation with Pham's effective theorem.
+The estimate is uniform in boxes for the two relative lengths and the
+angle coordinate, even under shrinking conditioning.
+\end{abstract}
+
+\section{The question and the arithmetic input}
+
+Normalize a Gross lattice to have covolume one. In the limit over
+prime characteristics, the chance that its unit ball contains two
+linearly independent vectors is
+\[
+                  \frac{1}{2\z}=0.41595\ldots .
+\]
+If this happens, the probability that the shortest length is at most
+$1/2$ tends to $5/32$. The probability that it is at most half the
+\emph{second} length tends to $1/16$. Both statements come from counting
+the planes spanned by the two short directions. The key question is
+when counting planes counts a lattice just once.
+
+Let $p\ge7$ be prime. Choose a geometric isomorphism class $[E]$ of
+supersingular elliptic curves over $\overline{\F}_p$, either uniformly
+or with probability proportional to $1/|\Aut(E)|$. Put
+\[
+ \mathcal O_E=\End(E),\qquad
+ \Lambda_E=\{2x-\trd(x):x\in\mathcal O_E\},\qquad
+ L_E=(2p)^{-1/3}\Lambda_E.
+\]
+We take reduced norm as \emph{squared} length. The Gram determinant of
+$\Lambda_E$ is $4p^2$ \cite[Proposition 2.1]{Pham}. Thus $L_E$ has
+covolume one. This experiment retains the multiplicities of the map
+$[E]\mapsto L_E$. Uniform sampling of maximal-order types would be
+a different experiment.
+
+Write $\nu_p$ for either resulting probability on shapes and $\mu$ for
+the shape distribution of a Haar random unimodular lattice in $\R^3$.
+Use the notation $s=\lambda_1(L)$, $t=\lambda_2(L)$ and $w=\lambda_3(L)$.
+Here $\lambda_i$ is the least radius of a closed ball about zero
+containing $i$ independent lattice vectors.
+
+\begin{theorem}[Joint lower tail]\label{thm:main}
+For every fixed $0<a\le b$,
+\begin{equation}\label{eq:J}
+ \lim_{p\to\infty}\nu_p\{s\le a,\ t\le b\}
+   = \mu\{s\le a,\ t\le b\}
+   \le J(a,b):=\frac{a^4(3b^2-2a^2)}{2\z}.
+\end{equation}
+Equality in the inequality holds if and only if $ab^2\le1$.
+In particular the limit for $t\le b$ is $b^6/(2\z)$ for $0<b\le1$.
+\end{theorem}
+
+For a shortest vector $v$ and a shortest vector $z$ independent of $v$,
+put
+\[
+                  U=\frac{2|\langle v,z\rangle|}{s^2}.
+\]
+Comparison with $z\pm v$ gives $0\le U\le1$. If the pair of unoriented
+lines is ambiguous we set $U=0$. This convention specifies a statistic
+even on an arithmetic sample with ties.
+
+\begin{theorem}[Two conditional laws]\label{thm:box}
+Let $\mathcal D=\{st^2\le1\}$. Then $\nu_p(\mathcal D)\to1/\z$.
+Conditional on $\mathcal D$, the vector
+\begin{equation}\label{eq:uniform}
+                 \big((s/t)^2,\ (st^2)^2,\ U\big)
+\end{equation}
+converges in distribution to three independent uniform variables on
+$[0,1]$. Conditional instead on $t\le b$ for fixed $0<b\le1$, the same
+conclusion holds for $((s/t)^4,(t/b)^6,U)$. For $\mu$ both conditional
+laws and the mass of $\mathcal D$ are exact.
+\end{theorem}
+
+\begin{theorem}[Shrinking thresholds]\label{thm:rare}
+Let $d\ge1$ and $\kappa>0$ be the constants in Pham's Theorem A,
+in the normalization of \eqref{eq:pham} below. Put
+$\eta_p=p^{-2\kappa/(d+1)}\log(2p)$.
+For $0<a\le b$, $ab^2\le1$, uniformly as $\eta_p/J(a,b)\to0$,
+\begin{equation}\label{eq:relative}
+ \nu_p\{s\le a,\ t\le b\}=J(a,b)
+  \left(1+O\left((\eta_p/J(a,b))^{(d+1)/(3d+1)}\right)\right).
+\end{equation}
+In particular this applies to $a=p^{-\alpha}$, $b=p^{-\beta}$ when
+$\alpha\ge\beta\ge0$ and $2\alpha+\beta<\kappa/(d+1)$.
+\end{theorem}
+
+Theorem~\ref{thm:marked} below gives the same rate, with $J(b,b)$
+in place of $J(a,b)$, for the conditional box probabilities of the
+second triple in Theorem~\ref{thm:box}. A small deformation can change
+the angle coordinate substantially when $s/t$ is small. Its cost is
+integrable in the first uniform coordinate.
+
+\paragraph{Relation to earlier work.}
+Pham's Theorem B(1) \cite{Pham} gives the first equality in
+\eqref{eq:J} once the boundary has measure zero. His Theorem A gives
+weak convergence of the shapes, which retains the angle information,
+and a power saving for smooth compactly supported tests. Our tasks
+are to evaluate the limiting measure, locate exactly where multiplicity
+changes the answer, and control the error relative to a probability
+that can tend to zero. We use the exponents of Theorem A throughout.
+No numerical values of these exponents are required.
+
+For Haar lattices, Kim and Skenderi \cite[Proposition 3.1]{KS}
+and Xing \cite[Theorem 2.13]{Xing} give the order $b^6$ for the small
+second minimum in dimension three. Forrester \cite[\S4.4]{Forrester}
+studies the three-dimensional lengths and angles numerically.
+The mean value formula used here is classical
+\cite{MR,SS}. The distinction between this mean and a probability
+will also give a sharp boundary for the two-variable formula.
+
+\section{Counting planes}
+
+A lattice plane $W$ is a real plane spanned by lattice vectors.
+Its lattice $D=L\cap W$ is saturated. An ordered primitive frame is
+a basis $(v,z)$ of such a $D$. Equivalently it extends to a basis
+of $L$, since $L/D$ is torsion-free. Primitivity of the two vectors
+separately does not suffice.
+
+\begin{lemma}\label{lem:red}
+In a lattice plane a shortest vector and a shortest independent
+companion form a basis. A basis $(v,z)$ realizes these minima if and
+only if, writing $r=|v|$, $q=|z|$, $\tau=\langle v,z\rangle/r^2$, one has
+\[
+                   r\le q,\qquad |\tau|\le1/2 .
+\]
+If both inequalities are strict there are exactly four such ordered
+bases, obtained by changing the two signs independently.
+\end{lemma}
+\begin{proof}
+For a minimizing pair, comparison with $z\pm v$ gives the angular
+inequality. If its integer span had index greater than one, a nonzero
+coset would have a representative $c v+e z$ with
+$|c|,|e|\le1/2$, by rounding. For $e=0$ this contradicts minimality of
+$r$. Otherwise it is independent of $v$ and has length strictly below
+$q$ by the triangle inequality and independence.
+
+Conversely, decompose $z=\tau v+z_\perp$. For $h,l\in\Z$ with $|l|=1$,
+the length of $hv+lz$ is minimized at $h=0$, uniquely if $|\tau|<1/2$.
+For $|l|\ge2$ its squared perpendicular length is at least
+$4(q^2-r^2/4)\ge3q^2$. The multiples of $v$ give the first minimum.
+Under the strict inequalities only the stated signs remain.
+\end{proof}
+
+The primitive-frame mean value theorem of Macbeath and Rogers
+\cite[Theorem 1 and (13)]{MR}, in the form
+\cite[Theorem 2.5, (2.7)]{SS}, gives for nonnegative Borel $f$
+\begin{equation}\label{eq:frames}
+ \Ex\sum_{(v,z)\ {\rm primitive\ frame}}f(v,z)=
+ \frac{1}{\z\,\zeta(2)}\int_{\R^3\times\R^3}f(v,z)\dd v\dd z .
+\end{equation}
+Here the expectation is on the full space of lattices. We project to
+shapes for rotation-invariant sums. Counts are Borel by enumerating
+integer vectors in a local choice of basis. By \eqref{eq:frames}
+almost surely no primitive frame satisfies $r=q$, $2|\langle v,z\rangle|=r^2$,
+$rq^2=1$, or a specified positive value for either length. Each is
+a proper polynomial level set after squaring where necessary.
+
+\begin{proposition}[Plane intensity]\label{prop:planes}
+Write $r_W,q_W$ for the two plane minima and $U_W=2|\tau|$ for a
+minimizing basis, with the same tie convention as before. For every
+nonnegative Borel function $f$,
+\begin{equation}\label{eq:intensity}
+ \Ex_\mu\sum_W f(r_W,q_W,U_W)=
+ \frac{12}{\z}\int_{0<r\le q}\int_0^1 f(r,q,u)\,r^3q\dd u\dd r\dd q .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Restrict \eqref{eq:frames} to the reduced pairs of Lemma~\ref{lem:red}
+and divide by four. Integrating the direction of $v$ gives
+$4\pi r^2\dd r$. The component of $z$ along $v$ is $r\tau$, and the
+perpendicular radius $\rho$ satisfies $\rho^2=q^2-r^2\tau^2$.
+Consequently $\dd z$ after the angular integration is
+$r\dd\tau\,2\pi q\dd q$. All $-1/2\le\tau\le1/2$ occur for $q\ge r$.
+Under $u=2|\tau|$ this interval carries Lebesgue measure to Lebesgue
+measure on $[0,1]$. The coefficient is $8\pi^2/(4\z\,\zeta(2))=12/\z$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $N$ count planes with $r_W\le a$, $q_W\le b$.
+The event $N\ge1$ equals $\{s\le a,t\le b\}$ by taking the plane of a
+minimizing pair and conversely using inclusion in $L$. Its boundary
+is null, by continuity of the minima and the frame argument above.
+Thus Pham's Theorem B(1) applies. Equation~\eqref{eq:intensity} gives
+\[
+ \pr_\mu(N\ge1)\le\Ex_\mu N=
+ \frac{12}{\z}\int_0^a r^3\int_r^b q\dd q\dd r=J(a,b).
+\]
+If two planes qualify, one minimizing pair and a vector of the second
+pair outside the first plane have determinant of absolute value at
+least one, since $L$ has covolume one. Hadamard's inequality bounds
+it by $ab^2$. For $ab^2<1$ this is impossible. For $ab^2=1$ take
+thresholds increasing from below and use continuity of $J$.
+
+Suppose $ab^2>1$. Then $b>1$, and we can take
+$\max(1,a^{-1/2})<h<b$. In $\operatorname{diag}(h^{-2},h,h)\Z^3$
+the first vector and either of the other two qualify, with strict
+length inequalities. Both planes still qualify in an open neighborhood
+of this basis. Its image has positive Haar measure. Hence $\pr_\mu(N\ge2)>0$,
+which makes the upper bound strict.
+\end{proof}
+
+\section{Length coordinates and the cusp}
+
+\begin{proof}[Proof of Theorem~\ref{thm:box}]
+If a plane has $rq^2<1$, every lattice vector of length at most $q$
+lies in it, by the determinant bound. Thus it supplies the ambient
+minima and is the unique plane with this property. The equality
+boundary has measure zero. Conversely, taking a minimizing pair in $L$
+produces the plane whenever $st^2<1$.
+
+In \eqref{eq:intensity} make the substitution
+\begin{equation}\label{eq:change}
+          X=(r/q)^2,\qquad Y=(rq^2)^2,\qquad
+          \dd X\dd Y=12r^3q\dd r\dd q .
+\end{equation}
+It maps $0<r\le q$ bijectively to $0<X\le1$, $Y>0$.
+On the unit square in these coordinates the plane intensity is the
+actual joint law, with density $1/\z$ relative to $\dd X\dd Y\dd u$.
+This proves the first assertion. For the second, put $A=r/q$ and
+$B=q/b$. On $q\le b\le1$ the same density in the new coordinates is
+$12b^6 A^3 B^5/\z$ on the unit cube. Dividing by $b^6/(2\z)$
+and taking the fourth and sixth powers gives the result.
+
+For the arithmetic assertion we use weak convergence on the space
+of shapes \cite[Theorem A]{Pham}. At a lattice with unique minimizing
+lines, a bounded ball involves only finitely many candidate vectors
+throughout a sufficiently small basis neighborhood, since the inverse
+basis matrices are locally bounded. Thus $U$ is continuous there.
+On the interiors of the two conditioning events the exceptional
+lattices have Haar measure zero by Lemma~\ref{lem:red} and
+\eqref{eq:frames}. The same holds for the conditioning boundaries
+and the boundaries of boxes by the densities just calculated.
+Weak convergence gives the numerator and denominator of every
+conditional box probability. The limiting denominators are positive.
+\end{proof}
+
+\begin{corollary}\label{cor:laplace}
+Conditional on $\mathcal D$, the limiting density of $6\log t$ is
+$\tfrac12 e^{-|x|}$ on $\R$. In particular half the conditional mass
+has $t>1$.
+\end{corollary}
+\begin{proof}
+On $\mathcal D$, $6\log t=\log Y-\log X$. The two negative logarithms
+in the limiting law are independent exponentials of mean one.
+Their difference has the stated density by convolution.
+\end{proof}
+
+For the effective estimate we need the mass of lattices for which
+$D(L)=(s^2t)^{-1}$ is large. Formula~\eqref{eq:change} also describes
+this part of the cusp, including its leading constant.
+
+\begin{proposition}\label{prop:cusp}
+Let $C=(6/\pi)^2$. For $H\ge1$,
+\begin{equation}\label{eq:cusp}
+ 0\le\mu\{D>H\}-\frac{1+2\log H}{\z H^2}
+       \le\frac{\log C}{\z H^2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+By Minkowski's second theorem $st^2\le stw\le6/\pi$.
+Every lattice contributes a plane realizing $s,t$, so in the
+coordinates of \eqref{eq:change} its law is dominated by the plane
+intensity on $(0,1]\times(0,C]$, with equality on the unit square.
+Now $D^{-2}=XY$. For $0<h\le1$ and $c\ge1$ the area cut out by
+$XY<h$ in $(0,1]\times(0,c]$ is
+\[
+ \int_0^1\min(c,h/X)\dd X=h\big(1+\log(c/h)\big).
+\]
+Take $h=H^{-2}$ and use $c=1$ and $c=C$.
+\end{proof}
+
+\section{Moving thresholds}
+
+Write $G=\SL_3(\R)$, $\Gamma=\SL_3(\Z)$, $K=\SO_3(\R)$,
+$\mathcal Y=\Gamma\backslash G$ and $\mathcal X=\mathcal Y/K$.
+A point $y=\Gamma g$ corresponds to $g^{-1}\Z^3$.
+We also write $\mu$ for Haar probability on $\mathcal Y$.
+For $f$ on $\mathcal X$ let $\widehat f$ denote its lift.
+By \cite[Theorem A, (1.6)--(1.8)]{Pham}, if this lift is smooth
+and compactly supported, then
+\begin{equation}\label{eq:pham}
+ |\nu_p(f)-\mu(f)|\ll p^{-\kappa}N_d(f),\qquad
+ N_d(f)^2=\sum_{\deg P\le d}
+       \|\hty^{\,d}P\widehat f\|_{L^2(\mu)}^2 .
+\end{equation}
+Here $P$ runs over monomials in a fixed basis of right-action derivatives,
+and with the standard integral structure we have
+\[
+ \hty(y)=\sup_{0\ne Z\in\mathfrak{sl}_3(\Z)}
+                      \|g^{-1}Zg\|^{-1}.
+\]
+The fixed Lie algebra norm is equivalent to the operator norm.
+
+\begin{lemma}\label{lem:height}
+We have $\hty\ll D$. For $H\ge2$, the set $\{D\le H\}$ is compact and
+\[
+ \left(\int_{D\le 2H}\hty^{\,2d}\dd\mu\right)^{1/2}
+             \ll H^{d-1}\log(2H).
+\]
+\end{lemma}
+\begin{proof}
+A nonzero $g^{-1}Zg$ carries $L$ into $L$ and is nonzero on at least
+one of three independent lattice vectors of length at most $w$.
+Its operator norm is at least $s/w$. Thus $\hty\ll w/s\ll D$.
+Since $t\ll s^{-1/2}$ we have $D\gg s^{-3/2}$, so compactness follows
+from Mahler's criterion and continuity. On $2^j<D\le2^{j+1}$
+the integral is $O((j+1)2^{(2d-2)j})$ by Proposition~\ref{prop:cusp}.
+Sum over $0\le j\le\log_2(2H)$ and include $D\le1$. Taking square roots
+gives the bound, including $d=1$.
+\end{proof}
+
+\begin{lemma}[Comparison]\label{lem:comp}
+Write $F$ for the indicator of $\{s\le a,t\le b\}$ and $F_\pm$
+for the same indicator with both thresholds multiplied by
+$e^{\pm\delta}$, $0<\delta\le1/10$. For $H\ge2$,
+\begin{align}
+ \mu(F_-)-\mathcal E&\le\nu_p(F)\le\mu(F_+)+\mathcal E,\label{eq:compare}\\
+ \mathcal E&\ll \log(2H)\left(H^{-2}
+                 +p^{-\kappa}\delta^{-d} H^{d-1}\right).\nonumber
+\end{align}
+\end{lemma}
+\begin{proof}
+Take a nonnegative smooth kernel $\phi_\delta$ of integral one on $G$,
+invariant under conjugation by $K$, supported where
+$\|h\|_{\rm op},\|h^{-1}\|_{\rm op}\le e^\delta$.
+Use a smooth radial bump in a sufficiently small $\operatorname{Ad}(K)$-invariant
+Lie algebra ball, scaled by $\delta$, transported by the exponential
+map and normalized for Haar measure. For a bounded right $K$-invariant
+Borel function $V$ set
+\[
+               S_\delta V(y)=\int_G\phi_\delta(h)V(yh)\dd h .
+\]
+The convolution is smooth and right $K$-invariant. Substituting
+$h'=\exp(vZ)h$ in $S_\delta V(y\exp(vZ))$ moves derivatives onto
+the kernel. In exponential coordinates the $L^1$ norms of its
+order-$j$ derivatives are $O_j(\delta^{-j})$ by scaling.
+
+For $h$ in the support, $h^{-1}$ changes each minimum by a factor in
+$[e^{-\delta},e^\delta]$. Thus $F_-(yh)\le F(y)\le F_+(yh)$.
+Set $\chi=\ind_{\{D\le H\}}$. The pointwise bounds
+\begin{equation}\label{eq:sandwich}
+          S_\delta(\chi F_-)\le F\le
+                        1-S_\delta\big(\chi(1-F_+)\big)
+\end{equation}
+allow us to apply \eqref{eq:pham} only to compactly supported
+functions. Indeed both convolutions vanish outside $D\le e^{3\delta}H
+\le2H$. Their Sobolev norms are $O(\delta^{-d}H^{d-1}\log(2H))$
+by Lemma~\ref{lem:height}. Integrate the constant exactly.
+Haar invariance removes $S_\delta$ from the Haar integrals.
+The discarded mass on either side is at most $\mu\{D>H\}$.
+Proposition~\ref{prop:cusp} now gives \eqref{eq:compare}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rare}]
+Put $J=J(a,b)$ and take
+\[
+       \delta=(\eta_p/J)^{(d+1)/(3d+1)},\qquad
+       H=(p^\kappa\delta^d)^{1/(d+1)}.
+\]
+Then $\delta\to0$ and $H\to\infty$, the latter since
+$J\le1$ and $p^\kappa\delta^d\ge p^{\kappa(d+1)/(3d+1)}$
+for large $p$. In Lemma~\ref{lem:comp} the error is
+$\ll \eta_p\delta^{-2d/(d+1)}=J\delta$.
+By Theorem~\ref{thm:main}, $\mu(F_-)=e^{-6\delta}J$ and
+$\mu(F_+)\le e^{6\delta}J$. This upper estimate remains valid when
+the enlarged rectangle crosses $ab^2=1$. The sandwich proves
+\eqref{eq:relative}. Finally $J\asymp a^4b^2$ for $a\le b$,
+giving the claimed range of powers.
+\end{proof}
+
+\begin{theorem}[A uniform estimate for the angle and lengths]\label{thm:marked}
+Let $0<b\le1$ depend on $p$, with $\eta_p=o(b^6)$. Then
+$\nu_p\{t\le b\}\sim b^6/(2\z)$. Uniformly over axis-parallel boxes
+$B$ in the unit cube, with any choice of included faces,
+\begin{equation}\label{eq:discrepancy}
+ \left|\nu_p\left\{\left((s/t)^4,(t/b)^6,U\right)\in B
+                \,\middle|\,t\le b\right\}-\vol B\right|
+       \ll \left(\frac{\eta_p}{b^6}\right)^{(d+1)/(3d+1)} .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $m_b=b^6/(2\z)$, $\delta=(\eta_p/m_b)^{(d+1)/(3d+1)}$
+and take $H$ as in the proof of Theorem~\ref{thm:rare}. Thus
+$\mathcal E\ll m_b\delta$ in \eqref{eq:compare} and
+$\nu_p\{t\le b\}=m_b(1+O(\delta))$.
+For the lower bound in that comparison, all we need of the indicators
+$F_-$ and $F$ is the implication $F_-(yh)\le F(y)$ for every $h$ in
+the support of the kernel. This follows from the first inequality
+in \eqref{eq:sandwich} and the same cutoff estimate.
+
+Use the coordinates
+\[
+                  R=(s/t)^4,\qquad Q=(t/b)^6,\qquad U.
+\]
+Let $F$ indicate $t\le b$ and membership in $B$.
+For $F_-$ use the same event, requiring unique minimizing lines and
+additionally that $R,Q$ be farther than $40\delta$ from both endpoints
+of their respective intervals, and $U$ farther than $40\delta/\sqrt R$
+from both its endpoints. Under Haar measure conditional on $t\le b$
+these coordinates are uniform by Theorem~\ref{thm:box}. Thus
+\begin{equation}\label{eq:loss}
+ \mu(F_-)\ge m_b\left(\vol B-160\delta
+                 -80\delta\int_0^1 R^{-1/2}\dd R\right)
+            =m_b(\vol B-320\delta).
+\end{equation}
+
+To verify the implication, start at $yh$ with $F_-=1$ and transport
+its pair $v,z$ back to $y$ by $A=h$. Use primes for the quantities
+computed on the transported pair, before checking minimality.
+Then $|R'-R|\le e^{8\delta}-1<20\delta$ and
+$|Q'-Q|\le e^{6\delta}-1<20\delta$. Put $\epsilon=3\delta$.
+For all $x$, $\big||Ax|^2-|x|^2\big|\le\epsilon|x|^2$.
+Applying this at $v+z$ and $v-z$ and polarizing gives
+\[
+ 2|\langle Av,Az\rangle-\langle v,z\rangle|
+             \le\epsilon(s^2+t^2).
+\]
+As $U\le1$ and $|Av|^2\ge(1-\epsilon)s^2$,
+\[
+ |U'-U|\le\frac{\epsilon}{1-\epsilon}
+                  \big(2+(t/s)^2\big)
+          \le\frac{18\delta}{\sqrt R}.
+\]
+In particular $R',Q',U'$ belong to the interior of $B$ and are all
+strictly below one. The transported basis is still primitive. As
+$R',U'<1$, it is strictly reduced and its lines are the unique minimizing
+lines in that plane. Its longer length is less than $b\le1$ by $Q'<1$.
+The determinant argument excludes any outside vector of at most this
+length. This proves $F(y)=1$.
+
+Now \eqref{eq:loss} and the lower comparison give
+$\nu_p(F)\ge m_b(\vol B-O(\delta))$. For the reverse inequality, the
+complement of the closed box contains a family of at most six disjoint open boxes
+whose volumes sum to $1-\vol B$. Take the first coordinate outside
+its interval, with the earlier ones in their interiors, and choose
+the lower or upper side. Apply the lower estimate to each and subtract
+from $\nu_p\{t\le b\}$. This argument needs no hypothesis on masses
+of faces under $\nu_p$. Division by $\nu_p\{t\le b\}$ proves
+\eqref{eq:discrepancy}.
+\end{proof}
+
+For example, if $b=p^{-\beta}$ with $0<3\beta<\kappa/(d+1)$, the
+conditioning event becomes rare, yet the three variables still tend
+jointly to independent uniform variables. The power range is a
+sufficient condition for the estimate.
+
+\section{A finite illustration}
+
+Consider the following two positive ternary forms, written by their
+Hessian matrices.
+\[
+ M_1=\begin{pmatrix}2&1&0\\1&8&1\\0&1&8\end{pmatrix},
+ \qquad M_2=\begin{pmatrix}2&1&0\\1&8&4\\0&4&10\end{pmatrix}.
+\]
+Both determinants are $118$. The even Clifford orders of
+$x^{\mathsf T}M_i x/2$ have reduced discriminant $59$
+\cite[Chapter 22]{Voight}. The algebras are definite and the finite
+discriminant divides $59$, so ramification parity forces it to be
+$59$. Both orders are maximal. In the cyclic bivector basis, applying
+$x\mapsto2x-\trd(x)$ to the three products gives the Gross Gram
+matrix $\operatorname{adj}(M_i)$, by the two-by-two Gram determinant
+formula and polarization.
+
+With $e_i$ denoting coordinate vectors, the minimizing lines are
+represented by the following pairs. The $d_i$ are squared lengths
+\emph{before} rescaling.
+\begin{center}
+\begin{tabular}{@{}cccrrrc@{}}
+\toprule
+Form & $v$ & $z$ & $d_1$ & $d_2$ & $|\langle v,z\rangle|$ & $U$\\
+\midrule
+$M_1$ & $e_3$ & $e_2$ & 15 & 16 & 2 & $4/15$\\
+$M_2$ & $e_3$ & $e_2+e_3$ & 15 & 19 & 7 & $14/15$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed $\operatorname{adj}(M_i)\ge(118/\operatorname{tr} M_i)I$.
+For squared length at most $16$ or $19$, respectively, it suffices
+to check integer triples with squared Euclidean norm at most $2$
+or $3$, respectively. Direct substitution gives just the two pairs
+of opposite vectors in each case. Since $s^6=d_1^3/118^2$ and
+$t^6=d_2^3/118^2$, both lattices satisfy $t\le1$, but only the first
+satisfies $s\le4/5,\ t\le5/6$. This distinguishes the two events
+without estimating a limiting probability from a short list of orders.
+
+\paragraph{Reproducibility and authorship.}
+The \href{https://github.com/sugish/gross-lattice-crossings}{project repository}
+contains the \href{https://github.com/sugish/gross-lattice-crossings/tree/main/paper/gross-minima}{source and verification guide},
+exact finite checks and partial Lean proofs. The primitive-frame
+formula and Pham's equidistribution theorem are mathematical inputs.
+The proof above is a paper proof. The author chose the research
+direction and considered the proof strategies. OpenAI Codex assisted
+with mathematical arguments, computational checks, Lean formalization
+and drafting.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Forrester}
+P.~J. Forrester,
+Volumes for $\mathrm{SL}_N(\R)$, the Selberg integral and random lattices,
+\emph{Found. Comput. Math.} \textbf{19} (2019), 55--82.
+\href{https://arxiv.org/abs/1604.07462}{arXiv:1604.07462}.
+
+\bibitem{KS}
+S.~Kim and M.~Skenderi,
+Higher-rank pointwise discrepancy bounds and logarithm laws for generic lattices,
+\emph{Acta Arith.} \textbf{205} (2022), 227--249.
+\href{https://arxiv.org/abs/2107.12510}{arXiv:2107.12510}.
+
+\bibitem{MR}
+A.~M. Macbeath and C.~A. Rogers,
+Siegel's mean value theorem in the geometry of numbers,
+\emph{Proc. Cambridge Philos. Soc.} \textbf{54} (1958), 139--151.
+
+\bibitem{Pham}
+L.~L. Pham,
+Equidistribution of Gross lattices of supersingular elliptic curves,
+\href{https://arxiv.org/abs/2611.18167v1}{arXiv:2611.18167v1} (2026).
+
+\bibitem{SS}
+A.~Str\"ombergsson and A.~S\"odergren,
+On a mean value formula for multiple sums over a lattice and its dual,
+\href{https://arxiv.org/abs/2211.05454}{arXiv:2211.05454} (2022).
+
+\bibitem{Voight}
+J.~Voight, \emph{Quaternion Algebras}, Graduate Texts in Mathematics
+\textbf{288}, Springer, 2021.
+\href{https://doi.org/10.1007/978-3-030-56694-4_22}{Chapter 22}.
+
+\bibitem{Xing}
+H.~Xing,
+Some measure-theoretical and dynamical properties of successive minima
+on the space of unimodular lattices,
+\href{https://arxiv.org/abs/2212.14373}{arXiv:2212.14373} (2022).
+\end{thebibliography}
+\end{document}
