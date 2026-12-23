@@ -2,6 +2,8 @@
 
 Start with [the two statistics](poisson-window-shape.md) and [the selected-prime theorem](poisson-progression-fiber.md). The results concern planes with their prescribed marks, sampled under the rules in [the arithmetic model](poisson-planes.md). A uniformly chosen pair of maximal orders has a different law.
 
+For the unweighted count, see [the dyadic jump and its verification](dyadic-verification.md). The [uniform disk bridge](../../../lean/GrossCrossings/Directional/SignFiberDiskUniform.lean) extends the mixture argument below.
+
 ## One experiment, two measurements
 
 Fix one sign among $m$ inputs, so the Lean sample type is `Sample Ω (m-1)`. Write $M=2^{m-1}$, $u=(\pi M)^{-1/2}$, $z=s/u$ for shortest length $s$, and $Y$ for the number of signed labels in the disk. Give the sample weight $(Y)_r$, the number of ordered tuples of distinct hits. Denote its total mass by $H$ and the mass through $z\le a$ by $B(a)$.
