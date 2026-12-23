@@ -54,6 +54,7 @@ limiting probability. They are **81** (4.4620%) and **49/9** (5.3415%).
 · [The critical factorial moment and the shape of a cluster](paper/directional/pairs/poisson-fiber-law.md)
 · [Two transitions in the shortest length, with Lean proofs and their assumptions](paper/directional/pairs/poisson-window-shape.md)
 · [Selected primes and the spacing of the two transitions](paper/directional/pairs/poisson-progression-fiber.md)
+· [Why one more hit changes the probability at powers of two](paper/directional/pairs/dyadic-verification.md)
 · [What Lean proves and what the arithmetic transfer still needs](paper/directional/pairs/window-verification.md)
 · [Eight prime factors in prescribed classes and the remaining prime-value problem](paper/directional/pairs/prime-values-status-v09.md)
 
