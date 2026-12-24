@@ -2,6 +2,11 @@
 
 [Read the eight-page paper](gross-minima.pdf) · [LaTeX source](gross-minima.tex) · [Calculation of the joint law](../directional/pairs/three-minima.md)
 
+**Beyond radius one.** The [six follow-up results and their Lean scope](window-guide-v17.md)
+explain how to correct the plane count when a third direction fits, why
+the correction first changes at $b^3=2/\sqrt3$, and how lengths and
+angles behave in the limit. These notes extend the linked paper.
+
 How often do two independent vectors fit in the unit ball of a normalized Gross lattice? The limiting probability is $1/(2\zeta(3))$, about 41.6%. Conditional on this event, the shortest vector has length at most $1/2$ with limiting probability $5/32$. Its length is at most half the second length with limiting probability $1/16$.
 
 ## Where Pham's theorems enter
@@ -92,6 +97,66 @@ Use the space of actual lattices for the open projection and the
 direction-dependent frame mean. A chosen representative of a shape
 does not contain every rotation of its bases. It is the distribution
 of the rotation-invariant lengths that descends to shapes.
+
+### The two conditional laws in Theorem 1.2
+
+Start with [ThreeWeakLaws.limits](../../lean/GrossCrossings/Directional/ThreeWeakLaws.lean).
+It proves weak convergence of both conditional distributions to the
+[product of three uniform laws](../../lean/GrossCrossings/Directional/ThreeUniformCube.lean).
+The lemmas `marginal` and `independent` identify the three coordinates.
+Write $s,t$ for the first two lengths. The observed angle $U$ is zero
+when the **ordered pair of unoriented lines** is ambiguous. Exchanging
+two equal-length minimizing vectors counts as an ambiguity. For each fixed lower box
+$[0,X]\times[0,Y]\times[0,c]$ in the unit cube, Lean gives the following
+limits and eventual positivity of both denominators.
+
+| Condition | Limiting mass | Coordinates inside the box | Conditional probability limit |
+|---|---|---|---|
+| $st^2\le1$ | $1/\zeta(3)$ | $((s/t)^2,(st^2)^2,U)$ | $XYc$ |
+| $t\le b$, fixed $0<b\le1$ | $b^6/(2\zeta(3))$ | $((s/t)^4,(t/b)^6,U)$ | $XYc$ |
+
+The proof separates the two projections. Moving bases project openly
+onto lattices of covolume one. The primitive-frame mean is assumed on
+that space. A second open quotient map identifies isometric lattices.
+Only the measures projected to **shapes** need to converge weakly.
+[Isometry invariance](../../lean/GrossCrossings/Directional/ThreeAngleIsometry.lean)
+includes ties. [The projection argument](../../lean/GrossCrossings/Directional/ThreeShapeEvent.lean)
+squeezes probabilities between those of the interior and the closure.
+It allows arbitrary choices of representatives in each sample.
+
+* [Exact laws](../../lean/GrossCrossings/Directional/ThreeCompletedLaw.lean)
+  start from the primitive mean. The [angle slice](../../lean/GrossCrossings/Directional/ThreeAngleSlice.lean)
+  and [rectangle argument](../../lean/GrossCrossings/Directional/ThreeMarkedDensity.lean)
+  give the ordered-pair volume density $8\pi^2 c s^3t$ for angle at most $c$.
+  The intensity and the four sign choices give $12 c s^3t/\zeta(3)$
+  on the unique-plane region. The [curved cut](../../lean/GrossCrossings/Directional/ThreeProductDensity.lean)
+  and [length cut](../../lean/GrossCrossings/Directional/ThreeSecondDensity.lean)
+  integrate the same density.
+* [Local regularity](../../lean/GrossCrossings/Directional/ThreeObservation.lean)
+  and [null frontiers](../../lean/GrossCrossings/Directional/ThreeLowerFrontier.lean)
+  allow replacement of the auxiliary continuous angle where the observed
+  lines are unique. Agreement on an open set of full conditional mass
+  is important here. Finite samples can charge $st^2=1$, as at $p=59$.
+* [ThreeShapeLaws.limits](../../lean/GrossCrossings/Directional/ThreeShapeLaws.lean)
+  gives the two lower-box formulas. To get weak convergence, first
+  [clip arbitrary lower orthants to the cube](../../lean/GrossCrossings/Directional/ThreeCubeOrthant.lean).
+  The mass outside the cube tends to zero. Subtracting
+  [finite unions of orthants](../../lean/GrossCrossings/Directional/ThreeOrthantUnion.lean)
+  yields every half-open box, a [convergence-determining family](../../lean/GrossCrossings/Directional/ThreePiLimit.lean).
+* [ThreeSampleRatio.transfer](../../lean/GrossCrossings/Directional/ThreeSampleRatio.lean)
+  specializes either limit to counts for equally weighted finite samples.
+  Repeated observations retain their multiplicities.
+
+The weak-limit statement uses a countably generated filter, measurable
+singletons and eventually countably supported samples. Arbitrary weights
+are allowed. Under these assumptions the statistic is almost everywhere
+measurable on each such sample. Positive denominators make the
+[conditional law](../../lean/GrossCrossings/Directional/ThreeConditionalVector.lean)
+the actual pushforward eventually. [Changing the default measure](../../lean/GrossCrossings/Directional/ThreeGenuineLaw.lean)
+on empty events has no effect on either limit. The arithmetic
+equidistribution input, the primitive mean and the
+identification of the concrete quotient spaces remain external. This
+argument concerns fixed thresholds. The shrinking regime is separate.
 
 ### Height and derivatives
 
