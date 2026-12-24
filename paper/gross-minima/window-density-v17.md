@@ -22,7 +22,7 @@ Let $W=(W_1,\ldots,W_n)$ have the Dirichlet distribution with
 parameters $\beta_i=(i+1)/2$ for $1\le i\le n$, and set
 $H(z)=(e^z-1)/z$ for $z\ne0$, $H(0)=1$.
 
-**Theorem.** For $1<b^n<2/\sqrt3$,
+**Theorem.** For $b>0$ with $1<b^n\le 2/\sqrt3$,
 
 $$
  F_n(b):=\Pr(\lambda_n\le b)
@@ -43,9 +43,9 @@ $$
  \sim C_n(b^n-1)^\alpha.                                                  \tag{3}
 $$
 
-The value is zero for $b\le1$. Equation (1) extends by continuity
-to the right endpoint. Beyond that endpoint its right side still
-counts bases with a multiplicity factor.
+The probability is zero for $b\le1$. Equations (1) and (2) include
+the right endpoint. Beyond it the right side of (1) still counts
+bases with a multiplicity factor.
 
 In dimension two $C_2=4\sqrt2/\pi$. In dimension three
 $C_3=64\sqrt2\pi/(105\zeta(3))$ and $\alpha=7/2$.
@@ -276,7 +276,15 @@ Only the first moment is assumed, together with unit covolume,
 measurability and the radius parametrization. It proves the probability
 identity near zero, the leading limit and the scaled second-term limit
 using [WindowDensityLog](../../lean/GrossCrossings/Directional/WindowDensityLog.lean).
-The exact beta product law above is separate. The coordinate
-interpretation of the recursion, the passage from the product law to
-its pointwise log-density, and Haar unfolding on the slice still use
-the paper arguments above.
+
+The [Haar proof guide](haar-slice-v18.md) explains how the inputs of
+this general lemma are discharged for the concrete Haar model.
+[HaarLaw.mean](../../lean/GrossCrossings/Directional/HaarLaw.lean)
+derives the first moment, including $Z_n$, for any fundamental domain.
+[HaarLaw.closed_window](../../lean/GrossCrossings/Directional/HaarEndpoint.lean)
+includes the upper endpoint. The measure in the expectation is the
+recursive weighted simplex measure described above.
+[HaarLaw.expansion](../../lean/GrossCrossings/Directional/HaarExpansion.lean)
+gives the quadratic remainder in $z=b^n-1$ after dividing by the leading
+power. The proof uses a cone measure and a two-sided comparison at
+determinant one. It does not require a coarea theorem.
