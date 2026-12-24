@@ -9,6 +9,12 @@ $r$-tuples of **distinct** hits.
 
 ## What changes at $2/e$?
 
+How much independence does the rate need? The
+[stability and counterexample theorem](three-universality-v17.md)
+locates a sharp scale for the number of unobserved marks. The
+[larger finite amplification](three-amplification-v17.md) comes within
+a logarithmic factor of the fixed-plane bound.
+
 Let $m\to\infty$ with $2^{r-1}/(m\log m)\to\lambda\in(0,\infty)$.
 At $x=1$ the factorial moment tends to one below $2/e$ and grows
 exponentially above it. The exponential rate for every fixed $x>0$ is

@@ -6,6 +6,73 @@ Run from this directory with `lake env lean Audit.lean`. -/
 
 open Lean Elab Command
 
+run_cmd
+  let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``GrossCrossings.Directional.WindowAmplification.base_pos,
+                ``GrossCrossings.Directional.WindowAmplification.boost_empty,
+                ``GrossCrossings.Directional.WindowAmplification.cylinder_eq,
+                ``GrossCrossings.Directional.WindowAmplification.dominates,
+                ``GrossCrossings.Directional.WindowAmplification.gain_lower,
+                ``GrossCrossings.Directional.WindowAmplification.gain_rate,
+                ``GrossCrossings.Directional.WindowAmplification.gain_upper,
+                ``GrossCrossings.Directional.WindowAmplification.prefix_le,
+                ``GrossCrossings.Directional.WindowAmplification.relative,
+                ``GrossCrossings.Directional.WindowAmplification.total,
+                ``GrossCrossings.Directional.WindowCoefficient.coefficient,
+                ``GrossCrossings.Directional.WindowCoefficient.relative_pair,
+                ``GrossCrossings.Directional.WindowCoefficient.residual,
+                ``GrossCrossings.Directional.WindowCoefficient.sparse_shift,
+                ``GrossCrossings.Directional.WindowLift.odd_order,
+                ``GrossCrossings.Directional.WindowLift.odds_growth,
+                ``GrossCrossings.Directional.WindowLift.odds_monotone,
+                ``GrossCrossings.Directional.WindowLift.partition_pos,
+                ``GrossCrossings.Directional.WindowLift.prime_law,
+                ``GrossCrossings.Directional.WindowLift.prime_tuple,
+                ``GrossCrossings.Directional.WindowLift.projected,
+                ``GrossCrossings.Directional.WindowLift.q_ge,
+                ``GrossCrossings.Directional.WindowLift.uniform_plane,
+                ``GrossCrossings.Directional.WindowLift.uniform_tuple,
+                ``GrossCrossings.Directional.WindowMarks.boost,
+                ``GrossCrossings.Directional.WindowMarks.cancel,
+                ``GrossCrossings.Directional.WindowMarks.correction_last,
+                ``GrossCrossings.Directional.WindowMarks.correction_step,
+                ``GrossCrossings.Directional.WindowMarks.cylinder,
+                ``GrossCrossings.Directional.WindowMarks.factorial_bound,
+                ``GrossCrossings.Directional.WindowMarks.factorial_rate,
+                ``GrossCrossings.Directional.WindowMarks.log_bounds,
+                ``GrossCrossings.Directional.WindowMarks.mean_shift,
+                ``GrossCrossings.Directional.WindowMarks.nonnegative,
+                ``GrossCrossings.Directional.WindowMarks.normalization,
+                ``GrossCrossings.Directional.WindowMarks.plane_odds,
+                ``GrossCrossings.Directional.WindowMarks.relative_bound,
+                ``GrossCrossings.Directional.WindowMarks.room,
+                ``GrossCrossings.Directional.WindowMarks.shifted_rate,
+                ``GrossCrossings.Directional.WindowPerfect.axis_pos,
+                ``GrossCrossings.Directional.WindowPerfect.b_pos,
+                ``GrossCrossings.Directional.WindowPerfect.cost_rate,
+                ``GrossCrossings.Directional.WindowPerfect.enough_observed,
+                ``GrossCrossings.Directional.WindowPerfect.event_mono,
+                ``GrossCrossings.Directional.WindowPerfect.finite_bound,
+                ``GrossCrossings.Directional.WindowPerfect.line_saving,
+                ``GrossCrossings.Directional.WindowPerfect.omission,
+                ``GrossCrossings.Directional.WindowPerfect.perfect_upper,
+                ``GrossCrossings.Directional.WindowPerfect.point,
+                ``GrossCrossings.Directional.WindowPerfect.retained_pos,
+                ``GrossCrossings.Directional.WindowPerfect.split_bound,
+                ``GrossCrossings.Directional.WindowUniversality.lower,
+                ``GrossCrossings.Directional.WindowUniversality.mass_bound,
+                ``GrossCrossings.Directional.WindowUniversality.missing_count,
+                ``GrossCrossings.Directional.WindowUniversality.small_fibre,
+                ``GrossCrossings.Directional.WindowUniversality.squeeze_rate,
+                ``GrossCrossings.Directional.WindowUniversality.universality,
+                ``GrossCrossings.Directional.WindowUniversality.upper,
+                ``GrossCrossings.Directional.WindowUniversality.upper_rate] do
+    let deps ← collectAxioms decl
+    let unexpected := deps.filter fun n => !permitted.contains n
+    unless unexpected.isEmpty do
+      throwError "{decl} depends on unexpected axioms: {unexpected}"
+    logInfo m!"{decl}: {deps}"
+
 private def checkGrossAxioms (decls : Array Name) : CommandElabM Unit := do
   let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
   for decl in decls do
