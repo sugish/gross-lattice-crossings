@@ -8,6 +8,37 @@ open Lean Elab Command
 
 run_cmd
   let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``GrossCrossings.Directional.HaarBounds.gammaDen_pos,
+                ``GrossCrossings.Directional.HaarBounds.basisDen_pos,
+                ``GrossCrossings.Directional.HaarBounds.edgeConstant_pos,
+                ``GrossCrossings.Directional.HaarBounds.bounds,
+                ``GrossCrossings.Directional.HaarBounds.taylor_bounds,
+                ``GrossCrossings.Directional.HaarBounds.taylor_error,
+                ``GrossCrossings.Directional.HaarClosedCard.shrink,
+                ``GrossCrossings.Directional.HaarClosedCard.card,
+                ``GrossCrossings.Directional.HaarLaw.no_shell,
+                ``GrossCrossings.Directional.HaarLaw.closed_mass,
+                ``GrossCrossings.Directional.HaarLaw.closed_window,
+                ``GrossCrossings.Directional.HaarLaw.below,
+                ``GrossCrossings.Directional.HaarLaw.bounds,
+                ``GrossCrossings.Directional.HaarLaw.log_expansion,
+                ``GrossCrossings.Directional.HaarFullBorel.continuous_tuple,
+                ``GrossCrossings.Directional.HaarFullBorel.full_iff,
+                ``GrossCrossings.Directional.HaarFullBorel.measurable_full,
+                ``GrossCrossings.Directional.HaarNoShell.point,
+                ``GrossCrossings.Directional.HaarNoShell.from_column,
+                ``GrossCrossings.Directional.HaarNoShell.of_first,
+                ``GrossCrossings.Directional.HaarNoShell.all,
+                ``GrossCrossings.Directional.HaarSphere.frame_null,
+                ``GrossCrossings.Directional.HaarSphere.first] do
+    let deps ← collectAxioms decl
+    let unexpected := deps.filter fun n => !permitted.contains n
+    unless unexpected.isEmpty do
+      throwError "{decl} depends on unexpected axioms: {unexpected}"
+    logInfo m!"{decl}: {deps}"
+
+run_cmd
+  let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
   for decl in #[``GrossCrossings.Directional.HaarBallBound.finite_ball,
                 ``GrossCrossings.Directional.HaarBallBound.diff,
                 ``GrossCrossings.Directional.HaarBallBound.norm_diff,

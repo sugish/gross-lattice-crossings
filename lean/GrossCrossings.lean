@@ -458,6 +458,12 @@ import GrossCrossings.Directional.HaarStep
 import GrossCrossings.Directional.HaarTorus
 import GrossCrossings.Directional.HaarTransversal
 import GrossCrossings.Directional.HaarZeta
+import GrossCrossings.Directional.HaarBounds
+import GrossCrossings.Directional.HaarClosedCard
+import GrossCrossings.Directional.HaarEndpoint
+import GrossCrossings.Directional.HaarFullBorel
+import GrossCrossings.Directional.HaarNoShell
+import GrossCrossings.Directional.HaarSphere
 import GrossCrossings.Directional.WindowAngularRealization
 import GrossCrossings.Directional.WindowBetaLaw
 import GrossCrossings.Directional.WindowBetaProduct

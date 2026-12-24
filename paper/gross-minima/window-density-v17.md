@@ -276,7 +276,15 @@ Only the first moment is assumed, together with unit covolume,
 measurability and the radius parametrization. It proves the probability
 identity near zero, the leading limit and the scaled second-term limit
 using [WindowDensityLog](../../lean/GrossCrossings/Directional/WindowDensityLog.lean).
-The exact beta product law above is separate. The coordinate
-interpretation of the recursion, the passage from the product law to
-its pointwise log-density, and Haar unfolding on the slice still use
-the paper arguments above.
+
+The [Haar proof guide](haar-slice-v18.md) explains how the inputs of
+this general lemma are discharged for the concrete Haar model.
+[HaarLaw.mean](../../lean/GrossCrossings/Directional/HaarLaw.lean)
+derives the first moment, including $Z_n$, for any fundamental domain.
+[HaarLaw.closed_window](../../lean/GrossCrossings/Directional/HaarEndpoint.lean)
+includes the upper endpoint. The measure in the expectation is the
+recursive weighted simplex measure described above.
+[HaarLaw.expansion](../../lean/GrossCrossings/Directional/HaarExpansion.lean)
+gives the quadratic remainder in $z=b^n-1$ after dividing by the leading
+power. The proof uses a cone measure and a two-sided comparison at
+determinant one. It does not require a coarea theorem.
