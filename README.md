@@ -8,6 +8,13 @@ In characteristic 59 the curves with $j=48$ and $j=28$ have identical counts thr
 
 **How long can one Gross lattice wait to pull ahead?** In characteristic 4099 the two types of minimum 23 first lead at norms **715** and **1431**. The second value attains the sharp bound in the [new directional draft](paper/directional/directional.pdf).
 
+**Can a fixed arithmetic choice of points preserve the $2/e$ transition?**
+The [simultaneous selection theorem](paper/directional/pairs/three-selection.md)
+gives a sharp sample-size condition for matching the perfect-score profile.
+A [local rule](paper/directional/pairs/three-phase.md) uses one Gram matrix.
+Choosing the [shortest axis](paper/directional/pairs/three-axis.md) instead
+destroys the transition.
+
 ## Research questions
 
 | Question | Result in the manuscript | Reproduce | Version to cite |
@@ -55,6 +62,8 @@ limiting probability. They are **81** (4.4620%) and **49/9** (5.3415%).
 · [Two transitions in the shortest length, with Lean proofs and their assumptions](paper/directional/pairs/poisson-window-shape.md)
 · [Selected primes and the spacing of the two transitions](paper/directional/pairs/poisson-progression-fiber.md)
 · [Why one more hit changes the probability at powers of two](paper/directional/pairs/dyadic-verification.md)
+· [When many signed sums hit one ball, a threshold in every fixed dimension and a planar Lean proof](paper/directional/pairs/concentration-guide.md)
+· [The 3D moment threshold at $2/e$, its critical window and what transfers to Gross lattices](paper/directional/pairs/three-guide.md)
 · [What Lean proves and what the arithmetic transfer still needs](paper/directional/pairs/window-verification.md)
 · [Eight prime factors in prescribed classes and the remaining prime-value problem](paper/directional/pairs/prime-values-status-v09.md)
 

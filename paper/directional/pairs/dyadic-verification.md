@@ -35,6 +35,12 @@ The [previous two windows](window-verification.md) weight a sample by
 the number of ordered tuples it contains. Changing the sampling rule
 changes what can be inferred from a convergent moment.
 
+The [fixed-dimensional extension and proof map](concentration-guide.md)
+treats all fixed fractions, locates the first transition for decreasing
+fractions and identifies a range where perfect scores carry the full
+factorial moment. It also gives an explicit Lean error for the planar
+restricted tail in (5), with the joint finite-grid count as input.
+
 ## Lean proof map
 
 Start with [the jump theorem](../../../lean/GrossCrossings/Directional/SignFiberDyadicJump.lean).
@@ -69,9 +75,10 @@ The following independent pieces support those controls.
 
 **Open formalization.** The formal statements do not yet derive the two
 row controls from the full marked Haar experiment. In particular the
-ordinary-region and exceptional-tuple estimates, the final summation
-over random free sets with all geometric errors, and the arithmetic
-identification and effective equidistribution are paper inputs.
+ordinary-region and exceptional-tuple estimates outside the restricted
+event, the full marked measure identification and the arithmetic
+equidistribution are paper inputs. The sum over all patterns of a
+fixed size inside (5) is now covered in [Lean](concentration-guide.md#a-planar-result-checked-in-lean).
 Checking axioms does not verify those inputs.
 
 ## Replay
