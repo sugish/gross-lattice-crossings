@@ -8,6 +8,27 @@ open Lean Elab Command
 
 run_cmd
   let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``GrossCrossings.Directional.WindowBasis.unit_le,
+                ``GrossCrossings.Directional.WindowBasis.rigid_of_replacements,
+                ``GrossCrossings.Directional.WindowCircuit.det_le_of_trace,
+                ``GrossCrossings.Directional.WindowCircuit.weighted_det_le,
+                ``GrossCrossings.Directional.WindowDet.det_lower,
+                ``GrossCrossings.Directional.WindowIntegral.short_basis,
+                ``GrossCrossings.Directional.WindowSharp.sharp,
+                ``GrossCrossings.Directional.WindowThree.three_planes,
+                ``GrossCrossings.Directional.WindowThree.correction_closed,
+                ``GrossCrossings.Directional.WindowRigidity.lines,
+                ``GrossCrossings.Directional.WindowRigidity.correction,
+                ``GrossCrossings.Directional.WindowMobius.first_window,
+                ``GrossCrossings.Directional.WindowMobius.second_window] do
+    let deps ← collectAxioms decl
+    let unexpected := deps.filter fun n => !permitted.contains n
+    unless unexpected.isEmpty do
+      throwError "{decl} depends on unexpected axioms: {unexpected}"
+    logInfo m!"{decl}: {deps}"
+
+run_cmd
+  let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
   for decl in #[``GrossCrossings.AllPairsReduction.both_primitive_signs,
                 ``GrossCrossings.AllPairsReduction.both_primitive_signs_400,
                 ``GrossCrossings.AllPairsReduction.kernelEstimate400_of_lattice_errors,

@@ -338,3 +338,11 @@ import GrossCrossings.Directional.ThreeUniformCube
 import GrossCrossings.Directional.ThreeVectorCdf
 import GrossCrossings.Directional.ThreeWeakLaws
 import GrossCrossings.Directional.ThreeGenuineLaw
+import GrossCrossings.Directional.WindowBasis
+import GrossCrossings.Directional.WindowCircuit
+import GrossCrossings.Directional.WindowDet
+import GrossCrossings.Directional.WindowIntegral
+import GrossCrossings.Directional.WindowSharp
+import GrossCrossings.Directional.WindowThree
+import GrossCrossings.Directional.WindowRigidity
+import GrossCrossings.Directional.WindowMobius
