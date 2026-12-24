@@ -6,7 +6,7 @@ about the origin that contains $n$ linearly independent lattice vectors.
 
 [HaarLaw.closed_window](../../lean/GrossCrossings/Directional/HaarEndpoint.lean)
 proves the [exact formula (1)](window-density-v17.md#statement) for
-$1<b^n\le 2/\sqrt3$, including the upper endpoint. The probability is
+$b>0$ with $1<b^n\le 2/\sqrt3$, including the upper endpoint. The probability is
 zero for $b\le1$. In the volume variable $z=b^n-1$, the three-dimensional
 result is
 
@@ -79,8 +79,9 @@ dimension one](../../lean/GrossCrossings/Directional/HaarOne.lean).
 
 ## Why the density can be evaluated at one
 
-Let $g_n$ be the density of $-\log((\det X)^2)$, when the columns are independent uniform unit-ball
-vectors. [HaarDensity.law](../../lean/GrossCrossings/Directional/HaarDensity.lean)
+Let $g_n$ be the density of $-\log((\det X)^2)$ when the columns of $X$
+are independent and uniform in the unit ball.
+[HaarDensity.law](../../lean/GrossCrossings/Directional/HaarDensity.lean)
 identifies that law with the explicit simplex integral on the positive
 axis. The [weighted simplex measure](../../lean/GrossCrossings/Directional/WindowDensityDirichlet.lean)
 is given recursively. [HaarSimplex.radial_mul](../../lean/GrossCrossings/Directional/HaarSimplex.lean)
