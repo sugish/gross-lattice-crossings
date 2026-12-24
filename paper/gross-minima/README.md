@@ -2,6 +2,11 @@
 
 [Read the eight-page paper](gross-minima.pdf) · [LaTeX source](gross-minima.tex) · [Calculation of the joint law](../directional/pairs/three-minima.md)
 
+**Beyond radius one.** The [six follow-up results and their Lean scope](window-guide-v17.md)
+explain how to correct the plane count when a third direction fits, why
+the correction first changes at $b^3=2/\sqrt3$, and how lengths and
+angles behave in the limit. These notes extend the linked paper.
+
 How often do two independent vectors fit in the unit ball of a normalized Gross lattice? The limiting probability is $1/(2\zeta(3))$, about 41.6%. Conditional on this event, the shortest vector has length at most $1/2$ with limiting probability $5/32$. Its length is at most half the second length with limiting probability $1/16$.
 
 ## Where Pham's theorems enter

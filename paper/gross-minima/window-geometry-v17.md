@@ -268,5 +268,26 @@ The [Lean trace argument](../../lean/GrossCrossings/Directional/WindowCircuit.le
 proves the determinant upper bound in (3) for the two-column weighting
 in every dimension, for arbitrary real matrices and a short extra
 column. It uses the trace estimate and nonnegative eigenvalues.
-The recurrence argument, the Haar integrals and the classification
-in Section 4 are paper arguments here.
+[WindowFour](../../lean/GrossCrossings/Directional/WindowFour.lean)
+handles $k$ replacements and [WindowEndpoint](../../lean/GrossCrossings/Directional/WindowEndpoint.lean)
+proves equality of all the lengths at the corresponding threshold.
+[WindowInduction](../../lean/GrossCrossings/Directional/WindowInduction.lean)
+proves the recurrence and bound on a finite ranked meet-semilattice
+with the stated interval conditions, using the reverse order.
+[WindowAvoidance](../../lean/GrossCrossings/Directional/WindowAvoidance.lean)
+counts the distinct hyperplanes obtained by deleting supported basis vectors.
+[WindowSteps](../../lean/GrossCrossings/Directional/WindowSteps.lean)
+proves the interval conditions for a finite point configuration over a
+field. [WindowSupport](../../lean/GrossCrossings/Directional/WindowSupport.lean)
+then gives (5) without assuming an induction hypothesis.
+[WindowTwoColumns](../../lean/GrossCrossings/Directional/WindowTwoColumns.lean),
+[WindowOverlap](../../lean/GrossCrossings/Directional/WindowOverlap.lean)
+and [WindowDisjoint](../../lean/GrossCrossings/Directional/WindowDisjoint.lean)
+prove the obstructions for equal, overlapping and disjoint supports,
+respectively, in the coordinates given in each statement.
+[WindowModels](../../lean/GrossCrossings/Directional/WindowModels.lean)
+separates the two coefficient calculations from the assumptions about the
+configuration and the mean over proper flats. Identifying the entire
+second configuration with the product of flat lattices and averaging
+over lattices in general dimension still use the paper proof. See the
+[scope by result](window-guide-v17.md).
