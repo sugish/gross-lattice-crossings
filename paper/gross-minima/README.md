@@ -7,6 +7,10 @@ explain how to correct the plane count when a third direction fits, why
 the correction first changes at $b^3=2/\sqrt3$, and how lengths and
 angles behave in the limit. These notes extend the linked paper.
 
+The [Lean proof of the Haar mean and determinant density](haar-slice-v18.md)
+covers the last successive minimum up to and including the first transition.
+It derives the fundamental volume and the first two asymptotic terms.
+
 How often do two independent vectors fit in the unit ball of a normalized Gross lattice? The limiting probability is $1/(2\zeta(3))$, about 41.6%. Conditional on this event, the shortest vector has length at most $1/2$ with limiting probability $5/32$. Its length is at most half the second length with limiting probability $1/16$.
 
 ## Where Pham's theorems enter

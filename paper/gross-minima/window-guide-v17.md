@@ -32,7 +32,7 @@ as a limit. See the [comparison with earlier work](window-prior-v17.md).
 |---|---|---|
 | 1. When can a plane count be corrected exactly? | [First window](window-geometry-v17.md) and the identity above. For $0<a\le b$ see also the [rectangular identity](#two-different-thresholds). | [WindowSpace.diagonal_iff](../../lean/GrossCrossings/Directional/WindowSpace.lean) constructs the space from integral spans. Supply an invariant complete probability and the ordered primitive-pair mean. Full support and openness of the frame projection are proved. |
 | 2. What is the next change in dimension $n$? | [Two windows](window-geometry-v17.md#4-the-next-window-and-the-tetrahedral-configuration) with sharp endpoints in $b^n$ of $2/\sqrt3$ and $3\sqrt3/4$ for $n\ge3$. The second is $2$ for $n=2$. | [Rigidity](../../lean/GrossCrossings/Directional/WindowRigidity.lean), [the signed bound](../../lean/GrossCrossings/Directional/WindowSupport.lean) and the support obstructions are proved. The product description of the one-extra-line configuration and the general Haar averages use the paper proof. |
-| 3. How large is the correction? | [Full-rank probability](window-density-v17.md) of order $(b^n-1)^{(n-1)(n+4)/4}$, with explicit constant and next term. | [Independent beta product](../../lean/GrossCrossings/Directional/WindowBetaProduct.lean) for actual uniform columns. [WindowEdge.second_term](../../lean/GrossCrossings/Directional/WindowEdge.lean) uses the first moment specified below. |
+| 3. How large is the correction? | [Full-rank probability](window-density-v17.md) of order $(b^n-1)^{(n-1)(n+4)/4}$, with explicit constant and next term. | [Haar mean and density](haar-slice-v18.md) from the matrix measure, including the fundamental volume. [HaarLaw.expansion](../../lean/GrossCrossings/Directional/HaarExpansion.lean) proves the quadratic remainder after scaling. |
 | 4. What does a short basis look like? | [Joint fluctuations](window-angles-v17.md) for fixed dimension. In random order with random signs, length deficits and squared angular deviations share a Dirichlet law in the limit. | [WindowAngle.weak_chart](../../lean/GrossCrossings/Directional/WindowAngleMeasure.lean) gives weak convergence in explicit coordinates. Passing from Haar measure to the chart and the Dirichlet interpretation use the paper proof. |
 | 5. Which triples are possible without a radius restriction? | [Joint density](window-full-v17.md) of two length ratios and three cosines. | [Necessity](../../lean/GrossCrossings/Directional/WindowVoronoiGram.lean) and [realization](../../lean/GrossCrossings/Directional/WindowAngularRealization.lean) include the boundary. The density calculation on the domain uses two paper derivations. |
 | 6. What passes to Gross lattices? | [Fixed thresholds and shrinking windows](window-transfer-v17.md) for geometric classes with equal weights or normalized inverse automorphism weights. | [Chart.six_thresholds](../../lean/GrossCrossings/Directional/WindowTransferBoxes.lean) uses a shape chart, its projection, a frame mean and weak convergence. [Moving boxes](../../lean/GrossCrossings/Directional/WindowTransfer.lean) need effective bounds as well. The arithmetic inputs, actual chart estimates and reference Haar formulas are identified in the note. |
@@ -54,7 +54,7 @@ proves this with the primitive-pair mean. Its converse concerns the
 family of all $a$ at fixed $b$, since $a=b$ already detects failure.
 For a single pair $(a,b)$ there is no such converse here.
 
-## Which identity is still needed in Lean?
+## How the first moment is proved in Lean
 
 For $z=b^n-1>0$ small, let $N_b^+$ count ordered short bases of
 determinant $+1$. Let $g_n$ be the density of minus the logarithm of
@@ -67,8 +67,10 @@ $$
 $$
 
 In Lean the right side uses the explicit simplex integral
-$\mathrm{sliceDensity}$. The outstanding steps are the density
-identification at a point, the determinant-one measure and unfolding.
+$\mathrm{sliceDensity}$. [HaarLaw.mean](../../lean/GrossCrossings/Directional/HaarLaw.lean)
+proves the identity for every $b>1$. The [proof guide](haar-slice-v18.md)
+traces the density at a specified level, the cone measure, its arithmetic
+normalization and the averaging over integral changes of basis.
 The [multiplicity](../../lean/GrossCrossings/Directional/WindowMultiplicity.lean)
 $N_b^+=2^{n-1}n!\,\mathbf 1_{\{\lambda_n\le b\}}$ in the open first
 window is proved for individual lattices. In particular the factor in
@@ -81,8 +83,9 @@ $$
 
 The [independent angular computation](window-angle-check-v17.md)
 checks the coefficient, using the same Haar normalization.
-The scaled second-term **limit** is a Lean conclusion given the first
-moment. The displayed remainder uses the paper estimate.
+[HaarLaw.three_exists](../../lean/GrossCrossings/Directional/HaarExpansion.lean)
+constructs a fundamental domain and proves the displayed expansion,
+including the quadratic error after dividing by $z^{7/2}$.
 
 ## Reproduction
 
