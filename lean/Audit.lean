@@ -6,6 +6,28 @@ Run from this directory with `lake env lean Audit.lean`. -/
 
 open Lean Elab Command
 
+-- Primitive pairs and the Haar reference law in dimension three.
+run_cmd
+  let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``GrossCrossings.Directional.HaarPair.frameMean,
+                ``GrossCrossings.Directional.HaarPair.exists_frameMean,
+                ``GrossCrossings.Directional.HaarFiber.surface_slice,
+                ``GrossCrossings.Directional.HaarTwoOrbit.columns_primitive,
+                ``GrossCrossings.Directional.HaarTwoOrbit.count_orbit,
+                ``GrossCrossings.Directional.HaarPairCone.scaled,
+                ``GrossCrossings.Directional.HaarPair.joint,
+                ``GrossCrossings.Directional.HaarPair.diagonal_iff,
+                ``GrossCrossings.Directional.HaarPair.rectangle,
+                ``GrossCrossings.Directional.HaarPair.second_expansion,
+                ``GrossCrossings.Directional.HaarPair.unit_ball,
+                ``GrossCrossings.Directional.HaarPair.product,
+                ``GrossCrossings.Directional.HaarPair.second] do
+    let deps ← collectAxioms decl
+    let unexpected := deps.filter fun n => !permitted.contains n
+    unless unexpected.isEmpty do
+      throwError "{decl} depends on unexpected axioms: {unexpected}"
+    logInfo m!"{decl}: {deps}"
+
 run_cmd
   let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
   for decl in #[``GrossCrossings.Directional.HaarBounds.gammaDen_pos,

@@ -1,3 +1,4 @@
+import GrossCrossings.Directional.HaarPairLaws
 import GrossCrossings.AllPairsReduction
 import GrossCrossings.Bounds
 import GrossCrossings.OrderSubring
