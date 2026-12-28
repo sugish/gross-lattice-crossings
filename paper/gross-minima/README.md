@@ -1,5 +1,10 @@
 # Two short directions in Gross lattices
 
+**Joint averages.** [Which signs must cancel?](joint-v21.md)
+The new estimates cover proper denominators and common factors.
+Two lower bounds locate the losses in separate absolute-value and
+Cauchy–Schwarz arguments. The prime exponent remains open.
+
 **At the cubic threshold.** [What remains at the exponent 2/7?](correlations-v20.md)
 The diagonal energy now has an explicit coefficient. The signed sum
 over different minors is still open. The guide separates the paper
