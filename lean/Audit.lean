@@ -6,6 +6,52 @@ Run from this directory with `lake env lean Audit.lean`. -/
 
 open Lean Elab Command
 
+-- Prime powers, colouring and costs of sparse pairs.
+run_cmd
+  let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``GrossCrossings.Directional.MatchedRoots.Block.matched_cover,
+                ``GrossCrossings.Directional.MatchedRoots.Block.matched_pair,
+                ``GrossCrossings.Directional.ColoredMoment.color_mean,
+                ``GrossCrossings.Directional.ColoredMoment.color_jensen,
+                ``GrossCrossings.Directional.SignedGap.sparse_cost] do
+    let deps ← collectAxioms decl
+    let unexpected := deps.filter fun n => !permitted.contains n
+    unless unexpected.isEmpty do
+      throwError "{decl} depends on unexpected axioms: {unexpected}"
+    logInfo m!"{decl}: {deps}"
+
+-- Determinant correlations. Finite inequalities, not a bound for the outstanding mixed moment.
+run_cmd
+  let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``GrossCrossings.Directional.SignedGap.distinct_bound,
+                ``GrossCrossings.Directional.SignedGap.different_lower,
+                ``GrossCrossings.Directional.SignedGap.triangular,
+                ``GrossCrossings.Directional.SignedGap.energy,
+                ``GrossCrossings.Directional.CrossSignedGap.signed_reciprocity,
+                ``GrossCrossings.Directional.CrossSignedNorm.one_residue,
+                ``GrossCrossings.Directional.CrossSignedCorrelation.coeff_bound,
+                ``GrossCrossings.Directional.ReciprocalGap.signed_even,
+                ``GrossCrossings.Directional.ReciprocalGap.finite_period,
+                ``GrossCrossings.Directional.Diagonal.full_form,
+                ``GrossCrossings.Directional.Diagonal.divisor_form,
+                ``GrossCrossings.Directional.Diagonal.complete_gram,
+                ``GrossCrossings.Directional.Diagonal.discarded_ratio,
+                ``GrossCrossings.Directional.DiagonalEigen.exceptional_count,
+                ``GrossCrossings.Directional.DiagonalTrace.trace_divisor_count,
+                ``GrossCrossings.Directional.DiagonalTrace.product_divisor_count,
+                ``GrossCrossings.Directional.MixedMoment.weighted_upper,
+                ``GrossCrossings.Directional.MixedMoment.weight_needed,
+                ``GrossCrossings.Directional.MixedMoment.survives,
+                ``GrossCrossings.Directional.TraceGram.rational_conjugacy_of_first_row,
+                ``GrossCrossings.Directional.TraceGram.signed_or_both_small,
+                ``GrossCrossings.Directional.ShortSliceTwin.product_tail,
+                ``GrossCrossings.Directional.SobolevBarrier.average_bound] do
+    let deps ← collectAxioms decl
+    let unexpected := deps.filter fun n => !permitted.contains n
+    unless unexpected.isEmpty do
+      throwError "{decl} depends on unexpected axioms: {unexpected}"
+    logInfo m!"{decl}: {deps}"
+
 -- Local cofactor integrals, primitive planes and the signed Haar polynomial.
 run_cmd
   let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
