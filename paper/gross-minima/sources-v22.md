@@ -337,3 +337,35 @@ still inside the square**. For example, the diagonal estimate of
 the four-norm energy at one denominator. Moving that energy through
 the dilations in (3), instead of taking absolute values in (4), would
 address a different loss from the complete correlation estimate.
+
+## Two comparisons for the geometric reductions
+
+The new [short-arc estimate](deep-arcs-v22.md) averages over blocks
+with the particular finite Gaussian factors of this problem.
+For comparison, Baier, Corrigan, Lynch and Zhao
+[(1.1), Corollary 3 and Theorem 4](https://arxiv.org/pdf/2611.38704#page=2)
+study a large sieve for moduli given by a fixed integral polynomial
+with positive leading coefficient. For quadratics of nonzero
+discriminant, the scale up to subpowers is
+$Q^3+N+Q^2\sqrt N$ in their notation. Here the obvious polynomial
+in the off-diagonal entry would be $ab-u^2$. Its constant term
+varies with the diagonals and the scale, and its leading coefficient
+has the opposite sign. A bound with a constant depending on the
+polynomial would need further uniformity. Moreover the common
+input sequence of (1.1) does not encode our two block-dependent
+coefficients. The clustering of fractions alone does not determine
+the sign of their contribution.
+
+For [repeated characteristic polynomials](edge-v22.md), compare
+[Browning, Gundlach and Sawin, Theorem 1.1](https://arxiv.org/pdf/2610.18226#page=2)
+and [Habegger, Theorem 1](https://arxiv.org/pdf/2610.34973#page=1).
+Both count integral matrices of bounded height with one prescribed
+monic polynomial. Habegger's cubic bound is uniform in that polynomial
+and gives $O(U^3\log^6 U)$ possible partners at height $O(U)$.
+Applying this directly to each source would cost
+$O(XU^3\log^6 U)$ with $X=H^3U^3$ as in the edge note. The comparison
+there is $XM$ with $M=H^4/U$, so even before logarithms the loss is
+$(U/H)^4$. The arguments for (E1) exploit symmetry, shorter
+diagonals and a restriction on the difference of the two matrices.
+They leave the unrestricted nonsingular case in the critical range
+open.

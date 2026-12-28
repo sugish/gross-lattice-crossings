@@ -6,6 +6,67 @@ Run from this directory with `lake env lean Audit.lean`. -/
 
 open Lean Elab Command
 
+-- The critical grid, source transfer and primitive period.
+run_cmd
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  let env ← getEnv
+  let modules := #[`GrossCrossings.Directional.PartnerSourceTransfer,
+                   `GrossCrossings.Directional.PartnerCriticalGrid,
+                   `GrossCrossings.Directional.ShiftModulus]
+  let mut total : Nat := 0
+  let mut thms : Nat := 0
+  let mut bad : Nat := 0
+  for m in modules do
+    let some i := env.getModuleIdx? m | throwError "Not imported: {m}"
+    let entries := env.header.moduleData[i.toNat]!.constants
+    total := total + entries.size
+    for c in entries do
+      match c with
+      | .thmInfo _ =>
+        thms := thms + 1
+        let deps ← collectAxioms c.name
+        unless deps.all (fun d => allowed.contains d) do
+          logError m!"{c.name} depends on {deps}"
+          bad := bad + 1
+      | .axiomInfo _ => throwError "Axiom introduced: {c.name}"
+      | _ => pure ()
+  logInfo m!"{modules.size} modules, {total} declarations, {thms} theorem declarations, {bad} outside allowlist"
+
+-- The coprime numerator grid and the discriminant of an edge plane.
+run_cmd
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  let env ← getEnv
+  let modules := #[`GrossCrossings.Directional.EdgeDiscriminant,
+                   `GrossCrossings.Directional.PartnerCoprimeGrid,
+                   `GrossCrossings.Directional.PartnerLargeGap,
+                   `GrossCrossings.Directional.PartnerLargeGrid,
+                   `GrossCrossings.Directional.PartnerLargeSum,
+                   `GrossCrossings.Directional.PartnerLargeVariance,
+                   `GrossCrossings.Directional.PartnerPoissonBound,
+                   `GrossCrossings.Directional.PartnerScaleMajorant,
+                   `GrossCrossings.Directional.PartnerScaleSplit,
+                   `GrossCrossings.Directional.PartnerSmallGrid,
+                   `GrossCrossings.Directional.PartnerSmallVariance,
+                   `GrossCrossings.Directional.PartnerTailVariance]
+  let mut total : Nat := 0
+  let mut thms : Nat := 0
+  let mut bad : Nat := 0
+  for m in modules do
+    let some i := env.getModuleIdx? m | throwError "Not imported: {m}"
+    let entries := env.header.moduleData[i.toNat]!.constants
+    total := total + entries.size
+    for c in entries do
+      match c with
+      | .thmInfo _ =>
+        thms := thms + 1
+        let deps ← collectAxioms c.name
+        unless deps.all (fun d => allowed.contains d) do
+          logError m!"{c.name} depends on {deps}"
+          bad := bad + 1
+      | .axiomInfo _ => throwError "Axiom introduced: {c.name}"
+      | _ => pure ()
+  logInfo m!"{modules.size} modules, {total} declarations, {thms} theorem declarations, {bad} outside allowlist"
+
 -- The phase along the arithmetic progression.
 run_cmd
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]

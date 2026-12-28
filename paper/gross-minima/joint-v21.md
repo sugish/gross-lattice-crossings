@@ -25,7 +25,9 @@ For each fixed positive interval scaled by $X\asymp R^{1+\eta}$,
 the source-energy probability of finding at least one partner
 [tends to zero below $\eta=1/7$ and to one above it](partner-threshold-v21.md#probability-of-finding-at-least-one-partner).
 At equality, the [mean relative discrepancy stays away from zero](critical-width-v21.md)
-for every such interval. No limiting distribution at equality is claimed.
+for every such interval. The critical distribution of the integer
+count remains open. The [limiting distribution of the normalized
+comparison mean](law-v22.md) is now known.
 
 ## 1. What to estimate
 

@@ -1,5 +1,10 @@
 # Short partner windows on individual numerator grids
 
+The [explicit Lean estimate](formal-v22.md#2-the-partner-grid)
+now includes the coprime count and both Möbius ranges on a fixed
+grid. The guide separates the finite estimates from the asymptotic
+inputs used for the source weights.
+
 We extend the [weighted density formula](weighted-partners-v21.md#1-density-formula)
 to $2/3\le\beta\le6/7$ and shorter windows, retaining **all**
 multiplicities on both sides. The central estimate is on each

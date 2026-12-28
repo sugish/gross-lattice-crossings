@@ -27,7 +27,13 @@ not discharge the hypotheses of a conditional theorem.
   bounds a specified number of shifts per pair.
   [ShiftStationary](../../lean/GrossCrossings/Directional/ShiftStationary.lean)
   checks the completed square and the phase increment $-m_1m_2/(4s)$
-  along a progression. The [square-root saving](progression-v22.md)
+  along a progression.
+  [ShiftModulus](../../lean/GrossCrossings/Directional/ShiftModulus.lean)
+  checks the reduced denominator after the coprime phase is separated.
+  [EdgeDiscriminant](../../lean/GrossCrossings/Directional/EdgeDiscriminant.lean)
+  proves the discriminant identities used for equal characteristic
+  polynomials. The [removal of rational arcs](deep-arcs-v22.md),
+  the [square-root saving](progression-v22.md)
   for the diagonal and the removal of [degenerate slices](line-v22.md)
   are paper proofs.
 
@@ -75,6 +81,82 @@ bounds the local product when at most two residues per odd prime
 are excluded. The uniform asymptotic [in the law note](law-v22.md#2-uniform-counting-in-a-short-determinant-box)
 is stronger and is proved on paper.
 
+### From one divisor to the whole row
+
+[PartnerCoprimeGrid](../../lean/GrossCrossings/Directional/PartnerCoprimeGrid.lean)
+proves $\texttt{coprime_grid}$ directly for the
+[original smooth count and its mean](short-partners-v21.md#1-statement).
+Here $S$ is still a finite set of positive integers. Write
+$\delta=x/R^2\in(0,1]$. Assume $0\le\psi\le M$ is smooth with compact
+support and $\psi(t)\ne0$ implies $0<t\le L$. Choose an integer $P\ge1$
+and $Z\ge\lceil P/\delta\rceil B$. Put $A=\max_{E\in S}\tau(E)$,
+with maximum zero for the empty set, $C=C_1$ the circle mean for
+the divisor one, and $d=B/(D\delta)$. With constants $c_i>0$
+depending only on $\psi$, let
+$$
+\begin{aligned}
+ U_* &= c_1 P_{\rm div}(Z)\delta
+   \sum_{b=1}^P(1/b+d)\sum_{E\in S}\tau(E)m_E^2,\\
+ V_* &= c_2 P_{\rm div}(\lceil1/\delta\rceil B)\delta(1+d)
+   \sum_{E\in S}m_E^2,\\
+ L_* &= (ML+\int\psi)\frac{\delta}{P}
+   \sum_{E\in S}\tau(E)m_E.
+\end{aligned}
+$$
+Here $P_{\rm div}$ denotes the divisor peak called $P(n)$ above.
+On the full grid, including nonunits, the theorem gives
+$$
+ D^{-1}\sum_{j\bmod D}|N_D(j/D)-M_D|^2
+ \le 2(U_*+2AC L_*+A^2 V_*+L_*^2).
+$$
+It does not assume an error estimate on any of the divisor sums.
+
+* [The exact identity](../../lean/GrossCrossings/Directional/PartnerScaleMajorant.lean)
+  and [the split](../../lean/GrossCrossings/Directional/PartnerScaleSplit.lean)
+  handle the two unit conditions, all integer numerators and the totient mean.
+* [Rounding the Fourier cutoff](../../lean/GrossCrossings/Directional/PartnerPoissonBound.lean)
+  gives $V_*$. The [weighted Cauchy inequality](../../lean/GrossCrossings/Directional/PartnerSmallVariance.lean)
+  yields [the small-divisor bound](../../lean/GrossCrossings/Directional/PartnerSmallGrid.lean)
+  $U_*$ for the actual Möbius coefficients.
+* For $b>P$, [injectivity of the positive gap](../../lean/GrossCrossings/Directional/PartnerLargeGap.lean)
+  gives [the single-minor mean](../../lean/GrossCrossings/Directional/PartnerLargeGrid.lean).
+  [Summing over divisors](../../lean/GrossCrossings/Directional/PartnerLargeSum.lean)
+  gives $L_*$. The [quadratic inequality](../../lean/GrossCrossings/Directional/PartnerTailVariance.lean)
+  controls [the signed tail](../../lean/GrossCrossings/Directional/PartnerLargeVariance.lean).
+  The [finite regression check](check_tail_v22.py) uses a step function for exact
+  rational arithmetic. It only tests the arithmetic identities and inequalities.
+
+### The scale at the transition
+
+Put $S_0=\delta T\ge1$ and $P=\lceil S_0\rceil$. Assume
+$Z\ge\max(D+B,\lceil P/\delta\rceil B)$. With the same test and
+box bounds, take $A_0\ge1$ with
+$$
+ \frac{B}{D\delta}\le\frac{A_0}{S_0},\qquad
+ P_{\rm div}(Z)\le A_0,\qquad
+ \sum_{b=1}^P\frac1b\le A_0,\qquad
+ \sum_{E\in S}m_E^2\le A_0T .
+$$
+[PartnerCriticalGrid](../../lean/GrossCrossings/Directional/PartnerCriticalGrid.lean)
+proves in $\texttt{critical_grid}$ that the same grid mean square
+is at most $K A_0^5 S_0$, where $K$ depends only on the fixed test
+and its bounds. At $\beta=6/7$, $D\asymp R^2$, $B\asymp R^{8/7}$
+and $T\asymp R^{6/7}$. For $x\asymp R^{1+\eta}$ this gives
+$S_0\asymp R^{\eta-1/7}$ and $B/(D\delta)\asymp 1/S_0$.
+Thus above the threshold, when $A_0=R^{o(1)}$, the root mean square
+divided by $S_0$ decays as $O(R^{-(\eta-1/7)/2+o(1)})$. At equality
+the hypotheses only apply when $S_0\ge1$, and do not give this decay.
+This interpretation of the scales is separate from the finite theorem.
+
+[PartnerSourceTransfer](../../lean/GrossCrossings/Directional/PartnerSourceTransfer.lean)
+inserts the proved grid estimate into the weighted sum. If the
+weights satisfy $D^{-1}\sum_j w_{D,j}^2\le (H_0m_D^2)^2$, then
+$\texttt{coprime_discrepancy}$ bounds the total weighted absolute
+error by $\sum_D D H_0 m_D^2\sqrt{\mathrm{cost}(D)}$, with
+$\mathrm{cost}(D)$ the right side above. For the actual source
+weights $W_{D,j}$ the bound on their squares is the fourth-moment
+input for the original Fourier coefficients.
+
 ## 3. The two sides and the critical width
 
 * [Presence and the sparse discrepancy](partner-scale-v22.md) use
@@ -93,10 +175,9 @@ is stronger and is proved on paper.
   and the [finite-field counts](../../lean/GrossCrossings/Directional/LocalPartner.lean)
   are checked separately.
 
-**Still on paper.** The estimates for the two ranges of Möbius
-divisors in [§3](short-partners-v21.md#3-small-and-large-möbius-divisors)
-and the passage to the actual source-weighted discrepancy in §4
-still need an end-to-end Lean proof. In particular the general
+**Still on paper.** The full asymptotic application to the actual
+[source weights](short-partners-v21.md#4-restoring-the-source-energy)
+still needs an end-to-end Lean proof. In particular the general
 per-grid fourth moment, the small-divisor graph error, the required
 box asymptotics and the weak convergence in [the mean law](law-v22.md)
 are not all supplied by the above modules. The statements about
