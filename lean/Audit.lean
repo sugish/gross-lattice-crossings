@@ -6,6 +6,19 @@ Run from this directory with `lake env lean Audit.lean`. -/
 
 open Lean Elab Command
 
+-- Fourth moments for the fixed-diagonal calculation.
+run_cmd
+  let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``GrossCrossings.Directional.FourthOrthogonality.square_fourth,
+                ``GrossCrossings.Directional.FourthWeight.fourth_bound,
+                ``GrossCrossings.Directional.FourthWeight.final_exponent,
+                ``GrossCrossings.Directional.FourthDifference.card_solutions] do
+    let deps ← collectAxioms decl
+    let unexpected := deps.filter fun n => !permitted.contains n
+    unless unexpected.isEmpty do
+      throwError "{decl} depends on unexpected axioms: {unexpected}"
+    logInfo m!"{decl}: {deps}"
+
 -- Prime powers, colouring and costs of sparse pairs.
 run_cmd
   let permitted := #[``propext, ``Classical.choice, ``Quot.sound]

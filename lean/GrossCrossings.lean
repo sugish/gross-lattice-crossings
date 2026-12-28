@@ -54,6 +54,9 @@ import GrossCrossings.Directional.SobolevBarrier
 import GrossCrossings.Directional.MatchedRoots
 import GrossCrossings.Directional.ColoredMoment
 import GrossCrossings.Directional.SignedSparse
+import GrossCrossings.Directional.FourthOrthogonality
+import GrossCrossings.Directional.FourthWeight
+import GrossCrossings.Directional.FourthDifference
 import GrossCrossings.AllPairsReduction
 import GrossCrossings.Bounds
 import GrossCrossings.OrderSubring
