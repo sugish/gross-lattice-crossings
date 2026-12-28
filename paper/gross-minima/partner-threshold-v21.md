@@ -32,8 +32,11 @@ in place of $R^2$. The denominator is positive for large $R$ by
 $\mathcal E\to0$. For $\eta<1/7$, $\mathcal E\ge1$ eventually.
 At $\eta=1/7$ the latter conclusion holds for all sufficiently
 small fixed lengths $b-a$ (with the upper scale constant in $X$
-fixed). Thus $1/7$ is the threshold for convergence for **every**
-fixed positive window. No distribution at equality is asserted.
+fixed). The [critical-width theorem](critical-width-v21.md) proves
+$\liminf\mathcal E>0$ at equality for **each** fixed $0<a<b$,
+however large $b-a$ is. Thus, for every such interval, convergence
+to zero holds exactly when $\eta>1/7$. The lower bound at equality
+can depend on the interval. No distribution at equality is asserted.
 
 **Proof.** Above the threshold,
 $\delta T\asymp R^{\eta-1/7}$ and $B/X\ll1$. Fix a small
@@ -65,6 +68,41 @@ Take $n=K_{D,j}$, $m=L_D$ and sum with the nonnegative weights.
 [PartnerThreshold](../../lean/GrossCrossings/Directional/PartnerThreshold.lean)
 checks this weighted discrete step in Lean. The passage from smooth
 to sharp intervals and the analytic inputs are on paper.
+
+## Probability of finding at least one partner
+
+Place probability $W_{D,j}/\sum W$ on each reduced source label.
+This is a finite distribution on frequencies, with the box and the
+two tests held fixed. For every fixed $0<a<b$ we have
+$$
+ \Pr(K_{D,j}>0)\ \longrightarrow\
+ \begin{cases}
+ 0,&\eta<1/7,\\
+ 1,&\eta>1/7.
+ \end{cases}
+$$
+Below the transition, for each $D$ and each coprime $E$, an integer
+gap determines $j\bmod D$ uniquely. Thus at most $O(XT)$ grid
+points at $D$ have a partner, counting even the partner block
+multiplicities in this upper bound. By the fourth moment in
+[Section 4 of the grid proof](short-partners-v21.md#4-restoring-the-source-energy)
+we have $\sum_j W_{D,j}^2\lesssim D h^2 m_D^4$. Cauchy on each
+grid and $\sum_D m_D^2\lesssim T$ bound the weight of positive
+counts by $\lesssim R h T\sqrt{XT}$. Dividing by
+$\sum W\gg R^2Th/(\log R)^2$ gives $\lesssim\sqrt{\delta T}$,
+which tends to zero.
+
+Above the transition fix a nonzero smooth nonnegative test
+supported strictly inside $(a,b)$. For large $R$, a missing partner
+forces its smoothed count $N_D(j/D)$ to vanish. Since the circle
+mean is uniformly $\gg\delta T/(\log R)^2$, the weight of missing
+partners times this lower bound is at most the weighted absolute
+deviation in (2) of the grid proof. Dividing by the total weight
+and using that estimate gives a probability of absence
+$\lesssim R^{-(\eta-1/7)/2}$.
+[PartnerPresence](../../lean/GrossCrossings/Directional/PartnerPresence.lean)
+checks the finite inequalities converting counts and errors to
+weights of events. The limiting estimates are on paper.
 
 ## Why this does not decide the prime exponent
 

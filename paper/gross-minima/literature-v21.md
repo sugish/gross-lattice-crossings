@@ -244,3 +244,25 @@ comparison does not convert this expression into a separated sum
 with controlled norms. Equations (C5)–(C7) do allow completion on
 one side after squaring. The [two-square calculation](completion-barrier-v21.md)
 quantifies the loss from separating the two sides.
+
+## 7. Fractions in moving windows
+
+[Jutila, Theorem 1](https://doi.org/10.1007/s11139-007-9031-y)
+controls a mean square for rational numbers in short intervals by
+integrating over a continuous center. Our [individual grid estimate](short-partners-v21.md)
+samples the center at $j/D$ for a given $D$. At the largest gap the
+interval length in the fraction coordinate is $O(X/R^4)=o(1/D)$.
+Spacing alone does not transfer that integral estimate without loss.
+We count nonzero products $t(E-D)$ modulo $D$ and then introduce
+the source energy.
+
+[Boca–Siskaki](https://arxiv.org/abs/2109.12744) compute limiting
+pair correlations under coprimality or progression conditions on
+the denominators. [Chahal–Chatterjee–Chaubey](https://arxiv.org/abs/2507.00228)
+study denominators in progressions subject to a power-free condition.
+The family here has multiplicity given by the number of primitive
+blocks of a prescribed determinant in a shrinking relative interval.
+The [critical-width argument](critical-width-v21.md) uses the full
+source energy on subsets with specified small prime divisors.
+These are distinctions in the questions and weights. They do not
+establish priority for the estimates.

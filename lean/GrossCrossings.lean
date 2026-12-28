@@ -121,6 +121,8 @@ import GrossCrossings.Directional.GapParseval
 import GrossCrossings.Directional.GapUnits
 import GrossCrossings.Directional.PartnerThreshold
 import GrossCrossings.Directional.PartnerTrace
+import GrossCrossings.Directional.PartnerPresence
+import GrossCrossings.Directional.GapWeighted
 import GrossCrossings.AllPairsReduction
 import GrossCrossings.Bounds
 import GrossCrossings.OrderSubring

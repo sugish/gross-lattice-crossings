@@ -170,3 +170,14 @@ Thus $M_D\gg\delta T/(\log R)^2$.
 Finally the [energy on the full denominator](absolute-v21.md#3-the-absolute-mass-of-the-coefficients)
 gives $\sum_{D,j}W_{D,j}\gg R^2Th/(\log R)^2$, proving (2)
 without a cutoff on either multiplicity.
+
+The main-term lower bound in (2) uses no lower bound on
+$\mathcal Q$. It holds throughout the original range of $X$,
+including where the discrepancy estimate ceases to save a power.
+The discrepancy bound also permits arbitrary factors of modulus at
+most one on the source weights, on the original absolute scale.
+One can replace $m_E$ in both $N_D$ and $M_D$ by complex weights
+$a_{D,E}$ satisfying $|a_{D,E}|\le m_E$, independent of both
+numerators. Indeed (3)–(4) only use squared magnitudes, and the
+old positive $G$ still majorizes the large-divisor tail. No lower
+bound for the resulting complex main term is implied.

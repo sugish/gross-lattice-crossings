@@ -21,6 +21,12 @@ in a weighted mean, while the [cumulative sum of positive contributions](absolut
 already exceeds the target by a power. What remains is to control
 which signs occur among those partners.
 
+For each fixed positive interval scaled by $X\asymp R^{1+\eta}$,
+the source-energy probability of finding at least one partner
+[tends to zero below $\eta=1/7$ and to one above it](partner-threshold-v21.md#probability-of-finding-at-least-one-partner).
+At equality, the [mean relative discrepancy stays away from zero](critical-width-v21.md)
+for every such interval. No limiting distribution at equality is claimed.
+
 ## 1. What to estimate
 
 Use the [local box](diagonal-v20.md#1-parameters-and-coefficients) and
@@ -44,6 +50,21 @@ positive part. Equation (16) there evaluates the spatial correction.
 This criterion is not asserted necessary for a theorem about primes.
 
 ## 2. Averages and their limits
+
+**What the signed estimate achieves.** The [center-phase bound](centered-partners-v21.md)
+retains the center and the true source energy for coprime full
+denominators. With numerator-independent partner weights bounded
+by their multiplicities it saves $R^{-2/7+o(1)}$ on the positive
+count scale at $\beta=6/7$, $X\asymp R/h$. A single common Fourier
+shift is also allowed away from resonance. Choosing the shift
+separately at each partner can erase the oscillation completely.
+This saving uses a different normalization from the desired prime
+estimate.
+
+For the actual complex coefficients, [a shorter shift problem](gap-covariance-v21.md)
+retains both phases and all divisors. The zero shift saves a power
+after averaging. A sufficient upper bound (G) on the remaining
+nonzero shifts is open.
 
 1. **Complete one inverse numerator.** The [completion proof](complete-sums-v21.md)
    sums all norms at each determinant. After squaring one side it
