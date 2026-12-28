@@ -43,6 +43,8 @@ The [determinant correlation notes](paper/gross-minima/correlations-v20.md) give
 
 [Joint averages of dual norms and determinants](paper/gross-minima/joint-v21.md) narrow that sum and prove where two bounds lose cancellation, even for pairs of determinants that actually occur. The guide links the proofs, finite checks and Lean statements.
 
+**Why a proposed shift bound fails.** [The nonzero shifts](paper/gross-minima/shifts-v22.md) rule out the original bound near $2/7$ and isolate a smaller sum that remains open. At the separate $1/7$ transition, the [normalized comparison mean](paper/gross-minima/law-v22.md) has a singular continuous limiting distribution. The actual integer count has a different role.
+
 What if the two types are chosen uniformly at random? The characteristic
 scale for the two first excesses is $(2p)^{2/3}$. Rare pairs sharing a
 plane change the behavior at moment order $9/2$. The fourth moment of

@@ -63,8 +63,9 @@ estimate.
 
 For the actual complex coefficients, [a shorter shift problem](gap-covariance-v21.md)
 retains both phases and all divisors. The zero shift saves a power
-after averaging. A sufficient upper bound (G) on the remaining
-nonzero shifts is open.
+after averaging. The original sufficient bound (G) on the nonzero
+shifts [fails near the endpoint](obstruction-v22.md). See the
+[new guide](shifts-v22.md) for the exact obstruction and the weighted alternative.
 
 1. **Complete one inverse numerator.** The [completion proof](complete-sums-v21.md)
    sums all norms at each determinant. After squaring one side it

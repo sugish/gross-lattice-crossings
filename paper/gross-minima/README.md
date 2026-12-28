@@ -1,5 +1,10 @@
 # Two short directions in Gross lattices
 
+**Nonzero shifts.** [Which part survives averaging?](shifts-v22.md)
+The original sufficient estimate fails for $5/6\le\beta\le6/7$.
+The [partner mean law](law-v22.md) and the [Lean guide](formal-v22.md)
+cover the transition at $1/7$.
+
 **Joint averages.** [Which signs must cancel?](joint-v21.md)
 The new estimates cover proper denominators and common factors.
 Two lower bounds locate the losses in separate absolute-value and

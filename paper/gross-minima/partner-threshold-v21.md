@@ -66,8 +66,9 @@ integer $n$ and $0\le m\le1/2$,
 $|n-m|\ge m+(1-2m)n\ge m$.
 Take $n=K_{D,j}$, $m=L_D$ and sum with the nonnegative weights.
 [PartnerThreshold](../../lean/GrossCrossings/Directional/PartnerThreshold.lean)
-checks this weighted discrete step in Lean. The passage from smooth
-to sharp intervals and the analytic inputs are on paper.
+checks this weighted discrete step in Lean. The
+[passage to sharp intervals](window-v22.md) is now formalized
+given the estimates for smooth tests.
 
 ## Probability of finding at least one partner
 
@@ -102,7 +103,8 @@ and using that estimate gives a probability of absence
 $\lesssim R^{-(\eta-1/7)/2}$.
 [PartnerPresence](../../lean/GrossCrossings/Directional/PartnerPresence.lean)
 checks the finite inequalities converting counts and errors to
-weights of events. The limiting estimates are on paper.
+weights of events. The [limiting implications](partner-scale-v22.md)
+are now formalized with specified analytic inputs.
 
 ## Why this does not decide the prime exponent
 
