@@ -6,6 +6,9 @@ run_cmd
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   let env ← getEnv
   let modules := #[`GrossCrossings.Directional.ColoredMoment,
+                   `GrossCrossings.Directional.PrimeBump,
+                   `GrossCrossings.Directional.PrimeContrast,
+                   `GrossCrossings.Directional.GapParity,
                    `GrossCrossings.Directional.FourthDifference,
                    `GrossCrossings.Directional.FourthOrthogonality,
                    `GrossCrossings.Directional.FourthWeight,

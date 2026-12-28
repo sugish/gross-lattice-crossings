@@ -57,6 +57,9 @@ import GrossCrossings.Directional.SignedSparse
 import GrossCrossings.Directional.FourthOrthogonality
 import GrossCrossings.Directional.FourthWeight
 import GrossCrossings.Directional.FourthDifference
+import GrossCrossings.Directional.PrimeBump
+import GrossCrossings.Directional.PrimeContrast
+import GrossCrossings.Directional.GapParity
 import GrossCrossings.AllPairsReduction
 import GrossCrossings.Bounds
 import GrossCrossings.OrderSubring

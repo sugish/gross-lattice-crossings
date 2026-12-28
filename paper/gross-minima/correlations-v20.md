@@ -25,10 +25,46 @@ from **different** leading minors $D=ab-u^2$.
 | Coincidences within one minor | [Four-dimensional lattice argument](equal-minors-v20.md) and [explicit coefficient](coefficient-v20.md). For $1/2<\beta<1$, signed permutations give the entire leading term of $E_I$, including square factors, parity and nonsymmetric boxes. |
 | All repeated fractions | [Denominator reduction](diagonal-v20.md). Below the threshold these and all equal-minor terms save a power. Large common factors and very small differences can also be [removed](sparse-v20.md). |
 | Failure of a candidate bound | [Mixed moment](mixed-v20.md). A column permutation can count the same ternary matrix twice. The unweighted positive-part second moment fails even for [three distinct diagonal entries](three-diagonals-v20.md), whenever $4/15<\alpha<2/7$. |
-| Exact scale $\alpha=2/7$ | $Th=2$ and $E_I/(Th)^2\to\mathcal K/2$. For small fixed bumps the variance after removing low denominators has a [positive lower bound](endpoint-v20.md) over **integers**. No prime variance or distribution follows. |
+| Exact scale $\alpha=2/7$ | $Th=2$ and $E_I/(Th)^2\to\mathcal K/2$. For small fixed bumps the variance after removing low denominators has a [positive lower bound](endpoint-v20.md) over **integers**. This calculation alone gives no prime variance or distribution. |
 | Shared entries, unconditional | [Fourth moment in the off-diagonal entry](shared-v20.md). In the high-frequency sum the cost of pairs sharing one or more diagonal entries saves a power for $\alpha<1/5$. If both entries agree up to order this works for $\alpha<5/21$. |
 | Conditional improvement | Assuming the odd squarefree case of [Baier's Hypothesis 1.1](https://arxiv.org/pdf/2609.21195#page=2), the [rough family](cross-v20.md) gives existence and the [extension to all primitive blocks](lifts-v20.md#3-conditional-consequence-for-primitive-blocks) gives the [Haar asymptotic (H1)](return-haar-v19.md) for each $\alpha<1/5$. |
 | Different route | [Scalar translations](circle-v20.md) give explicit major boxes and remove the singular differences. The estimate for the remaining nonsingular differences is open. |
+
+### Two parts of the different-minor sum
+
+* For $1/2<\beta<3/4$, the [smallest nonzero frequency differences](smallest-v20.md)
+  of size at most $R^{-3+\eta}$, with sufficiently small fixed $\eta\ge0$,
+  save a power even after taking absolute values. The full cutoff
+  is larger, of order $R^{-3+\beta}$.
+* For coprime full denominators $D=4AB-u^2,E$ in the
+  [factorable gap estimate](smooth-gap-v20.md), fix the absolute gap
+  $k$ of the **cross products of the fractions** modulo $DE$.
+  In particular, $k$ need not equal $|D-E|$. If $k\asymp K=R/h$
+  is odd and coprime to $ABE$, and $k=rsq$ with pairwise coprime
+  factors $r,s\asymp K^{1/4}$ and squarefree $q\asymp K^{1/2}$,
+  the sum over $u$ gains a factor $R^{-3(1-\beta)/16+o(1)}$
+  over the length bound under the stated block conditions. This is
+  $R^{-3/112+o(1)}$ at $\beta=6/7$. The gain does not absorb the
+  cost of summing the dual indices. The splitting is also unavailable
+  when $k$ itself is prime.
+
+### What can be said directly about primes?
+
+The [critical-scale upper bound](prime-cap-v20.md) gives, for each
+fixed $t>0$ and $\kappa=64\sqrt2\pi/(105\zeta(3))$,
+$$
+ \limsup_{P\to\infty}
+ \frac{\#\{P<p\le2P:\ p\text{ prime},\ h_p\le t p^{-2/7}\}}
+      {\pi(2P)-\pi(P)}
+ \le \min\{1,(42/24)\kappa t^{7/2}\}.
+$$
+For $t=1/2$ this is less than $34.847\%$. It supplies no lower
+bound for the proportion. The [two smooth tests](prime-endpoint-v20.md)
+give a separate obstruction at this scale. The high-frequency errors
+for $\phi$ and $\phi^2$ cannot both vanish in prime mean square for a
+sufficiently small fixed support. Restricting the blocks modulo three
+also gives a lower bound for the sum of their two centered variances.
+This leaves the variance of the original unrestricted counts open.
 
 **The main question for review.** Can one prove the one-sided
 [estimate (9)](diagonal-v20.md#6-what-remains) for the actual signed
@@ -63,6 +99,14 @@ and selected exact analytic results. In particular:
   and [Gram rigidity](equal-minors-v20.md#5-formal-scope) support the
   diagonal proof. [Local arithmetic](cross-v20.md),
   [mixed inequalities and coloring](mixed-v20.md) are separate checks.
+* [GapParity](../../lean/GrossCrossings/Directional/GapParity.lean)
+  proves that two nonzero shifts preserve a nontrivial root multiplicity
+  pattern modulo two in the mixed difference. The complete character
+  sum estimate is invoked on paper.
+  [PrimeBump](../../lean/GrossCrossings/Directional/PrimeBump.lean)
+  and [PrimeContrast](../../lean/GrossCrossings/Directional/PrimeContrast.lean)
+  verify finite inequalities and the residue count behind the two
+  prime tests. The passage to the prime limit is on paper.
 * Two analytic parts from the earlier work now have their own proof
   guides. [The local cofactor volume](integral-proof-v20.md) gives
   $128\sqrt2\pi/105$ and the normalization $64\sqrt2\pi/(105\zeta(3))$.
@@ -80,8 +124,8 @@ lake env lean -DwarningAsError=true CheckCorrelations.lean
 ~~~
 
 [CheckCorrelations.lean](../../lean/CheckCorrelations.lean) checks
-every compiled theorem declaration in the 67 listed modules, including
-generated ones. The original run found 729, with zero dependencies
+every compiled theorem declaration in the 70 listed modules, including
+generated ones. The audit found 746, with zero dependencies
 outside the three standard axioms and no added axioms.
 
 ## Independent finite checks

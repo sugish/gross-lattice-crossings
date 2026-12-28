@@ -6,6 +6,20 @@ Run from this directory with `lake env lean Audit.lean`. -/
 
 open Lean Elab Command
 
+-- Prime endpoint tests and nondegeneracy of the twice differenced character.
+run_cmd
+  let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``GrossCrossings.Directional.PrimeBump.family_error,
+                ``GrossCrossings.Directional.PrimeBump.counts_mod_three,
+                ``GrossCrossings.Directional.PrimeContrast.contrast_mul,
+                ``GrossCrossings.Directional.GapParity.difference,
+                ``GrossCrossings.Directional.GapParity.quadratic] do
+    let deps ← collectAxioms decl
+    let unexpected := deps.filter fun n => !permitted.contains n
+    unless unexpected.isEmpty do
+      throwError "{decl} depends on unexpected axioms: {unexpected}"
+    logInfo m!"{decl}: {deps}"
+
 -- Fourth moments for the fixed-diagonal calculation.
 run_cmd
   let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
