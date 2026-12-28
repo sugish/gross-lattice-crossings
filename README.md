@@ -37,6 +37,8 @@ The proof links the two papers. If $h$ is the first norm where the primitive cou
 
 ## Typical pairs and rare large delays
 
+For successive minima, the [shape and prime-window guide](paper/gross-minima/shape-guide-v19.md) collects the five transitions in dimension three, a family in every even dimension and bounds for the first visit to the cubic shape. The guide distinguishes paper arguments from Lean proofs.
+
 What if the two types are chosen uniformly at random? The characteristic
 scale for the two first excesses is $(2p)^{2/3}$. Rare pairs sharing a
 plane change the behavior at moment order $9/2$. The fourth moment of

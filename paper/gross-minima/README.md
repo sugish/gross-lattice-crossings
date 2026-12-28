@@ -1,5 +1,7 @@
 # Two short directions in Gross lattices
 
+**New research notes.** [Five thresholds, simultaneous contacts and prime windows](shape-guide-v19.md) links the proofs, the finite checks and the exact scope of the Lean theorems. It includes the marked primitive-pair average and separates the two directions of the first-arrival problem.
+
 [Read the eight-page paper](gross-minima.pdf) · [LaTeX source](gross-minima.tex) · [Calculation of the joint law](../directional/pairs/three-minima.md)
 
 **Beyond radius one.** The [six follow-up results and their Lean scope](window-guide-v17.md)
