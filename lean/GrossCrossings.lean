@@ -30,6 +30,11 @@ import GrossCrossings.Directional.CubicBoxFamily
 import GrossCrossings.Directional.ArrivalLow
 import GrossCrossings.Directional.ReturnCrowding
 import GrossCrossings.Directional.CubicBoxOrbit
+import GrossCrossings.Directional.ReturnVolumeLocal
+import GrossCrossings.Directional.ReturnDomainSharp
+import GrossCrossings.Directional.ExcessCountHalfOpen
+import GrossCrossings.Directional.ExcessCountFive
+import GrossCrossings.Directional.PlaneExcessPolynomial
 import GrossCrossings.AllPairsReduction
 import GrossCrossings.Bounds
 import GrossCrossings.OrderSubring

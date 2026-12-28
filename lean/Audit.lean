@@ -6,6 +6,24 @@ Run from this directory with `lake env lean Audit.lean`. -/
 
 open Lean Elab Command
 
+-- Local cofactor integrals, primitive planes and the signed Haar polynomial.
+run_cmd
+  let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``GrossCrossings.Directional.ReturnDomain.sharp_bracket,
+                ``GrossCrossings.Directional.ReturnDomain.volume_frontier,
+                ``GrossCrossings.Directional.ReturnVolume.ball_cutoff,
+                ``GrossCrossings.Directional.ReturnVolume.local_coefficient,
+                ``GrossCrossings.Directional.ExcessCount.count_ae,
+                ``GrossCrossings.Directional.ExcessCount.halfOpen_ae,
+                ``GrossCrossings.Directional.ExcessCount.geometric_counts,
+                ``GrossCrossings.Directional.PlaneExcess.mean,
+                ``GrossCrossings.Directional.PlaneExcess.polynomial] do
+    let deps ← collectAxioms decl
+    let unexpected := deps.filter fun n => !permitted.contains n
+    unless unexpected.isEmpty do
+      throwError "{decl} depends on unexpected axioms: {unexpected}"
+    logInfo m!"{decl}: {deps}"
+
 -- The signed orbit size and the lower bound for a coefficient-blind estimate.
 run_cmd
   let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
