@@ -1,5 +1,15 @@
 # Two short directions in Gross lattices
 
+**Joint averages.** [Which signs must cancel?](joint-v21.md)
+The new estimates cover proper denominators and common factors.
+Two lower bounds locate the losses in separate absolute-value and
+Cauchy–Schwarz arguments. The prime exponent remains open.
+
+**At the cubic threshold.** [What remains at the exponent 2/7?](correlations-v20.md)
+The diagonal energy now has an explicit coefficient. The signed sum
+over different minors is still open. The guide separates the paper
+arguments, conditional improvement, Lean proofs and finite checks.
+
 **New research notes.** [Five thresholds, simultaneous contacts and prime windows](shape-guide-v19.md) links the proofs, the finite checks and the exact scope of the Lean theorems. It includes the marked primitive-pair average and separates the two directions of the first-arrival problem.
 
 [Read the eight-page paper](gross-minima.pdf) · [LaTeX source](gross-minima.tex) · [Calculation of the joint law](../directional/pairs/three-minima.md)

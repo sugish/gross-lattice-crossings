@@ -6,6 +6,275 @@ Run from this directory with `lake env lean Audit.lean`. -/
 
 open Lean Elab Command
 
+-- Occupation and weighted Parseval for the center phase.
+run_cmd
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  let env ← getEnv
+  let modules := #[`GrossCrossings.Directional.PartnerPresence,
+                   `GrossCrossings.Directional.GapWeighted]
+  let mut total : Nat := 0
+  let mut thms : Nat := 0
+  let mut bad : Nat := 0
+  for m in modules do
+    let some i := env.getModuleIdx? m | throwError "Not imported: {m}"
+    let entries := env.header.moduleData[i.toNat]!.constants
+    total := total + entries.size
+    for c in entries do
+      match c with
+      | .thmInfo _ =>
+        thms := thms + 1
+        let deps ← collectAxioms c.name
+        unless deps.all (fun d => allowed.contains d) do
+          logError m!"{c.name} depends on {deps}"
+          bad := bad + 1
+      | .axiomInfo _ => throwError "Axiom introduced: {c.name}"
+      | _ => pure ()
+  logInfo m!"{modules.size} modules, {total} declarations, {thms} theorem declarations, {bad} outside allowlist"
+
+-- Multiplicity and the discrete threshold for the partner count.
+run_cmd
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  let env ← getEnv
+  let modules := #[`GrossCrossings.Directional.PartnerThreshold,
+                   `GrossCrossings.Directional.PartnerTrace]
+  let mut total : Nat := 0
+  let mut thms : Nat := 0
+  let mut bad : Nat := 0
+  for m in modules do
+    let some i := env.getModuleIdx? m | throwError "Not imported: {m}"
+    let entries := env.header.moduleData[i.toNat]!.constants
+    total := total + entries.size
+    for c in entries do
+      match c with
+      | .thmInfo _ =>
+        thms := thms + 1
+        let deps ← collectAxioms c.name
+        unless deps.all (fun d => allowed.contains d) do
+          logError m!"{c.name} depends on {deps}"
+          bad := bad + 1
+      | .axiomInfo _ => throwError "Axiom introduced: {c.name}"
+      | _ => pure ()
+  logInfo m!"{modules.size} modules, {total} declarations, {thms} theorem declarations, {bad} outside allowlist"
+
+-- Partner windows and completion over the unit residues.
+run_cmd
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  let env ← getEnv
+  let modules := #[`GrossCrossings.Directional.GapBox,
+                   `GrossCrossings.Directional.GapBoxAxes,
+                   `GrossCrossings.Directional.GapPartner,
+                   `GrossCrossings.Directional.GapParseval,
+                   `GrossCrossings.Directional.GapUnits]
+  let mut total : Nat := 0
+  let mut thms : Nat := 0
+  let mut bad : Nat := 0
+  for m in modules do
+    let some i := env.getModuleIdx? m | throwError "Not imported: {m}"
+    let entries := env.header.moduleData[i.toNat]!.constants
+    total := total + entries.size
+    for c in entries do
+      match c with
+      | .thmInfo _ =>
+        thms := thms + 1
+        let deps ← collectAxioms c.name
+        unless deps.all (fun d => allowed.contains d) do
+          logError m!"{c.name} depends on {deps}"
+          bad := bad + 1
+      | .axiomInfo _ => throwError "Axiom introduced: {c.name}"
+      | _ => pure ()
+  logInfo m!"{modules.size} modules, {total} declarations, {thms} theorem declarations, {bad} outside allowlist"
+
+-- Finite counts, prime transfers and joint completion.
+run_cmd
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  let env ← getEnv
+  let modules := #[`GrossCrossings.Directional.FoldKernelRect,
+                   `GrossCrossings.Directional.EnergyPlane,
+                   `GrossCrossings.Directional.EnergyHNFExact,
+                   `GrossCrossings.Directional.PrimeOrbitRate,
+                   `GrossCrossings.Directional.PrimeOrbitRatePNT,
+                   `GrossCrossings.Directional.JointLocal,
+                   `GrossCrossings.Directional.EndpointLimitPNT,
+                   `GrossCrossings.Directional.BlockUnitTriple,
+                   `GrossCrossings.Directional.BlockUnitTripleSieve,
+                   `GrossCrossings.Directional.BlockUnitTripleCount,
+                   `GrossCrossings.Directional.BlockUnitTripleBound,
+                   `GrossCrossings.Directional.GapProduct,
+                   `GrossCrossings.Directional.PrimeOrbitRateBT,
+                   `GrossCrossings.Directional.GapOrthogonal,
+                   `GrossCrossings.Directional.FoldKernelComplete,
+                   `GrossCrossings.Directional.FoldLift]
+  let mut total : Nat := 0
+  let mut thms : Nat := 0
+  let mut bad : Nat := 0
+  for m in modules do
+    let some i := env.getModuleIdx? m | throwError "Not imported: {m}"
+    let entries := env.header.moduleData[i.toNat]!.constants
+    total := total + entries.size
+    for c in entries do
+      match c with
+      | .thmInfo _ =>
+        thms := thms + 1
+        let deps ← collectAxioms c.name
+        unless deps.all (fun d => allowed.contains d) do
+          logError m!"{c.name} depends on {deps}"
+          bad := bad + 1
+      | .axiomInfo _ => throwError "Axiom introduced: {c.name}"
+      | _ => pure ()
+  logInfo m!"{modules.size} modules, {total} declarations, {thms} theorem declarations, {bad} outside allowlist"
+
+-- Joint averages and the prime endpoint. Audit all theorem declarations in these modules.
+run_cmd
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  let env ← getEnv
+  let modules := #[`GrossCrossings.Directional.BlockUnit,
+                   `GrossCrossings.Directional.BlockUnitBox,
+                   `GrossCrossings.Directional.BlockUnitCRT,
+                   `GrossCrossings.Directional.BlockUnitCount,
+                   `GrossCrossings.Directional.BlockUnitInterval,
+                   `GrossCrossings.Directional.BlockUnitKernel,
+                   `GrossCrossings.Directional.BlockUnitLinear,
+                   `GrossCrossings.Directional.BlockUnitMobius,
+                   `GrossCrossings.Directional.BlockUnitSlice,
+                   `GrossCrossings.Directional.EndpointLimit,
+                   `GrossCrossings.Directional.EndpointLimitBands,
+                   `GrossCrossings.Directional.EndpointLimitFamily,
+                   `GrossCrossings.Directional.EndpointLimitPair,
+                   `GrossCrossings.Directional.EndpointLimitRows,
+                   `GrossCrossings.Directional.EnergyColors,
+                   `GrossCrossings.Directional.EnergyHNF,
+                   `GrossCrossings.Directional.EnergySelect,
+                   `GrossCrossings.Directional.EnergySkew,
+                   `GrossCrossings.Directional.FoldKernel,
+                   `GrossCrossings.Directional.FoldKernelDivisors,
+                   `GrossCrossings.Directional.FoldKernelMass,
+                   `GrossCrossings.Directional.FourNormWeighted,
+                   `GrossCrossings.Directional.IterateGap,
+                   `GrossCrossings.Directional.IterateGapBounds,
+                   `GrossCrossings.Directional.JointMoment,
+                   `GrossCrossings.Directional.JointPhase,
+                   `GrossCrossings.Directional.NearMoments,
+                   `GrossCrossings.Directional.NearProper,
+                   `GrossCrossings.Directional.NearRelations,
+                   `GrossCrossings.Directional.PositionFarey,
+                   `GrossCrossings.Directional.PositionShear,
+                   `GrossCrossings.Directional.PrimeOrbitAction,
+                   `GrossCrossings.Directional.PrimeOrbitCover,
+                   `GrossCrossings.Directional.PrimeOrbitDyadic,
+                   `GrossCrossings.Directional.PrimeOrbitGram,
+                   `GrossCrossings.Directional.PrimeOrbitParity,
+                   `GrossCrossings.Directional.PrimeOrbitUnit,
+                   `GrossCrossings.Directional.PrimeOrbitWindow]
+  let mut total : Nat := 0
+  let mut thms : Nat := 0
+  let mut bad : Nat := 0
+  for m in modules do
+    let some i := env.getModuleIdx? m | throwError "Not imported: {m}"
+    let entries := env.header.moduleData[i.toNat]!.constants
+    total := total + entries.size
+    for c in entries do
+      match c with
+      | .thmInfo _ =>
+        thms := thms + 1
+        let deps ← collectAxioms c.name
+        unless deps.all (fun d => allowed.contains d) do
+          logError m!"{c.name} depends on {deps}"
+          bad := bad + 1
+      | .axiomInfo _ => throwError "Axiom introduced: {c.name}"
+      | _ => pure ()
+  logInfo m!"{modules.size} modules, {total} declarations, {thms} theorem declarations, {bad} outside allowlist"
+
+-- Prime endpoint tests and nondegeneracy of the twice differenced character.
+run_cmd
+  let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``GrossCrossings.Directional.PrimeBump.family_error,
+                ``GrossCrossings.Directional.PrimeBump.counts_mod_three,
+                ``GrossCrossings.Directional.PrimeContrast.contrast_mul,
+                ``GrossCrossings.Directional.GapParity.difference,
+                ``GrossCrossings.Directional.GapParity.quadratic] do
+    let deps ← collectAxioms decl
+    let unexpected := deps.filter fun n => !permitted.contains n
+    unless unexpected.isEmpty do
+      throwError "{decl} depends on unexpected axioms: {unexpected}"
+    logInfo m!"{decl}: {deps}"
+
+-- Fourth moments for the fixed-diagonal calculation.
+run_cmd
+  let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``GrossCrossings.Directional.FourthOrthogonality.square_fourth,
+                ``GrossCrossings.Directional.FourthWeight.fourth_bound,
+                ``GrossCrossings.Directional.FourthWeight.final_exponent,
+                ``GrossCrossings.Directional.FourthDifference.card_solutions] do
+    let deps ← collectAxioms decl
+    let unexpected := deps.filter fun n => !permitted.contains n
+    unless unexpected.isEmpty do
+      throwError "{decl} depends on unexpected axioms: {unexpected}"
+    logInfo m!"{decl}: {deps}"
+
+-- Prime powers, colouring and costs of sparse pairs.
+run_cmd
+  let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``GrossCrossings.Directional.MatchedRoots.Block.matched_cover,
+                ``GrossCrossings.Directional.MatchedRoots.Block.matched_pair,
+                ``GrossCrossings.Directional.ColoredMoment.color_mean,
+                ``GrossCrossings.Directional.ColoredMoment.color_jensen,
+                ``GrossCrossings.Directional.SignedGap.sparse_cost] do
+    let deps ← collectAxioms decl
+    let unexpected := deps.filter fun n => !permitted.contains n
+    unless unexpected.isEmpty do
+      throwError "{decl} depends on unexpected axioms: {unexpected}"
+    logInfo m!"{decl}: {deps}"
+
+-- Determinant correlations. Finite inequalities, not a bound for the outstanding mixed moment.
+run_cmd
+  let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``GrossCrossings.Directional.SignedGap.distinct_bound,
+                ``GrossCrossings.Directional.SignedGap.different_lower,
+                ``GrossCrossings.Directional.SignedGap.triangular,
+                ``GrossCrossings.Directional.SignedGap.energy,
+                ``GrossCrossings.Directional.CrossSignedGap.signed_reciprocity,
+                ``GrossCrossings.Directional.CrossSignedNorm.one_residue,
+                ``GrossCrossings.Directional.CrossSignedCorrelation.coeff_bound,
+                ``GrossCrossings.Directional.ReciprocalGap.signed_even,
+                ``GrossCrossings.Directional.ReciprocalGap.finite_period,
+                ``GrossCrossings.Directional.Diagonal.full_form,
+                ``GrossCrossings.Directional.Diagonal.divisor_form,
+                ``GrossCrossings.Directional.Diagonal.complete_gram,
+                ``GrossCrossings.Directional.Diagonal.discarded_ratio,
+                ``GrossCrossings.Directional.DiagonalEigen.exceptional_count,
+                ``GrossCrossings.Directional.DiagonalTrace.trace_divisor_count,
+                ``GrossCrossings.Directional.DiagonalTrace.product_divisor_count,
+                ``GrossCrossings.Directional.MixedMoment.weighted_upper,
+                ``GrossCrossings.Directional.MixedMoment.weight_needed,
+                ``GrossCrossings.Directional.MixedMoment.survives,
+                ``GrossCrossings.Directional.TraceGram.rational_conjugacy_of_first_row,
+                ``GrossCrossings.Directional.TraceGram.signed_or_both_small,
+                ``GrossCrossings.Directional.ShortSliceTwin.product_tail,
+                ``GrossCrossings.Directional.SobolevBarrier.average_bound] do
+    let deps ← collectAxioms decl
+    let unexpected := deps.filter fun n => !permitted.contains n
+    unless unexpected.isEmpty do
+      throwError "{decl} depends on unexpected axioms: {unexpected}"
+    logInfo m!"{decl}: {deps}"
+
+-- Local cofactor integrals, primitive planes and the signed Haar polynomial.
+run_cmd
+  let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``GrossCrossings.Directional.ReturnDomain.sharp_bracket,
+                ``GrossCrossings.Directional.ReturnDomain.volume_frontier,
+                ``GrossCrossings.Directional.ReturnVolume.ball_cutoff,
+                ``GrossCrossings.Directional.ReturnVolume.local_coefficient,
+                ``GrossCrossings.Directional.ExcessCount.count_ae,
+                ``GrossCrossings.Directional.ExcessCount.halfOpen_ae,
+                ``GrossCrossings.Directional.ExcessCount.geometric_counts,
+                ``GrossCrossings.Directional.PlaneExcess.mean,
+                ``GrossCrossings.Directional.PlaneExcess.polynomial] do
+    let deps ← collectAxioms decl
+    let unexpected := deps.filter fun n => !permitted.contains n
+    unless unexpected.isEmpty do
+      throwError "{decl} depends on unexpected axioms: {unexpected}"
+    logInfo m!"{decl}: {deps}"
+
 -- The signed orbit size and the lower bound for a coefficient-blind estimate.
 run_cmd
   let permitted := #[``propext, ``Classical.choice, ``Quot.sound]

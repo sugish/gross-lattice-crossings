@@ -39,6 +39,10 @@ The proof links the two papers. If $h$ is the first norm where the primitive cou
 
 For successive minima, the [shape and prime-window guide](paper/gross-minima/shape-guide-v19.md) collects the five transitions in dimension three, a family in every even dimension and bounds for the first visit to the cubic shape. The guide distinguishes paper arguments from Lean proofs.
 
+The [determinant correlation notes](paper/gross-minima/correlations-v20.md) give an explicit diagonal coefficient at the predicted return exponent $2/7$, isolate an obstruction from permuting columns, and identify the remaining signed sum. The prime exponent is still open.
+
+[Joint averages of dual norms and determinants](paper/gross-minima/joint-v21.md) narrow that sum and prove where two bounds lose cancellation, even for pairs of determinants that actually occur. The guide links the proofs, finite checks and Lean statements.
+
 What if the two types are chosen uniformly at random? The characteristic
 scale for the two first excesses is $(2p)^{2/3}$. Rare pairs sharing a
 plane change the behavior at moment order $9/2$. The fourth moment of
