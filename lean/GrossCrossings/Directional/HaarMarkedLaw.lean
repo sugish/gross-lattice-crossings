@@ -27,8 +27,8 @@ theorem marked_apply (g : G 3) {s : Set (Pair × Mark)} (hs : MeasurableSet s) :
 
 variable [MeasurableSpace (G 3)] [BorelSpace (G 3)] {D : Set (G 3)}
 
-/-- The intrinsic torus mark has normalized Lebesgue intensity at every
-pair, in the sense of nonnegative Borel tests. -/
+/-- Product Lebesgue intensity for all ordered saturated pairs with their
+intrinsic torus marks, before imposing any shortest-pair test. -/
 theorem mean (hD : IsFundamentalDomain (Γ 3).op D (surfaceSL 3))
     {f : Pair × Mark → ℝ≥0∞} (hf : Measurable f) :
     Measurable (fun g : G 3 => ∑' p : Pr g, f (p.val,mark g p)) ∧

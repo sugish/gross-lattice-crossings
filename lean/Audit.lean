@@ -6,6 +6,19 @@ Run from this directory with `lake env lean Audit.lean`. -/
 
 open Lean Elab Command
 
+-- The signed orbit size and the lower bound for a coefficient-blind estimate.
+run_cmd
+  let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``GrossCrossings.Directional.ReturnCrowding.crowding,
+                ``GrossCrossings.Directional.ReturnCrowding.large_sieve_lower,
+                ``GrossCrossings.Directional.ReturnDiagonal.entries,
+                ``GrossCrossings.Directional.CubicBox.return_orbit] do
+    let deps ← collectAxioms decl
+    let unexpected := deps.filter fun n => !permitted.contains n
+    unless unexpected.isEmpty do
+      throwError "{decl} depends on unexpected axioms: {unexpected}"
+    logInfo m!"{decl}: {deps}"
+
 -- Dyadic rarity for Gross points and low-frequency cancellation.
 run_cmd
   let permitted := #[``propext, ``Classical.choice, ``Quot.sound]

@@ -256,6 +256,10 @@ with a power-saving exceptional set.
 
 ## 5. Parity, bases and classes
 
+All matrices counted below are positive definite, as required in Section 4.
+An upper bound on diagonal cofactors alone would not suffice for indefinite
+matrices.
+
 In a symmetric integral matrix with even diagonal and determinant
 $2p$, at least one of the three off-diagonal entries is odd.
 By permutation symmetry, summing over all such matrices satisfying
@@ -286,7 +290,10 @@ We detail the exact conversion for large $p$.
    $2p$, impossible since its absolute value is less than $d<p$.
    Therefore the diagonals are distinct and only the two global
    signs fix $G$. The number of distinct matrices is $48/2=24$
-   per order type. Two types cannot give the same matrix since $G$
+   per order type. For the [formal orbit count](../../lean/GrossCrossings/Directional/CubicBoxOrbit.lean)
+   one can instead use the fact that every two-column principal minor
+   of $G$ is a multiple of $4p$, since $\operatorname{adj}G=2p M$
+   and $M$ has even diagonal. Two types cannot give the same matrix since $G$
    determines $M$ and its even Clifford order.
 2. Each such type has exactly two geometric classes. Here is one
    verification using the [Deuring ideal-class bijection and right

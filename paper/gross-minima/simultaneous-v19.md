@@ -780,7 +780,92 @@ some $c_\epsilon>0$. Letting $\epsilon$ decrease proves (9).
 For comparison the probability for $d$ independent fair tests would
 be $2^{-d}$.
 
+### A relative estimate when the correlation varies
+
+Here is more detail on the second limit in (9). This is a calculation
+in the limiting Gaussian model, with the lattice limit already taken.
+Write $\phi$ for the standard normal density, $\lambda=\phi/\Phi$,
+$S(x)=ax^2/2-d\log\Phi(x)$ and $P_a=\Pr(M_a=d)$. Let $r>0$ solve
+$\lambda(r)=ar/d=2r/(a-1)$. There is a unique such root since
+$\lambda'(x)=-\lambda(x)(x+\lambda(x))<0$ on the positive axis. Then
+$$
+ P_a=\frac{\exp(-S(r))}{\sqrt{1+r^2+r\lambda(r)}}
+       \left(1+\frac{1}{12a}+o(a^{-1})\right),\qquad
+ -\frac{\log P_a}{a}=\log a-\frac12\log\log a+
+                         1-\frac12\log(16\pi)+o(1).
+ \tag{11}
+$$
+Indeed $r\to\infty$ and
+$r^2/2=\log(a-1)-\log r-\log(2\sqrt{2\pi})-\log\Phi(r)$,
+so $r^2\sim2\log a$. Integration by parts in the normal tail yields
+$1-\Phi(r)\sim\phi(r)/r$ and hence $-d\log\Phi(r)\sim a$.
+This gives the second assertion from the first.
+
+For the first assertion start from $\sqrt{a/(2\pi)}\int e^{-S(x)}dx$.
+The part $x<r/2$ is at most $\Phi(r/2)^d\le\exp(-a^{7/4+o(1)})$.
+On the remainder put $u=(x^2-r^2)/2$, $x=x(u)$, $A=r/x$,
+$R=A\Phi(r)/\Phi(x)$ and $G=(S(x)-S(r))/a$. The integral becomes
+$$
+ \frac{e^{-S(r)}}{r}\sqrt{\frac a{2\pi}}
+ \int_{-3r^2/8}^{\infty} A e^{-aG}\,du .
+$$
+Here $0<A\le2$, $G'=1-e^{-u}R$, and $R$ decreases through one at
+zero. Thus $G\ge u+e^{-u}-1$, which bounds the tails $|u|>1$
+exponentially and gives $G\gg u^2$ on $[-1,1]$. On this last interval
+$$
+ R'=-R\left(x^{-2}+\frac{2}{a-1}e^{-u}R\right).
+$$
+Since $x\sim r$ uniformly there, $A,R\to1$ with their first four
+derivatives tending to zero, by the formula and differentiation.
+Write
+$$
+ G=bu^2/2+\kappa u^3+\tau u^4+O(u^5),\qquad
+ A=1+pu+qu^2+O(u^3).
+$$
+Here $b=1+r^{-2}+\lambda(r)/r$ and
+$(b,\kappa,\tau,p,q)\to(1,-1/6,1/24,0,0)$. Put $w=\sqrt a\,u$.
+Taylor expansion of the exponential around $bw^2/2$ through the
+quadratic term in the exponent difference has integrated remainder
+$O(a^{-3/2})$ in $w$. Indeed both exponents are bounded below by
+$c w^2$ and their difference is $O(|w|^3/\sqrt a)$, so all omitted
+terms are bounded by $a^{-3/2}$ times a fixed polynomial in $|w|$
+times $e^{-cw^2}$. Odd terms integrate to zero. Relative to the leading
+Gaussian integral the coefficient of $1/a$ is
+$$
+ q/b-3(\tau+p\kappa)/b^2+15\kappa^2/(2b^3)\ \longrightarrow\ 1/12.
+$$
+As $r\sqrt b=\sqrt{1+r^2+r\lambda(r)}$, this proves (11).
+
+The logarithmic assertion in (11) is already a consequence of
+[Böröczky, Lugosi and Reitzner, Theorem 1.1 and equation (2)](https://arxiv.org/pdf/1808.01431#page=2).
+For $a+d$ Gaussian points in dimension $a$, the expected number of
+facets equals $2\binom{a+d}{a}P_a$. Their estimate applies since
+$(a+d)/a\to\infty$. Taking logarithms and using Stirling gives the
+displayed constant. See also the small-face exponent in
+[Donoho and Tanner, (4.11)–(4.15)](https://arxiv.org/pdf/math/0607364#page=21)
+at $\nu=a/(a+d)=2/(a+1)$. Our direct calculation records the relative
+estimate at the moving saddle, without claiming priority for a Gaussian
+asymptotic. It is important to track the moving correlation.
+For example, formally substituting $\rho=1/(a+1)$ and $n=d$ into the
+expression in [Theisen, Klusowski and Mahoney, Lemma 1](https://proceedings.mlr.press/v130/theisen21a/theisen21a.pdf#page=7)
+gives $B_a=\sqrt a\,\Gamma(a)(4\pi\log d)^{(a-1)/2}d^{-a}$.
+Stirling's formula and (11) give
+$a^{-1}\log(B_a/P_a)\to(\log2)/2$. Hence one cannot extrapolate that
+expression uniformly along this sequence solely from $d\rho\to\infty$.
+This comparison makes no objection to its fixed-correlation use.
+
 ## 5. Comparison with earlier results
+
+* At the level of individual lengths the coincidence also follows
+  from [Ge and Dong, Theorem 5.7](https://arxiv.org/pdf/1904.07766#page=15)
+  for a complete bipartite graph without removed edges. The conditional
+  mixture in (8) is a familiar dichotomized Gaussian law
+  [Macke, Opper and Bethge, supplement I.B](https://www.mackelab.org/pubs/Macke_Opper_2011_supplement.pdf#page=2).
+  Compare [Delattre and Roquain, Section 3.2](https://arxiv.org/pdf/1210.2489#page=7)
+  for the central limit theorem after reduction to equicorrelation.
+  The lattice ingredients are the projection in (10), which eliminates
+  the distinction between adjacent and disjoint edges, and the
+  uniqueness needed to forget a marking.
 
 * The contact equations are the familiar optimal-design conditions.
   [Suliman and Weinstein, Sections 3.2–3.3](https://arxiv.org/pdf/2302.05966#page=8)

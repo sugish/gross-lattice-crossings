@@ -325,3 +325,35 @@ different $D$ would be needed to improve that term by this method.
 At $\alpha\ge2/9$ the use of $T^2/B$ alone in (3), and the pointwise
 treatment of the spacing error, also need revision. The argument
 does not establish the heuristic exponent $2/7$ or a Poisson law.
+
+## 6. Why an estimate uniform in the coefficients cannot save the factor R
+
+For the **retained** family in Section 2, take just the labels with
+$d=D$ and $(j,D)=1$. By (3) and Cauchy–Schwarz there are at least
+$B R^{-o(1)}$ distinct $D$. The elementary inequality
+$D/\varphi(D)\le 2^{\omega(D)}\le \tau(D)$ gives at least
+$L\ge B R^{2-o(1)}$ distinct reduced fractions. Partition the circle
+into $\lceil N\rceil$ equal arcs. The number of ordered pairs at
+distance at most $1/N$, including the diagonal, is at least
+$L^2/\lceil N\rceil$ by squaring the occupancies. The average number
+of neighbors is therefore at least $R^{1-o(1)}$.
+
+In fact suppose the left side below admits the displayed bound for
+every complex coefficient family on these labels,
+$$
+ N^{-1}\sum_{n\in I\cap\mathbb Z}
+ \left|\sum_\theta c_\theta e(n\theta)\right|^2
+ \le C\sum_\theta |c_\theta|^2 .
+$$
+Fix any integer $n_0\in I$ and take $c_\theta=e(-n_0\theta)$.
+The single term at $n_0$ forces $C\ge L/N\ge R^{1-o(1)}$.
+Both finite inequalities are [checked in Lean](../../lean/GrossCrossings/Directional/ReturnCrowding.lean).
+They put no lower bound on the error for the actual coefficients in (8).
+They isolate the need to use information about those coefficients if
+one wants a uniform power improvement here.
+
+For comparison, [Baier, Corrigan, Lynch and Zhao](https://arxiv.org/abs/2611.38704)
+study large sieve bounds for moduli from a fixed univariate polynomial.
+[Shparlinski and Xiao](https://arxiv.org/abs/2601.10113) study shifted
+bilinear sums of Salié sums modulo a single prime. Our cross terms
+involve varying determinants $ab-u^2$ and their dual norm weights.

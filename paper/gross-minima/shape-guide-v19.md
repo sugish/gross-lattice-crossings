@@ -106,7 +106,9 @@ the unmarked conditional law are paper proofs. For comparisons see
 [Suliman and Weinstein](https://arxiv.org/abs/2302.05966) and the
 [Gaussian orthant formula](https://arxiv.org/pdf/1704.04968#page=7).
 The lattice question is what produces this particular covariance and
-why forgetting the marking preserves the law.
+why forgetting the marking preserves the law. The [moving saddle
+calculation](simultaneous-v19.md#a-relative-estimate-when-the-correlation-varies)
+compares the subsequent limit with known Gaussian polytope estimates.
 
 ## 23–24. Which primes see the cubic shape?
 
@@ -154,6 +156,8 @@ loses the target range. A bound saving a power on the cross products
 between *different* leading minors would address that term. Near
 $2/7$ one must also handle sparse blocks and the spacing error. We have
 no proof of a matching exponent, a Poisson law or an all-prime asymptotic.
+The [coefficient-independent obstruction](return-v19.md#6-why-an-estimate-uniform-in-the-coefficients-cannot-save-the-factor-r)
+explains why merely sharpening a uniform frequency count cannot work.
 
 ## Reproduction
 
