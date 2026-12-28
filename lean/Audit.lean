@@ -6,6 +6,82 @@ Run from this directory with `lake env lean Audit.lean`. -/
 
 open Lean Elab Command
 
+-- Dyadic rarity for Gross points and low-frequency cancellation.
+run_cmd
+  let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``GrossCrossings.Directional.CubicBox.short_gram_of_gross,
+                ``GrossCrossings.Directional.CubicBox.shortGrossPrimes_vanishing,
+                ``GrossCrossings.Directional.ArrivalLow.nonsquare_blocks,
+                ``GrossCrossings.Directional.ArrivalLow.square_frequencies,
+                ``GrossCrossings.Directional.ArrivalLow.complete] do
+    let deps ← collectAxioms decl
+    let unexpected := deps.filter fun n => !permitted.contains n
+    unless unexpected.isEmpty do
+      throwError "{decl} depends on unexpected axioms: {unexpected}"
+    logInfo m!"{decl}: {deps}"
+
+-- From short triples to prime proportions and sharp contact tests.
+run_cmd
+  let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``GrossCrossings.Directional.TriangleOnset.volume_relative_fourth_order,
+                ``GrossCrossings.Directional.TriangleOnset.not_analytic_volumeMass,
+                ``GrossCrossings.Directional.HaarMarked.completion_iff,
+                ``GrossCrossings.Directional.HaarMarked.all_shifts,
+                ``GrossCrossings.Directional.Arrival.population_lower,
+                ``GrossCrossings.Directional.Arrival.dyadic_upper,
+                ``GrossCrossings.Directional.Arrival.nearPrimes_vanishing,
+                ``GrossCrossings.Directional.CubicBox.cofactor_divisibility,
+                ``GrossCrossings.Directional.CubicBox.shortGramPrimes_vanishing,
+                ``GrossCrossings.Directional.Five.five_normalized_onsets,
+                ``GrossCrossings.Directional.SimultaneousBipartite.normal_equations,
+                ``GrossCrossings.Directional.SimultaneousBipartite.residual,
+                ``GrossCrossings.Directional.SimultaneousMatrix.integer_short,
+                ``GrossCrossings.Directional.ReturnUnit.exists_unit,
+                ``GrossCrossings.Directional.ReturnExponent.admissible_iff,
+                ``GrossCrossings.Directional.ReturnExponent.missing_constraint,
+                ``GrossCrossings.Directional.ReturnExponent.prime_scale] do
+    let deps ← collectAxioms decl
+    let unexpected := deps.filter fun n => !permitted.contains n
+    unless unexpected.isEmpty do
+      throwError "{decl} depends on unexpected axioms: {unexpected}"
+    logInfo m!"{decl}: {deps}"
+
+-- Marked averages, simultaneous contacts and prime windows.
+run_cmd
+  let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``GrossCrossings.Directional.HaarMarked.mark_unique,
+                ``GrossCrossings.Directional.HaarMarked.mean,
+                ``GrossCrossings.Directional.HaarMarked.law,
+                ``GrossCrossings.Directional.HaarMarked.rectangle,
+                ``GrossCrossings.Directional.HaarMarked.exists_law,
+                ``GrossCrossings.Directional.SimultaneousMatrix.thresholds,
+                ``GrossCrossings.Directional.SimultaneousMatrix.form,
+                ``GrossCrossings.Directional.SimultaneousSupport.strict_direction,
+                ``GrossCrossings.Directional.SimultaneousGraph.short_iff,
+                ``GrossCrossings.Directional.SimultaneousSlice.slice_limit,
+                ``GrossCrossings.Directional.SimultaneousSlice.halfspace_even,
+                ``GrossCrossings.Directional.SimultaneousCorrection.four_positive,
+                ``GrossCrossings.Directional.Arrival.singular_total,
+                ``GrossCrossings.Directional.Arrival.log_le_squarefree_sum,
+                ``GrossCrossings.Directional.Arrival.matrix_sieve_sq,
+                ``GrossCrossings.Directional.Arrival.padded_fraction,
+                ``GrossCrossings.Directional.Arrival.vanishing_proportion,
+                ``GrossCrossings.Directional.CubicBox.raw_log_length_bound,
+                ``GrossCrossings.Directional.CubicBox.inverse_box_of_diag_upper,
+                ``GrossCrossings.Directional.CubicBox.at_most_twenty_four_inputs,
+                ``GrossCrossings.Directional.ReturnArithmetic.completion_iff,
+                ``GrossCrossings.Directional.ReturnArithmetic.dual_phase,
+                ``GrossCrossings.Directional.ReturnArithmetic.parity_total,
+                ``GrossCrossings.Directional.ReturnFactor.exists_prime_odd_power,
+                ``GrossCrossings.Directional.ReturnEnergy.parseval,
+                ``GrossCrossings.Directional.ReturnEnergy.energy_of_multiplicity,
+                ``GrossCrossings.Directional.ReturnEnergy.weighted_spacing] do
+    let deps ← collectAxioms decl
+    let unexpected := deps.filter fun n => !permitted.contains n
+    unless unexpected.isEmpty do
+      throwError "{decl} depends on unexpected axioms: {unexpected}"
+    logInfo m!"{decl}: {deps}"
+
 -- Five types, sharp contacts and the triangular onset.
 run_cmd
   let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
