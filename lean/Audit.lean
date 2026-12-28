@@ -6,6 +6,108 @@ Run from this directory with `lake env lean Audit.lean`. -/
 
 open Lean Elab Command
 
+-- Full source moments, primitive boxes and the one-seventh theorem.
+run_cmd
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  let env ← getEnv
+  let modules := #[`GrossCrossings.Directional.FullDFT,
+                   `GrossCrossings.Directional.FullDFTBlock,
+                   `GrossCrossings.Directional.FullDFTBox,
+                   `GrossCrossings.Directional.FullDFTChord,
+                   `GrossCrossings.Directional.FullDFTDifference,
+                   `GrossCrossings.Directional.FullDFTDilate,
+                   `GrossCrossings.Directional.FullDFTFinal,
+                   `GrossCrossings.Directional.FullDFTGrid,
+                   `GrossCrossings.Directional.FullDFTGroup,
+                   `GrossCrossings.Directional.FullDFTInvariant,
+                   `GrossCrossings.Directional.FullDFTLift,
+                   `GrossCrossings.Directional.FullDFTMoment,
+                   `GrossCrossings.Directional.FullDFTRect,
+                   `GrossCrossings.Directional.FullDFTScale,
+                   `GrossCrossings.Directional.FullDFTScaledLaw,
+                   `GrossCrossings.Directional.FullDFTSmooth,
+                   `GrossCrossings.Directional.FullDFTSource,
+                   `GrossCrossings.Directional.FullDFTSupport,
+                   `GrossCrossings.Directional.FullDFTTail,
+                   `GrossCrossings.Directional.FullEnergy,
+                   `GrossCrossings.Directional.FullEnergyBases,
+                   `GrossCrossings.Directional.FullEnergyBound,
+                   `GrossCrossings.Directional.FullEnergyBox,
+                   `GrossCrossings.Directional.FullEnergyCutoff,
+                   `GrossCrossings.Directional.FullEnergyDyadic,
+                   `GrossCrossings.Directional.FullEnergyFrame,
+                   `GrossCrossings.Directional.FullEnergyGram,
+                   `GrossCrossings.Directional.FullEnergyGramWide,
+                   `GrossCrossings.Directional.FullEnergyIndex,
+                   `GrossCrossings.Directional.FullEnergyLattice,
+                   `GrossCrossings.Directional.FullEnergyLevel,
+                   `GrossCrossings.Directional.FullEnergyRotate,
+                   `GrossCrossings.Directional.FullEnergyScale,
+                   `GrossCrossings.Directional.FullEnergySelect,
+                   `GrossCrossings.Directional.FullEnergyZero,
+                   `GrossCrossings.Directional.OccupiedLocal,
+                   `GrossCrossings.Directional.PartnerComparable,
+                   `GrossCrossings.Directional.PartnerDenseBox,
+                   `GrossCrossings.Directional.PartnerDenseTransfer,
+                   `GrossCrossings.Directional.PartnerGridScale,
+                   `GrossCrossings.Directional.PartnerGridScaleBounds,
+                   `GrossCrossings.Directional.PartnerGridScaleInterval,
+                   `GrossCrossings.Directional.PartnerGridScaleLong,
+                   `GrossCrossings.Directional.PartnerGridScaleOccupied,
+                   `GrossCrossings.Directional.PartnerLaw,
+                   `GrossCrossings.Directional.PartnerSharpGrid,
+                   `GrossCrossings.Directional.PartnerSieve,
+                   `GrossCrossings.Directional.PartnerSieveBounds,
+                   `GrossCrossings.Directional.PartnerSieveBox,
+                   `GrossCrossings.Directional.PartnerSieveEnvelope,
+                   `GrossCrossings.Directional.PartnerSieveMass,
+                   `GrossCrossings.Directional.PartnerSieveRow,
+                   `GrossCrossings.Directional.PartnerSieveScale,
+                   `GrossCrossings.Directional.PartnerSieveSecond,
+                   `GrossCrossings.Directional.PartnerSieveUniform,
+                   `GrossCrossings.Directional.PartnerSparseBox,
+                   `GrossCrossings.Directional.PartnerSparseBoxSharp,
+                   `GrossCrossings.Directional.PartnerWindowTest,
+                   `GrossCrossings.Directional.RareDirection,
+                   `GrossCrossings.Directional.SourceMass,
+                   `GrossCrossings.Directional.SourceMassBlocks,
+                   `GrossCrossings.Directional.SourceMassExclude,
+                   `GrossCrossings.Directional.SourceMassFibres,
+                   `GrossCrossings.Directional.SourceMassForms,
+                   `GrossCrossings.Directional.SourceMassGrid,
+                   `GrossCrossings.Directional.SourceMassLimit,
+                   `GrossCrossings.Directional.SourceMassParity,
+                   `GrossCrossings.Directional.SourceMassPatch,
+                   `GrossCrossings.Directional.SourceMassPower,
+                   `GrossCrossings.Directional.SourceMassPrimorial,
+                   `GrossCrossings.Directional.SourceMassRadius,
+                   `GrossCrossings.Directional.SourceMassRect,
+                   `GrossCrossings.Directional.SourceMassSlice,
+                   `GrossCrossings.Directional.ThinArcDirection,
+                   `GrossCrossings.Directional.ThinArcFourier,
+                   `GrossCrossings.Directional.ThinArcGraph,
+                   `GrossCrossings.Directional.ThinArcInterval,
+                   `GrossCrossings.Directional.ThinArcMass,
+                   `GrossCrossings.Directional.ThinArcProduct]
+  let mut total : Nat := 0
+  let mut thms : Nat := 0
+  let mut bad : Nat := 0
+  for m in modules do
+    let some i := env.getModuleIdx? m | throwError "Not imported: {m}"
+    let entries := env.header.moduleData[i.toNat]!.constants
+    total := total + entries.size
+    for c in entries do
+      match c with
+      | .thmInfo _ =>
+        thms := thms + 1
+        let deps ← collectAxioms c.name
+        unless deps.all (fun d => allowed.contains d) do
+          logError m!"{c.name} depends on {deps}"
+          bad := bad + 1
+      | .axiomInfo _ => throwError "Axiom introduced: {c.name}"
+      | _ => pure ()
+  logInfo m!"{modules.size} modules, {total} declarations, {thms} theorem declarations, {bad} outside allowlist"
+
 -- The critical grid, source transfer and primitive period.
 run_cmd
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
