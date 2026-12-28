@@ -1,4 +1,8 @@
 import GrossCrossings.Directional.HaarPairLaws
+import GrossCrossings.Directional.FiveContact
+import GrossCrossings.Directional.FiveReal
+import GrossCrossings.Directional.FiveUnique
+import GrossCrossings.Directional.TriangleOnsetError
 import GrossCrossings.AllPairsReduction
 import GrossCrossings.Bounds
 import GrossCrossings.OrderSubring

@@ -6,6 +6,32 @@ Run from this directory with `lake env lean Audit.lean`. -/
 
 open Lean Elab Command
 
+-- Five types, sharp contacts and the triangular onset.
+run_cmd
+  let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
+  for decl in #[``GrossCrossings.Directional.Five.lattice,
+                ``GrossCrossings.Directional.Five.lines_bijective,
+                ``GrossCrossings.Directional.Five.planes_bijective,
+                ``GrossCrossings.Directional.Five.fullSets_iff,
+                ``GrossCrossings.Directional.Five.represent,
+                ``GrossCrossings.Directional.Five.surviving,
+                ``GrossCrossings.Directional.Five.corrections,
+                ``GrossCrossings.Directional.Five.incidence,
+                ``GrossCrossings.Directional.Five.subset_type,
+                ``GrossCrossings.Directional.FiveContact.upper,
+                ``GrossCrossings.Directional.FiveContact.dual_det,
+                ``GrossCrossings.Directional.FiveContact.feasible,
+                ``GrossCrossings.Directional.FiveContact.touches,
+                ``GrossCrossings.Directional.TriangleOnset.fourth_order,
+                ``GrossCrossings.Directional.TriangleOnset.raw_setIntegral,
+                ``GrossCrossings.Directional.TriangleOnset.mass_zero,
+                ``GrossCrossings.Directional.TriangleOnset.fifth_order_error] do
+    let deps ← collectAxioms decl
+    let unexpected := deps.filter fun n => !permitted.contains n
+    unless unexpected.isEmpty do
+      throwError "{decl} depends on unexpected axioms: {unexpected}"
+    logInfo m!"{decl}: {deps}"
+
 -- Primitive pairs and the Haar reference law in dimension three.
 run_cmd
   let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
