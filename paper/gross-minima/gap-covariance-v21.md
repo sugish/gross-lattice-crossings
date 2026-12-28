@@ -2,8 +2,10 @@
 
 This is a **sufficient condition** for a power saving in the
 [distinct-minor sum (8)](diagonal-v20.md#6-what-remains).
-The zero shift is bounded unconditionally. The signed estimate (G)
-at nonzero shifts is open. The reduction includes proper denominators,
+The zero shift is bounded unconditionally. **Update.** The signed estimate (G)
+at nonzero shifts [fails for a fixed test](obstruction-v22.md)
+throughout $5/6\le\beta\le6/7$. The [weighted alternative](shift-v22.md)
+remains open in the interior. The reduction includes proper denominators,
 common factors and all block multiplicities.
 
 ## 1. One condition

@@ -25,7 +25,9 @@ For each fixed positive interval scaled by $X\asymp R^{1+\eta}$,
 the source-energy probability of finding at least one partner
 [tends to zero below $\eta=1/7$ and to one above it](partner-threshold-v21.md#probability-of-finding-at-least-one-partner).
 At equality, the [mean relative discrepancy stays away from zero](critical-width-v21.md)
-for every such interval. No limiting distribution at equality is claimed.
+for every such interval. The critical distribution of the integer
+count remains open. The [limiting distribution of the normalized
+comparison mean](law-v22.md) is now known.
 
 ## 1. What to estimate
 
@@ -63,8 +65,9 @@ estimate.
 
 For the actual complex coefficients, [a shorter shift problem](gap-covariance-v21.md)
 retains both phases and all divisors. The zero shift saves a power
-after averaging. A sufficient upper bound (G) on the remaining
-nonzero shifts is open.
+after averaging. The original sufficient bound (G) on the nonzero
+shifts [fails near the endpoint](obstruction-v22.md). See the
+[new guide](shifts-v22.md) for the exact obstruction and the weighted alternative.
 
 1. **Complete one inverse numerator.** The [completion proof](complete-sums-v21.md)
    sums all norms at each determinant. After squaring one side it

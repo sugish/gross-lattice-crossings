@@ -6,6 +6,220 @@ Run from this directory with `lake env lean Audit.lean`. -/
 
 open Lean Elab Command
 
+-- The critical grid, source transfer and primitive period.
+run_cmd
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  let env ← getEnv
+  let modules := #[`GrossCrossings.Directional.PartnerSourceTransfer,
+                   `GrossCrossings.Directional.PartnerCriticalGrid,
+                   `GrossCrossings.Directional.ShiftModulus]
+  let mut total : Nat := 0
+  let mut thms : Nat := 0
+  let mut bad : Nat := 0
+  for m in modules do
+    let some i := env.getModuleIdx? m | throwError "Not imported: {m}"
+    let entries := env.header.moduleData[i.toNat]!.constants
+    total := total + entries.size
+    for c in entries do
+      match c with
+      | .thmInfo _ =>
+        thms := thms + 1
+        let deps ← collectAxioms c.name
+        unless deps.all (fun d => allowed.contains d) do
+          logError m!"{c.name} depends on {deps}"
+          bad := bad + 1
+      | .axiomInfo _ => throwError "Axiom introduced: {c.name}"
+      | _ => pure ()
+  logInfo m!"{modules.size} modules, {total} declarations, {thms} theorem declarations, {bad} outside allowlist"
+
+-- The coprime numerator grid and the discriminant of an edge plane.
+run_cmd
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  let env ← getEnv
+  let modules := #[`GrossCrossings.Directional.EdgeDiscriminant,
+                   `GrossCrossings.Directional.PartnerCoprimeGrid,
+                   `GrossCrossings.Directional.PartnerLargeGap,
+                   `GrossCrossings.Directional.PartnerLargeGrid,
+                   `GrossCrossings.Directional.PartnerLargeSum,
+                   `GrossCrossings.Directional.PartnerLargeVariance,
+                   `GrossCrossings.Directional.PartnerPoissonBound,
+                   `GrossCrossings.Directional.PartnerScaleMajorant,
+                   `GrossCrossings.Directional.PartnerScaleSplit,
+                   `GrossCrossings.Directional.PartnerSmallGrid,
+                   `GrossCrossings.Directional.PartnerSmallVariance,
+                   `GrossCrossings.Directional.PartnerTailVariance]
+  let mut total : Nat := 0
+  let mut thms : Nat := 0
+  let mut bad : Nat := 0
+  for m in modules do
+    let some i := env.getModuleIdx? m | throwError "Not imported: {m}"
+    let entries := env.header.moduleData[i.toNat]!.constants
+    total := total + entries.size
+    for c in entries do
+      match c with
+      | .thmInfo _ =>
+        thms := thms + 1
+        let deps ← collectAxioms c.name
+        unless deps.all (fun d => allowed.contains d) do
+          logError m!"{c.name} depends on {deps}"
+          bad := bad + 1
+      | .axiomInfo _ => throwError "Axiom introduced: {c.name}"
+      | _ => pure ()
+  logInfo m!"{modules.size} modules, {total} declarations, {thms} theorem declarations, {bad} outside allowlist"
+
+-- The phase along the arithmetic progression.
+run_cmd
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  let env ← getEnv
+  let modules := #[`GrossCrossings.Directional.ShiftStationary]
+  let mut total : Nat := 0
+  let mut thms : Nat := 0
+  let mut bad : Nat := 0
+  for m in modules do
+    let some i := env.getModuleIdx? m | throwError "Not imported: {m}"
+    let entries := env.header.moduleData[i.toNat]!.constants
+    total := total + entries.size
+    for c in entries do
+      match c with
+      | .thmInfo _ =>
+        thms := thms + 1
+        let deps ← collectAxioms c.name
+        unless deps.all (fun d => allowed.contains d) do
+          logError m!"{c.name} depends on {deps}"
+          bad := bad + 1
+      | .axiomInfo _ => throwError "Axiom introduced: {c.name}"
+      | _ => pure ()
+  logInfo m!"{modules.size} modules, {total} declarations, {thms} theorem declarations, {bad} outside allowlist"
+
+-- Local factors and the continuous discrepancy test.
+run_cmd
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  let env ← getEnv
+  let modules := #[`GrossCrossings.Directional.CriticalFactor,
+                   `GrossCrossings.Directional.LocalPartner,
+                   `GrossCrossings.Directional.SharpWindowLaw]
+  let mut total : Nat := 0
+  let mut thms : Nat := 0
+  let mut bad : Nat := 0
+  for m in modules do
+    let some i := env.getModuleIdx? m | throwError "Not imported: {m}"
+    let entries := env.header.moduleData[i.toNat]!.constants
+    total := total + entries.size
+    for c in entries do
+      match c with
+      | .thmInfo _ =>
+        thms := thms + 1
+        let deps ← collectAxioms c.name
+        unless deps.all (fun d => allowed.contains d) do
+          logError m!"{c.name} depends on {deps}"
+          bad := bad + 1
+      | .axiomInfo _ => throwError "Axiom introduced: {c.name}"
+      | _ => pure ()
+  logInfo m!"{modules.size} modules, {total} declarations, {thms} theorem declarations, {bad} outside allowlist"
+
+-- Explicit analytic and arithmetic inputs for the shift and grid bounds.
+run_cmd
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  let env ← getEnv
+  let modules := #[`GrossCrossings.Directional.CriticalDensityRoot,
+                   `GrossCrossings.Directional.CriticalDensityRootLimit,
+                   `GrossCrossings.Directional.CriticalEnergyTail,
+                   `GrossCrossings.Directional.CriticalEnergyTailBlock,
+                   `GrossCrossings.Directional.CriticalEnergyTailKernel,
+                   `GrossCrossings.Directional.GapObstruction,
+                   `GrossCrossings.Directional.PartnerDecay,
+                   `GrossCrossings.Directional.PartnerDecayCount,
+                   `GrossCrossings.Directional.PartnerDecaySchwartz,
+                   `GrossCrossings.Directional.PartnerDivisor,
+                   `GrossCrossings.Directional.PartnerMultiplicity,
+                   `GrossCrossings.Directional.PartnerPoisson,
+                   `GrossCrossings.Directional.PartnerPoissonShell,
+                   `GrossCrossings.Directional.PartnerPoissonSum,
+                   `GrossCrossings.Directional.PartnerScaleAvoid,
+                   `GrossCrossings.Directional.PartnerScaleMobius,
+                   `GrossCrossings.Directional.PartnerScaleUnit,
+                   `GrossCrossings.Directional.PartnerScaleUnitLimit,
+                   `GrossCrossings.Directional.PartnerScaleUnitRows,
+                   `GrossCrossings.Directional.PermutationGap,
+                   `GrossCrossings.Directional.SharpWindowScale,
+                   `GrossCrossings.Directional.ShiftRemoval]
+  let mut total : Nat := 0
+  let mut thms : Nat := 0
+  let mut bad : Nat := 0
+  for m in modules do
+    let some i := env.getModuleIdx? m | throwError "Not imported: {m}"
+    let entries := env.header.moduleData[i.toNat]!.constants
+    total := total + entries.size
+    for c in entries do
+      match c with
+      | .thmInfo _ =>
+        thms := thms + 1
+        let deps ← collectAxioms c.name
+        unless deps.all (fun d => allowed.contains d) do
+          logError m!"{c.name} depends on {deps}"
+          bad := bad + 1
+      | .axiomInfo _ => throwError "Axiom introduced: {c.name}"
+      | _ => pure ()
+  logInfo m!"{modules.size} modules, {total} declarations, {thms} theorem declarations, {bad} outside allowlist"
+
+-- Nonzero shifts and the partner transition.
+run_cmd
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  let env ← getEnv
+  let modules := #[`GrossCrossings.Directional.CriticalDensity,
+                   `GrossCrossings.Directional.CriticalDensityFamily,
+                   `GrossCrossings.Directional.CriticalDensityLimit,
+                   `GrossCrossings.Directional.CriticalDensityMass,
+                   `GrossCrossings.Directional.CriticalDensityPrimes,
+                   `GrossCrossings.Directional.CriticalDensityTail,
+                   `GrossCrossings.Directional.CriticalEnergy,
+                   `GrossCrossings.Directional.CriticalEnergyGraph,
+                   `GrossCrossings.Directional.CriticalEnergyTransfer,
+                   `GrossCrossings.Directional.GapBarrier,
+                   `GrossCrossings.Directional.GapForce,
+                   `GrossCrossings.Directional.GapPowers,
+                   `GrossCrossings.Directional.PartnerFibre,
+                   `GrossCrossings.Directional.PartnerIncidence,
+                   `GrossCrossings.Directional.PartnerIncidenceMean,
+                   `GrossCrossings.Directional.PartnerIncidenceSmooth,
+                   `GrossCrossings.Directional.PartnerScale,
+                   `GrossCrossings.Directional.PartnerScaleBox,
+                   `GrossCrossings.Directional.PartnerScaleK,
+                   `GrossCrossings.Directional.PartnerScaleLimit,
+                   `GrossCrossings.Directional.PartnerScaleMean,
+                   `GrossCrossings.Directional.PartnerScaleProbability,
+                   `GrossCrossings.Directional.PartnerScaleSharp,
+                   `GrossCrossings.Directional.PartnerScaleSmooth,
+                   `GrossCrossings.Directional.PartnerShell,
+                   `GrossCrossings.Directional.SharpWindow,
+                   `GrossCrossings.Directional.SharpWindowBox,
+                   `GrossCrossings.Directional.SharpWindowBracket,
+                   `GrossCrossings.Directional.SharpWindowGrid,
+                   `GrossCrossings.Directional.SharpWindowInteger,
+                   `GrossCrossings.Directional.SharpWindowLimit,
+                   `GrossCrossings.Directional.SharpWindowRows,
+                   `GrossCrossings.Directional.SharpWindowTest,
+                   `GrossCrossings.Directional.ShiftReciprocity,
+                   `GrossCrossings.Directional.SparseShift]
+  let mut total : Nat := 0
+  let mut thms : Nat := 0
+  let mut bad : Nat := 0
+  for m in modules do
+    let some i := env.getModuleIdx? m | throwError "Not imported: {m}"
+    let entries := env.header.moduleData[i.toNat]!.constants
+    total := total + entries.size
+    for c in entries do
+      match c with
+      | .thmInfo _ =>
+        thms := thms + 1
+        let deps ← collectAxioms c.name
+        unless deps.all (fun d => allowed.contains d) do
+          logError m!"{c.name} depends on {deps}"
+          bad := bad + 1
+      | .axiomInfo _ => throwError "Axiom introduced: {c.name}"
+      | _ => pure ()
+  logInfo m!"{modules.size} modules, {total} declarations, {thms} theorem declarations, {bad} outside allowlist"
+
 -- Occupation and weighted Parseval for the center phase.
 run_cmd
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
