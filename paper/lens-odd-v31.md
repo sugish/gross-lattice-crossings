@@ -26,6 +26,10 @@ The argument is on paper with [formal components](lens-checks-v31.md).
 The proof of the rate does not require the iterative refinements for
 prime order.
 
+A [later argument with joins](lens-sylow-v37.md) uses the same Sylow
+principle for a different target. It compares the exact values at all
+orders, including even ones. It is currently a paper proof.
+
 ## 1. A common obstruction and separate covers
 
 Fix $2\le C<q$ and put $K=2q-C$, $w=2C-2$,

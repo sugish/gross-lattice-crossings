@@ -16,6 +16,11 @@ The namespace prefix is `GrossCrossings.Directional`. The assumption
 
 ## Main statements
 
+For the next stages see [recurring exact values and the geometric reduction](lens-geometry-v38.md).
+These include an unconditional block formula and a separate conditional
+unboundedness theorem. The new verification commands are in
+[the extended replay](lens-geometry-v38.md#replay).
+
 Here $p$ is an odd prime, $e\ge1$ and $a\ge0$.
 
 | Statement | Lean endpoint | Inputs beyond the stated integers |
@@ -215,7 +220,7 @@ inspect 51, 27, 19, 6 and 6 proof modules respectively. They reject any new
 axiom declaration and any theorem with transitive axiom dependencies
 outside `propext`, `Classical.choice` and `Quot.sound`. The counters
 include generated declarations. They do not count distinct mathematical
-results. The standard repository build imports all five audits.
+results. The standard repository build also imports the subsequent audits.
 For the local kernel replay use `lake env leanchecker -v GrossCrossings.Directional`
 after building the five audits. The original replay used the toolchain's
 `leanchecker` on the compiled modules with their import path set explicitly.

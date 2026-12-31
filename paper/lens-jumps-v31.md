@@ -21,8 +21,10 @@ necessary and sufficient. Define $\Delta_p(m)=T_p(m)-T_p(m-1)$ for $m\ge1$.
 
 Thus a zero increment and arbitrarily large positive increments occur
 for the **same** prime. The first interval includes the
-[formally proved case $p=3$](minowa-72-v30.md). The result says nothing
-about infinitely many zero increments for any fixed prime.
+[formally proved case $p=3$](minowa-72-v30.md).
+A [later exact profile](lens-geometry-v38.md#an-exact-recurring-profile)
+proves that infinitely many zero increments occur for each fixed odd
+prime. It also gives infinitely many jumps of size exactly $2p+2$.
 The first jump after the interval is exactly $2p+2$. For example, at
 $p=5$ the values from $m=0$ through $m=5$ are $1,5,9,9,9,21$.
 See [the complete Lean proof of the first block and its exit](../lean/GrossCrossings/Directional/LensInterval33.lean).
@@ -250,6 +252,11 @@ Together with section 4 alone this proves claim 3. Taking consecutive powers as 
 also gives a maximum of order $\log M$ up to an arbitrary index $M$.
 
 ## Formal status
+
+For the later [finite cellular route](lens-cellular-v36.md), see the
+[geometric reduction and its remaining hypothesis](lens-geometry-v38.md).
+In particular the [coordinate-face theorem](../lean/GrossCrossings/Directional/LensRestriction38.lean)
+still requires the actual cellular product.
 
 The [Lean guide](lens-checks-v31.md)
 identifies each checked implication and each remaining topological input.

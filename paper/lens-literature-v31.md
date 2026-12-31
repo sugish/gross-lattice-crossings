@@ -10,8 +10,8 @@ independent of that convention.
 first asks about strict increase. The boundedness question is conditional
 there. We disprove strict increase in the [first block](lens-jumps-v31.md#2-a-first-interval-of-equality)
 and study the magnitude of the increments independently. Problem 7.3
-concerns the jumps of a different, inverse counting function. We do not
-resolve it here.
+concerns the jumps of a different, inverse counting function.
+See [a separate finite-stage argument for Problem 7.3](minowa-73-v36.md).
 
 ## A numerical comparison with Table 1
 
@@ -68,6 +68,39 @@ only that the distinguished base is the largest prime divisor. For the
 broader theory of intersections of digit sets in independent bases see
 [Glasscock–Moreira–Richter, Theorem 4.3](https://arxiv.org/pdf/2007.05480#page=38).
 No novelty claim is made for restricted digits or transfer in isolation.
+
+## What changes in the later notes
+
+- In the [recurring block formula](lens-geometry-v38.md#an-exact-recurring-profile),
+  the lower bound throughout the block follows from
+  [Farber and Grant, Theorem 11](https://arxiv.org/pdf/0706.2497#page=7).
+  For its second half take both exponents equal to the last
+  carry-free index in the block. The upper bound from the repeated
+  $p$-frame is what closes that half. This gives an infinite family
+  of equalities in the setting of [Minowa, Problem 7.2](https://arxiv.org/pdf/2612.15373#page=19).
+- In [the two-point argument](lens-sylow-v37.md) and
+  [its higher analogue](lens-sylow-sequential-v37.md), the descent
+  theorem is [Baris, Theorem B](https://arxiv.org/pdf/2612.29248#page=3).
+  The [earlier odd-order proof](lens-odd-v31.md#1-a-common-obstruction-and-separate-covers)
+  already recorded the representation-sphere case. Here the target is
+  a join of discrete sets, so one compares covers at the two consecutive
+  thresholds needed to identify the exact value. This uses the
+  [diagonal covering comparison of Paul and Sen](https://arxiv.org/pdf/1912.05141#page=7).
+  It makes no assumption of monotonicity of TC under arbitrary coverings.
+- [The finite-stage argument](minowa-73-v36.md) treats bounded
+  increments of a counting function. [The BP proposal](lens-bp-roadmap-v36.md)
+  concerns its growth rate. The latter uses asymmetric truncations
+  to isolate a tensor detected by
+  [Johnson, Wilson and Yan, Corollary 2.9](https://math.jhu.edu/~wsw/papers2/math/27-p-group-2-J6WYan1-1994.pdf#page=7).
+  See [Minowa, Problems 7.3 and 7.6](https://arxiv.org/pdf/2612.15373#page=19)
+  for the distinct quantifiers.
+
+- [Minowa, Lemma 6.7](https://arxiv.org/pdf/2612.15373#page=17)
+  places two-point diagonal complexity within one of TC at prime order.
+  The [axis-degree argument](lens-diagonal-v38.md) addresses equality at
+  the dimension threshold. Its last section gives the series in Problem
+  7.5 for $m=p-1$ only. The [one-carry draft](lens-one-carry-v38.md)
+  concerns a different, conditional lower bound at $m=p^u-1$.
 
 ## Status of the search
 
