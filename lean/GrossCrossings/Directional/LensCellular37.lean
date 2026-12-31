@@ -17,10 +17,8 @@ open LensProfile31 LensSkeleton36 LensCost37
 /-- The missing geometric input. A is intended to be the group of
 relative scalar classes. B is the monoid of section classes on the
 truncated product. R models the even-degree integral cohomology ring.
-Only the component of Ψ of arity 2*p^d-1 matters (extend by zero).
-The last field asks for a pole homotopy only over a closed invariant
-region containing the zero set of a residual vector. -/
-structure Model (p b d w q : ℕ) [NeZero p] where
+Only the component of Ψ of arity 2*p^d-1 matters (extend by zero). -/
+structure Terms (p b d w : ℕ) [NeZero p] where
   A : Type
   B : Type
   R : Type
@@ -51,14 +49,18 @@ structure Model (p b d w q : ℕ) [NeZero p] where
   right : cost Y 0 (2*p^b) (2*p^b)
   extra : ∀ v ∈ G, cost v 0 0 (2*p^b+1)
   support : Fits cost Ψ (p^d) (2*p^b) w
+
+attribute [instance] Terms.ag Terms.bm Terms.rr
+
+/-- A pole homotopy only over a closed invariant region containing
+the zero set of a residual vector is sufficient. -/
+structure Model (p b d w q : ℕ) [NeZero p] extends Terms p b d w where
   comparison : Ψ (List.replicate (2*p^d - 1) Z) = 0 →
     Nonempty (LensResidual37.Patch p q ((2*p^d-1)*p^b) (p^b-b*(p-1)))
 
-attribute [instance] Model.ag Model.bm Model.rr
-
 variable {p b d w q : ℕ} [NeZero p]
 
-theorem Model.zero (D : Model p b d w q) (hp : p.Prime) (hw : w ≤ d) :
+theorem Terms.zero (D : Terms p b d w) (hp : p.Prime) (hw : w ≤ d) :
     D.Ψ (List.replicate (2*p^d - 1) D.Z) = 0 := by
   have he := LensPrimary37.raised (b := b) hp D.primary D.G D.ker D.X D.Y D.Z D.x D.y
     D.hx D.hy D.hX D.hY D.hZ
@@ -67,6 +69,9 @@ theorem Model.zero (D : Model p b d w q) (hp : p.Prime) (hw : w ≤ d) :
   have h := vanish D.Ψ D.sym D.add hp hw D.X D.Y (D.Z - D.X - D.Y) h₀ D.right
     (D.extra _ he) (fun s => D.left _ (min_le_right _ _) _ (D.steps.raised hn D.base s)) D.support
   rwa [show D.X + D.Y + (D.Z - D.X - D.Y) = D.Z by abel] at h
+
+theorem Model.zero (D : Model p b d w q) (hp : p.Prime) (hw : w ≤ d) :
+    D.Ψ (List.replicate (2*p^d - 1) D.Z) = 0 := D.toTerms.zero hp hw
 
 theorem Model.section (D : Model p b d w q) (hp : p.Prime) (hw : w ≤ d)
     (hk : q + 2 ≤ (2*p^d-1)*p^b + (p^b-b*(p-1))) :
