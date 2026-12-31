@@ -15,11 +15,14 @@ namespace GrossCrossings.Directional.LensDiffPlan31
 open LensSphere31 LensData31
 
 /-- A difference map into a larger complex sphere gives a reduced planning bound. -/
-theorem from_difference {p n k : ℕ} [NeZero p] (hp : p.Prime) (ho : Odd p)
+theorem from_difference_odd {p n k : ℕ} [NeZero p] (hp : 1 < p) (ho : Odd p)
     (hn : n < k) (hd : Difference p n k) :
     LensTC30.tc (L p n) ≤ ((2 * k - 1 : ℕ) : ℕ∞) := by
   obtain ⟨B, hB, hact⟩ := hd
-  obtain ⟨w, hw⟩ := LensPrime31.exists_ne_one hp
+  have : Nontrivial (C p) := Finite.one_lt_card_iff_nontrivial.mp (by
+    rw [Complex.card_rootsOfUnity p]
+    exact hp)
+  obtain ⟨w, hw⟩ := exists_ne (1 : C p)
   have hk : 0 < k := (Nat.zero_le n).trans_lt hn
   let i₀ : Fin k := ⟨0, hk⟩
   let v : S k := ⟨EuclideanSpace.single i₀ (w.val : ℂ),
@@ -40,6 +43,11 @@ theorem from_difference {p n k : ℕ} [NeZero p] (hp : p.Prime) (ho : Odd p)
   change EuclideanSpace.single i₀ (w.val : ℂ) i = _
   have hi₀ : i = i₀ ↔ i.val = 0 := Fin.ext_iff
   simp only [PiLp.single_apply, hi₀]
+
+theorem from_difference {p n k : ℕ} [NeZero p] (hp : p.Prime) (ho : Odd p)
+    (hn : n < k) (hd : Difference p n k) :
+    LensTC30.tc (L p n) ≤ ((2 * k - 1 : ℕ) : ℕ∞) :=
+  from_difference_odd hp.one_lt ho hn hd
 
 #print axioms from_difference
 

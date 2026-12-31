@@ -3,7 +3,6 @@ import GrossCrossings.Directional.LensRectangle32
 import GrossCrossings.Directional.LensVanish32
 import GrossCrossings.Directional.LensEvaluation32
 import GrossCrossings.Directional.LensProfile31
-import Mathlib.Algebra.Field.ZMod
 
 /-!
 # The diagonal-parameter case of the Farber–Grant lower bound
@@ -18,12 +17,11 @@ open LensSphere31 LensProfile31 LensFlag32 LensLabels32
 
 variable {p : ℕ} [NeZero p]
 
-theorem obstruction (hp : p.Prime) (ho : Odd p) {m k : ℕ}
+theorem obstruction_cyclic (ho : Odd p) {m k : ℕ}
     (hkm : k ≤ m) (hn : ¬p ∣ (2 * k).choose k) :
     ¬LensTC30.Cover (L p (m + 1)) (4 * k + 1) := by
   intro hc
-  have : Fact p.Prime := ⟨hp⟩
-  obtain ⟨w, ε, col, val, he, hcg, hch, hvg, hvh, hs⟩ := from_cover hp hkm hc
+  obtain ⟨w, ε, col, val, _, he, hcg, hch, hvg, hvh, hs⟩ := from_cover_order_cyclic hkm hc
   let ℓ := LensPick32.L col val
   have hg : Shift ℓ (g w) 1 := LensPick32.L_map col val (g w) 1 hcg hvg
   have hh : Shift ℓ (h w) (-1) :=
@@ -39,15 +37,25 @@ theorem obstruction (hp : p.Prime) (ho : Odd p) {m k : ℕ}
       (ht.1.trans (by omega))
   have hbin : ((2 * k).choose k : ZMod p) ≠ 0 :=
     fun heq => hn ((ZMod.natCast_eq_zero_iff _ _).mp heq)
-  exact mul_ne_zero (pow_ne_zero k (neg_ne_zero.mpr one_ne_zero)) hbin
-    (hchoose.symm.trans hzero)
+  apply hbin
+  apply (isUnit_one.neg.pow k).mul_right_inj.mp
+  rw [mul_zero]
+  exact hchoose.symm.trans hzero
+
+theorem obstruction (_hp : p.Prime) (ho : Odd p) {m k : ℕ}
+    (hkm : k ≤ m) (hn : ¬p ∣ (2 * k).choose k) :
+    ¬LensTC30.Cover (L p (m + 1)) (4 * k + 1) :=
+  obstruction_cyclic ho hkm hn
 
 /-- No assumption on cohomology, motion planning or a lower bound. -/
-theorem farber_grant (hp : p.Prime) (ho : Odd p) : FarberGrant p := by
+theorem farber_grant_cyclic (ho : Odd p) : FarberGrant p := by
   intro m k hkm hn
   have h : ((4 * k : ℕ) : ℕ∞) < T p m :=
-    lt_of_not_ge fun hv => obstruction hp ho hkm hn (LensTC30.tc_le_iff.mp hv)
+    lt_of_not_ge fun hv => obstruction_cyclic ho hkm hn (LensTC30.tc_le_iff.mp hv)
   exact ENat.natCast_add_one_le_iff.mpr h
+
+theorem farber_grant (_hp : p.Prime) (ho : Odd p) : FarberGrant p :=
+  farber_grant_cyclic ho
 
 #print axioms obstruction
 #print axioms farber_grant

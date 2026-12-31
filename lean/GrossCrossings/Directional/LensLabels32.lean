@@ -5,7 +5,7 @@ import GrossCrossings.Directional.LensColors32
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
 /-!
-# Planner labels on products of odd spheres at prime order
+# Planner labels on products of odd spheres at any nonzero order
 
 Pull back the endpoints of a lens space planner along zero padding. Negating
 the additive coordinate of the endpoint label gives steps +1 on the first
@@ -76,18 +76,17 @@ private theorem planner_label (hkm : k ≤ m) (e : C p ≃* Multiplicative (ZMod
     exact (congrArg label hh).trans (right _)
 
 /-- The labeling exists for a generator of the full scalar group. -/
-theorem from_cover_order (hp : p.Prime) (hkm : k ≤ m)
+theorem from_cover_order_cyclic (hkm : k ≤ m)
     (hc : LensTC30.Cover (L p (m + 1)) (4 * k + 1)) :
     ∃ (w : C p) (ε : ℝ) (col : X k → Fin (4 * k + 1)) (val : X k → ZMod p),
       orderOf w = p ∧ 0 < ε ∧
       (∀ x, col (g w x) = col x) ∧ (∀ x, col (h w x) = col x) ∧
       (∀ x, val (g w x) = val x + 1) ∧ (∀ x, val (h w x) = val x - 1) ∧
       (∀ x y, dist x y < ε → col x = col y → val x = val y) := by
-  let : Fact p.Prime := ⟨hp⟩
   have hcard : Nat.card (Multiplicative (ZMod p)) = p :=
     (Nat.card_congr Multiplicative.toAdd).trans (Nat.card_eq_fintype_card.trans (ZMod.card p))
   let e : C p ≃* Multiplicative (ZMod p) :=
-    mulEquivOfPrimeCardEq (Complex.card_rootsOfUnity p) hcard
+    mulEquivOfCyclicCardEq ((Complex.card_rootsOfUnity p).trans hcard.symm)
   let w := e.symm (Multiplicative.ofAdd 1)
   have hw : e w = Multiplicative.ofAdd 1 := e.apply_symm_apply _
   have ho : orderOf w = p := by
@@ -107,6 +106,15 @@ theorem from_cover_order (hp : p.Prime) (hkm : k ≤ m)
       (fun i x => (hv i).eventually_eq x) vg vh
   exact ⟨w, ε, col, val, ho, hε, fun x => (step x).1, fun x => (step x).2.1,
     fun x => (step x).2.2.1, fun x => (step x).2.2.2, sep⟩
+
+theorem from_cover_order (_hp : p.Prime) (hkm : k ≤ m)
+    (hc : LensTC30.Cover (L p (m + 1)) (4 * k + 1)) :
+    ∃ (w : C p) (ε : ℝ) (col : X k → Fin (4 * k + 1)) (val : X k → ZMod p),
+      orderOf w = p ∧ 0 < ε ∧
+      (∀ x, col (g w x) = col x) ∧ (∀ x, col (h w x) = col x) ∧
+      (∀ x, val (g w x) = val x + 1) ∧ (∀ x, val (h w x) = val x - 1) ∧
+      (∀ x y, dist x y < ε → col x = col y → val x = val y) :=
+  from_cover_order_cyclic hkm hc
 
 /-- The form used by the finite coloring obstruction. -/
 theorem from_cover (hp : p.Prime) (hkm : k ≤ m)
