@@ -9,7 +9,12 @@ $$
 We use reduced topological complexity. Both spaces require exactly six
 open domains. This gives a negative answer to the strict-increase question
 in [Minowa, Problem 7.2](https://arxiv.org/pdf/2612.15373#page=19)
-at $p=3$, $m=2$. It leaves open how large the jumps can be.
+at $p=3$, $m=2$. This proof treats that single pair.
+
+**Follow-up.** See [flat intervals and unbounded jumps](lens-jumps-v31.md)
+for all odd primes and [the verification guide](lens-checks-v31.md)
+for the distinction between the fully formal first interval and the
+geometric input still required for the jump theorem.
 
 [Final Lean statement](../lean/GrossCrossings/Directional/LensMinowa30.lean)
 · [Axiom audit](../lean/GrossCrossings/Directional/LensAudit30.lean)
