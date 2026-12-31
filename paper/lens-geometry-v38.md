@@ -13,6 +13,11 @@ an explicit remaining construction, `LensRestriction38.OnFaces`.
 The latter is a hypothesis in the theorem type. A clean axiom audit
 does not discharge it.
 
+**Update.** The [finite-join proof guide](lens-geometry-v42.md) gives
+the later reduction, its precise remaining hypothesis, and the code
+for the permutation homotopies and the extension step. The status
+below records the earlier v38 checkpoint.
+
 ## An exact recurring profile
 
 Suppose $t\ge0$ and $p\nmid\binom{2t}{t}$. Then for **every**
