@@ -51,7 +51,7 @@ Lean quantifies over polynomial representatives. For $k\ge Q$, discard all terms
 
 ### What this leaves open
 
-The [topological argument](lens-axial-v48.md#2-integral-lifting-and-separate-power-equations) uses a section to obtain a relative Euler class with the required identities. The identification of the relative cohomology with this algebraic presentation, the Thom calculation and naturality of reduced powers remain on paper. In Lean, `SectionClass` is an explicit hypothesis for that implication. In a forbidden rank its truth would already rule out a section. The [planner equivalence](lens-section-v52.md) and the algebra do not discharge that hypothesis.
+The [topological argument](lens-axial-v48.md#2-integral-lifting-and-separate-power-equations) uses a section to obtain a relative Euler class with the required identities. The [two-radius extension](lens-cone-v59.md) constructs the section on a quotient model in Lean. The identification of relative cohomology with the algebraic presentation, the Thom calculation and naturality of reduced powers remain on paper. In Lean, `SectionClass` is an explicit hypothesis for that implication. In a forbidden rank its truth would already rule out a section. The [planner equivalence](lens-section-v52.md) and the algebra do not discharge that hypothesis.
 
 In particular the deduction of $T_5(124)\ge442$ and $J_5(3)\le59$ is conditional in Lean. A solution at $k=222$ does not decide existence of a map into the target of dimension $443$.
 
