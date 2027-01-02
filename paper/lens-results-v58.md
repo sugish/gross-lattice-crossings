@@ -82,3 +82,8 @@ The root imports the module audits for [stopping and advancement](../lean/GrossC
 ## A separate digit statistic
 
 The [two offsets of the arithmetic threshold](lens-gamma-v60.md) have exact congruence tests and computable limiting frequencies. For example, the smaller offset occurs with frequency about 28.30% at $p=3$. This statistic concerns the digit formula, independently of the geometric jump bound.
+
+## Two paper arguments beyond the Lean checks
+
+- [Stationary motion on weighted lens spaces](lens-stationary-v61.md) compares the diagonal covering, ordinary and monoidal topological complexity, and the category of the diagonal cofiber. The borderline case has covering genus equal to the dimension in the reduced convention.
+- [Transcendence of the two frequencies](lens-gamma-transcendence-v62.md) uses strict record values of shifted digit sums and the Adamczewski–Bugeaud criterion. A [separate rational check](lens-gamma-density-v62.py) tests the first 100 digits.
