@@ -1,5 +1,8 @@
 # Lens-space results and verification guide
 
+For the full prime-power classification and the results on signed jumps, see
+[the updated verification guide](lens-results-v58.md).
+
 Write $T_p(m)$ for reduced topological complexity of the scalar quotient
 $S^{2m+1}/C_p$ and $\Delta_p(m)=T_p(m)-T_p(m-1)$. The arguments below
 distinguish a theorem on the spaces from results about obstructions.
