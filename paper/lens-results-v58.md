@@ -78,3 +78,7 @@ lake env lean -DwarningAsError=true Audit.lean
 ~~~
 
 The root imports the module audits for [stopping and advancement](../lean/GrossCrossings/Directional/LensAudit52.lean), [small exponents](../lean/GrossCrossings/Directional/LensAudit53.lean) and [polynomials and representatives](../lean/GrossCrossings/Directional/LensAudit54.lean). They reject new axioms and theorem dependencies outside `propext`, `Classical.choice` and `Quot.sound`. An explicit premise is part of a theorem's type and remains visible even when this audit succeeds.
+
+## A separate digit statistic
+
+The [two offsets of the arithmetic threshold](lens-gamma-v60.md) have exact congruence tests and computable limiting frequencies. For example, the smaller offset occurs with frequency about 28.30% at $p=3$. This statistic concerns the digit formula, independently of the geometric jump bound.
